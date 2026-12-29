@@ -2,6 +2,10 @@
 
 Bu rapor Yazılı Kulübü’nün birinci dönem ikinci yazılı hazırlığı için kullanılan dijital soru havuzunu kapsar. İnceleme, beş farklı rolde çalışan yapay zekâ ajanlarının taramalarını ve tarayıcı testlerini birleştirir. İnsan uzman kurulu onayı, MEB onayı veya her sorunun tek tek bağımsız kaynaklarla doğrulandığı anlamına gelmez.
 
+[Uygulamada ders ders inceleyin](https://kuantaxx.github.io/babaokul/?sayfa=inceleme) · [Testlere gidin](https://kuantaxx.github.io/babaokul/?sayfa=testler)
+
+Raporu **Veli paneli → Testler ve soru inceleme raporu** yolundan da açabilirsiniz. Ders adına dokunduğunuzda sorular, seçenekler ve her sorunun altında açılabilen açıklamalı cevap görünür. Önizleme bir sınav kaydı oluşturmaz. Test sırasında seçeneklerin sırası değişebileceğinden cevap metnini esas alın.
+
 ## Kapsam
 
 | İçerik | Adet | Denetim |
@@ -28,6 +32,7 @@ Dijital yazılıların yanı sıra A ve B, C, D, E, F, Din Kültürü–Almanca�
 ## Yeniden kontrol
 
 - `node question-audit.cjs` etkin havuzu 320, 375 ve 768 pikselde yükler. Şıkların taşmasını ve gömülü resimlerin açılmasını sınar.
+- `node inspection-test.cjs` görünür düğmelerden 33 ayrı tam testi açar. Önizleme, veli bağlantısı, çözüm sayısı ve ders aramasını sınar.
 - `node choice-test.cjs` 33 dersin tam ve mini testlerini, süreyi, doğru ve yanlış yanıtları, boşları, kayıt ve tekrar akışını sınar.
 - `node tablet-test.cjs` iki parmakla ölçeklemeyi, silgi hareketinin iptalini, odak modunu, tema ve yazı ayarlarını sınar.
 - `node homework-test.cjs --choice` ayrı öğrenci ve veli oturumlarında testten ödev oluşturma, yeniden teslim, puanın korunması ve geri bildirimi yerel servis benzetimiyle sınar.

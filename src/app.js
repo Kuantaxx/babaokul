@@ -335,6 +335,7 @@ document.addEventListener('click',e=>{
  if(popup.open)popup.close()
  switch(a){
  case 'appearance':appearanceMenu();break
+ case 'inspection':inspectionView(keys.includes(arg)?arg:'');break
  case 'testList':choiceCatalog();break
  case 'testHub':duration=0;choiceHub(arg);break
  case 'testTime':duration=j;main.querySelectorAll('.mcTimes button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));break

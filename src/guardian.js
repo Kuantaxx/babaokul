@@ -106,7 +106,7 @@ function guardianLink(){
  return btn('parent',icon('stats')+'<span><b>Veli paneli</b><small class="familyStatus">'+escapeHtml(sub)+'</small></span>'+icon('arrow'),'familyEntry')
 }
 function familyFrame(body){
- show('parent',`<section class="narrow familyDesk"><div class="row spread">${btn('home',icon('back')+'Ana sayfa','link')}<small>Yazılı Kulübü</small></div><h1>Veli paneli</h1>${body}</section>`)
+ show('parent',`<section class="narrow familyDesk"><div class="row spread">${btn('home',icon('back')+'Ana sayfa','link')}<small>Yazılı Kulübü</small></div><h1>Veli paneli</h1>${familyPending?'':'<div class="mcReportLink">'+btn('inspection',icon('book')+'Testler ve soru inceleme raporu')+'</div>'}${body}</section>`)
 }
 function guardianView(){
  if(familyPending){
@@ -351,7 +351,7 @@ function startGuardian(){
   if(familyDevice?.writer){queueReport();pullParentGrades()}
   else if(page==='parent')$('#familyReload')?.click()
  })
- if(!link()){
+ if(!link()&&!openTestPage()){
   if(familyDevice&&!familyDevice.writer)guardianView()
   else home()
  }

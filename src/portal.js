@@ -140,7 +140,7 @@ function home(){
  <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
  ${myAssignments()}
- ${btn('testList',icon('book')+'Dört seçenekli testler'+icon('arrow'),'btn mcAll')}
+ ${btn('testList',icon('book')+'<span class="mcTestShortcut"><b>Dört seçenekli testler</b><small>'+keys.length+' ders · Her derste 10 soru</small></span>'+icon('arrow'),'btn mcAll')}
  ${exploreShortcuts()}
  ${latestAssessment()}
  ${guardianLink()}

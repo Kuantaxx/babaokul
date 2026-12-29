@@ -13,6 +13,8 @@
 
 ## Dört seçenekli testler
 
+[33 dersin testlerini açın](https://kuantaxx.github.io/babaokul/?sayfa=testler) · [İnceleme raporu ve tüm soruların önizlemesi](https://kuantaxx.github.io/babaokul/?sayfa=inceleme)
+
 Ana sayfadan **Dört seçenekli testler** bölümünü açın. 33 derste toplam 330 soru var. Her derste 10 soruluk tam test veya aynı soruları iki gruba ayıran 5’er soruluk mini testler seçebilirsiniz. Süre seçenekleri 10, 15, 20 dakika ve süresizdir.
 
 **Kalemle çöz** ekranında işlemleri yazıp alttaki A, B, C veya D düğmesinden yanıtı seçin. Puanı işaretlenen şık belirler. Bitirmeden önce boş veya işaretli sorulara dönebilirsiniz. Sonuçta her sorunun doğru cevabı ve açıklaması gösterilir. **Eksikleri çalış** yanlış ve boş soruları açar.

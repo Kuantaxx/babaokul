@@ -74,7 +74,8 @@ function choiceEntry(k){
 }
 function choiceCatalog(){
  show('testHub',`<section class="narrow"><div class="row spread">${btn('catalog',icon('back')+'Derslerim','link')}<small>5. sınıf</small></div>
- <h1>Dört seçenekli testler</h1><p>Bir ders seç. Tam testi tek seferde veya iki mini test hâlinde çözebilirsin.</p>
+ <h1>Dört seçenekli testler</h1><p><b>${keys.length} ders · ${sum(keys.map(k=>choiceBank[k].length))} soru</b> · Her derste 10 soruluk tam test veya aynı sorulardan oluşan iki mini test var.</p>
+ <div class="mcReportLink">${btn('inspection',icon('book')+'Soru inceleme raporu'+icon('arrow'))}</div>
  <div class="mcList">${keys.filter(k=>choiceBank[k]?.length).map(k=>{
   const last=historyList.find(t=>isChoice(t)&&t.k===k&&!t.retry&&t.status==='done')
   return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+(last?choiceLabel(last)+' · '+sum(grade(last))+'/100':'10 soru · 2 mini test')+'</small></span>'+icon('arrow'),'familyEntry')
@@ -96,7 +97,7 @@ function choiceHub(k){
   return btn('testStart:'+s,'<span><b>'+['Tam test','Mini test 1','Mini test 2'][s]+' · '+(s?5:items.length)+' soru</b><small>'+description+'</small></span><strong>'+(active?'Devam et':last?'Tekrar çöz':'Başla')+' →</strong>','taskRow mcStart')
  }).join('')}
  <p class="small">Ev çalışması · Açık uçlu yazılılardan ayrı bir alıştırmadır.</p></section>
- ${btn('testList','Tüm testler'+icon('arrow'),'link')}</section>`)
+ <div class="mcReportLink">${btn('testList','Tüm testler'+icon('arrow'),'link')}${btn('inspection:'+k,'Soruları önizle','link')}</div></section>`)
 }
 function startChoice(s){
  const active=historyList.find(t=>t.k===course&&isChoice(t)&&!t.retry&&t.s===s&&t.status==='exam')

@@ -41,3 +41,22 @@
 .mcCompact .mcOption::after{display:none}
 @media(max-width:500px){.mcTimes .tab{font-size:14px;padding:10px 5px}.mcExam .actions{flex-wrap:wrap}.mcSchedule{font-size:14px}.mcHub .mcStart{gap:5px;align-items:stretch}.mcExam .step{min-width:36px}.mcCounts b{padding:8px 10px}}
 @media(hover:hover){.mcOption:hover{border-color:#448d77}}
+.inspect{overflow-wrap:anywhere}
+.inspect h2{margin:24px 0 10px;font-size:1.35rem}
+.inspect h3{font-size:1.12rem;margin:6px 0 12px}
+.inspectStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.inspectStats div{background:var(--soft);border-radius:14px;padding:14px 4px;text-align:center;color:var(--green);font-size:.92rem}
+.inspectStats b{display:block;font-size:1.6rem}
+.inspect .panel{margin:9px 0;padding:0 17px}
+.inspect .panel>summary,.sampleQuestion summary{padding:14px 0;font-weight:850;min-height:46px;cursor:pointer;color:var(--green)}
+.inspect .panel[open]{padding-bottom:14px}
+.inspect article{border-top:1px solid var(--edge);padding:16px 0 4px;line-height:1.55}
+.inspect .sampleQuestion{margin-top:14px}
+.inspect summary small{display:block;margin:4px 0 0 18px}
+.inspectLabel{display:block;font-weight:850}
+.inspectLabel input{display:block;width:100%;border:1px solid var(--edge);border-radius:14px;min-height:48px;padding:10px 15px;margin:8px 0 16px;background:white}
+.inspect .reviewCourse[hidden]{display:none}
+.mcReportLink{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.mcReportLink button{min-height:44px}
+.mcTestShortcut{display:flex;flex:1;flex-direction:column;align-items:flex-start;text-align:left}
+.mcTestShortcut small{display:block;margin-top:2px}
