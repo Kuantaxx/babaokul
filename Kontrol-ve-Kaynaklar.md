@@ -155,7 +155,7 @@ Yaşayan Diller ve Lehçeler ile seçmeli Yabancı Dil için dil belirtilmedi. B
 
 ## Denetim kapsamı
 
-- 9 derste 52 senaryo ve A–F ile 312 sabit deneme var. Aynı öğrenme çıktısı farklı senaryolarda aynı soruyla ölçülebilir. C ve D ayrıca karıştırılabilir.
+- 9 derste 52 senaryo ve A–F ile 312 sabit deneme var. Matematik G–J ile 20 deneme daha eklendi. Toplam 332 sabit deneme bulunuyor. Yeni 140 alıştırma, beş senaryonun dağılımına göre hazırlanmış özgün ev çalışmalarıdır. Aynı öğrenme çıktısı farklı senaryolarda aynı soruyla ölçülebilir. C ve D ayrıca karıştırılabilir.
 - E’deki 109 ve F’deki 119 farklı sorunun cevap alanları ile 66 doldurulabilir tablo telefon genişliğinde denendi. Her sabit denemenin ve cevap anahtarının toplamı 100 puan olarak kontrol edildi.
 - F’de dinamometrelerin aralıkları 2 N ve 4 N, iki gösterge de 12 N. Eksik kareli dikdörtgenin alanı 7 × 5 = 35 cm². Saatler 09.40 ve 11.32, geçen süre 112 dakika.
 - 24 ek ders kartında kısa tekrarlar ile dokuz sınav dersindeki kısa tekrarlar toplam 82 sorudur. Uygulamada 6 Almanca ses kaydı bulunur. Açık uçlu sorular öğrenci veya veli tarafından örnek çözüme göre puanlanır. Bağımsız öğretmen incelemesi yapılmadı.

@@ -1,0 +1,34 @@
+.familyEntry{display:flex;width:100%;gap:14px;justify-content:flex-start;text-align:left;background:#fff;border:1px solid #bbd9cc;border-radius:18px;padding:15px 19px;margin:18px 0;color:var(--green)}
+.familyEntry span{flex:1}.familyEntry small{display:block;color:var(--muted);font-weight:700;margin-top:3px}
+.familyEntry:hover{background:#edf9f2}
+.familyDesk{overflow-wrap:anywhere}
+.familyDesk h1{margin:18px 0}.familyDesk h2{margin:12px 0;font-size:1.25rem}
+.familyDesk>.panel p,.familyWeek p,.familyDesk li,.worked li{line-height:1.55;margin:9px 0}
+.familyDesk ol,.worked ol{padding-left:22px}
+.familyDesk details,.worked{margin:14px 0;border-radius:14px;background:#edf7f3;color:var(--ink);padding:0 15px}
+.familyDesk details[open],.worked[open]{padding-bottom:15px}
+.familyDesk summary,.worked summary{padding:14px 0;font-weight:850;color:var(--green);cursor:pointer}
+.worked summary svg{vertical-align:middle;margin-right:8px}
+.pairCode svg{display:block;width:min(100%,340px);height:auto;margin:14px auto;background:white}
+.familyDesk input,.familyDesk select{width:100%;margin:8px 0;padding:10px;font:inherit;border:1px solid #adccc0;border-radius:10px;background:white;color:var(--ink);min-height:44px}
+.familyDesk select{width:min(70%,350px);margin:0}
+.familyBar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0;font-weight:800}
+.familyBar strong{color:var(--green)}.familyStatus{font-size:.9rem}
+.familyWeek{background:#134d43;color:#fff;padding:10px 20px 20px;border-radius:19px;margin:14px 0}
+.familyWeek small{color:#cff6e4}
+.familyCounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.familyCounts>div{padding:12px 4px;border-radius:14px;background:#e2f2eb;font-size:.85rem;text-align:center;font-weight:750}
+.familyCounts>div:last-child{background:#fff0d6;color:#7d4708}
+.familyCounts b{display:block;font-size:1.55rem}
+.familyTrend>div{display:grid;grid-template-columns:1.8fr 1fr auto;align-items:center;gap:10px;margin:14px 0;font-size:.9rem}
+.familyTrack{border-radius:10px;background:#e8eee9;overflow:hidden}
+.familyTrack i{display:block;height:10px;background:#14836b;border-radius:10px}
+.familyItem{scroll-margin-top:80px}.familyItem h3{margin:8px 0}
+.familyItem>.familyBar{margin-bottom:0}
+.familyQuestion{padding-top:17px;margin-top:18px;border-top:1px solid var(--edge)}
+.familyQuestion h4{font-size:1.08rem;margin-bottom:8px}
+.familyDesk .link{min-height:44px}
+@media(max-width:520px){.familyDesk .panel{padding:15px}.familyDesk .btn,.familyDesk .primary{min-height:44px}.familyItem .btn{width:100%}.familyTrend>div{grid-template-columns:1fr auto}.familyTrend span{grid-column:1/-1}}
+.familyDesk .familyWeek p{color:white}
+.familyQuestion .inkRead{overflow:auto;max-height:66vh}
+.familyQuestion .inkRead[data-zoom="2"]{outline:2px solid #2f876f}

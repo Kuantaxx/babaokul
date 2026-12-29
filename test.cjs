@@ -40,7 +40,7 @@ try{
  for(const a of [true,false])check(!/undefined|NaN/.test(paper(k,s,f,a).replace(/src="data:[^"]+"/g,'')),k,s)
  total++
  }}
- check(total===312&&count===648&&ids.size===648,'count')
+ check(total===332&&count===788&&ids.size===788,'count')
  check(papers.size===52&&newIds.size===109,'E')
  for(const [k,ss] of Object.entries(tables)){
   const n=contextProgress(k,5).total

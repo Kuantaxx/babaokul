@@ -47,7 +47,7 @@ for(const [f,sourceText] of [[2,contexts],[3,alternative]])for(const [i,line] of
  figs[fig]='<div class="case"><strong>'+caption+'</strong>'+content+'</div>'
  group.items.push({fig,text,a,b,caption})
 }
-const forms=['A kitapçığı','B kitapçığı','C · Bağlam temelli','D · Alternatif','Karma deneme','E · Yazılıya hazırlık','F · Yeni deneme']
+const forms=['A kitapçığı','B kitapçığı','C · Bağlam temelli','D · Alternatif','Karma deneme','E · Yazılıya hazırlık','F · Yeni deneme','G · Şenlik','H · Keşif','I · Atölye','J · Proje']
 function practiceMap(f=5) {
  const sections=[]
  let total=0

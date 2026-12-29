@@ -20,6 +20,7 @@ for(const line of source.trim().split('\n')){
 }
 
 function questions(k,s,f){
+ if(k==='mat'&&f>=7)return extraMath[f][s].map(x=>({...x}))
  if(k==='masal')return tables[k][s].map(code=>({code,idx:f>=5?f-1:f}))
  if(f===6){
   const reps={}

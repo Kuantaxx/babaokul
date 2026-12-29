@@ -7,3 +7,6 @@ __pycache__/
 Yazili-Kulubu-*.json
 test-results/
 playwright-report/
+.vercel/
+Tablet-Kurulum.*
+Veli-Kurulum/

@@ -38,7 +38,7 @@ if(!ui.masalAdded){
  if(!ui.chosen.includes('masal'))ui.chosen.push('masal')
  ui.masalAdded=true
 }
-function persist(){try{localStorage.setItem(portalKey,JSON.stringify(ui))}catch{warn()}}
+function persist(){try{localStorage.setItem(portalKey,JSON.stringify(ui));window.queueFamily?.()}catch{warn()}}
 const keys=Object.keys(courses)
 const mine=()=>keys.filter(k=>!courses[k].group||ui.chosen.includes(k))
 const schedule=()=>mine().map(k=>({k,date:ui.dates[k]??(lessons[k]?'2027-01-'+String(lessons[k][1]).padStart(2,'0'):'')})).filter(m=>m.date).sort((a,b)=>a.date.localeCompare(b.date))
@@ -55,7 +55,7 @@ const shortName=k=>({bil:'Bilişim Teknolojileri',spor:'Beden Eğitimi',reh:'Reh
 const menu=[['home','Ana sayfa','home'],['catalog','Derslerim','book'],['learn','Keşfet','explore'],['plan','Çalışma planım','calendar'],['stats','Gelişimim','stats'],['mistakes','Tekrar defteri','repeat'],['guide','Rehber','help']]
 let filter='core',search='',quizIndex=0,quizSet=[],quizChoice=null,quizPicks=[],origin='home'
 function nav(){
- const parent=({week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
+ const parent=({parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
  const title=menu.find(([k])=>k===parent)?.[1]||'Derslerim'
  $('header').innerHTML=`<div class="rail"><div class="brandbox">${btn('home',logo+'Yazılı Kulübü','brand')}<small>5. sınıf &nbsp; · &nbsp; 1. dönem</small></div>
  <nav>${menu.map(([id,t,i])=>btn(id,icon(i)+'<span class="fullNav">'+t+'</span><span class="smallNav">'+({catalog:'Dersler',plan:'Plan',stats:'Gelişim',mistakes:'Tekrar'}[id]||t)+'</span>','nav '+(parent===id?'active':''),'aria-label="'+t+'" '+(parent===id?'aria-current="page"':''))).join('')}</nav>
@@ -139,6 +139,7 @@ function home(){
  <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
  ${exploreShortcuts()}
+ ${guardianLink()}
  ${coachBanner()}
  <div class="row spread heading"><h2>Derslerim</h2>${btn('filter:all','Tüm dersler'+icon('arrow'),'link')}</div>
  <div class="cards">${mine().sort((a,b)=>Number(!tables[a])-Number(!tables[b])||(examDay(a)||'z').localeCompare(examDay(b)||'z')).map(subjectCard).join('')}</div>
@@ -177,6 +178,7 @@ function modal(title,html,submit){
  popup.showModal()
 }
 function refresh(){
+ if(page==='parent')return guardianView()
  if(page==='week')return weekView()
  if(['learn','game','lab','story','listen','workshop','journal','week','family'].includes(page)){nav();return}
  if(page==='detail')detail(false)

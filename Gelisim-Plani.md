@@ -2,6 +2,10 @@
 
 [Uygulamayı aç](index.html) · [Dersler ve kaynaklar](Kontrol-ve-Kaynaklar.md)
 
+## Telefonda veli takibi
+
+Aile eşleştirmesinden sonra **Veli paneli** puanlanan tam denemeleri, son beş denemedeki eksikleri ve son yedi günün çalışma sayılarını gösterir. Puanlama bekleyen sınavlar, tekrarlar ve kısa kontroller ortalamaya katılmaz. Ders filtresiyle aynı dersteki son iki sınavın puan farkı görülebilir. El yazısını büyütmek için **Yanıtlar ve çözümler** içindeki büyütme düğmesini kullanın. [Kurulum ve gizlilik](README.md#veli-paneli)
+
 ## Kişisel çalışma sistemi
 
 Ana sayfada **Kişisel çalışmam** kartını açın. Kayıt yoksa dokuz yazılı dersinden birinin kısa tekrarıyla başlayın. Daha önce tamamlanan denemeler kendiliğinden değerlendirmeye alınır. Eski kayıtta puanlama tarihi yoksa denemenin açılış tarihi kullanılır. Tarihsiz kısa tekrar yanlışları ilk kullanım gününden başlatılır.

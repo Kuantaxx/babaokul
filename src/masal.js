@@ -163,4 +163,3 @@ function masalNote(){
  ['Ortak bir özelliği her parçadan bir örnekle açıklayınız.',common+' İki örnekle desteklenen başka bir ortak özellik de kabul edilir.']))
  tables.masal=[[2,4,7],[1,3,5,6,7],[0,1,2,4,5,6]].map(row=>row.map(i=>codes[i]))
 }
-const count=Object.values(bank).reduce((n,g)=>n+g.items.length,0)

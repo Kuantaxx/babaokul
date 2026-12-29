@@ -12,7 +12,7 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList));return true}catch{warn();return false}}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList));if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
 const name=k=>courses[k].title
@@ -22,6 +22,7 @@ const label=t=>t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.leg
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
  stopInk()
+ if(page==='parent')closeGuardianView()
  if(page==='lab')stopScience()
  if(page==='listen')main.querySelector('audio')?.pause()
  const arriving=page!==p
@@ -90,6 +91,7 @@ function detail(top=true){
  ${programNote(k)}
  ${k==='masal'?masalNote():''}
  ${form===6&&k!=='masal'?'<p class="small localNote">F · '+(k==='mat'?'21 hazırlık görevi 20 farklı soruda birleştirildi. Beş senaryonun tümüne yayıldı.':sourceNotes[k]||'MEB’in hazırlık dosyasına göre yeni sorular. Her alt maddeyi kendi alanında yanıtla.')+'</p>':''}
+ ${form>=7?'<p class="small localNote">Yeni matematik denemesi · İki bölümü de gerekçenle yanıtla. Sınav bitince adım adım çözümü açabilirsin.</p>':''}
  ${form===5&&sourceNotes[k]?'<p class="small localNote">E · '+sourceNotes[k]+'</p>':''}
  ${form===5&&tegmCourses.includes(k)?'<p class="small localNote">E · Yazılıya Hazırlanıyorum &nbsp; · &nbsp; MEB TEGM çalışma dosyasına göre hazırlanmış özgün sorular. Her alt maddeyi kendi kutusunda yanıtla.</p>':''}
  ${k==='eng'?'<p>Standart İngilizce programı içindir. Çoklu yabancı dil sınıflarında öğretmenin duyurduğu kapsamı izleyin.</p>':''}
@@ -160,7 +162,8 @@ function review(){
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
- ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
+ <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
+ ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}${workedSolution(q)}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
  ${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>`)
  main.querySelectorAll('.review').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
@@ -180,19 +183,21 @@ function result(){
  ${coachResult(t)}
  <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${workedSolution(q)}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
 }
 function stats(){
  show('stats',`<div class="narrow"><div class="row spread jbHead"><h1>Gelişimim</h1>${btn('family','Haftalık veli özeti'+icon('arrow'))}</div><p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
+ ${guardianLink()}
  ${coachBanner()}
  ${overview()}${discoveryStats()}
  ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3></div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
  show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
- <p>Dersi açınca E kitapçığı seçili gelir. Öğretmeniniz bir senaryo numarası verdiyse o numarayı seçin. Henüz bilinmiyorsa aşağıdaki öneriler her dersin tüm konularını en az bir kez kapsar. A, B, C, D, E ve F aynı konu dağılımını farklı sorularla ölçer. C, D, E ve F bağlam temellidir. Karma deneme C ve D’den seçilir.</p>
+ <p>Dersi açınca E kitapçığı seçili gelir. Öğretmeniniz bir senaryo numarası verdiyse o numarayı seçin. Henüz bilinmiyorsa aşağıdaki öneriler her dersin tüm konularını en az bir kez kapsar. Kitapçıklar aynı konu dağılımını farklı sorularla ölçer. Matematikte G, H, I ve J de seçilebilir. C, D, E ve F bağlam temellidir. Karma deneme C ve D’den seçilir.</p>
  ${Object.entries(covers()).map(([k,s])=>`<div class="row spread topic"><b>${short(k)}</b><span>Senaryo ${s.join(', ')}</span></div>`).join('')}
  <p>İlk denemede 40 dakika ayırın. Puanlama sonrası “Eksikleri çalış” ile kaçırdığınız sorulara dönün. Ertesi gün aynı senaryonun F kitapçığını deneyin. Kâğıt kullanıyorsanız “Sınavı yazdır” ve “Cevap anahtarı” ayrı çıktılar verir.</p>
  <details class="hint"><summary>E kitapçığında tekrarsız çalışma</summary>${practiceMap()}</details>
@@ -210,6 +215,9 @@ function guide(){
  <h2>Haftamı nasıl planlarım?</h2>
  <p>Çalışma planım içinde Haftamı dengele’yi aç. Her güne ayırabileceğin süreyi seç. Gelişimim içindeki haftalık veli özetinde birlikte çalışmak için iki konu belirleyebilirsin.</p>
  <div class="jbActions">${btn('week','Haftamı dengele')}${btn('family','Haftalık veli özeti')}</div>
+ <h2>Veli telefondan nasıl takip eder?</h2>
+ <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
+ ${btn('parent','Veli paneli')}
  <h2>Çalışmalarımı nasıl taşırım?</h2>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>
  ${btn('profiles','Profiller ve yedekler')}
@@ -293,6 +301,13 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'solutions':{
+  const open=b.textContent==='Tüm çözümleri aç'
+  main.querySelectorAll('details.worked,details.panel').forEach(node=>node.open=open)
+  b.textContent=open?'Çözümleri kapat':'Tüm çözümleri aç'
+  break
+ }
+ case 'parent':guardianView();break
  case 'home':home();break
  case 'coach':coachView();break
  case 'coachGoal':coachGoalEditor();break
@@ -367,10 +382,10 @@ document.addEventListener('click',e=>{
   else if(fresh.length)begin(fresh.slice(0,5),false,true)
   break}
  case 'retry':course=current.k;scenario=current.s;form=current.f;begin(weak(current),true,!!current.extra);break
- case 'alternate':course=current.k;scenario=current.s;form=({0:1,1:5,2:3,3:0,4:0,5:6,6:2})[current.f];duration=40;detail();break
+ case 'alternate':course=current.k;scenario=current.s;form=course==='mat'&&current.f>=6?(current.f===10?2:current.f+1):({0:1,1:5,2:3,3:0,4:0,5:6,6:2})[current.f];duration=40;detail();break
  case 'remove':ask('Bu kaydı silelim mi?',name(historyList[j].k)+' · '+label(historyList[j])+' yanıtlarıyla birlikte silinecek.','delete:'+j,'Sil');break
  case 'delete':historyList.splice(j,1);save();stats();break
  default:portalAction(a,arg,j)
  }
 })
-home()
+startGuardian()

@@ -5,8 +5,8 @@ const localSlots={
 }
 const listeningPlayer=i=>'<audio preload="none" controls aria-label="Almanca dinleme metni" src="data:audio/mpeg;base64,'+voices[i]+'"></audio><span class="printListen">Dinleme metnini bir büyüğün cevap anahtarından iki kez okumasını iste.</span>'
 const localRows={de:[],pey:[]}
-const editions=()=>[5,6,2,3,0,1]
-const booklet=f=>['A','B','C','D','Karma','E','F'][f]
+const editions=k=>k==='mat'?[5,6,7,8,9,10,2,3,0,1]:[5,6,2,3,0,1]
+const booklet=f=>['A','B','C','D','Karma','E','F','G','H','I','J'][f]
 const firstForm=k=>editions(k)[0]
 const isContext=(k,f)=>f>=2||!!localSlots[k]||k==='masal'
 {
