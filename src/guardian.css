@@ -32,3 +32,21 @@
 .familyDesk .familyWeek p{color:white}
 .familyQuestion .inkRead{overflow:auto;max-height:66vh}
 .familyQuestion .inkRead[data-zoom="2"]{outline:2px solid #2f876f}
+.notifyBox{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:14px 18px;margin:14px 0}
+.notifyBox h2{margin:0}.notifyBox [hidden]{display:none}
+.notifyBox p{font-size:.96rem;margin:9px 0;line-height:1.5;color:var(--ink)}
+.notifyBox #notifyStatus{font-weight:800;color:var(--green)}
+.notifyBox details{margin-bottom:0}
+.familyItem:has(.gradeBar){overflow:visible}
+.gradeBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px;background:#e2f2eb;border-radius:16px}
+.gradeBar:has(#submitGrade){position:sticky;top:8px;z-index:5;box-shadow:0 2px 12px #123e3522}
+.gradeBar strong{color:var(--green);font-size:1.15rem}
+.gradeBar button{flex:1;min-height:44px}
+.familyDesk .gradeBar button{padding:8px 10px}
+.gradeParts{min-width:0;background:#fffbf0;border:1px solid #e5d6aa;border-radius:16px;padding:10px 12px;margin:18px 0}
+.gradeParts legend{font-weight:850;padding:0 4px}
+.gradeParts .criterion{cursor:pointer;gap:8px}
+.gradeParts input{flex:none;width:22px;height:22px;min-height:22px;margin:0;accent-color:var(--green)}
+.gradeParts label:has(:checked){color:var(--green);font-weight:800}
+.familyDesk .familyQuestion{scroll-margin-top:110px}
+@media(max-width:420px){.gradeBar:has(#submitGrade){margin-inline:-10px;gap:4px;padding:6px}.gradeBar strong{font-size:1rem}.familyDesk .gradeBar button{flex:auto;font-size:.9rem;padding:6px}}

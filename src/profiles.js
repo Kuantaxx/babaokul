@@ -30,6 +30,8 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)
+  if(t.selfMarks!=null)requireValid(arr(t.selfMarks)&&t.selfMarks.length===t.q.length&&t.selfMarks.every((m,i)=>arr(m)&&m.length===t.marks[i].length&&m.every(x=>typeof x==='boolean')))
   requireValid(int(t.id)&&keys.includes(t.k)&&int(t.s)&&int(t.f)&&forms[t.f]&&['exam','review','done'].includes(t.status))
   requireValid(arr(t.q)&&t.q.length&&int(t.i)&&t.q[t.i]&&(!t.personal||Object.hasOwn(bank,t.personal)||t.personal===bonusCode))
   requireValid(t.q.every((q,i)=>int(q.idx)&&getQ(q).text&&typeof t.answers[i]==='string'&&arr(t.marks[i])&&t.marks[i].length&&t.marks[i].every(x=>typeof x==='boolean')&&typeof t.flags[i]==='boolean'))

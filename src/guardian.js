@@ -12,7 +12,7 @@ const familyValid=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s)
 async function familyCall(op,d,more={}){
  const id=await familyDigest(d.reader)
  const result=await fetch(familyAPI,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:d.writer)},
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['grade','subscribe','unsubscribe','test','prefs'].includes(op)?d.grader:d.writer)},
   body:JSON.stringify({op,id,...more}),signal:AbortSignal.timeout(25000)})
  if(!result.ok)throw Error(String(result.status))
  return result.json()
@@ -26,19 +26,20 @@ async function familySeal(bytes,secret){
  for(let i=0;i<data.length;i+=8192)s+=String.fromCharCode(...data.subarray(i,i+8192))
  return btoa(s)
 }
-async function familyUnseal(box,secret){
+async function familyUnseal(box,secret,grades=false){
  const data=Uint8Array.from(atob(box),v=>v.charCodeAt(0))
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(1,13)},await familyKey(secret),data.slice(13))
  const text=data[0]?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes)
  const doc=JSON.parse(text)
+ if(grades)return doc
  if(!doc.week||!validateDate(doc.week.day)||doc.format!==1||!Number.isSafeInteger(doc.at)||!Array.isArray(doc.exams))throw Error()
  validateBackup({format:'yk-profile-1',panel:{nick:'',chosen:[],dates:{},plan:[],quiz:{},work:{}},games:[null,null],exams:doc.exams})
  return doc
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,legacy}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy}=t
+  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
@@ -69,17 +70,23 @@ async function sendReport(force=false){
  try{
   const local=JSON.parse(localStorage.getItem(familyLocal))
   if(local?.reader!==device.reader||local.writer!==device.writer)return
+  const event=device.event
   const doc=familyReport(),signature=await familyDigest(JSON.stringify(doc))
-  if(!force&&signature===familyLast)return
+  if(!force&&!device.event&&signature===familyLast)return
   doc.at=Date.now()
   const box=await familySeal(familyEncoder.encode(JSON.stringify(doc)),device.secret)
   if(box.length>4000000)throw Error('large')
   familyNotice('Sonuçlar aktarılıyor…')
-  await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom()})
+  const response=await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom(),event,grader:await familyDigest(device.grader)})
+  if(event&&device.event===event){
+   device.event=device.waiting?.shift()
+   if(device.event)familyAgain=true
+  }
   if(device!==familyDevice)return
   familyLast=signature
   device.signature=signature;device.sent=doc.at;familyRemember(device)
-  familyNotice('Son aktarım · '+familyTime(doc.at))
+  familyNotice('Son aktarım · '+familyTime(doc.at)+(response.alert==='failed'?' · Bildirim gönderilemedi.':''))
+  if(force)pullParentGrades()
  }catch(e){
   familyNotice(e.message==='large'?'Rapor aktarım sınırını aşıyor. Tablet kayıtları korundu.':e.message==='403'?'Tablet bağlantısı geçersiz. Kurulum kodunu kontrol edin.':'Aktarım bekliyor. İnternet gelince yeniden denenecek.')
   familyLast=''
@@ -92,7 +99,7 @@ async function sendReport(force=false){
   if(familyAgain){familyAgain=false;queueReport()}
  }
 }
-function closeGuardianView(){clearInterval(familyPoll)}
+function closeGuardianView(){clearInterval(familyPoll);markDraft=null}
 function guardianLink(){
  const sub=familyDevice?.writer?'Tablet bağlı · '+(familyMsg||'Paylaşım açık'):familyDevice?'Sınavları ve gelişimi görüntüle':'Tableti ve telefonu eşleştir'
  return btn('parent',icon('stats')+'<span><b>Veli paneli</b><small class="familyStatus">'+escapeHtml(sub)+'</small></span>'+icon('arrow'),'familyEntry')
@@ -103,7 +110,7 @@ function familyFrame(body){
 function guardianView(){
  if(familyPending){
   familyFrame(`<div class="panel"><h2>Bu tableti bağla</h2><p>Seçili profil · <b>${nick()}</b></p>
-   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Veli bağlantısına sahip kişiler bunları okuyabilir.</p>
+   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan verebilir ve sınav bildirimlerini açabilir.</p>
    <p>Devam eden sınavlar ve kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
    <button class="primary" id="familyEnable">Bu profil için paylaşımı aç</button>
    <button class="btn" id="familyCancel">Vazgeç</button><p class="familyStatus" role="status"></p></div>`)
@@ -111,7 +118,7 @@ function guardianView(){
   $('#familyEnable').onclick=async e=>{
    const b=e.currentTarget;b.disabled=true
    try{
-    const d={writer:familyPending,reader:familyRandom(),secret:familyRandom()}
+    const d={writer:familyPending,reader:familyRandom(),secret:familyRandom(),grader:familyRandom()}
     await familyCall('check',d)
     if(!b.isConnected)return
     familyRemember(d);familyPending=null
@@ -123,7 +130,7 @@ function guardianView(){
  }
  if(!familyDevice){
   familyFrame(`<section class="panel familyStart"><h2>İki cihazı eşleştir</h2>
-   <ol><li><b>Öğrenci tabletinde</b> aileye özel kurulum dosyasındaki QR kodu okutun. Daha önce kullandığınız tarayıcıda öğrenci profilini kontrol edip paylaşımı açın.</li><li><b>Veli telefonunda</b> tabletin gösterdiği ikinci QR kodu okutun. Bu ekran yalnızca okuma yetkisi verir.</li><li>Sonraki ziyaretlerde aynı tarayıcıdan Veli paneli’ni açın. Tablet sonuçları yükledikten sonra iki cihazın aynı anda açık kalması gerekmez.</li></ol>
+   <ol><li><b>Öğrenci tabletinde</b> aileye özel kurulum dosyasındaki QR kodu okutun. Daha önce kullandığınız tarayıcıda öğrenci profilini kontrol edip paylaşımı açın.</li><li><b>Veli telefonunda</b> tabletin gösterdiği ikinci QR kodu okutun. Yeni bağlantı inceleme ve puanlama yetkisi verir.</li><li>Sonraki ziyaretlerde aynı tarayıcıdan Veli paneli’ni açın. Tablet sonuçları yükledikten sonra iki cihazın aynı anda açık kalması gerekmez.</li></ol>
    <details><summary>QR yerine özel bağlantıyı kullan</summary><form id="familyPaste"><label>Tablet kurulum veya veli bağlantısı<input type="password" autocomplete="off" required></label><button class="primary">Bağlan</button></form></details>
    <p class="familyStatus" role="status"></p></section>`)
   $('#familyPaste').onsubmit=e=>{
@@ -134,10 +141,10 @@ function guardianView(){
   return
  }
  if(familyDevice.writer){
-  const d=familyDevice,link=familyUrl+'#veli='+d.reader+'.'+d.secret
+  const d=familyDevice,link=graderURL(d)
   familyFrame(`<section class="panel"><h2>Tablet bağlı · ${nick()}</h2><p class="familyStatus" role="status">${escapeHtml(familyMsg||(d.sent?'Son aktarım · '+familyTime(d.sent):'Aktarım bekleniyor'))}</p>
    <button class="primary" id="familySync">Şimdi aktar</button>
-   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Telefonun kamerasıyla bu kodu okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
+   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Bu kod yanıtları okuma, puanlama ve bildirim alma yetkisi verir. Veli telefonunun kamerasıyla okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
    <p>Yalnızca bu profilde biten sınavlar ve son yedi günün çalışma sayıları aktarılır. Bağlantı kesilirse siteyi internete bağlıyken tekrar açın.</p>
    <button id="familyRevoke" class="link">Paylaşımı kapat ve uzaktaki raporu sil</button></section>`)
   const qr=qrcode(0,'M');qr.addData(link);qr.make()
@@ -161,22 +168,30 @@ function guardianView(){
   return
  }
  familyFrame(`<div class="familyBar"><span class="familyStatus" role="status"></span><button class="btn" id="familyReload">Yenile</button></div>
-  <div class="familyContents"></div><button class="link" id="familyForget">Bu telefondaki bağlantıyı unut</button>`)
+  ${parentNotifications()}<div class="familyContents"></div><button class="link" id="familyForget">Bu telefondaki bağlantıyı unut</button>`)
  const node=$('.familyContents'),d=familyDevice
+ bindNotifications(d)
  let busy=false
  async function refreshRemote(){
+  if(markDraft){familyNotice('Puanlama bitince rapor güncellenecek.');return}
   if(busy||!node.isConnected||document.hidden)return
   busy=true
   if(!remoteReport)familyNotice('Rapor alınıyor…')
   try{
    const data=await familyCall('read',d,{version:familyRevision})
    if(!node.isConnected)return
-   if(!data.same){
-    const doc=await familyUnseal(data.box,d.secret)
-    if(!node.isConnected)return
-    familyRevision=data.version;remoteReport=doc
+   const changed=!data.same||parentRevision!==(data.revision||'')
+   if(changed){
+    const doc=data.same?remoteReport:await familyUnseal(data.box,d.secret)
+    const rows=await unpackGrades(data,d)
+    const changes=await gradeMatches(doc.exams,rows)
+    if(!node.isConnected||markDraft)return
+    for(const [t,r] of changes)installGrade(t,r)
+    parentRevision=data.revision||'';parentScores=rows
+    if(!data.same)familyRevision=data.version
+    remoteReport=doc
    }
-   if(!data.same||!node.childElementCount)drawFamily(node)
+   if(changed||!node.childElementCount)drawFamily(node)
    familyNotice('Tablet güncellemesi · '+familyTime(remoteReport.at))
   }catch(e){
    if(!node.isConnected)return
@@ -185,7 +200,9 @@ function guardianView(){
   }finally{busy=false}
  }
  $('#familyReload').onclick=refreshRemote
- $('#familyForget').onclick=()=>{
+ $('#familyForget').onclick=async()=>{
+  await disconnectPhone(d).catch(()=>{})
+  parentRevision='';parentScores=[]
   familyRemember(null);remoteReport=null;familyRevision='';familyMsg='';familyOpen=null;guardianView()
  }
  familyPoll=setInterval(refreshRemote,90000)
@@ -226,12 +243,15 @@ function drawFamily(node){
  <small>${familyTime(t.id)} · ${escapeHtml(label(t))}</small><h3>${name(t.k)}</h3>
  <div class="familyBar"><strong>${t.status==='done'?sum(grade(t))+' / 100':'Puanlama bekliyor'}</strong>
  <button class="btn" data-report="${t.id}" aria-expanded="${t===detail}">${t===detail?'Yanıtları kapat':'Yanıtlar ve çözümler'}</button></div>
+ ${t.parentAt?'<small>Veli puanı · '+familyTime(t.parentAt)+(Array.isArray(t.selfMarks)?' · Önceki puan '+sum(grade({...t,marks:t.selfMarks}))+'/100':'')+'</small>':''}
+ ${t===detail?parentGradeHeader(t):''}
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
   return `<section class="familyQuestion"><h4>${i+1}. ${q.name}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
-   ${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}${workedSolution(q)}</section>`
+   ${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}${workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){
+  bindGrade(node,detail)
   node.querySelectorAll('.familyQuestion').forEach((el,i)=>drawSegments(el,detail.edges?.[i]||[]))
   const fit=fitSheets()
   for(const sheet of node.querySelectorAll('.inkRead')){
@@ -257,12 +277,14 @@ function drawFamily(node){
 }
 function familyAccept(hash){
  const tablet=/^tablet=([a-f0-9]{64})$/.exec(hash)
- const viewer=/^veli=([a-f0-9]{64})\.([a-f0-9]{64})$/.exec(hash)
+ const viewer=/^veli=([a-f0-9]{64})\.([a-f0-9]{64})(?:\.([a-f0-9]{64}))?$/.exec(hash)
  if(!tablet&&!viewer)return false
  if(familyDevice?.writer){guardianView();$('#familyPair').open=true;return true}
  if(tablet)familyPending=tablet[1]
  else{
-  try{familyRemember({reader:viewer[1],secret:viewer[2]})}catch{warn();return false}
+  const old=familyDevice
+  if(old&&old.reader!==viewer[1])disconnectPhone(old).catch(()=>{})
+  try{familyRemember({reader:viewer[1],secret:viewer[2],grader:viewer[3]||(old?.reader===viewer[1]?old.grader:undefined)})}catch{warn();return false}
   familyPending=null;familyOpen=null;familySubject='';remoteReport=null;familyRevision=''
  }
  guardianView()
@@ -273,6 +295,7 @@ function startGuardian(){
   const d=JSON.parse(localStorage.getItem(familyLocal))
   if(d&&familyValid(d.reader)&&familyValid(d.secret)&&(!d.writer||familyValid(d.writer))){
    familyDevice=d;familyLast=d.signature||''
+   if(d.writer&&!familyValid(d.grader)){d.grader=familyRandom();delete d.signature;familyRemember(d);familyLast=''}
    if(d.sent)familyMsg='Son aktarım · '+familyTime(d.sent)
   }
  }catch{warn()}
@@ -286,17 +309,23 @@ function startGuardian(){
  window.addEventListener('storage',event=>{
   if(event.key!==familyLocal&&event.key!==null)return
   const other=JSON.parse(localStorage.getItem(familyLocal))
-  if(other?.reader===familyDevice?.reader)return
+  if(other?.reader===familyDevice?.reader&&other?.grader===familyDevice?.grader)return
   clearTimeout(familyTimer)
   familyDevice=null;familyPending=null;remoteReport=null;familyRevision='';familyLast='';familyMsg=''
   if(page==='parent')guardianView()
   if(other)familyNotice('Bağlantı başka bir sekmede değişti. Bu sayfayı yenileyin.')
  })
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data==='veli-panel'&&familyDevice&&!familyDevice.writer&&!markDraft){
+   familySubject='';familyOpen=null;guardianView()
+  }
+ })
+ setInterval(()=>{if(familyDevice?.writer)pullParentGrades()},60000)
  window.queueFamily=queueReport
- window.addEventListener('online',queueReport)
+ window.addEventListener('online',()=>{queueReport();pullParentGrades()})
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return
-  if(familyDevice?.writer)queueReport()
+  if(familyDevice?.writer){queueReport();pullParentGrades()}
   else if(page==='parent')$('#familyReload')?.click()
  })
  if(!link()){
@@ -304,4 +333,5 @@ function startGuardian(){
   else home()
  }
  queueReport()
+ if(familyDevice?.writer)pullParentGrades()
 }

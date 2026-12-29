@@ -19,9 +19,18 @@ Aileye özel kurulum gerektirir. Paylaşım başlangıçta kapalıdır. Öğrenc
 
 1. Bilgisayardaki özel kurulum dosyasının QR kodunu öğrenci tabletiyle okutun. Profil adını kontrol edin ve **Bu profil için paylaşımı aç** seçeneğine dokunun.
 2. Tabletteki **Veli telefonunu bağla** bölümünde gösterilen ikinci QR kodunu veli telefonuyla okutun. Sonraki ziyaretlerde aynı tarayıcıyı kullanın.
-3. Telefonda ders seçin. **Yanıtlar ve çözümler** bölümünden yazılı yanıtları, çizimleri ve örnek çözümü inceleyin. Puanlamayı tablette tamamlayın. Telefon sonuçları yalnızca okur. Panel açıkken 90 saniyede bir güncelleme aranır. **Yenile** ile hemen kontrol edebilirsiniz.
+3. Telefonda ders seçin. **Yanıtlar ve çözümler** bölümünden yazılı yanıtları, çizimleri ve örnek çözümü inceleyin. **Puanla** ile doğru bölümleri işaretleyin. **Puanı kaydet → Kaydet** ile onaylayın. Veli puanı gelişim hesabına girer. Önceden verilmiş öğrenci puanı da saklanır. Tablet uygulaması açıldığında, çevrimiçi olduğunda ve açıkken dakikada bir veli puanlarını kontrol eder. Telefonda **Yenile** ile raporu güncelleyebilirsiniz.
 
-Özel bağlantılara erişen biri ilgili yetkiyi kullanabilir. Kodları ve cihazları koruyun. Tabletteki **Paylaşımı kapat ve uzaktaki raporu sil** güncel raporu siler. Telefonun bağlantıyı unutması yalnızca o tarayıcının erişim bilgisini kaldırır. Tablet kayıtlarını temizlemeden önce paylaşımı kapatın ve öğrenci yedeğini indirin.
+Eski veli bağlantıları yalnızca okumaya izin verir. Puanlamak ve bildirim almak için tablette sayfayı yenileyin ve **Veli paneli → Veli telefonunu bağla** bölümündeki yeni QR kodunu telefonla okutun.
+
+### Sınav bildirimleri
+
+- Telefonda **Bildirimleri aç** düğmesine dokunun, izin verin ve **Deneme bildirimi gönder** ile kontrol edin. **Bildirimleri kapat** bu telefondaki aboneliği kaldırır.
+- iPhone’da [iOS 16.4 ve sonraki sürümlerde](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) Safari’den **Paylaş → Ana Ekrana Ekle** seçin. Uygulamayı ana ekrandaki simgeden açın. Gerekirse Safari’deki panelden özel bağlantıyı kopyalayıp ana ekran uygulamasında **Veli paneli → QR yerine özel bağlantıyı kullan** bölümüne yapıştırın.
+- Bildirim yeni bir tam sınavın tablet tarafından aktarılmasıyla tetiklenir. Eski sınavlar, tekrarlar, ek çalışmalar, kişisel kontroller ve puan değişiklikleri bildirim üretmez. Tablet çevrimdışıysa bağlantı geldiğinde uygulamayı açın. Bildirimin ulaşması için telefonun bildirim izni ve ağ bağlantısı gerekir.
+- Kilit ekranında ad, cevaplar ve puan gösterilmez. Web Push aboneliğinin adresi ve abonelik anahtarları bildirim gönderimi için özel depolama alanında tutulur. Paylaşımı kapatmak uzaktaki raporu, veli puanlarını ve abonelikleri kaldırır. Tablete ulaşmış sonuçlar tablette kalır.
+
+Özel bağlantılara erişen biri ilgili yetkiyi kullanabilir. Kodları ve cihazları koruyun. Tabletteki **Paylaşımı kapat ve uzaktaki raporu sil** güncel raporu siler. Telefonun bağlantıyı unutması o tarayıcının erişim bilgisini ve bildirim aboneliğini kaldırır. Tablet kayıtlarını temizlemeden önce paylaşımı kapatın ve öğrenci yedeğini indirin.
 
 Biten sınavlar, puanlama durumu, ekran yanıtları ve haftalık sayaçlar tarayıcıda AES-GCM ile şifrelenir. Her profil için son rapor özel Vercel Blob alanında tutulur. Eşleştirme bilgileri tarayıcıda kalır ve yedeğe eklenmez. Devam eden denemeler ile plan notları aktarılmaz. Tablet çevrimdışıysa siteyi internet bağlantısıyla yeniden açın. Rapor aktarım sınırı kodlanmış biçimde 4 MB'tır. Tam yedek için öğrenci profilini kullanın.
 
@@ -57,4 +66,4 @@ python3 build.py
 for suite in test.cjs *-test.cjs; do node "$suite" || exit 1; done
 ```
 
-Hücre modelinin görünüşünü değiştirdiğinizde ilk derlemenin ardından `node cell-previews.cjs` çalıştırıp uygulamayı yeniden derleyin. Veli hizmetinin kodu `family-api/` dizinindedir. Ayrı bir Vercel projesi, özel Blob alanı, `BLOB_READ_WRITE_TOKEN` ve `TABLET_HASH` ortam değişkenleri kullanılır. Kurulum bilgileri depoya eklenmez. Veli testi yerel örnek veri ve taklit sunucu kullanır. Three.js, qrcode-generator ve Nunito lisansları kaynak dizininde yer alır. Resmî materyallerin ve görsellerin kaynakları [kontrol belgesinde](Kontrol-ve-Kaynaklar.md) ve ilgili etkinliklerde verilmiştir.
+Hücre modelinin görünüşünü değiştirdiğinizde ilk derlemenin ardından `node cell-previews.cjs` çalıştırıp uygulamayı yeniden derleyin. Veli hizmetinin kodu `family-api/` dizinindedir. Ayrı bir Vercel projesi, özel Blob alanı, `BLOB_READ_WRITE_TOKEN` ile `TABLET_HASH` ve `PUSH_PRIVATE` ortam değişkenleri kullanılır. Kurulum bilgileri depoya eklenmez. Veli testi yerel örnek veri ve taklit sunucu kullanır. Three.js, qrcode-generator ve Nunito lisansları kaynak dizininde yer alır. Resmî materyallerin ve görsellerin kaynakları [kontrol belgesinde](Kontrol-ve-Kaynaklar.md) ve ilgili etkinliklerde verilmiştir.

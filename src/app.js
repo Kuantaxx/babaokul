@@ -152,7 +152,7 @@ function ask(title,html,action,yes){
  popup.innerHTML=`<h2>${title}</h2><p>${html}</p><div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){stopInk();current.status='review';save();review()}
+function finish(){stopInk();current.status='review';save();examEnded(current);review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -161,6 +161,7 @@ function review(){
  const t=current,n=t.q.length
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
+ ${familyDevice?.writer?'<p class="familyStatus" role="status">Velin telefonundan puanlayabilir. Sınavı aktarırken internet bağlantısını açık tut.</p>':''}
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
  ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}${workedSolution(q)}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
@@ -178,10 +179,11 @@ function weak(t){return t.q.filter((x,i)=>!t.marks[i].every(Boolean))}
 function result(){
  const t=current,scores=grade(t),lost=weak(t)
  show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${name(t.k)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
+ ${t.parentAt?'<p>Velin puanladı · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
  <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>getQ(x).name))].join(' · '):'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
  ${labFollowUp(lost)}
  ${coachResult(t)}
- <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
+ <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
  ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${workedSolution(q)}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
@@ -216,7 +218,7 @@ function guide(){
  <p>Çalışma planım içinde Haftamı dengele’yi aç. Her güne ayırabileceğin süreyi seç. Gelişimim içindeki haftalık veli özetinde birlikte çalışmak için iki konu belirleyebilirsin.</p>
  <div class="jbActions">${btn('week','Haftamı dengele')}${btn('family','Haftalık veli özeti')}</div>
  <h2>Veli telefondan nasıl takip eder?</h2>
- <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
+ <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
  <h2>Çalışmalarımı nasıl taşırım?</h2>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>

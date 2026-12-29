@@ -4,7 +4,7 @@
 
 ## Telefonda veli takibi
 
-Aile eşleştirmesinden sonra **Veli paneli** puanlanan tam denemeleri, son beş denemedeki eksikleri ve son yedi günün çalışma sayılarını gösterir. Puanlama bekleyen sınavlar, tekrarlar ve kısa kontroller ortalamaya katılmaz. Ders filtresiyle aynı dersteki son iki sınavın puan farkı görülebilir. El yazısını büyütmek için **Yanıtlar ve çözümler** içindeki büyütme düğmesini kullanın. [Kurulum ve gizlilik](README.md#veli-paneli)
+Yeni veli QR koduyla bağlanan telefonlar tamamlanan tam sınavlar için bildirim alabilir. Veli, puanlama ölçütlerini işaretleyip puanı tablete gönderebilir. Aile eşleştirmesinden sonra **Veli paneli** puanlanan tam denemeleri, son beş denemedeki eksikleri ve son yedi günün çalışma sayılarını gösterir. Puanlama bekleyen sınavlar, tekrarlar ve kısa kontroller ortalamaya katılmaz. Ders filtresiyle aynı dersteki son iki sınavın puan farkı görülebilir. El yazısını büyütmek için **Yanıtlar ve çözümler** içindeki büyütme düğmesini kullanın. [Kurulum ve gizlilik](README.md#veli-paneli)
 
 ## Kişisel çalışma sistemi
 

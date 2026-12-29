@@ -6,20 +6,33 @@ async function run({activation,live=false}={}){
  const browser=await chromium.launch({channel:'chrome'})
  const p=await browser.newPage({viewport:{width:820,height:1100},hasTouch:true})
  const v=await browser.newPage({viewport:{width:375,height:812},hasTouch:true})
- let record,requests=0,errors=[]
+ let record,requests=0,errors=[],feedback={},alerts=0,subscribed=false
  try{
   for(const tab of [p,v]){
-   tab.setDefaultTimeout(12000)
+   tab.setDefaultTimeout(20000)
    tab.on('pageerror',e=>errors.push(e.message))
    tab.on('response',r=>{if(r.url()===api)console.log('API',r.status())})
    if(!live)await tab.route(base,r=>r.fulfill({path:__dirname+'/index.html',contentType:'text/html'}))
+   if(!live)await tab.route(base+'veli-sw.js',r=>r.fulfill({path:__dirname+'/veli-sw.js',contentType:'application/javascript'}))
+   if(!activation&&tab===v)await tab.addInitScript(()=>{
+    let sub=null
+    const reg={pushManager:{getSubscription:async()=>sub,subscribe:async opts=>{
+     if(opts.applicationServerKey.length!==65||!opts.userVisibleOnly)throw Error('Bad subscription')
+     return sub={endpoint:'https://example.invalid/test',unsubscribe:async()=>{sub=null}}
+    }}}
+    Object.defineProperty(navigator,'serviceWorker',{value:{addEventListener:()=>{},register:async()=>reg,getRegistration:async()=>reg,ready:Promise.resolve(reg)}})
+    Object.defineProperty(window,'Notification',{value:{permission:'default',requestPermission:async()=>Notification.permission='granted'}})
+   })
    if(!activation)await tab.route(api,async r=>{
-    const {op,box,version}=r.request().postDataJSON()
+    const {op,box,version,previous,event}=r.request().postDataJSON()
+    if(op==='grade'&&previous===(feedback.revision||''))feedback={grades:box,revision:version}
+    if(op==='subscribe'||op==='unsubscribe')subscribed=op==='subscribe'
+    if(op==='save'&&event&&subscribed)alerts++
     requests++
     if(op==='save')record={box,version}
     if(op==='remove')record=null
     const status=op==='read'&&!record?404:200
-    await r.fulfill({status,json:op==='read'?(record?.version===version?{same:true}:record||{}):{ok:true},headers:{'Access-Control-Allow-Origin':new URL(base).origin}})
+    await r.fulfill({status,json:op==='read'?{...feedback,...(record?.version===version?{same:true}:record||{})}:op==='feedback'?feedback:op==='test'?{result:'sent'}:{ok:true,active:subscribed},headers:{'Access-Control-Allow-Origin':new URL(base).origin}})
    })
    await tab.goto(base)
   }
@@ -69,6 +82,59 @@ async function run({activation,live=false}={}){
   await v.waitForSelector('.familyTrend')
   assert.equal(await v.locator('.familyCounts b').nth(1).textContent(),'94')
   if(!activation)await v.screenshot({path:'/tmp/guardian-check.png'})
+  assert.equal(await v.locator('#startGrade').count(),0)
+  assert.equal(await v.locator('#upgradePhone').count(),1)
+  const upgraded=await p.evaluate(()=>graderURL(familyDevice).split('#')[1])
+  await v.evaluate(hash=>{location.hash=hash},upgraded)
+  await v.waitForSelector('#notifyStatus')
+  if(!activation){
+   await v.locator('#notifyToggle').click()
+   await v.locator('#notifyTest').click()
+   await v.waitForFunction(()=>document.querySelector('#notifyStatus').textContent.includes('Gönderildi'))
+   assert.equal(subscribed,true)
+  }
+  await v.locator('[data-report]').click()
+  await v.locator('#startGrade').click()
+  await v.locator('[data-mark="0,0"]').check()
+  assert.equal(await v.locator('#gradeTotal').textContent(),'100 / 100')
+  await v.locator('#familyReload').click()
+  assert.equal(await v.locator('#gradeTotal').textContent(),'100 / 100')
+  if(!activation){
+   await v.locator('.gradeParts').first().scrollIntoViewIfNeeded()
+   await v.screenshot({path:'/tmp/grading.png'})
+  }
+  await v.locator('#submitGrade').click()
+  await v.locator('#confirmGrade').click()
+  await v.waitForSelector('#startGrade')
+  assert.equal(await v.locator('.familyCounts b').nth(1).textContent(),'100')
+  assert.equal(await v.locator('.familyQuestion').count(),8)
+  assert.ok(await v.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await p.evaluate(()=>pullParentGrades())
+  await p.waitForFunction(()=>historyList[1].parentAt)
+  assert.deepEqual(await p.evaluate(()=>[sum(grade(historyList[1])),sum(grade({...historyList[1],marks:historyList[1].selfMarks}))]),[100,94])
+  await p.waitForFunction(()=>!familyBusy)
+  await p.evaluate(()=>{current=historyList[0];finish()})
+  await p.waitForFunction(()=>!familyBusy&&!familyDevice.event)
+  if(!activation)assert.equal(alerts,1)
+  await v.locator('#familyReload').click()
+  await v.waitForFunction(()=>document.querySelectorAll('[data-report]').length===2)
+  await v.locator('[data-report]').first().click()
+  await v.locator('#startGrade').click()
+  await v.locator('[data-mark="0,0"]').check()
+  const total=await v.locator('#gradeTotal').textContent()
+  await v.locator('#submitGrade').click()
+  await v.locator('#confirmGrade').click()
+  await v.waitForSelector('#startGrade')
+  await p.evaluate(()=>pullParentGrades())
+  await p.waitForFunction(()=>current.parentAt&&page==='result')
+  assert.equal(await p.evaluate(()=>sum(grade(current))+' / 100'),total)
+  if(!activation){
+   await v.locator('#notifyToggle').click()
+   await v.waitForFunction(()=>document.querySelector('#notifyStatus').textContent.includes('kapalı'))
+   assert.equal(subscribed,false)
+  }
+  await p.reload()
+  await p.waitForFunction(()=>historyList.every(t=>t.parentAt))
   await p.evaluate(()=>guardianView())
   await p.locator('#familyRevoke').click()
   await p.locator('#confirmRevoke').click()

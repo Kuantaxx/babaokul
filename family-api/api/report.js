@@ -1,8 +1,35 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
-import {put,get,del} from '@vercel/blob'
+import {put,get,del,BlobPreconditionFailedError} from '@vercel/blob'
+import {sendNotification} from 'web-push'
 const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const equal=(s,t)=>valid(s)&&valid(t)&&timingSafeEqual(Buffer.from(s),Buffer.from(t))
 const digest=s=>createHash('sha256').update(s).digest('hex')
+const ciphertext=(s,n)=>typeof s==='string'&&s.length<=n&&/^[A-Za-z0-9+/]+=*$/.test(s)
+const publicKey='BA4sHP76LKShAERQD_vBVIWj_nbFHMtPTiwWDlVKM-a6RXdstZd8GsmabhH-_i7sl5TnPK1TsgvjKzLAxZXAM-A'
+const opts={access:'private',addRandomSuffix:false,contentType:'application/json'}
+async function load(path){
+ const file=await get(path,{access:'private',useCache:false})
+ if(!file)return null
+ return {value:await new Response(file.stream).json(),etag:file.blob.etag}
+}
+function subscription(s){
+ if(typeof s?.endpoint!=='string'||s.endpoint.length>2048)return
+ let url
+ try{url=new URL(s.endpoint)}catch{return}
+ if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash)return
+ if(!['fcm.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com','push.apple.com'].includes(url.hostname)&&
+    !/^[a-z0-9-]+\.(?:notify\.windows\.com|push\.apple\.com)$/.test(url.hostname))return
+ const {auth,p256dh}=s.keys||{}
+ if(typeof auth!=='string'||typeof p256dh!=='string'||!/^[\w-]{22}={0,2}$/.test(auth)||!/^[\w-]{87}=?$/.test(p256dh))return
+ return {endpoint:url.href,keys:{auth,p256dh}}
+}
+async function notify(sub,test=false){
+ try{
+  await sendNotification(sub,JSON.stringify({test}),{TTL:test?300:86400,urgency:'high',timeout:6000,
+   vapidDetails:{subject:'https://kuantaxx.github.io/babaokul/',publicKey,privateKey:process.env.PUSH_PRIVATE}})
+  return 'sent'
+ }catch(e){return [404,410].includes(e.statusCode)?'expired':'failed'}
+}
 export default async function report(req,res){
  const origin='https://kuantaxx.github.io'
  res.setHeader('Cache-Control','private, no-store, max-age=0')
@@ -16,29 +43,84 @@ export default async function report(req,res){
  if(req.method==='OPTIONS')return res.status(204).end()
  if(req.method!=='POST')return res.status(405).end()
  const token=req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
- const {id,op,box,grant,version}=req.body||{}
+ const {id,op,box,grant,version,grader,previous,event,sub}=req.body||{}
  if(!valid(id)||!token)return res.status(401).end()
- const path='reports/'+id+'.json'
+ const path='reports/'+id+'.json',settings='feedback/'+id+'.json'
+ const deny=()=>res.status(403).end(),bad=()=>res.status(400).end(),missing=()=>res.status(404).end()
+ const ok=data=>res.status(200).json(data)
  try{
   if(op==='read'){
-   // The random read capability also identifies the record, so a bad request costs no Blob read.
-   if(!equal(digest(token),id))return res.status(403).end()
-   const file=await get(path,{access:'private',useCache:false})
-   if(!file)return res.status(404).end()
-   const data=await new Response(file.stream).json()
-   if(!equal(data.grant,id))return res.status(403).end()
-   return res.status(200).json(version===data.version?{same:true}:data)
+   if(!equal(digest(token),id))return deny()
+   const [file,meta]=await Promise.all([load(path),load(settings)])
+   if(!file)return missing()
+   const data=file.value
+   if(!equal(data.grant,id))return deny()
+   const {grades=null,revision=''}=meta?.value||{}
+   return ok({...(version===data.version?{same:true}:data),grades,revision})
   }
-  if(!equal(digest(token),process.env.TABLET_HASH))return res.status(403).end()
-  if(op==='check')return res.status(200).json({ready:true})
+  const parent=['grade','subscribe','unsubscribe','test','prefs'].includes(op)
+  if(!parent&&!equal(digest(token),process.env.TABLET_HASH))return deny()
+  if(op==='check')return ok({ready:true})
   if(op==='remove'){
-   await del(path)
-   return res.status(200).json({removed:true})
+   await del([path,settings])
+   return ok({removed:true})
   }
-  if(op!=='save'||!equal(grant,id)||typeof box!=='string'||box.length>4000000||!/^[A-Za-z0-9+/]+=*$/.test(box)||!valid(version))return res.status(400).end()
-  await put(path,JSON.stringify({box,grant,version}),{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json'})
-  return res.status(200).json({saved:true})
- }catch{
+  const meta=await load(settings)
+  const state=meta?.value||{phones:[],revision:'',grades:null}
+  const store=()=>put(settings,JSON.stringify(state),{...opts,...(meta?{ifMatch:meta.etag,allowOverwrite:true}:{allowOverwrite:false})})
+  if(op==='feedback')return ok({grades:state.grades,revision:state.revision})
+  if(parent){
+   if(!meta||!equal(digest(token),state.grader))return deny()
+   if(op==='grade'){
+    if(!ciphertext(box,350000)||!valid(version))return bad()
+    if(previous!==state.revision)return res.status(409).end()
+    state.grades=box
+    state.revision=version
+    await store()
+    return ok({saved:true})
+   }
+   const target=subscription(sub)
+   if(!target)return bad()
+   const others=state.phones.filter(p=>p.endpoint!==target.endpoint)
+   const active=others.length!==state.phones.length
+   if(op==='prefs')return ok({active})
+   if(op==='test'){
+    if(!active)return deny()
+    const now=Date.now()
+    if(now-(state.lastTest||0)<15000)return res.status(429).end()
+    state.lastTest=now
+    await store()
+    return ok({result:await notify(target,true)})
+   }
+   if(op==='subscribe'&&others.length>=4)return res.status(409).end()
+   state.phones=op==='subscribe'?[...others,target]:others
+   await store()
+   return ok({active:op==='subscribe'})
+  }
+  if(op!=='save'||!equal(grant,id)||!ciphertext(box,4000000)||!valid(version)||(event&&!valid(event))||(grader&&!valid(grader)))return bad()
+  await put(path,JSON.stringify({box,grant,version}),{...opts,allowOverwrite:true})
+  const fresh=event&&state.event!==event
+  if((grader&&!state.grader)||fresh){
+   if(grader&&!state.grader)state.grader=grader
+   if(fresh)state.event=event
+   await store()
+  }
+  if(fresh&&state.phones.length){
+   const results=await Promise.all(state.phones.map(p=>notify(p)))
+   if(results.includes('expired')){
+    // Do not overwrite a newer grade or a recently added phone.
+    const latest=await load(settings)
+    if(latest?.value.event===event&&latest.value.revision===state.revision){
+     const expired=new Set(meta.value.phones.filter((_,i)=>results[i]==='expired').map(p=>p.endpoint))
+     latest.value.phones=latest.value.phones.filter(p=>!expired.has(p.endpoint))
+     await put(settings,JSON.stringify(latest.value),{...opts,ifMatch:latest.etag,allowOverwrite:true}).catch(()=>{})
+    }
+   }
+   return ok({saved:true,alert:results.includes('sent')?'sent':'failed'})
+  }
+  return ok({saved:true})
+ }catch(e){
+  if(e instanceof BlobPreconditionFailedError)return res.status(409).end()
   return res.status(503).json({error:'storage'})
  }
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yazılı Kulübü · 5. Sınıf</title><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+<!DOCTYPE html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./club-192.png"><meta name="theme-color" content="#134d43"><title>Yazılı Kulübü · 5. Sınıf</title><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -1601,7 +1601,25 @@ dialog{max-height:88dvh;overscroll-behavior:contain}
 @media(max-width:520px){.familyDesk .panel{padding:15px}.familyDesk .btn,.familyDesk .primary{min-height:44px}.familyItem .btn{width:100%}.familyTrend>div{grid-template-columns:1fr auto}.familyTrend span{grid-column:1/-1}}
 .familyDesk .familyWeek p{color:white}
 .familyQuestion .inkRead{overflow:auto;max-height:66vh}
-.familyQuestion .inkRead[data-zoom="2"]{outline:2px solid #2f876f}</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>const clubTracks=[
+.familyQuestion .inkRead[data-zoom="2"]{outline:2px solid #2f876f}
+.notifyBox{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:14px 18px;margin:14px 0}
+.notifyBox h2{margin:0}.notifyBox [hidden]{display:none}
+.notifyBox p{font-size:.96rem;margin:9px 0;line-height:1.5;color:var(--ink)}
+.notifyBox #notifyStatus{font-weight:800;color:var(--green)}
+.notifyBox details{margin-bottom:0}
+.familyItem:has(.gradeBar){overflow:visible}
+.gradeBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px;background:#e2f2eb;border-radius:16px}
+.gradeBar:has(#submitGrade){position:sticky;top:8px;z-index:5;box-shadow:0 2px 12px #123e3522}
+.gradeBar strong{color:var(--green);font-size:1.15rem}
+.gradeBar button{flex:1;min-height:44px}
+.familyDesk .gradeBar button{padding:8px 10px}
+.gradeParts{min-width:0;background:#fffbf0;border:1px solid #e5d6aa;border-radius:16px;padding:10px 12px;margin:18px 0}
+.gradeParts legend{font-weight:850;padding:0 4px}
+.gradeParts .criterion{cursor:pointer;gap:8px}
+.gradeParts input{flex:none;width:22px;height:22px;min-height:22px;margin:0;accent-color:var(--green)}
+.gradeParts label:has(:checked){color:var(--green);font-weight:800}
+.familyDesk .familyQuestion{scroll-margin-top:110px}
+@media(max-width:420px){.gradeBar:has(#submitGrade){margin-inline:-10px;gap:4px;padding:6px}.gradeBar strong{font-size:1rem}.familyDesk .gradeBar button{flex:auto;font-size:.9rem;padding:6px}}</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>const clubTracks=[
 ["eng","Science club","Our science club meets on Tuesday. Come to room twelve at three o'clock in the afternoon. Bring a pencil.","Tuesday","12","15.00"],
 ["eng","Art class","On Friday we have art in room eight. Our lesson starts at ten thirty in the morning. Please bring your crayons.","Friday","8","10.30"],
 ["eng","Music club","Do you like music? Meet us in room fifteen on Wednesday. We start at two o'clock in the afternoon.","Wednesday","15","14.00"],
@@ -6875,6 +6893,8 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)
+  if(t.selfMarks!=null)requireValid(arr(t.selfMarks)&&t.selfMarks.length===t.q.length&&t.selfMarks.every((m,i)=>arr(m)&&m.length===t.marks[i].length&&m.every(x=>typeof x==='boolean')))
   requireValid(int(t.id)&&keys.includes(t.k)&&int(t.s)&&int(t.f)&&forms[t.f]&&['exam','review','done'].includes(t.status))
   requireValid(arr(t.q)&&t.q.length&&int(t.i)&&t.q[t.i]&&(!t.personal||Object.hasOwn(bank,t.personal)||t.personal===bonusCode))
   requireValid(t.q.every((q,i)=>int(q.idx)&&getQ(q).text&&typeof t.answers[i]==='string'&&arr(t.marks[i])&&t.marks[i].length&&t.marks[i].every(x=>typeof x==='boolean')&&typeof t.flags[i]==='boolean'))
@@ -12430,6 +12450,229 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
+const pushPublic='BA4sHP76LKShAERQD_vBVIWj_nbFHMtPTiwWDlVKM-a6RXdstZd8GsmabhH-_i7sl5TnPK1TsgvjKzLAxZXAM-A'
+function examEnded(t){
+ const d=familyDevice
+ if(!d?.writer||t.retry||t.personal||t.extra)return
+ if(d.event)(d.waiting??=[]).push(familyRandom())
+ else d.event=familyRandom()
+ try{familyRemember(d)}catch{warn()}
+ sendReport(true)
+}
+function parentNotifications(){
+ const d=familyDevice
+ if(!d.grader)return '<div class="notifyBox"><b>Telefonu güncelleyin</b><p>Puanlama ve bildirimler için tablette Veli paneli → Veli telefonunu bağla bölümündeki yeni QR kodunu okutun. Eski bağlantı yalnızca okuma yetkisi verir.</p><button class="btn" id="upgradePhone">Yeni bağlantıyı yapıştır</button></div>'
+ return `<section class="notifyBox">
+ <h2>Sınav bildirimleri</h2>
+ <p>Yeni bir tam sınav bittiğinde, puanlama öncesinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
+ <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
+ <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
+ <details><summary>iPhone’da nasıl açarım?</summary>
+ <p>iOS 16.4 veya üzeri için Safari’de Paylaş → Ana Ekrana Ekle yolunu izleyin. Aşağıdan özel bağlantıyı kopyalayın. Ana ekrandaki simgeyi açın. Gerekirse Veli paneli → QR yerine özel bağlantıyı kullan bölümüne yapıştırın. Bildirimleri buradan açın.</p>
+ <button class="btn" id="copyPhone">Özel bağlantıyı kopyala</button><p id="phoneCopyState" role="status"></p></details>
+ </section>`
+}
+async function bindNotifications(d){
+ if(!d.grader){
+  $('#upgradePhone').onclick=()=>{
+   popup.innerHTML='<h2>Yeni veli bağlantısı</h2><input aria-label="Yeni bağlantı" type="password" id="newLink" autocomplete="off"><button id="upgradeOK" class="primary">Bağlan</button>'+btn('close','Kapat')
+   popup.showModal()
+   $('#upgradeOK').onclick=()=>{
+    const s=$('#newLink').value.trim()
+    if(s.startsWith(familyUrl+'#veli=')&&s.split('#')[1].split('.').length===3&&familyAccept(s.split('#')[1]))popup.close()
+    else $('#newLink').setCustomValidity('Bağlantıyı kontrol edin.'),$('#newLink').reportValidity()
+   }
+  }
+  return
+ }
+ const status=$('#notifyStatus'),toggle=$('#notifyToggle'),test=$('#notifyTest')
+ $('#copyPhone').onclick=async()=>{
+  try{await navigator.clipboard.writeText(graderURL(d));$('#phoneCopyState').textContent='Kopyalandı. Bağlantıyı başkalarıyla paylaşmayın.'}
+  catch{$('#phoneCopyState').textContent='Tabletteki özel bağlantıyı kullanın.'}
+ }
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+  status.textContent='Bildirim için uygulamayı ana ekrana ekleyip oradan açın.'
+  $('.notifyBox details').open=true
+  return
+ }
+ if(!window.isSecureContext||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+  status.textContent='Bu tarayıcı web bildirimlerini desteklemiyor. Güncel bir tarayıcı kullanın.'
+  return
+ }
+ let registration,sub,enabled=false
+ function update(value){
+  enabled=value
+  toggle.disabled=false
+  toggle.textContent=value?'Bildirimleri kapat':'Bildirimleri aç'
+  test.hidden=!value
+  status.textContent=value?'Bu telefonda bildirimler açık.':Notification.permission==='denied'?'Bildirim izni kapalı. Telefonun site ayarlarından izin verin.':'Bu telefonda bildirimler kapalı.'
+ }
+ try{
+  await navigator.serviceWorker.register('./veli-sw.js',{scope:'./'})
+  registration=await navigator.serviceWorker.ready
+  sub=await registration.pushManager.getSubscription()
+  if(!status.isConnected)return
+  const active=!!sub&&(await familyCall('prefs',d,{sub})).active
+  update(active&&Notification.permission==='granted')
+ }catch{
+  status.textContent='Bildirim hizmetine bağlanılamadı. Sayfayı yenileyin.'
+  return
+ }
+ toggle.onclick=async()=>{
+  toggle.disabled=true
+  try{
+   if(enabled){
+    await familyCall('unsubscribe',d,{sub})
+    await sub.unsubscribe().catch(()=>{})
+    sub=null
+    update(false)
+   }else{
+    const permission=await Notification.requestPermission()
+    if(permission!=='granted'){update(false);return}
+    const applicationServerKey=Uint8Array.from(atob(pushPublic.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+    sub=await registration.pushManager.getSubscription()||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey})
+    await familyCall('subscribe',d,{sub})
+    update(true)
+   }
+  }catch(e){
+   status.textContent=e.message==='403'?'Bağlantı geçersiz. Tabletten yeniden eşleştirin.':'Ayar kaydedilemedi. İzinleri ve interneti kontrol edip tekrar deneyin.'
+  }finally{toggle.disabled=false}
+ }
+ test.onclick=async()=>{
+  test.disabled=true
+  status.textContent='Deneme bildirimi gönderiliyor…'
+  try{
+   const r=await familyCall('test',d,{sub})
+   status.textContent=r.result==='sent'?'Gönderildi. Telefonun bildirim merkezini kontrol edin.':'Gönderilemedi. Bildirimleri kapatıp yeniden açın.'
+  }catch(e){status.textContent=e.message==='429'?'Yeni deneme için 15 saniye bekleyin.':'Gönderilemedi. Lütfen yeniden deneyin.'}
+  finally{test.disabled=false}
+ }
+}
+async function disconnectPhone(d){
+ if(!d?.grader||!navigator.serviceWorker)return
+ const registration=await navigator.serviceWorker.getRegistration('./')
+ const sub=await registration?.pushManager?.getSubscription()
+ if(sub){
+  await sub.unsubscribe().catch(()=>{})
+  await familyCall('unsubscribe',d,{sub}).catch(()=>{})
+ }
+}
+let parentScores=[],parentRevision='',markDraft=null,gradeSending=false,gradeLoading=false
+const graderURL=d=>familyUrl+'#veli='+d.reader+'.'+d.secret+(d.grader?'.'+d.grader:'')
+const examStamp=t=>familyDigest(JSON.stringify([t.id,t.k,t.s,t.f,t.q,t.answers,t.ink,t.edges]))
+async function unpackGrades(data,d){
+ if(!data.grades)return []
+ const doc=await familyUnseal(data.grades,d.secret,true)
+ if(doc.type!=='grades'||!Array.isArray(doc.list)||!familyValid(data.revision))throw Error('format')
+ return doc.list.filter(r=>Number.isSafeInteger(r.id)&&Number.isSafeInteger(r.at)&&r.at>0&&r.at<8640000000000000&&familyValid(r.stamp)&&Array.isArray(r.marks))
+}
+// Authenticate the question set and submitted answers before applying an assessment.
+async function gradeMatches(exams,rows){
+ const byId=new Map(rows.map(r=>[r.id,r]))
+ const pending=[]
+ for(const t of exams){
+  const r=byId.get(t.id)
+  if(!r||t.status==='exam'||r.at===t.parentAt||r.marks.length!==t.q.length)continue
+  if(!r.marks.every((m,i)=>Array.isArray(m)&&m.length===t.marks[i].length&&m.every(v=>typeof v==='boolean')))continue
+  if(r.stamp===await examStamp(t))pending.push([t,r])
+ }
+ return pending
+}
+function installGrade(t,r){
+ if(!t.parentAt&&t.status==='done')t.selfMarks=t.marks.map(m=>m.slice())
+ t.marks=r.marks.map(m=>m.slice())
+ t.status='done'
+ t.parentAt=r.at
+ t.gradedAt??=r.at
+}
+async function pullParentGrades(){
+ const d=familyDevice
+ if(!d?.writer||!d.grader||gradeLoading||document.hidden)return
+ gradeLoading=true
+ try{
+  const data=await familyCall('feedback',d)
+  const changes=await gradeMatches(historyList,await unpackGrades(data,d))
+  if(d!==familyDevice||!changes.length)return
+  // A different tablet tab may have saved a more recent attempt.
+  if(JSON.stringify(historyList)!==localStorage.getItem(key))return familyNotice('Yeni veli puanı var. Sayfayı yenileyin.')
+  for(const [t,r] of changes)installGrade(t,r)
+  save()
+  if(page==='review'&&current.parentAt)popup.close()
+  if(['result','review'].includes(page)&&current.parentAt)result()
+  else if(page==='stats')stats()
+  else if(page==='home')home()
+  familyNotice('Veli puanı alındı · '+familyTime(Date.now()))
+ }catch{if(familyDevice===d&&page==='parent')familyNotice('Veli puanı kontrol edilemedi. Yeniden denenecek.')}
+ finally{gradeLoading=false}
+}
+function parentGradeHeader(t){
+ if(!familyDevice.grader)return ''
+ const editing=markDraft?.id===t.id
+ return `<div class="gradeBar">
+ ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':'Puanla'}</button>`}
+ </div>${editing?'<p>Doğru bölümleri işaretleyin. İşaretlenmeyen bölümler sıfır puan alır. Kaydettiğiniz puan gelişim hesabında kullanılır.</p>':''}`
+}
+function parentRubric(t,q,i){
+ if(markDraft?.id!==t.id)return ''
+ const pts=splitPts(t.q.length,i,t.marks[i].length)
+ return `<fieldset class="gradeParts"><legend>${i+1}. soru · <span data-subtotal="${i}">${grade(markDraft)[i]}</span> / ${points(t.q.length,i)} puan</legend>
+ ${(q.keys||[q.a,q.b]).map((answer,j)=>`<label class="criterion"><input type="checkbox" data-mark="${i},${j}" ${markDraft.marks[i][j]?'checked':''}><span>${letter(j)} ${answer}</span><b>+${pts[j]}</b></label>`).join('')}</fieldset>`
+}
+function bindGrade(node,t){
+ if(!familyDevice.grader)return
+ function draw(){
+  drawFamily(node)
+  node.querySelector('[data-report="'+t.id+'"]').closest('article').scrollIntoView({block:'start'})
+ }
+ if(!markDraft){
+  $('#startGrade').onclick=()=>{
+   markDraft={id:t.id,q:t.q,marks:t.marks.map(m=>m.slice())}
+   draw()
+  }
+  return
+ }
+ $('#familyFilter').disabled=true
+ node.querySelectorAll('[data-report]').forEach(b=>b.disabled=true)
+ $('#cancelGrade').onclick=()=>{if(!gradeSending){markDraft=null;draw();$('#familyReload')?.click()}}
+ node.querySelectorAll('[data-mark]').forEach(input=>input.onchange=()=>{
+  const [i,j]=input.dataset.mark.split(',').map(Number)
+  markDraft.marks[i][j]=input.checked
+  const scores=grade(markDraft)
+  node.querySelector('[data-subtotal="'+i+'"]').textContent=scores[i]
+  $('#gradeTotal').textContent=sum(scores)+' / 100'
+ })
+ $('#submitGrade').onclick=()=>{
+  const blank=markDraft.marks.filter(row=>!row.some(Boolean)).length
+  popup.innerHTML=`<h2>${name(t.k)} · ${sum(grade(markDraft))} / 100</h2>
+   <p>${blank?blank+' soruya sıfır puan verdiniz. ':''}Veli puanı kaydedilsin mi? Tablet internete bağlandığında bu puanı alacak.</p>
+   <p id="gradeMessage" role="status"></p><div class="jbActions"><button id="backGrade" class="btn">Geri dön</button><button id="confirmGrade" class="primary">Kaydet</button></div>`
+  popup.showModal()
+  $('#backGrade').onclick=()=>popup.close()
+  $('#confirmGrade').onclick=async()=>{
+   if(gradeSending)return
+   gradeSending=true
+   const d=familyDevice,b=$('#confirmGrade'),msg=$('#gradeMessage')
+   b.disabled=true;$('#backGrade').disabled=true
+   msg.textContent='Puan kaydediliyor…'
+   try{
+    const record={id:t.id,at:Date.now(),stamp:await examStamp(t),marks:markDraft.marks.map(m=>m.slice())}
+    const active=new Set(remoteReport.exams.map(x=>x.id))
+    const list=[record,...parentScores.filter(r=>r.id!==t.id&&active.has(r.id))]
+    const version=familyRandom(),box=await familySeal(familyEncoder.encode(JSON.stringify({type:'grades',list})),d.secret)
+    await familyCall('grade',d,{box,previous:parentRevision,version})
+    if(d!==familyDevice)return
+    parentScores=list;parentRevision=version
+    installGrade(t,record)
+    popup.close();markDraft=null
+    if(node.isConnected){draw();familyNotice('Veli puanı kaydedildi. Tablet çevrimiçi olduğunda güncellenecek.')}
+   }catch(e){
+    msg.textContent=e.message==='409'?'Başka bir cihaz puanı değiştirdi. Vazgeç ile çıkıp güncel puanı kontrol edin.':e.message==='403'?'Puanlama yetkisi geçersiz. Tabletteki yeni QR kodunu okutun.':'Kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.'
+    b.disabled=false;$('#backGrade').disabled=false
+   }finally{gradeSending=false}
+  }
+ }
+}
 // Pairing material belongs to the current device, never to exported student backups.
 const familyUrl='https://kuantaxx.github.io/babaokul/'
 const familyAPI='https://babaokul-veli.vercel.app/api/report'
@@ -12444,7 +12687,7 @@ const familyValid=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s)
 async function familyCall(op,d,more={}){
  const id=await familyDigest(d.reader)
  const result=await fetch(familyAPI,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:d.writer)},
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['grade','subscribe','unsubscribe','test','prefs'].includes(op)?d.grader:d.writer)},
   body:JSON.stringify({op,id,...more}),signal:AbortSignal.timeout(25000)})
  if(!result.ok)throw Error(String(result.status))
  return result.json()
@@ -12458,19 +12701,20 @@ async function familySeal(bytes,secret){
  for(let i=0;i<data.length;i+=8192)s+=String.fromCharCode(...data.subarray(i,i+8192))
  return btoa(s)
 }
-async function familyUnseal(box,secret){
+async function familyUnseal(box,secret,grades=false){
  const data=Uint8Array.from(atob(box),v=>v.charCodeAt(0))
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(1,13)},await familyKey(secret),data.slice(13))
  const text=data[0]?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes)
  const doc=JSON.parse(text)
+ if(grades)return doc
  if(!doc.week||!validateDate(doc.week.day)||doc.format!==1||!Number.isSafeInteger(doc.at)||!Array.isArray(doc.exams))throw Error()
  validateBackup({format:'yk-profile-1',panel:{nick:'',chosen:[],dates:{},plan:[],quiz:{},work:{}},games:[null,null],exams:doc.exams})
  return doc
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,legacy}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy}=t
+  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
@@ -12501,17 +12745,23 @@ async function sendReport(force=false){
  try{
   const local=JSON.parse(localStorage.getItem(familyLocal))
   if(local?.reader!==device.reader||local.writer!==device.writer)return
+  const event=device.event
   const doc=familyReport(),signature=await familyDigest(JSON.stringify(doc))
-  if(!force&&signature===familyLast)return
+  if(!force&&!device.event&&signature===familyLast)return
   doc.at=Date.now()
   const box=await familySeal(familyEncoder.encode(JSON.stringify(doc)),device.secret)
   if(box.length>4000000)throw Error('large')
   familyNotice('Sonuçlar aktarılıyor…')
-  await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom()})
+  const response=await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom(),event,grader:await familyDigest(device.grader)})
+  if(event&&device.event===event){
+   device.event=device.waiting?.shift()
+   if(device.event)familyAgain=true
+  }
   if(device!==familyDevice)return
   familyLast=signature
   device.signature=signature;device.sent=doc.at;familyRemember(device)
-  familyNotice('Son aktarım · '+familyTime(doc.at))
+  familyNotice('Son aktarım · '+familyTime(doc.at)+(response.alert==='failed'?' · Bildirim gönderilemedi.':''))
+  if(force)pullParentGrades()
  }catch(e){
   familyNotice(e.message==='large'?'Rapor aktarım sınırını aşıyor. Tablet kayıtları korundu.':e.message==='403'?'Tablet bağlantısı geçersiz. Kurulum kodunu kontrol edin.':'Aktarım bekliyor. İnternet gelince yeniden denenecek.')
   familyLast=''
@@ -12524,7 +12774,7 @@ async function sendReport(force=false){
   if(familyAgain){familyAgain=false;queueReport()}
  }
 }
-function closeGuardianView(){clearInterval(familyPoll)}
+function closeGuardianView(){clearInterval(familyPoll);markDraft=null}
 function guardianLink(){
  const sub=familyDevice?.writer?'Tablet bağlı · '+(familyMsg||'Paylaşım açık'):familyDevice?'Sınavları ve gelişimi görüntüle':'Tableti ve telefonu eşleştir'
  return btn('parent',icon('stats')+'<span><b>Veli paneli</b><small class="familyStatus">'+escapeHtml(sub)+'</small></span>'+icon('arrow'),'familyEntry')
@@ -12535,7 +12785,7 @@ function familyFrame(body){
 function guardianView(){
  if(familyPending){
   familyFrame(`<div class="panel"><h2>Bu tableti bağla</h2><p>Seçili profil · <b>${nick()}</b></p>
-   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Veli bağlantısına sahip kişiler bunları okuyabilir.</p>
+   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan verebilir ve sınav bildirimlerini açabilir.</p>
    <p>Devam eden sınavlar ve kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
    <button class="primary" id="familyEnable">Bu profil için paylaşımı aç</button>
    <button class="btn" id="familyCancel">Vazgeç</button><p class="familyStatus" role="status"></p></div>`)
@@ -12543,7 +12793,7 @@ function guardianView(){
   $('#familyEnable').onclick=async e=>{
    const b=e.currentTarget;b.disabled=true
    try{
-    const d={writer:familyPending,reader:familyRandom(),secret:familyRandom()}
+    const d={writer:familyPending,reader:familyRandom(),secret:familyRandom(),grader:familyRandom()}
     await familyCall('check',d)
     if(!b.isConnected)return
     familyRemember(d);familyPending=null
@@ -12555,7 +12805,7 @@ function guardianView(){
  }
  if(!familyDevice){
   familyFrame(`<section class="panel familyStart"><h2>İki cihazı eşleştir</h2>
-   <ol><li><b>Öğrenci tabletinde</b> aileye özel kurulum dosyasındaki QR kodu okutun. Daha önce kullandığınız tarayıcıda öğrenci profilini kontrol edip paylaşımı açın.</li><li><b>Veli telefonunda</b> tabletin gösterdiği ikinci QR kodu okutun. Bu ekran yalnızca okuma yetkisi verir.</li><li>Sonraki ziyaretlerde aynı tarayıcıdan Veli paneli’ni açın. Tablet sonuçları yükledikten sonra iki cihazın aynı anda açık kalması gerekmez.</li></ol>
+   <ol><li><b>Öğrenci tabletinde</b> aileye özel kurulum dosyasındaki QR kodu okutun. Daha önce kullandığınız tarayıcıda öğrenci profilini kontrol edip paylaşımı açın.</li><li><b>Veli telefonunda</b> tabletin gösterdiği ikinci QR kodu okutun. Yeni bağlantı inceleme ve puanlama yetkisi verir.</li><li>Sonraki ziyaretlerde aynı tarayıcıdan Veli paneli’ni açın. Tablet sonuçları yükledikten sonra iki cihazın aynı anda açık kalması gerekmez.</li></ol>
    <details><summary>QR yerine özel bağlantıyı kullan</summary><form id="familyPaste"><label>Tablet kurulum veya veli bağlantısı<input type="password" autocomplete="off" required></label><button class="primary">Bağlan</button></form></details>
    <p class="familyStatus" role="status"></p></section>`)
   $('#familyPaste').onsubmit=e=>{
@@ -12566,10 +12816,10 @@ function guardianView(){
   return
  }
  if(familyDevice.writer){
-  const d=familyDevice,link=familyUrl+'#veli='+d.reader+'.'+d.secret
+  const d=familyDevice,link=graderURL(d)
   familyFrame(`<section class="panel"><h2>Tablet bağlı · ${nick()}</h2><p class="familyStatus" role="status">${escapeHtml(familyMsg||(d.sent?'Son aktarım · '+familyTime(d.sent):'Aktarım bekleniyor'))}</p>
    <button class="primary" id="familySync">Şimdi aktar</button>
-   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Telefonun kamerasıyla bu kodu okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
+   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Bu kod yanıtları okuma, puanlama ve bildirim alma yetkisi verir. Veli telefonunun kamerasıyla okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
    <p>Yalnızca bu profilde biten sınavlar ve son yedi günün çalışma sayıları aktarılır. Bağlantı kesilirse siteyi internete bağlıyken tekrar açın.</p>
    <button id="familyRevoke" class="link">Paylaşımı kapat ve uzaktaki raporu sil</button></section>`)
   const qr=qrcode(0,'M');qr.addData(link);qr.make()
@@ -12593,22 +12843,30 @@ function guardianView(){
   return
  }
  familyFrame(`<div class="familyBar"><span class="familyStatus" role="status"></span><button class="btn" id="familyReload">Yenile</button></div>
-  <div class="familyContents"></div><button class="link" id="familyForget">Bu telefondaki bağlantıyı unut</button>`)
+  ${parentNotifications()}<div class="familyContents"></div><button class="link" id="familyForget">Bu telefondaki bağlantıyı unut</button>`)
  const node=$('.familyContents'),d=familyDevice
+ bindNotifications(d)
  let busy=false
  async function refreshRemote(){
+  if(markDraft){familyNotice('Puanlama bitince rapor güncellenecek.');return}
   if(busy||!node.isConnected||document.hidden)return
   busy=true
   if(!remoteReport)familyNotice('Rapor alınıyor…')
   try{
    const data=await familyCall('read',d,{version:familyRevision})
    if(!node.isConnected)return
-   if(!data.same){
-    const doc=await familyUnseal(data.box,d.secret)
-    if(!node.isConnected)return
-    familyRevision=data.version;remoteReport=doc
+   const changed=!data.same||parentRevision!==(data.revision||'')
+   if(changed){
+    const doc=data.same?remoteReport:await familyUnseal(data.box,d.secret)
+    const rows=await unpackGrades(data,d)
+    const changes=await gradeMatches(doc.exams,rows)
+    if(!node.isConnected||markDraft)return
+    for(const [t,r] of changes)installGrade(t,r)
+    parentRevision=data.revision||'';parentScores=rows
+    if(!data.same)familyRevision=data.version
+    remoteReport=doc
    }
-   if(!data.same||!node.childElementCount)drawFamily(node)
+   if(changed||!node.childElementCount)drawFamily(node)
    familyNotice('Tablet güncellemesi · '+familyTime(remoteReport.at))
   }catch(e){
    if(!node.isConnected)return
@@ -12617,7 +12875,9 @@ function guardianView(){
   }finally{busy=false}
  }
  $('#familyReload').onclick=refreshRemote
- $('#familyForget').onclick=()=>{
+ $('#familyForget').onclick=async()=>{
+  await disconnectPhone(d).catch(()=>{})
+  parentRevision='';parentScores=[]
   familyRemember(null);remoteReport=null;familyRevision='';familyMsg='';familyOpen=null;guardianView()
  }
  familyPoll=setInterval(refreshRemote,90000)
@@ -12658,12 +12918,15 @@ function drawFamily(node){
  <small>${familyTime(t.id)} · ${escapeHtml(label(t))}</small><h3>${name(t.k)}</h3>
  <div class="familyBar"><strong>${t.status==='done'?sum(grade(t))+' / 100':'Puanlama bekliyor'}</strong>
  <button class="btn" data-report="${t.id}" aria-expanded="${t===detail}">${t===detail?'Yanıtları kapat':'Yanıtlar ve çözümler'}</button></div>
+ ${t.parentAt?'<small>Veli puanı · '+familyTime(t.parentAt)+(Array.isArray(t.selfMarks)?' · Önceki puan '+sum(grade({...t,marks:t.selfMarks}))+'/100':'')+'</small>':''}
+ ${t===detail?parentGradeHeader(t):''}
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
   return `<section class="familyQuestion"><h4>${i+1}. ${q.name}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
-   ${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}${workedSolution(q)}</section>`
+   ${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}${workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){
+  bindGrade(node,detail)
   node.querySelectorAll('.familyQuestion').forEach((el,i)=>drawSegments(el,detail.edges?.[i]||[]))
   const fit=fitSheets()
   for(const sheet of node.querySelectorAll('.inkRead')){
@@ -12689,12 +12952,14 @@ function drawFamily(node){
 }
 function familyAccept(hash){
  const tablet=/^tablet=([a-f0-9]{64})$/.exec(hash)
- const viewer=/^veli=([a-f0-9]{64})\.([a-f0-9]{64})$/.exec(hash)
+ const viewer=/^veli=([a-f0-9]{64})\.([a-f0-9]{64})(?:\.([a-f0-9]{64}))?$/.exec(hash)
  if(!tablet&&!viewer)return false
  if(familyDevice?.writer){guardianView();$('#familyPair').open=true;return true}
  if(tablet)familyPending=tablet[1]
  else{
-  try{familyRemember({reader:viewer[1],secret:viewer[2]})}catch{warn();return false}
+  const old=familyDevice
+  if(old&&old.reader!==viewer[1])disconnectPhone(old).catch(()=>{})
+  try{familyRemember({reader:viewer[1],secret:viewer[2],grader:viewer[3]||(old?.reader===viewer[1]?old.grader:undefined)})}catch{warn();return false}
   familyPending=null;familyOpen=null;familySubject='';remoteReport=null;familyRevision=''
  }
  guardianView()
@@ -12705,6 +12970,7 @@ function startGuardian(){
   const d=JSON.parse(localStorage.getItem(familyLocal))
   if(d&&familyValid(d.reader)&&familyValid(d.secret)&&(!d.writer||familyValid(d.writer))){
    familyDevice=d;familyLast=d.signature||''
+   if(d.writer&&!familyValid(d.grader)){d.grader=familyRandom();delete d.signature;familyRemember(d);familyLast=''}
    if(d.sent)familyMsg='Son aktarım · '+familyTime(d.sent)
   }
  }catch{warn()}
@@ -12718,17 +12984,23 @@ function startGuardian(){
  window.addEventListener('storage',event=>{
   if(event.key!==familyLocal&&event.key!==null)return
   const other=JSON.parse(localStorage.getItem(familyLocal))
-  if(other?.reader===familyDevice?.reader)return
+  if(other?.reader===familyDevice?.reader&&other?.grader===familyDevice?.grader)return
   clearTimeout(familyTimer)
   familyDevice=null;familyPending=null;remoteReport=null;familyRevision='';familyLast='';familyMsg=''
   if(page==='parent')guardianView()
   if(other)familyNotice('Bağlantı başka bir sekmede değişti. Bu sayfayı yenileyin.')
  })
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data==='veli-panel'&&familyDevice&&!familyDevice.writer&&!markDraft){
+   familySubject='';familyOpen=null;guardianView()
+  }
+ })
+ setInterval(()=>{if(familyDevice?.writer)pullParentGrades()},60000)
  window.queueFamily=queueReport
- window.addEventListener('online',queueReport)
+ window.addEventListener('online',()=>{queueReport();pullParentGrades()})
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return
-  if(familyDevice?.writer)queueReport()
+  if(familyDevice?.writer){queueReport();pullParentGrades()}
   else if(page==='parent')$('#familyReload')?.click()
  })
  if(!link()){
@@ -12736,6 +13008,7 @@ function startGuardian(){
   else home()
  }
  queueReport()
+ if(familyDevice?.writer)pullParentGrades()
 }
 const key='yazili-kulubu-v1'+profileSuffix
 let historyList=[], current, page='home', course='mat', scenario=0, form=5, duration=40
@@ -12891,7 +13164,7 @@ function ask(title,html,action,yes){
  popup.innerHTML=`<h2>${title}</h2><p>${html}</p><div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){stopInk();current.status='review';save();review()}
+function finish(){stopInk();current.status='review';save();examEnded(current);review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -12900,6 +13173,7 @@ function review(){
  const t=current,n=t.q.length
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
+ ${familyDevice?.writer?'<p class="familyStatus" role="status">Velin telefonundan puanlayabilir. Sınavı aktarırken internet bağlantısını açık tut.</p>':''}
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
  ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}${workedSolution(q)}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
@@ -12917,10 +13191,11 @@ function weak(t){return t.q.filter((x,i)=>!t.marks[i].every(Boolean))}
 function result(){
  const t=current,scores=grade(t),lost=weak(t)
  show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${name(t.k)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
+ ${t.parentAt?'<p>Velin puanladı · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
  <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>getQ(x).name))].join(' · '):'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
  ${labFollowUp(lost)}
  ${coachResult(t)}
- <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
+ <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
  ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${workedSolution(q)}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
@@ -12955,7 +13230,7 @@ function guide(){
  <p>Çalışma planım içinde Haftamı dengele’yi aç. Her güne ayırabileceğin süreyi seç. Gelişimim içindeki haftalık veli özetinde birlikte çalışmak için iki konu belirleyebilirsin.</p>
  <div class="jbActions">${btn('week','Haftamı dengele')}${btn('family','Haftalık veli özeti')}</div>
  <h2>Veli telefondan nasıl takip eder?</h2>
- <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
+ <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
  <h2>Çalışmalarımı nasıl taşırım?</h2>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>
