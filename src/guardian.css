@@ -50,3 +50,16 @@
 .gradeParts label:has(:checked){color:var(--green);font-weight:800}
 .familyDesk .familyQuestion{scroll-margin-top:110px}
 @media(max-width:420px){.gradeBar:has(#submitGrade){margin-inline:-10px;gap:4px;padding:6px}.gradeBar strong{font-size:1rem}.familyDesk .gradeBar button{flex:auto;font-size:.9rem;padding:6px}}
+.gradeParts .commentLabel{display:block;border-top:1px solid #e5d6aa;padding-top:14px;font-size:1rem;color:var(--ink);font-weight:850}
+.commentLabel small{font-weight:650;margin-left:5px}
+.gradeParts .commentLabel textarea{display:block;resize:vertical;width:100%;max-width:100%;padding:12px;border:1px solid #cbbf9b;border-radius:12px;margin:8px 0 4px;background:white;min-height:108px;line-height:1.5;font:inherit;font-weight:600;font-size:16px}
+.commentCount{display:block;text-align:right}
+.parentNote,.commentJump,.gradeReceipt{border-radius:16px;background:#e7f5ef;color:#134d43;text-align:left;border:1px solid #abd9c7;margin:14px 0;padding:14px 16px}
+.parentNote p,.commentJump span{font-weight:650;color:var(--ink);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+.feedbackList{margin:22px 0}
+.feedbackList h2{font-size:1.2rem}
+.commentJump{display:block;width:100%;margin:9px 0}
+.commentJump span,.commentJump small{display:block}
+.commentJump:hover,.latestGrade:hover{background:#dbf1e7}
+.latestGrade{background:#e9f7f0;border-color:#8ccbb6}
+[data-result-question]{scroll-margin-top:14px}

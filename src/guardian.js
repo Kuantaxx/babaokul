@@ -38,8 +38,8 @@ async function familyUnseal(box,secret,grades=false){
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,selfMarks,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,legacy}=t
+  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
@@ -110,8 +110,8 @@ function familyFrame(body){
 function guardianView(){
  if(familyPending){
   familyFrame(`<div class="panel"><h2>Bu tableti bağla</h2><p>Seçili profil · <b>${nick()}</b></p>
-   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan verebilir ve sınav bildirimlerini açabilir.</p>
-   <p>Devam eden sınavlar ve kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
+   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar, veli yorumları ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan ve yorum verebilir, sınav bildirimlerini açabilir.</p>
+   <p>Devam eden sınavlar ve çalışma planındaki kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
    <button class="primary" id="familyEnable">Bu profil için paylaşımı aç</button>
    <button class="btn" id="familyCancel">Vazgeç</button><p class="familyStatus" role="status"></p></div>`)
   $('#familyCancel').onclick=()=>{familyPending=null;home()}
@@ -144,9 +144,11 @@ function guardianView(){
   const d=familyDevice,link=graderURL(d)
   familyFrame(`<section class="panel"><h2>Tablet bağlı · ${nick()}</h2><p class="familyStatus" role="status">${escapeHtml(familyMsg||(d.sent?'Son aktarım · '+familyTime(d.sent):'Aktarım bekleniyor'))}</p>
    <button class="primary" id="familySync">Şimdi aktar</button>
+   ${tabletNotifications()}
    <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Bu kod yanıtları okuma, puanlama ve bildirim alma yetkisi verir. Veli telefonunun kamerasıyla okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
    <p>Yalnızca bu profilde biten sınavlar ve son yedi günün çalışma sayıları aktarılır. Bağlantı kesilirse siteyi internete bağlıyken tekrar açın.</p>
    <button id="familyRevoke" class="link">Paylaşımı kapat ve uzaktaki raporu sil</button></section>`)
+  bindNotifications(d)
   const qr=qrcode(0,'M');qr.addData(link);qr.make()
   $('.pairCode').innerHTML=qr.createSvgTag(5,20,'Veli için özel eşleştirme kodu')
   $('#copyFamily').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('#copyState').textContent='Kopyalandı.'}catch{$('#copyState').textContent='Kamera ile QR kodu okutun.'}}
@@ -301,6 +303,11 @@ function startGuardian(){
  }catch{warn()}
  function link(){
   const hash=location.hash.slice(1)
+  if(/^sonuc=[a-f0-9]{64}$/.test(hash)&&familyDevice?.writer){
+   history.replaceState(null,'',location.pathname+location.search)
+   requestResult(hash.slice(6))
+   return true
+  }
   if(!/^(tablet|veli)=/.test(hash))return false
   history.replaceState(null,'',location.pathname+location.search)
   return familyAccept(hash)
@@ -316,6 +323,7 @@ function startGuardian(){
   if(other)familyNotice('Bağlantı başka bir sekmede değişti. Bu sayfayı yenileyin.')
  })
  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
+  if(typeof e.data==='string'&&e.data.startsWith('sonuc='))requestResult(e.data.slice(6))
   if(e.data==='veli-panel'&&familyDevice&&!familyDevice.writer&&!markDraft){
    familySubject='';familyOpen=null;guardianView()
   }

@@ -23,9 +23,9 @@ function subscription(s){
  if(typeof auth!=='string'||typeof p256dh!=='string'||!/^[\w-]{22}={0,2}$/.test(auth)||!/^[\w-]{87}=?$/.test(p256dh))return
  return {endpoint:url.href,keys:{auth,p256dh}}
 }
-async function notify(sub,test=false){
+async function notify(sub,test=false,ticket){
  try{
-  await sendNotification(sub,JSON.stringify({test}),{TTL:test?300:86400,urgency:'high',timeout:6000,
+  await sendNotification(sub,JSON.stringify({test,ticket}),{TTL:test?300:86400,urgency:'high',timeout:6000,
    vapidDetails:{subject:'https://kuantaxx.github.io/babaokul/',publicKey,privateKey:process.env.PUSH_PRIVATE}})
   return 'sent'
  }catch(e){return [404,410].includes(e.statusCode)?'expired':'failed'}
@@ -43,7 +43,7 @@ export default async function report(req,res){
  if(req.method==='OPTIONS')return res.status(204).end()
  if(req.method!=='POST')return res.status(405).end()
  const token=req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
- const {id,op,box,grant,version,grader,previous,event,sub}=req.body||{}
+ const {id,op,box,grant,version,grader,previous,event,sub,ticket}=req.body||{}
  if(!valid(id)||!token)return res.status(401).end()
  const path='reports/'+id+'.json',settings='feedback/'+id+'.json'
  const deny=()=>res.status(403).end(),bad=()=>res.status(400).end(),missing=()=>res.status(404).end()
@@ -69,28 +69,40 @@ export default async function report(req,res){
   const state=meta?.value||{phones:[],revision:'',grades:null}
   const store=()=>put(settings,JSON.stringify(state),{...opts,...(meta?{ifMatch:meta.etag,allowOverwrite:true}:{allowOverwrite:false})})
   if(op==='feedback')return ok({grades:state.grades,revision:state.revision})
-  if(parent){
-   if(!meta||!equal(digest(token),state.grader))return deny()
+  const tablet=['tablet-prefs','tablet-test','tablet-subscribe','tablet-unsubscribe'].includes(op)
+  if(parent||tablet){
+   if(!meta)return missing()
+   if(parent&&!equal(digest(token),state.grader))return deny()
    if(op==='grade'){
-    if(!ciphertext(box,350000)||!valid(version))return bad()
+    if(!ciphertext(box,2000000)||!valid(version)||(ticket!==undefined&&!valid(ticket)))return bad()
     if(previous!==state.revision)return res.status(409).end()
     state.grades=box
     state.revision=version
     await store()
-    return ok({saved:true})
+    // A saved assessment remains available even when delivery to the tablet fails.
+    const alert=state.tablet&&ticket?await notify(state.tablet,false,ticket):'off'
+    return ok({saved:true,alert})
    }
    const target=subscription(sub)
    if(!target)return bad()
+   const action=tablet?op.slice(7):op
    const others=state.phones.filter(p=>p.endpoint!==target.endpoint)
-   const active=others.length!==state.phones.length
-   if(op==='prefs')return ok({active})
-   if(op==='test'){
+   const active=tablet?state.tablet?.endpoint===target.endpoint:others.length!==state.phones.length
+   if(action==='prefs')return ok({active})
+   if(action==='test'){
     if(!active)return deny()
     const now=Date.now()
-    if(now-(state.lastTest||0)<15000)return res.status(429).end()
-    state.lastTest=now
+    const timer=tablet?'tabletTest':'lastTest'
+    if(now-(state[timer]||0)<15000)return res.status(429).end()
+    state[timer]=now
     await store()
     return ok({result:await notify(target,true)})
+   }
+   if(tablet){
+    if(action==='subscribe')state.tablet=target
+    else if(active)delete state.tablet
+    await store()
+    return ok({active:action==='subscribe'})
    }
    if(op==='subscribe'&&others.length>=4)return res.status(409).end()
    state.phones=op==='subscribe'?[...others,target]:others

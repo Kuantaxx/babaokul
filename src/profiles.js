@@ -14,7 +14,7 @@ function validateBackup(data){
  const arr=Array.isArray,int=Number.isSafeInteger
  const inspect=(v,depth=0,field='')=>{
   requireValid(depth<22)
-  if(typeof v==='string'&&/[<>"&]/.test(v))requireValid(['nick','note','notes','fields','cells','answers','text','parts','why','title','guess','pair','work','value'].includes(field))
+  if(typeof v==='string'&&/[<>"&]/.test(v))requireValid(['nick','note','notes','fields','cells','answers','parentComments','text','parts','why','title','guess','pair','work','value'].includes(field))
   if(!v||typeof v!=='object')return
   for(const [k,x] of Object.entries(v)){
    requireValid(!Object.hasOwn(Object.prototype,k)&&k!=='prototype'&&!/[<>"'&]/.test(k))
@@ -30,6 +30,8 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  if(t.parentComments!=null)requireValid(validComments(t.parentComments,t.q.length))
+  if(t.parentTicket!=null)requireValid(familyValid(t.parentTicket))
   if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)
   if(t.selfMarks!=null)requireValid(arr(t.selfMarks)&&t.selfMarks.length===t.q.length&&t.selfMarks.every((m,i)=>arr(m)&&m.length===t.marks[i].length&&m.every(x=>typeof x==='boolean')))
   requireValid(int(t.id)&&keys.includes(t.k)&&int(t.s)&&int(t.f)&&forms[t.f]&&['exam','review','done'].includes(t.status))

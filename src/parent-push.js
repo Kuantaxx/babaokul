@@ -20,8 +20,21 @@ function parentNotifications(){
  <button class="btn" id="copyPhone">Özel bağlantıyı kopyala</button><p id="phoneCopyState" role="status"></p></details>
  </section>`
 }
+function tabletNotifications(){
+ return `<section class="notifyBox">
+ <h2>Sonuç bildirimleri</h2>
+ <p>Velin puanlamayı bitirdiğinde bu tablete haber gelsin. Puanın ve yorumlar kilit ekranında görünmez.</p>
+ <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
+ <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
+ <details><summary>iPad’de nasıl açarım?</summary>
+ <p>Önce Profiller ve yedekler’den yedek alın. iPadOS 16.4 veya üzerinde Safari’de Paylaş → Ana Ekrana Ekle’yi seçin. Uygulamayı ana ekrandan açın. Kayıtlar görünmüyorsa yedeği içe aktarın. Gerekirse bu profilde aile kurulum bağlantısıyla yeniden eşleştirin. Bildirimleri ana ekran uygulamasında açın ve sınavları orada çözün.</p></details>
+ </section>`
+}
 async function bindNotifications(d){
- if(!d.grader){
+ const student=!!d.writer
+ const call=(op,data)=>familyCall((student?'tablet-':'')+op,d,data)
+
+ if(!student&&!d.grader){
   $('#upgradePhone').onclick=()=>{
    popup.innerHTML='<h2>Yeni veli bağlantısı</h2><input aria-label="Yeni bağlantı" type="password" id="newLink" autocomplete="off"><button id="upgradeOK" class="primary">Bağlan</button>'+btn('close','Kapat')
    popup.showModal()
@@ -34,7 +47,7 @@ async function bindNotifications(d){
   return
  }
  const status=$('#notifyStatus'),toggle=$('#notifyToggle'),test=$('#notifyTest')
- $('#copyPhone').onclick=async()=>{
+ if(!student)$('#copyPhone').onclick=async()=>{
   try{await navigator.clipboard.writeText(graderURL(d));$('#phoneCopyState').textContent='Kopyalandı. Bağlantıyı başkalarıyla paylaşmayın.'}
   catch{$('#phoneCopyState').textContent='Tabletteki özel bağlantıyı kullanın.'}
  }
@@ -54,14 +67,15 @@ async function bindNotifications(d){
   toggle.disabled=false
   toggle.textContent=value?'Bildirimleri kapat':'Bildirimleri aç'
   test.hidden=!value
-  status.textContent=value?'Bu telefonda bildirimler açık.':Notification.permission==='denied'?'Bildirim izni kapalı. Telefonun site ayarlarından izin verin.':'Bu telefonda bildirimler kapalı.'
+  const device=student?'Bu tablette':'Bu telefonda'
+  status.textContent=value?device+' bildirimler açık.':Notification.permission==='denied'?'Bildirim izni kapalı. Site ayarlarından izin verin.':device+' bildirimler kapalı.'
  }
  try{
   await navigator.serviceWorker.register('./veli-sw.js',{scope:'./'})
   registration=await navigator.serviceWorker.ready
   sub=await registration.pushManager.getSubscription()
   if(!status.isConnected)return
-  const active=!!sub&&(await familyCall('prefs',d,{sub})).active
+  const active=!!sub&&(await call('prefs',{sub})).active
   update(active&&Notification.permission==='granted')
  }catch{
   status.textContent='Bildirim hizmetine bağlanılamadı. Sayfayı yenileyin.'
@@ -71,8 +85,9 @@ async function bindNotifications(d){
   toggle.disabled=true
   try{
    if(enabled){
-    await familyCall('unsubscribe',d,{sub})
-    await sub.unsubscribe().catch(()=>{})
+    await call('unsubscribe',{sub})
+    // The browser subscription may also serve another student profile.
+    if(!student)await sub.unsubscribe().catch(()=>{})
     sub=null
     update(false)
    }else{
@@ -80,19 +95,19 @@ async function bindNotifications(d){
     if(permission!=='granted'){update(false);return}
     const applicationServerKey=Uint8Array.from(atob(pushPublic.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
     sub=await registration.pushManager.getSubscription()||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey})
-    await familyCall('subscribe',d,{sub})
+    await call('subscribe',{sub})
     update(true)
    }
   }catch(e){
-   status.textContent=e.message==='403'?'Bağlantı geçersiz. Tabletten yeniden eşleştirin.':'Ayar kaydedilemedi. İzinleri ve interneti kontrol edip tekrar deneyin.'
+   status.textContent=e.message==='403'?'Bağlantı geçersiz. Yeniden eşleştirin.':'Ayar kaydedilemedi. İzinleri ve interneti kontrol edip tekrar deneyin.'
   }finally{toggle.disabled=false}
  }
  test.onclick=async()=>{
   test.disabled=true
   status.textContent='Deneme bildirimi gönderiliyor…'
   try{
-   const r=await familyCall('test',d,{sub})
-   status.textContent=r.result==='sent'?'Gönderildi. Telefonun bildirim merkezini kontrol edin.':'Gönderilemedi. Bildirimleri kapatıp yeniden açın.'
+   const r=await call('test',{sub})
+   status.textContent=r.result==='sent'?'Gönderildi. Bildirim merkezini kontrol edin.':'Gönderilemedi. Bildirimleri kapatıp yeniden açın.'
   }catch(e){status.textContent=e.message==='429'?'Yeni deneme için 15 saniye bekleyin.':'Gönderilemedi. Lütfen yeniden deneyin.'}
   finally{test.disabled=false}
  }
