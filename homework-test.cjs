@@ -8,8 +8,12 @@ async function run({activation,live=false,push=false}={}){
  const p=await student.newPage(),v=await phone.newPage()
  let d,report={},feedback={},sentTicket,returnedTicket,errors=[]
  async function notice(page,title){
-  await page.waitForFunction(async text=>(await (await navigator.serviceWorker.ready).getNotifications()).some(n=>n.title===text),title,{timeout:30000})
-  const route=await page.evaluate(async text=>(await (await navigator.serviceWorker.ready).getNotifications()).find(n=>n.title===text).data.route,title)
+  const handle=await page.waitForFunction(async text=>{
+   const sw=await navigator.serviceWorker.ready
+   return (await sw.getNotifications()).find(n=>n.title===text)?.data?.route
+  },title,{timeout:30000,polling:250})
+  const route=await handle.jsonValue()
+  await handle.dispose()
   console.log('Received',title)
   return route
  }
@@ -33,6 +37,11 @@ async function run({activation,live=false,push=false}={}){
     if(data.op==='assign')sentTicket=data.ticket
     if(data.returned)returnedTicket=data.returned
    })
+   if(push)page.on('response',async response=>{
+    if(response.url()!==api)return
+    const data=await response.json().catch(()=>({}))
+    console.log(page===p?'Tablet':'Phone',response.request().postDataJSON()?.op,response.status(),data.alert||'')
+   })
    await page.goto(base)
   }
   d=await p.evaluate(async token=>{
@@ -49,10 +58,18 @@ async function run({activation,live=false,push=false}={}){
   await v.evaluate(hash=>{location.hash=hash},await p.evaluate(()=>graderURL(familyDevice).split('#')[1]))
   await v.waitForSelector('[data-assign]')
   if(push){
-   await Promise.all([p,v].map(async page=>{
+   // Register the browser endpoints independently, then update the shared
+   // family settings in order, as on two devices with existing permission.
+   await Promise.all([p,v].map(page=>page.evaluate(async()=>{
+    const sw=await navigator.serviceWorker.ready
+    const applicationServerKey=Uint8Array.from(atob(pushPublic.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+    await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey})
+   })))
+   for(const page of [p,v]){
     await page.click('#notifyToggle:enabled')
     await page.waitForSelector('#notifyTest:visible')
-   }))
+    console.log(page===p?'Tablet ready':'Parent ready')
+   }
    console.log('Tablet and parent subscribed')
   }
   await p.evaluate(()=>home())
@@ -83,7 +100,8 @@ async function run({activation,live=false,push=false}={}){
   assert.equal(await p.inputValue('#answer'),'Yeni çözüm')
   await p.click('[data-act="finish"]')
   await p.click('[data-act="review"]')
-  await p.waitForFunction(()=>!familyBusy&&!familyDevice.event)
+  if(push)console.log('Submitted',await p.evaluate(()=>[current.status,!!familyDevice.event,document.visibilityState]))
+  await p.waitForFunction(()=>!familyBusy&&!familyDevice.event,null,{polling:250,timeout:40000})
   assert.ok(returnedTicket===sentTicket)
   assert.equal(await p.locator('[data-act="complete"]').count(),0)
   const review=push?await notice(v,'Ödev teslim edildi'):'kontrol='+sentTicket
@@ -101,7 +119,8 @@ async function run({activation,live=false,push=false}={}){
   await v.fill('[data-comment="0"]','Bu kez doğru!')
   await v.click('#submitGrade')
   await v.click('#confirmGrade')
-  await v.waitForSelector('.gradeReceipt')
+  await v.waitForSelector('.gradeReceipt',{timeout:18000})
+  if(push)assert.match(await notice(p,'Sınavın değerlendirildi'),/^sonuc=[a-f0-9]{64}$/)
   await p.evaluate(()=>pullParentGrades())
   await p.waitForSelector('.commentJump')
   assert.equal(await p.locator('.commentJump span').innerText(),'Bu kez doğru!')
@@ -114,6 +133,7 @@ async function run({activation,live=false,push=false}={}){
   console.log('OK: partial and wrong, selected subset, deduplication, draft, submission, original ink, second grade, averages')
  }finally{
   if(errors.length)console.log('Page error count',errors.length)
+  if(push)console.log('Transfer status',await p.evaluate(()=>[familyMsg,!!familyDevice?.event,familyBusy]).catch(()=>null))
   try{
    if(activation&&d)await p.evaluate(async device=>{
     clearTimeout(familyTimer);familyDevice=null

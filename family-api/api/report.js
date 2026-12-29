@@ -1,5 +1,5 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
-import {put,get,del,BlobPreconditionFailedError} from '@vercel/blob'
+import {put,get,head,del,BlobPreconditionFailedError} from '@vercel/blob'
 import {sendNotification} from 'web-push'
 const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const equal=(s,t)=>valid(s)&&valid(t)&&timingSafeEqual(Buffer.from(s),Buffer.from(t))
@@ -11,6 +11,17 @@ async function load(path){
  const file=await get(path,{access:'private',useCache:false})
  if(!file)return null
  return {value:await new Response(file.stream).json(),etag:file.blob.etag}
+}
+// Compressed GETs can carry a weak ETag. Confirm the stored object's
+// version before a conditional write and keep the concurrency guard.
+async function saveSettings(path,value,snapshot){
+ let etag=snapshot?.etag
+ if(etag?.startsWith('W/')){
+  const stored=await head(path)
+  if(stored.etag!==etag.slice(2))throw new BlobPreconditionFailedError()
+  etag=stored.etag
+ }
+ return put(path,JSON.stringify(value),{...opts,...(etag?{ifMatch:etag,allowOverwrite:true}:{allowOverwrite:false})})
 }
 function subscription(s){
  if(typeof s?.endpoint!=='string'||s.endpoint.length>2048)return
@@ -45,7 +56,7 @@ export default async function report(req,res){
  const token=req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
  const {id,op,box,grant,version,grader,previous,event,sub,ticket,returned}=req.body||{}
  if(!valid(id)||!token)return res.status(401).end()
- const path='reports/'+id+'.json',settings='feedback/'+id+'.json'
+ const path='reports/'+id+'.json',settings='feedback/'+id+'.json',delivery='delivery/'+id+'.json'
  const deny=()=>res.status(403).end(),bad=()=>res.status(400).end(),missing=()=>res.status(404).end()
  const ok=data=>res.status(200).json(data)
  try{
@@ -62,12 +73,12 @@ export default async function report(req,res){
   if(!parent&&!equal(digest(token),process.env.TABLET_HASH))return deny()
   if(op==='check')return ok({ready:true})
   if(op==='remove'){
-   await del([path,settings])
+   await del([path,settings,delivery])
    return ok({removed:true})
   }
   const meta=await load(settings)
   const state=meta?.value||{phones:[],revision:'',grades:null}
-  const store=()=>put(settings,JSON.stringify(state),{...opts,...(meta?{ifMatch:meta.etag,allowOverwrite:true}:{allowOverwrite:false})})
+  const store=()=>saveSettings(settings,state,meta)
   if(op==='feedback')return ok({grades:state.grades,revision:state.revision,tasks:state.tasks,taskRevision:state.taskRevision})
   const tablet=['tablet-prefs','tablet-test','tablet-subscribe','tablet-unsubscribe'].includes(op)
   if(parent||tablet){
@@ -120,25 +131,32 @@ export default async function report(req,res){
   }
   if(op!=='save'||!equal(grant,id)||!ciphertext(box,4000000)||!valid(version)||(returned!==undefined&&(!valid(returned)||!valid(event)))||(event&&!valid(event))||(grader&&!valid(grader)))return bad()
   await put(path,JSON.stringify({box,grant,version}),{...opts,allowOverwrite:true})
-  const fresh=event&&state.event!==event
-  if((grader&&!state.grader)||fresh){
-   if(grader&&!state.grader)state.grader=grader
-   if(fresh)state.event=event
+  if(grader&&!state.grader){
+   state.grader=grader
    await store()
   }
-  if(fresh&&state.phones.length){
+  if(!event)return ok({saved:true})
+  // Only the tablet writes this receipt. Never modify the shared assessment
+  // document to acknowledge a hand-in or hold it up on a concurrent edit.
+  const previousDelivery=await load(delivery)
+  if((previousDelivery?.value.event||state.event)===event)return ok({saved:true})
+  if(state.phones.length){
    const results=await Promise.all(state.phones.map(p=>notify(p,false,returned,returned?'submitted':undefined)))
    if(results.includes('expired')){
     // Do not overwrite a newer grade or a recently added phone.
     const latest=await load(settings)
-    if(latest?.value.event===event&&latest.value.revision===state.revision){
+    if(latest?.value.revision===state.revision&&latest?.etag===meta?.etag){
      const expired=new Set(meta.value.phones.filter((_,i)=>results[i]==='expired').map(p=>p.endpoint))
      latest.value.phones=latest.value.phones.filter(p=>!expired.has(p.endpoint))
-     await put(settings,JSON.stringify(latest.value),{...opts,ifMatch:latest.etag,allowOverwrite:true}).catch(()=>{})
+     await saveSettings(settings,latest.value,latest).catch(()=>{})
     }
    }
-   return ok({saved:true,alert:results.includes('sent')?'sent':'failed'})
+   const sent=results.includes('sent')
+   if(!sent&&results.includes('failed'))return res.status(503).end()
+   await put(delivery,JSON.stringify({event}),{...opts,allowOverwrite:true})
+   return ok({saved:true,alert:sent?'sent':'failed'})
   }
+  await put(delivery,JSON.stringify({event}),{...opts,allowOverwrite:true})
   return ok({saved:true})
  }catch(e){
   if(e instanceof BlobPreconditionFailedError)return res.status(409).end()
