@@ -13,6 +13,18 @@
 
 ![Keşfet ekranı](Kesfet.png)
 
+## Tabletle yazılı çözme
+
+Ders ve kitapçık seçince **Kalemle başla** düğmesine dokunun. Açık bir sınavda **Kalemle çöz** ile geçiş yapabilirsiniz. Şeklin üzerine çizim yapın veya yanıtınızı çizgili, kareli ya da düz alana yazın. **Klavye** ile metin girişine dönebilirsiniz. Kalem ve klavye yanıtları ayrı saklanır ve birlikte puanlanır.
+
+![Tablet kalemi ve cetvelle örnek çözüm](Tablet-Kalem.png)
+
+- **Renk paleti** altı renk ve üç kalınlık sunar. **Cetvel** başlangıç ve bitiş noktalarını düz çizgiyle birleştirir. **Silgi** dokunduğunuz çizgiyi kaldırır.
+- **Kaydır** aracıyla sayfayı hareket ettirin. Ekranın altından yakınlaştırın veya **+ Yazma alanı** ile sayfayı uzatın. Sesli sorularda kaydı dinlemek için Kaydır açık olmalıdır.
+- Tablet, dijital kalemi parmak temasından ayırabiliyorsa sayfa ayarlarından **Yalnızca kalem** seçeneğini açın. Parmakla kaydırabilir, kalemle yazabilirsiniz. Pasif uçlu kalemler parmak gibi algılanabilir.
+- Çizimler her kalem kaldırıldığında tarayıcıya kaydedilir. Geri alma ve yineleme geçmişi sayfa yenilenene kadar korunur. Tarayıcı kayıt alanı sınırlıdır. Aralıklı olarak yedek alın.
+- Yalnızca fosforlu işaret bulunan soru boş kabul edilir. Kalem veya cetvel izi varsa bitirme uyarısında soru yanıtlanmış sayılır. Uygulama el yazısının doğruluğunu değerlendirmez. Her alt yanıtı puanlama sırasında karşılaştırın.
+
 ## Kayıtlar
 
 İlerleme tarayıcıda tutulur. Aynı dosya konumunu ve tarayıcıyı kullanın. Dosyayı taşımadan veya tarayıcı verilerini temizlemeden önce öğrenci profilindeki **Profiller ve yedekler** bölümünden yedek indirin. Yedeğinizi başka bir cihazda önizleyip ayrı bir profil olarak açabilirsiniz. Profil seçimi parola gerektirmez. Öğrenci yanıtlarını içeren yedekleri paylaşmayın.

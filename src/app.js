@@ -12,7 +12,7 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList))}catch{warn()}}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList));return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
 const name=k=>courses[k].title
@@ -21,6 +21,7 @@ const short=k=>k==='din'?'Din Kültürü':name(k)
 const label=t=>t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
+ stopInk()
  if(page==='lab')stopScience()
  if(page==='listen')main.querySelector('audio')?.pause()
  const arriving=page!==p
@@ -102,15 +103,16 @@ function detail(top=true){
  ${form===4?`<p class="small caseHint">C ve D sorularından, senaryondaki konu dağılımına göre seçilir. Daha önce çözmediğin sorulara öncelik verilir.</p>${active?'':btn('shuffle',icon('repeat')+'Yeniden karıştır','link')}`:isContext(k,form)?'<p class="small caseHint">Önce metni, tabloyu veya görseli incele. Yanıtında kullandığın ipucunu ya da işlemi göster.</p>':''}
  ${repeated?'<p class="small">'+q.length+' sorudan '+repeated+' tanesini daha önce çözdün.</p>':''}
  <h3>Çalışma süresi</h3><div class="tabs">${[40,0].map(i=>btn('duration:'+i,i?'40 dakika':'Süresiz','tab',`aria-pressed="${duration===i}"`)).join('')}</div>
- <p class="small">Cevaplarını ekrana ya da kâğıda yaz. Bitirince örnek cevapları açıp birlikte puanlayın.</p>
+ <p class="small">Cevabını klavyeyle, kalemle veya kâğıda yaz. Bitirince örnek cevapları açıp birlikte puanlayın.</p>
  ${active?btn('open:0', (active.status==='review'?'Puanlamaya devam et':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('begin',(done?'Yeniden çöz':'Denemeye başla')+icon('arrow'),'primary')}
+ ${!active?btn('penBegin',inkIcon('pen')+'Kalemle başla','btn inkStart'):''}
  ${done?btn('open:0','Sonucun · '+sum(grade(done))+' / 100','link',`data-id="${done.id}"`):''}
  </section><section class="panel"><h2>Senaryo ${scenario+1}</h2><p class="muted">${q.length} açık uçlu soru · 100 puan</p>
  ${[...new Set(ss[scenario])].map(code=>`<div class="topic row spread"><div>${bank[code].name}<small>${code}</small></div><b>${q.filter(j=>j.code===code).length} soru</b></div>`).join('')}
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
-function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null){
- current={revision:4,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false){
+ current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
  historyList.unshift(current);mix=null;save();openCurrent()
 }
 let deadline
@@ -125,9 +127,11 @@ function openCurrent(){
 function stamp(n){return n===null?'Süresiz':String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function exam(){
  let t=current,i=t.i,q=getQ(t.q[i]),n=t.q.length
+ if(t.handMode)return inkExam(t,i)
  show('exam',`<div class="narrow"><div class="row spread topbar"><div><h2>${short(t.k)}</h2><div class="muted">${label(t)}</div></div><div class="row timer">${icon('clock')}<b id="timer">${stamp(t.left)}</b></div></div>
- <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j].trim()?'filled':''),`aria-label="Soru ${j+1}"`)).join('')}</div>
+ <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j].trim()||hasWrittenInk(t,j)?'filled':''),`aria-label="Soru ${j+1}"`)).join('')}</div>
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n} <em>·</em> ${points(n,i)} puan</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
+ <div class="inkLaunch">${btn('handMode',inkIcon('pen')+(hasInk(t,i)?'El yazımı aç':'Kalemle çöz'))}<small>Kalem veya parmağınla sorunun üzerine yaz.</small></div>
  <div lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">${stimulus(q.fig)}${answerBoxes(t,i,q)}</div>
  <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish','Sınavı bitir'+icon('check'),'primary')}</div>
  </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish','Sınavı bitir','link'):''}</div></div>`)
@@ -146,7 +150,7 @@ function ask(title,html,action,yes){
  popup.innerHTML=`<h2>${title}</h2><p>${html}</p><div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){current.status='review';save();review()}
+function finish(){stopInk();current.status='review';save();review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -156,9 +160,10 @@ function review(){
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
- ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${stimulus(q.fig)}<p>${q.text}</p><small>Cevabın</small><div class="answer">${escapeHtml(t.answers[i])||'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.'}</div><h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
+ ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
  ${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>`)
  main.querySelectorAll('.review').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
+ fitSheets()
 }
 document.addEventListener('change',e=>{
  if(!e.target.matches('input[type=checkbox][data-i]'))return
@@ -175,8 +180,9 @@ function result(){
  ${coachResult(t)}
  <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${stimulus(q.fig)}<p>${q.text}</p><div class="answer">${escapeHtml(t.answers[i])||'Ekranda yanıt yok.'}</div>${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
+ fitSheets()
 }
 function stats(){
  show('stats',`<div class="narrow"><div class="row spread jbHead"><h1>Gelişimim</h1>${btn('family','Haftalık veli özeti'+icon('arrow'))}</div><p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
@@ -195,6 +201,9 @@ function guide(){
  <h2>Kişisel çalışmam</h2>
  <p>Dokuz yazılı dersinde kısa tekrardan veya değerlendirilen yazılıdan sonra zorlandığın konuları bulabilirsin. Kontrol soruları ertesi gün açılır. Farklı bir soruyu tam yapınca 3 gün, ardından 7 gün sonra birer kontrol daha gelir. Aynı soruyu tekrar çözmek için Tekrar Defteri’ni kullan.</p>
  ${btn('coach','Kişisel çalışmam'+icon('arrow'))}
+ <h2>Tablet kalemiyle çözme</h2>
+ <p>Sınavda Kalemle çöz’ü aç. Kalemle yaz, fosforlu kalemle metni işaretle, cetvelle düz çizgi çiz. Silgi dokunduğun çizgiyi kaldırır. Kaydır ile sayfayı taşıyabilir ve ses kaydını oynatabilirsin. Renk paleti çizgi kalınlığını da değiştirir.</p>
+ <p>Ayarlar menüsünde kâğıt türünü seçebilirsin. Cihazın kalemi tanıyorsa Yalnızca kalem’i aç. Böylece parmağın yazmadan sayfayı kaydırır. + Yazma alanı sayfayı uzatır. Klavye düğmesiyle yazılı yanıtlarına dönersin. İkisini de puanlamada görebilirsin.</p>
  <h2>Atölyeler ve deney defteri</h2>
  <p>Keşfet’te çemberlerden üçgen kurabilir, haritada yol bulabilir, masal yazabilir, olay kartı çözebilir veya İngilizce ve Almanca duyuruları dinleyebilirsin. Deney defterinde tahminini yazıp iki farklı gözlemi karşılaştır.</p>
  <div class="jbActions">${btn('learn','Atölyeleri aç')}${btn('journal','Deney defterim')}</div>
@@ -323,11 +332,13 @@ document.addEventListener('click',e=>{
  case 'print':printOne(false);break
  case 'key':printOne(true);break
  case 'begin':begin();break
+ case 'penBegin':begin(undefined,false,false,null,true);break
+ case 'handMode':case 'typeMode':current.handMode=a==='handMode';save();exam();break
  case 'go':current.i=j;save();exam();break
  case 'flag':current.flags[current.i]=!current.flags[current.i];save();exam();break
  case 'finish':{
-  const n=current.answers.filter((x,i)=>!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim()))).length,flags=current.flags.filter(Boolean).length
-  ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
+  const n=current.answers.filter((x,i)=>!hasWrittenInk(current,i)&&(!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))).length,flags=current.flags.filter(Boolean).length
+  ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+(current.q.some((_,i)=>hasWrittenInk(current,i))?'Kalemle veya cetvelle çizim olan sayfaları yanıtlı saydım. Tüm bölümleri kontrol et. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
  case 'review':finish();break
  case 'complete':{
   const left=current.marks.filter(m=>!m.some(Boolean)).length

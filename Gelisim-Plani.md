@@ -28,6 +28,14 @@ Kontroller **Çalışma planım** içinde tarihe göre görünür. Gecikenler bu
 - Hücre ve Ay etkinliklerinde beşer görev bulunur. Doğru cevaptan sonra **Modelde göster** ile sonucu inceleyin. İpucu alarak veya yeniden deneyerek çözülen konular ertesi günün kişisel planına girer.
 - **Gelişimim** deney görevlerini ve oyunların son turunu gösterir. Bu etkinlikler sınav puanını değiştirmez. Kayıtlar kullanılan tarayıcıda tutulur. Cihazlar arasında kendiliğinden aktarılmaz.
 
+## Tablet ve kalem
+
+[Tam sayfa çözüm örneği](Tablet-Kalem.png) · [Kullanım yönergeleri](README.md)
+
+Ders ekranındaki **Kalemle başla** veya açık yazılıdaki **Kalemle çöz** düğmesi soru metnini ve görselleri işaretlenebilir sayfaya yerleştirir. Alt maddeler ve tablolar ayrı yanıt alanlarına sahiptir. Kalem, fosforlu kalem, cetvel, silgi, geri alma, yineleme, renk ve kalınlık seçimi kullanılabilir. Sayfa ayarlarından yalnızca bu sorunun çizimleri onayla temizlenebilir.
+
+Kalem kayıtları soru ve öğrenci profiline göre ayrılır. Sınav süresi çalışmaya devam eder. Çizimler puanlamada, sınav sonuçlarında, kişisel çalışmadaki önceki soru görünümünde ve JSON yedeğinde yer alır. **Sınavı yazdır** boş sınav kâğıdı üretir.
+
 ## Yeni çalışma araçları
 
 | Nereden açılır? | Öğrenci ne yapar? | Nasıl izlenir? |

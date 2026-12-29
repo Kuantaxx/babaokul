@@ -279,8 +279,7 @@ function coachSource(item){
  }
  return e.miss.map(i=>{
   const q=getQ(e.t.q[i]),examples=q.keys||[q.a,q.b]
-  return '<div class="coachExample">'+stimulus(q.fig)+'<p>'+q.text+'</p>'+
-   '<small>Yanıtın</small><div class="answer">'+escapeHtml(e.t.answers?.[i]||'Ekrana yanıt yazılmadı.')+'</div>'+
+  return '<div class="coachExample">'+writtenAnswer(e.t,i,q,'Ekrana yanıt yazılmadı.')+
    '<b>Eksik kalan bölümler için örnek</b>'+examples.map((v,j)=>e.t.marks[i][j]?'':'<p>'+letter(j)+' '+v+'</p>').join('')+'</div>'
  }).join('')
 }
@@ -315,6 +314,7 @@ function coachInfo(code){
  <div class="coachActs">${btn('mistakes','Tekrar defterim','btn')}${btn('coach','Planıma dön'+icon('arrow'),'primary')}</div>
  </section></article>`)
  if(e.t)main.querySelectorAll('.coachExample').forEach((node,j)=>drawSegments(node,e.t.edges?.[e.miss[j]]||[]))
+ fitSheets()
 }
 function coachView(){
  const p=coachPlan()

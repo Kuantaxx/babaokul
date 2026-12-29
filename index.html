@@ -1466,6 +1466,108 @@ dialog{max-height:88dvh;overscroll-behavior:contain}
  .wkDay{gap:9px;grid-template-columns:1fr 84px minmax(42px,.8fr);padding:6px 8px}
  .wkDay label,.wkDay select,.wkPage small,.wkLoad b{font-size:13px}
  .wkDay small{margin:0}
+}@media screen{
+ .inkLaunch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
+ .inkLaunch .btn{background:#e7f4fc;color:#164f84;border-color:#bddced}
+ .inkLaunch small{margin:0}
+ .inkStart{vertical-align:middle;margin:6px 0;border-color:#abcfc7;color:#10584c}
+ .inkStart svg,.inkLaunch svg,.inkDesk button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .usingInk{overflow:hidden;overscroll-behavior:none}
+ .usingInk header{display:none}
+ .usingInk #warning:not(:empty){z-index:30;bottom:52px}
+ .inkDesk{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#e7efed;isolation:isolate;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .inkTop,.inkTools,.inkFoot,.inkPager,.inkOptions:not([hidden]),.inkChips{display:flex;align-items:center;justify-content:center;gap:6px}
+ .inkDesk button{min-width:43px;min-height:43px;padding:8px;border-radius:11px;font-size:15px;white-space:nowrap;gap:6px;touch-action:manipulation}
+ .inkDesk button:focus-visible{outline-offset:-2px}
+ .inkDesk button:hover{background:#e7f3ef}
+ .inkTop{padding:6px 18px;background:#153b37;color:#fff;justify-content:space-between;gap:10px}
+ .inkTop button:hover,.inkTop .inkNext{background:#2e5853}
+ .inkTop select,.inkOptions select{cursor:pointer;min-height:42px;padding:6px 10px;border-radius:10px;font:800 15px Nunito,sans-serif;color:#183f37;border:1px solid #bfd8cf;background:white;width:auto;max-width:185px}
+ .inkClock{display:flex;align-items:center;gap:18px;font-variant-numeric:tabular-nums}
+ #inkSaved{font-size:13px;color:#b8ecdb}
+ .inkTools{background:#fff;border-bottom:1px solid #ccdad7;padding:6px 10px;gap:5px}
+ .inkTools button{color:#284943;padding:9px 12px}
+ .inkTools i{height:26px;width:1px;background:#cad9d6;flex:none}
+ .inkDesk button[aria-pressed=true],.inkDesk button[aria-expanded=true]{background:#d8f3e9;color:#0b624b;box-shadow:inset 0 0 0 1.5px #51a38f}
+ .inkOptions{background:#f9fcfb;padding:6px 10px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
+ .inkChips button{border-radius:50%}
+ .inkChips button:before{content:"";display:block;border-radius:50%;height:24px;width:24px;background:var(--c)}
+ .inkFoot{background:#fff;padding:4px 16px;gap:6px;border-top:1px solid #cfdfdb}
+ .inkFoot button{color:#155e50;font-size:16px}
+ .inkFoot [data-ink=extend]{background:#e1f4ef;font-size:14px;padding-inline:13px}
+ .inkFoot [data-ink=minus],.inkFoot [data-ink=plus]{font-size:23px}
+ .inkInfo{flex:1;font-size:14px;font-weight:740;color:#45655d}
+ .inkWindow{min-width:0;max-width:100%;overflow:hidden}
+ .inkEdit{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 0 80px;background-color:#e9f0ee;background-image:radial-gradient(#9ab8b466 .9px,transparent 1px);background-size:16px 16px}
+ .inkRead{border:1px solid var(--edge);border-radius:14px;margin:14px 0}
+ .inkSize{position:relative;margin:0 auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px #26463b1c}
+ .inkPaper{position:absolute;top:0;left:0;transform-origin:0 0;width:720px;min-height:480px;padding:24px 30px 28px;background:#fff;line-height:1.5;font-size:17px;color:var(--ink);text-align:left;overflow-wrap:anywhere;-webkit-text-size-adjust:none;text-size-adjust:none}
+ .inkCaption{display:flex;justify-content:space-between;color:#176656;font-size:16px;border-bottom:1px solid #cde2db;padding-bottom:12px;margin-bottom:12px}
+ .inkPaper .prompt{margin:18px 0 10px;font-weight:800;font-size:18px}
+ .inkPaper .prompt small{display:inline;font-size:14px}
+ .inkPaper .stim{padding:16px;margin:14px 0;background:#f4f8f7;font-size:17px}
+ .inkPaper .case{font-size:17px;line-height:1.52}
+ .inkPaper .case table,.inkPaper .case .bars{font-size:16px}
+ .inkPaper .case td,.inkPaper .case th{padding:6px 8px;hyphens:manual}
+ .inkPaper .answerGrid{font-size:16px}
+ .inkPaper .answerGrid th{padding:7px}
+ .inkPaper .answerGrid th:first-child{width:26%}
+ .inkPaper .answerGrid td{height:65px}
+ .inkPaper .zoomBtn{display:none}
+ .inkPaper .writing{height:180px;border:1px solid #c8dcd8;border-radius:10px;background:repeating-linear-gradient(white 0 35px,#c6dbea 35px 36px)}
+ .inkPaper .writing.essay{height:360px}
+ .inkPaper .writing.tale{height:540px}
+ .inkPaper[data-paper="1"] .writing{background:linear-gradient(#d4e6ef 1px,transparent 1px),linear-gradient(90deg,#d4e6ef 1px,transparent 1px);background-size:24px 24px}
+ .inkPaper[data-paper="2"] .writing{background:white}
+ .inkPaper .inkExtra{margin-top:15px}
+ .inkPaper .inkLayer{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none;mix-blend-mode:multiply;z-index:2}
+ .inkEdit:not(.inkPan) .inkLayer{pointer-events:auto;-webkit-touch-callout:none}
+ .inkLayer path{pointer-events:none}
+ .inkPan .inkLayer{touch-action:auto}
+ .bar{z-index:3}
+}
+@media screen and (max-width:960px){
+ .inkTools button{padding:8px}
+ .inkTools{gap:3px}
+ #inkSaved{display:none}
+ .inkClock{font-size:15px}
+}
+@media screen and (max-width:795px){
+ .inkTools button span,.inkTop .inkLeave span{display:none}
+ .inkTools{gap:9px}
+ .inkTop{padding:4px 9px;gap:2px}
+ .inkFoot{gap:4px;padding:3px 8px}
+ .inkTools button{min-width:48px}
+ .inkInfo{font-size:12px}
+}
+@media screen and (max-width:560px){
+ .inkTop span,.inkInfo{display:none}
+ .inkTop select{max-width:123px;font-size:13px;padding:5px}
+ .inkTop{padding:4px 3px}
+ .inkPager{gap:2px}
+ .inkTools{flex-wrap:wrap;gap:2px;padding:4px 3px}
+ .inkTools button{min-width:39px;padding:6px}
+ .inkTools i{display:none}
+ .inkFoot{justify-content:space-evenly}
+ .inkChips{gap:1px}
+ .inkClock{font-size:13px}
+}
+@media screen and (max-width:400px){
+ .inkTools{display:grid;grid-template-columns:repeat(10,1fr)}
+ .inkTools button{grid-column:span 2}
+ .inkTools button:nth-last-child(4){grid-column:2 / span 2}
+ .inkTop button{min-width:36px;padding:5px}
+ .inkTop select{max-width:96px}
+ .inkClock{font-size:12px}
+}
+@media screen and (min-width:720px) and (max-width:795px){
+ .inkTools{gap:3px}
+ .inkTools button span{display:inline;font-size:14px}
+ .inkTools button{min-width:43px;padding-inline:7px}
+}
+@media screen and (min-width:620px) and (max-width:960px){
+ #inkSaved{display:block}
+ .inkClock{gap:8px}
 }</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>const clubTracks=[
 ["eng","Science club","Our science club meets on Tuesday. Come to room twelve at three o'clock in the afternoon. Bring a pencil.","Tuesday","12","15.00"],
 ["eng","Art class","On Friday we have art in room eight. Our lesson starts at ten thirty in the morning. Please bring your crayons.","Friday","8","10.30"],
@@ -6587,6 +6689,7 @@ function validateBackup(data){
  requireValid(p.plan.every(t=>day(t.date)&&keys.includes(t.k)&&int(t.id)&&Number(t.minutes)>0&&typeof t.note==='string'))
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
+  requireValid(checkInk(t))
   requireValid(int(t.id)&&keys.includes(t.k)&&int(t.s)&&int(t.f)&&forms[t.f]&&['exam','review','done'].includes(t.status))
   requireValid(arr(t.q)&&t.q.length&&int(t.i)&&t.q[t.i]&&(!t.personal||Object.hasOwn(bank,t.personal)||t.personal===bonusCode))
   requireValid(t.q.every((q,i)=>int(q.idx)&&getQ(q).text&&typeof t.answers[i]==='string'&&arr(t.marks[i])&&t.marks[i].length&&t.marks[i].every(x=>typeof x==='boolean')&&typeof t.flags[i]==='boolean'))
@@ -8592,8 +8695,7 @@ function coachSource(item){
  }
  return e.miss.map(i=>{
   const q=getQ(e.t.q[i]),examples=q.keys||[q.a,q.b]
-  return '<div class="coachExample">'+stimulus(q.fig)+'<p>'+q.text+'</p>'+
-   '<small>Yanıtın</small><div class="answer">'+escapeHtml(e.t.answers?.[i]||'Ekrana yanıt yazılmadı.')+'</div>'+
+  return '<div class="coachExample">'+writtenAnswer(e.t,i,q,'Ekrana yanıt yazılmadı.')+
    '<b>Eksik kalan bölümler için örnek</b>'+examples.map((v,j)=>e.t.marks[i][j]?'':'<p>'+letter(j)+' '+v+'</p>').join('')+'</div>'
  }).join('')
 }
@@ -8628,6 +8730,7 @@ function coachInfo(code){
  <div class="coachActs">${btn('mistakes','Tekrar defterim','btn')}${btn('coach','Planıma dön'+icon('arrow'),'primary')}</div>
  </section></article>`)
  if(e.t)main.querySelectorAll('.coachExample').forEach((node,j)=>drawSegments(node,e.t.edges?.[e.miss[j]]||[]))
+ fitSheets()
 }
 function coachView(){
  const p=coachPlan()
@@ -9521,6 +9624,306 @@ function familyView(start=weekStart(today())){
   document.fonts.ready.then(()=>window.print())
  }
 }
+// A fixed logical page keeps ink aligned with the question after rotating the screen.
+// Each point occupies four ASCII characters (half-pixel x, half-pixel y up to 8191).
+const inkColors=['#164fa7','#172539','#b5334b','#087755','#7741be','#ffcf28']
+const inkABC='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+const inkIcons={
+ pen:'M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4M16 4l1-1q1-1 2 0l2 2q1 1 0 2l-1 1',
+ marker:'M5 14 16 3l5 5-11 11zM6 15l-4 4h6l1-1M3 22h17',
+ erase:'M3 13 14 2l8 8-11 11H9zM7 9l8 8M10 21h12',
+ line:'M3 16 16 3l5 5L8 21zM7 12l2 2M11 8l2 2M15 4l2 2',
+ hand:'M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8q0 7-6 7h-1q-3 0-5-3l-4-6q-1-3 2-2l2 2',
+ undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',
+ redo:'M15 5l6 6-6 6M20 11H10q-7 0-7 8',
+ clear:'M3 6h18M6 6l1 15h10l1-15M10 3h4M10 10v7M14 10v7',
+ keys:'M2 5h20v14H2zM6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 16h8',
+ settings:'M4 5h6m4 0h6M4 12h10m4 0h2M4 19h2m4 0h10M10 3h4v4h-4zM14 10h4v4h-4zM6 17h4v4H6z',
+ color:'M12 2a10 10 0 1 0 0 20q3 0 2-3t3-3q6 0 5-5T12 2M7 9h.1m4-3h.1m5 2h.1M6 14h.1'
+}
+const inkIcon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+inkIcons[k]+'"/></svg>'
+const hasInk=(t,i)=>!!t.ink?.[i]?.lines.length
+const hasWrittenInk=(t,i)=>!!t.ink?.[i]?.lines.some(v=>v[0]!=='marker')
+// Keep undo data in memory only, independent for each page.
+const inkHistories=new WeakMap()
+function checkInk(t){
+ if(t.ink==null)return true
+ return Object.entries(t.ink).every(([j,s])=>/^\d+$/.test(j)&&t.q[j]&&s&&[0,1,2].includes(s.paper)&&Number.isInteger(s.extra)&&s.extra>=0&&s.extra<=6&&Array.isArray(s.lines)&&s.lines.every(v=>Array.isArray(v)&&v.length===4&&['pen','marker','line'].includes(v[0])&&Number.isInteger(v[1])&&inkColors[v[1]]&&[2,3.5,6,14,22,32].includes(v[2])&&typeof v[3]==='string'&&v[3].length>=4&&v[3].length%4===0&&/^[A-Za-z0-9_-]+$/.test(v[3])))
+}
+function inkPack(points){
+ let data=''
+ for(const [x,y] of points){
+  const a=Math.round(x*2),b=Math.round(y*2)
+  data+=inkABC[a>>5]+inkABC[(a%32)*2+(b>>12)]+inkABC[(b>>6)&63]+inkABC[b&63]
+ }
+ return data
+}
+function inkUnpack(data){
+ const points=[]
+ for(let j=0;j<data.length;j+=4){
+  const b=inkABC.indexOf(data[j+1])
+  points.push([(inkABC.indexOf(data[j])*32+(b>>1))/2,((b&1)*4096+inkABC.indexOf(data[j+2])*64+inkABC.indexOf(data[j+3]))/2])
+ }
+ return points
+}
+function inkPath(points){
+ let d='M'+points[0].join(' ')
+ if(points.length===1)return d+'l.01 0'
+ for(let j=1;j<points.length-1;j++){
+  const [x,y]=points[j],[a,b]=points[j+1]
+  d+='Q'+x+' '+y+' '+(a+x)/2+' '+(b+y)/2
+ }
+ return d+'L'+points.at(-1).join(' ')
+}
+function inkStroke([kind,color,width,data]){
+ return '<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="'+inkColors[color]+'" opacity="'+(kind==='marker'?.42:1)+'" stroke-width="'+width+'" d="'+(data?inkPath(inkUnpack(data)):'')+'"/>'
+}
+function inkSheet(t,i,editable=false){
+ const q=getQ(t.q[i]),s=t.ink[i],pts=splitPts(t.q.length,i,q.parts?.length||2)
+ const tasks=q.parts?q.parts.map((_,j)=>partMarkup(null,i,q,j,pts[j])).join(''):'<div class="prompt">'+q.text+'</div><div class="writing essay"></div>'
+ return `<div class="inkWindow ${editable?'inkEdit':'inkRead'}"><div class="inkSize"><article class="inkPaper" data-paper="${s.paper}" lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">
+ <div class="inkCaption"><b>${short(t.k)} · Soru ${i+1}</b><span>${points(t.q.length,i)} puan</span></div>
+ ${stimulus(q.fig)}${tasks}<div class="inkExtra writing" style="height:${s.extra*288}px" ${s.extra?'':'hidden'}></div>
+ <svg class="inkLayer" aria-label="El yazısı" role="img">${s.lines.map(inkStroke).join('')}</svg>
+ </article></div></div>`
+}
+function writtenAnswer(t,i,q,absent){
+ const handwriting=hasInk(t,i)
+ return (handwriting?inkSheet(t,i):stimulus(q.fig)+'<p>'+q.text+'</p>')+
+ (t.answers[i]||!handwriting?'<small>Cevabın</small><div class="answer">'+(escapeHtml(t.answers[i])||absent)+'</div>':'')
+}
+let inkDispose
+function stopInk(){
+ inkDispose?.()
+ inkDispose=null
+ document.body.classList.remove('usingInk')
+}
+function fitSheets(){
+ const sheets=[...main.querySelectorAll('.inkWindow')]
+ if(!sheets.length)return
+ const obs=new ResizeObserver(sync)
+ function sync(){
+  for(const win of sheets){
+   const paper=win.querySelector('.inkPaper'),size=paper.parentElement
+   if(!win.clientWidth||!paper.offsetHeight)continue
+   const z=Number(win.dataset.zoom)||1
+   const scale=Math.min(1.35,(win.clientWidth-(win.classList.contains('inkEdit')?20:0))/720)*z
+   paper.style.transform='scale('+scale+')'
+   size.style.width=(720*scale)+'px';size.style.height=Math.ceil(paper.offsetHeight*scale)+'px'
+  }
+ }
+ for(const win of sheets){obs.observe(win);obs.observe(win.querySelector('.inkPaper'))}
+ sync()
+ inkDispose=()=>obs.disconnect()
+ return sync
+}
+const inkPrefs={tool:'pen',color:0,marker:5,size:1,stylus:ui.penOnly===true}
+function inkExam(t,i){
+ const prefs=inkPrefs
+ const s=(t.ink??={})[i]??={paper:t.k==='mat'?1:0,extra:0,lines:[]}
+ const tools=[['pen','Kalem'],['marker','Fosforlu'],['line','Cetvel'],['erase','Silgi'],['hand','Kaydır']]
+ const control=(k,label,show=false)=>'<button type="button" data-ink="'+k+'" title="'+label+'" aria-label="'+label+'">'+inkIcon(k)+(show?'<span>'+label+'</span>':'')+'</button>'
+ const last=i===t.q.length-1
+ show('exam',`<section class="inkDesk" aria-label="Kalemle çöz">
+ <div class="inkTop">
+ ${btn('typeMode',inkIcon('keys')+'<span>Klavye</span>','inkKeys','aria-label="Klavyeye dön"')}
+ <div class="inkPager">${btn('go:'+(i-1),icon('back'),'inkPrev','aria-label="Önceki soru" '+(!i?'disabled':''))}
+ <select aria-label="Soru seç">${t.q.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>Soru '+(j+1)+' / '+t.q.length+(t.flags[j]?' ⚑':'')+(hasWrittenInk(t,j)||t.answers[j].trim()?' ✓':'')+'</option>').join('')}</select>
+ ${btn(last?'finish':'go:'+(i+1),last?'Bitir':icon('arrow'),'inkNext','aria-label="'+(last?'Sınavı bitir':'Sonraki soru')+'"')}</div>
+ <div class="inkClock"><span id="inkSaved" role="status"></span><b id="timer">${stamp(t.left)}</b></div>
+ ${btn('home',icon('pause')+'<span>Kaydet ve çık</span>','inkLeave','aria-label="Kaydet ve çık"')}</div>
+ <div class="inkTools" role="group" aria-label="Çizim araçları">
+ ${tools.map(([k,v])=>control(k,v,true)).join('')}
+ <i></i>${control('color','Renk ve kalınlık')}${control('undo','Geri al')}${control('redo','Yinele')}${control('settings','Sayfa ayarları')}
+ </div>
+ <div class="inkOptions" hidden></div>
+ ${inkSheet(t,i,true)}
+ <div class="inkFoot"><span class="inkInfo"></span><button data-ink="extend">+ Yazma alanı</button>
+ <button data-ink="minus" aria-label="Uzaklaştır">−</button><button data-ink="fit" aria-label="Sayfayı sığdır">%100</button><button data-ink="plus" aria-label="Yakınlaştır">+</button></div>
+ </section>`)
+ document.body.classList.add('usingInk')
+ const desk=$('.inkDesk'),win=$('.inkEdit'),paper=win.querySelector('.inkPaper'),layer=paper.querySelector('.inkLayer')
+ const find=k=>desk.querySelector('[data-ink="'+k+'"]'),opts=desk.querySelector('.inkOptions')
+ const pager=desk.querySelector('select'),status=$('#inkSaved')
+ if(paper.querySelector('audio'))prefs.tool='hand'
+ pager.onchange=()=>{t.i=+pager.value;save();exam()}
+ drawSegments(paper,t.edges?.[i]||[])
+ const fit=fitSheets(),disconnect=inkDispose
+ if(!inkHistories.has(s))inkHistories.set(s,{undo:[],redo:[]})
+ const {undo,redo}=inkHistories.get(s),cached=new WeakMap()
+ let active,preview,points,previous,zoom=1,tool,option='',before,lastPen=0
+ const color=()=>prefs.tool==='marker'?prefs.marker:prefs.color
+ function states(){
+  for(const [k] of tools)find(k).setAttribute('aria-pressed',prefs.tool===k)
+  find('color').style.color=inkColors[color()]
+  find('undo').disabled=!undo.length;find('redo').disabled=!redo.length
+  find('minus').disabled=zoom<=1;find('plus').disabled=zoom>=2.5
+  find('fit').textContent='%'+Math.round(zoom*100)
+  find('extend').disabled=s.extra>=6
+  const pan=prefs.tool==='hand'
+  win.classList.toggle('inkPan',pan)
+  win.classList.toggle('onlyPen',prefs.stylus)
+  layer.style.cursor=prefs.tool==='erase'?'cell':'crosshair'
+  desk.querySelector('.inkInfo').textContent=pan?'Sayfayı kaydırabilir, ses kaydını dinleyebilirsin.':prefs.stylus?'Kalemle yaz, parmağınla kaydır.':prefs.tool==='erase'?'Silmek için çizginin üzerine dokun.':'Kalemle veya parmağınla yaz. Taşımak için Kaydır’ı seç.'
+  for(const k of ['color','settings'])find(k).setAttribute('aria-expanded',option===k)
+ }
+ function commit(){
+  status.textContent=save()?'Kaydedildi':'Kayıt alanı dolu'
+  pager.options[i].textContent='Soru '+(i+1)+' / '+t.q.length+(t.flags[i]?' ⚑':'')+(hasWrittenInk(t,i)||t.answers[i].trim()?' ✓':'')
+  states()
+ }
+ function history(old){
+  undo.push(old)
+  if(undo.length>60)undo.shift()
+  redo.length=0
+  commit()
+ }
+ function redraw(){layer.innerHTML=s.lines.map(inkStroke).join('')}
+ function options(k){
+  option=k
+  opts.hidden=!k
+  opts.innerHTML=k==='color'?`<div class="inkChips">${inkColors.map((c,j)=>'<button data-swatch="'+j+'" style="--c:'+c+'" aria-pressed="'+(color()===j)+'" aria-label="'+['Mavi','Siyah','Kırmızı','Yeşil','Mor','Sarı'][j]+'"></button>').join('')}</div>
+  ${['İnce','Orta','Kalın'].map((v,j)=>'<button data-width="'+j+'" aria-pressed="'+(prefs.size===j)+'">'+v+'</button>').join('')}`:k==='settings'?`<select aria-label="Kâğıt türü" class="inkRule">${['Çizgili','Kareli','Düz'].map((v,j)=>'<option value="'+j+'" '+(s.paper===j?'selected':'')+'>'+v+'</option>').join('')}</select>
+  <button data-ink="stylus" aria-pressed="${prefs.stylus}">Yalnızca kalem ${prefs.stylus?'✓':''}</button>
+  ${control('clear','Temizle',true)}
+  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish','Sınavı bitir','link')}`:''
+  if(k==='settings')opts.querySelector('select').onchange=e=>{s.paper=+e.target.value;paper.dataset.paper=s.paper;commit()}
+  states()
+ }
+ function command(k){
+  if(active!=null)return
+  if(k==='color'||k==='settings')return options(option===k?'':k)
+  if(k==='stylus'){prefs.stylus=!prefs.stylus;ui.penOnly=prefs.stylus;persist();return options('settings')}
+  options('')
+  if(tools.some(([id])=>id===k)){prefs.tool=k;states();return}
+  if(k==='undo'||k==='redo'){
+   const src=k==='undo'?undo:redo,dest=k==='undo'?redo:undo
+   if(!src.length)return
+   dest.push(s.lines);s.lines=src.pop();redraw();commit()
+  }
+  if(k==='clear'&&s.lines.length){
+   popup.innerHTML='<h2>Bu sorunun çizimleri silinsin mi?</h2><p>Klavyeyle yazdığın cevaplar korunur.</p><div class="row actions">'+btn('close','Vazgeç')+'<button class="primary" id="eraseSheet">Çizimleri sil</button></div>'
+   $('#eraseSheet').onclick=()=>{const old=s.lines;s.lines=[];redraw();history(old);popup.close()}
+   popup.showModal()
+  }
+  if(k==='extend'&&s.extra<6){
+   const extra=paper.querySelector('.inkExtra')
+   extra.hidden=false;extra.style.height=(++s.extra*288)+'px'
+   fit();win.scrollTop=win.scrollHeight;commit()
+  }
+  if(['minus','plus','fit'].includes(k)){
+   const cx=win.scrollLeft+win.clientWidth/2,cy=win.scrollTop+win.clientHeight/2,old=zoom
+   zoom=k==='fit'?1:Math.min(2.5,Math.max(1,zoom+(k==='plus'?.25:-.25)))
+   win.dataset.zoom=zoom;fit()
+   win.scrollLeft=cx*zoom/old-win.clientWidth/2
+   win.scrollTop=cy*zoom/old-win.clientHeight/2
+   states()
+  }
+ }
+ desk.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||active!=null)return
+  if(b.dataset.ink)command(b.dataset.ink)
+  if(b.dataset.swatch!=null||b.dataset.width!=null){
+   if(!['marker','pen','line'].includes(prefs.tool))prefs.tool='pen'
+   if(b.dataset.swatch!=null)prefs[prefs.tool==='marker'?'marker':'color']=+b.dataset.swatch
+   if(b.dataset.width!=null)prefs.size=+b.dataset.width
+   options('color')
+  }
+ }
+ function key(e){
+  if(popup.open)return
+  if(e.key==='Escape'){if(option)options('');else desk.querySelector('.inkKeys').click()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();command(e.shiftKey?'redo':'undo')}
+ }
+ document.addEventListener('keydown',key)
+ states()
+ // Hit test the segments, including long ruler lines. One eraser gesture is one undo step.
+ function erase([x,y]){
+  for(let j=s.lines.length-1;j>=0;j--){
+   const v=s.lines[j],radius=9+v[2]/2
+   if(!cached.has(v)){
+    const path=inkUnpack(v[3])
+    let l=720,r=0,t=4096,b=0
+    for(const [a,c] of path){l=Math.min(l,a);r=Math.max(r,a);t=Math.min(t,c);b=Math.max(b,c)}
+    cached.set(v,{path,l,r,t,b})
+   }
+   const {path,l,r,t,b}=cached.get(v)
+   if(x<l-radius||x>r+radius||y<t-radius||y>b+radius)continue
+   for(let a=0;a<path.length;a++){
+    const [u,w]=path[a],[r,h]=path[a+1]||path[a],dx=r-u,dy=h-w
+    const f=Math.min(1,Math.max(0,((x-u)*dx+(y-w)*dy)/(dx*dx+dy*dy||1)))
+    if((x-u-dx*f)**2+(y-w-dy*f)**2<=radius**2){
+     layer.children[j].remove()
+     s.lines.splice(j,1);break
+    }
+   }
+  }
+ }
+ function draw(e){
+  if(e.pointerId!==active)return
+  if(tool==='pan'){
+   win.scrollBy(previous[0]-e.clientX,previous[1]-e.clientY)
+   previous=[e.clientX,e.clientY];return
+  }
+  const box=layer.getBoundingClientRect(),ratio=720/box.width
+  const samples=e.getCoalescedEvents?.()||[]
+  for(const ev of samples.length?samples:[e]){
+   const x=Math.min(720,Math.max(0,(ev.clientX-box.left)*ratio)),y=Math.min(8191/2,box.height*ratio,Math.max(0,(ev.clientY-box.top)*ratio))
+   const last=points.at(-1),dist=last?Math.hypot(x-last[0],y-last[1]):0
+   if(last&&dist<.8)continue
+   if(tool==='erase'){
+    if(last)for(let m=7;m<dist;m+=7)erase([last[0]+(x-last[0])*m/dist,last[1]+(y-last[1])*m/dist])
+    erase([x,y])
+   }
+   if(tool==='line'&&points.length===2)points.pop()
+   points.push([x,y])
+  }
+  if(preview&&points.length)preview.setAttribute('d',inkPath(points))
+ }
+ function end(e){
+  if(active==null||e&&e.pointerId!==active)return
+  if(e?.type==='pointerup')draw(e)
+  if(e?.pointerType==='pen')lastPen=Date.now()
+  active=null
+  if(tool==='pan')return
+  if(tool==='erase'){
+   if(s.lines.length!==before.length)history(before)
+  }else if(points.length){
+   const v=[tool,color(),(tool==='marker'?[14,22,32]:[2,3.5,6])[prefs.size],inkPack(points)]
+   preview.setAttribute('d',inkPath(inkUnpack(v[3])))
+   s.lines=[...before,v];history(before)
+  }
+  preview=null
+ }
+ layer.onpointerdown=e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return
+  if(e.pointerType==='pen'){
+   lastPen=Date.now()
+   if(active!=null&&tool==='pan')end()
+  }
+  if(active!=null||e.pointerType==='touch'&&Date.now()-lastPen<450)return
+  active=e.pointerId;layer.setPointerCapture(active)
+  if(prefs.stylus&&e.pointerType==='touch'){tool='pan';previous=[e.clientX,e.clientY];return}
+  tool=e.button===5?'erase':prefs.tool
+  before=s.lines;points=[]
+  if(tool==='erase')s.lines=before.slice()
+  else{
+   layer.insertAdjacentHTML('beforeend',inkStroke([tool,color(),(tool==='marker'?[14,22,32]:[2,3.5,6])[prefs.size]]))
+   preview=layer.lastElementChild
+  }
+  draw(e)
+ }
+ layer.onpointermove=draw
+ layer.onpointerup=layer.onpointercancel=layer.onlostpointercapture=end
+ layer.oncontextmenu=e=>e.preventDefault()
+ const flush=()=>end()
+ window.addEventListener('pagehide',flush)
+ inkDispose=()=>{
+  flush();disconnect();document.removeEventListener('keydown',key);window.removeEventListener('pagehide',flush)
+  desk.querySelectorAll('audio').forEach(a=>a.pause())
+ }
+}
 const key='yazili-kulubu-v1'+profileSuffix
 let historyList=[], current, page='home', course='mat', scenario=0, form=5, duration=40
 function warn(){ $('#warning').textContent='Tarayıcı kayıt alanına erişilemiyor. Sayfa kapanırsa son değişiklikler kaybolabilir.' }
@@ -9535,7 +9938,7 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList))}catch{warn()}}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList));return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
 const name=k=>courses[k].title
@@ -9544,6 +9947,7 @@ const short=k=>k==='din'?'Din Kültürü':name(k)
 const label=t=>t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
+ stopInk()
  if(page==='lab')stopScience()
  if(page==='listen')main.querySelector('audio')?.pause()
  const arriving=page!==p
@@ -9625,15 +10029,16 @@ function detail(top=true){
  ${form===4?`<p class="small caseHint">C ve D sorularından, senaryondaki konu dağılımına göre seçilir. Daha önce çözmediğin sorulara öncelik verilir.</p>${active?'':btn('shuffle',icon('repeat')+'Yeniden karıştır','link')}`:isContext(k,form)?'<p class="small caseHint">Önce metni, tabloyu veya görseli incele. Yanıtında kullandığın ipucunu ya da işlemi göster.</p>':''}
  ${repeated?'<p class="small">'+q.length+' sorudan '+repeated+' tanesini daha önce çözdün.</p>':''}
  <h3>Çalışma süresi</h3><div class="tabs">${[40,0].map(i=>btn('duration:'+i,i?'40 dakika':'Süresiz','tab',`aria-pressed="${duration===i}"`)).join('')}</div>
- <p class="small">Cevaplarını ekrana ya da kâğıda yaz. Bitirince örnek cevapları açıp birlikte puanlayın.</p>
+ <p class="small">Cevabını klavyeyle, kalemle veya kâğıda yaz. Bitirince örnek cevapları açıp birlikte puanlayın.</p>
  ${active?btn('open:0', (active.status==='review'?'Puanlamaya devam et':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('begin',(done?'Yeniden çöz':'Denemeye başla')+icon('arrow'),'primary')}
+ ${!active?btn('penBegin',inkIcon('pen')+'Kalemle başla','btn inkStart'):''}
  ${done?btn('open:0','Sonucun · '+sum(grade(done))+' / 100','link',`data-id="${done.id}"`):''}
  </section><section class="panel"><h2>Senaryo ${scenario+1}</h2><p class="muted">${q.length} açık uçlu soru · 100 puan</p>
  ${[...new Set(ss[scenario])].map(code=>`<div class="topic row spread"><div>${bank[code].name}<small>${code}</small></div><b>${q.filter(j=>j.code===code).length} soru</b></div>`).join('')}
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
-function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null){
- current={revision:4,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false){
+ current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
  historyList.unshift(current);mix=null;save();openCurrent()
 }
 let deadline
@@ -9648,9 +10053,11 @@ function openCurrent(){
 function stamp(n){return n===null?'Süresiz':String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function exam(){
  let t=current,i=t.i,q=getQ(t.q[i]),n=t.q.length
+ if(t.handMode)return inkExam(t,i)
  show('exam',`<div class="narrow"><div class="row spread topbar"><div><h2>${short(t.k)}</h2><div class="muted">${label(t)}</div></div><div class="row timer">${icon('clock')}<b id="timer">${stamp(t.left)}</b></div></div>
- <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j].trim()?'filled':''),`aria-label="Soru ${j+1}"`)).join('')}</div>
+ <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j].trim()||hasWrittenInk(t,j)?'filled':''),`aria-label="Soru ${j+1}"`)).join('')}</div>
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n} <em>·</em> ${points(n,i)} puan</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
+ <div class="inkLaunch">${btn('handMode',inkIcon('pen')+(hasInk(t,i)?'El yazımı aç':'Kalemle çöz'))}<small>Kalem veya parmağınla sorunun üzerine yaz.</small></div>
  <div lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">${stimulus(q.fig)}${answerBoxes(t,i,q)}</div>
  <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish','Sınavı bitir'+icon('check'),'primary')}</div>
  </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish','Sınavı bitir','link'):''}</div></div>`)
@@ -9669,7 +10076,7 @@ function ask(title,html,action,yes){
  popup.innerHTML=`<h2>${title}</h2><p>${html}</p><div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){current.status='review';save();review()}
+function finish(){stopInk();current.status='review';save();review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -9679,9 +10086,10 @@ function review(){
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
- ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${stimulus(q.fig)}<p>${q.text}</p><small>Cevabın</small><div class="answer">${escapeHtml(t.answers[i])||'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.'}</div><h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
+ ${t.q.map((x,i)=>{const q=getQ(x);return `<section class="panel review"><h3>${i+1}. ${q.name}</h3>${writtenAnswer(t,i,q,'Ekranda yanıt yok. Kâğıtta çözdüysen oradan kontrol et.')}<h4>Örnek yanıt ve puanlama</h4>${solution(q,n,i,true)}</section>`}).join('')}
  ${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>`)
  main.querySelectorAll('.review').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
+ fitSheets()
 }
 document.addEventListener('change',e=>{
  if(!e.target.matches('input[type=checkbox][data-i]'))return
@@ -9698,8 +10106,9 @@ function result(){
  ${coachResult(t)}
  <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${stimulus(q.fig)}<p>${q.text}</p><div class="answer">${escapeHtml(t.answers[i])||'Ekranda yanıt yok.'}</div>${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
+ fitSheets()
 }
 function stats(){
  show('stats',`<div class="narrow"><div class="row spread jbHead"><h1>Gelişimim</h1>${btn('family','Haftalık veli özeti'+icon('arrow'))}</div><p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
@@ -9718,6 +10127,9 @@ function guide(){
  <h2>Kişisel çalışmam</h2>
  <p>Dokuz yazılı dersinde kısa tekrardan veya değerlendirilen yazılıdan sonra zorlandığın konuları bulabilirsin. Kontrol soruları ertesi gün açılır. Farklı bir soruyu tam yapınca 3 gün, ardından 7 gün sonra birer kontrol daha gelir. Aynı soruyu tekrar çözmek için Tekrar Defteri’ni kullan.</p>
  ${btn('coach','Kişisel çalışmam'+icon('arrow'))}
+ <h2>Tablet kalemiyle çözme</h2>
+ <p>Sınavda Kalemle çöz’ü aç. Kalemle yaz, fosforlu kalemle metni işaretle, cetvelle düz çizgi çiz. Silgi dokunduğun çizgiyi kaldırır. Kaydır ile sayfayı taşıyabilir ve ses kaydını oynatabilirsin. Renk paleti çizgi kalınlığını da değiştirir.</p>
+ <p>Ayarlar menüsünde kâğıt türünü seçebilirsin. Cihazın kalemi tanıyorsa Yalnızca kalem’i aç. Böylece parmağın yazmadan sayfayı kaydırır. + Yazma alanı sayfayı uzatır. Klavye düğmesiyle yazılı yanıtlarına dönersin. İkisini de puanlamada görebilirsin.</p>
  <h2>Atölyeler ve deney defteri</h2>
  <p>Keşfet’te çemberlerden üçgen kurabilir, haritada yol bulabilir, masal yazabilir, olay kartı çözebilir veya İngilizce ve Almanca duyuruları dinleyebilirsin. Deney defterinde tahminini yazıp iki farklı gözlemi karşılaştır.</p>
  <div class="jbActions">${btn('learn','Atölyeleri aç')}${btn('journal','Deney defterim')}</div>
@@ -9846,11 +10258,13 @@ document.addEventListener('click',e=>{
  case 'print':printOne(false);break
  case 'key':printOne(true);break
  case 'begin':begin();break
+ case 'penBegin':begin(undefined,false,false,null,true);break
+ case 'handMode':case 'typeMode':current.handMode=a==='handMode';save();exam();break
  case 'go':current.i=j;save();exam();break
  case 'flag':current.flags[current.i]=!current.flags[current.i];save();exam();break
  case 'finish':{
-  const n=current.answers.filter((x,i)=>!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim()))).length,flags=current.flags.filter(Boolean).length
-  ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
+  const n=current.answers.filter((x,i)=>!hasWrittenInk(current,i)&&(!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))).length,flags=current.flags.filter(Boolean).length
+  ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+(current.q.some((_,i)=>hasWrittenInk(current,i))?'Kalemle veya cetvelle çizim olan sayfaları yanıtlı saydım. Tüm bölümleri kontrol et. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
  case 'review':finish();break
  case 'complete':{
   const left=current.marks.filter(m=>!m.some(Boolean)).length
