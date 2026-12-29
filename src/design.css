@@ -1,0 +1,123 @@
+/* Ekran tasarımı. Yazdırma düzeni ve kitapçık ölçüleri ayrı tutulur. */
+@media screen{
+ :root{--bg:#f7f9f7;--edge:#dce6e1;--muted:#50675f;--lift:0 2px 2px #1d443405,0 5px 15px #1d443404}
+ :focus-visible{outline:3px solid #154db6;outline-offset:3px}
+ .rail .smallNav{display:none}
+ .rail .nav{min-height:44px}
+ .nav.active{background:#d9f4e8}
+ .nav.active .icon{color:#006650}
+ .profile{min-height:44px}
+ .dash .hero{background-color:#ffdd82;background-image:linear-gradient(#fff4 1px,transparent 1px),linear-gradient(90deg,#fff4 1px,transparent 1px);background-size:24px 24px}
+ .dash .hero:before{background:radial-gradient(ellipse at 73% 68%,#fff6c4a6,transparent 45%),linear-gradient(105deg,#ffeca9 10%,#ffe79ded 38%,transparent 76%)}
+ .dash .heroArt{width:46%;bottom:50%;transform:translateY(53%);right:1%}
+ .hero .intro{width:55%}
+ .dash .hero h1{font-weight:940;text-wrap:balance}
+ .dash .hero .primary{min-height:45px}
+ .dash .hero .primary,.side .softBtn,.exploreLink,.card,.rail nav .nav{transition:transform .16s ease-out,background-color .16s ease-out,border-color .16s ease-out,box-shadow .16s ease-out}
+ .side .panel,.card{box-shadow:var(--lift)}
+ .dash .side h3,.heading h2,.card .lesson b{font-weight:900}
+ .side .suggestion{background:#f0f7f3}
+ .dash .round{min-width:36px;height:36px}
+ .dash .round .icon{width:19px}
+ .dash .softBtn{min-height:44px}
+ .dash .heading{margin:22px 0 12px}
+ .dash .link{min-height:40px}
+ .exploreLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;container-type:inline-size}
+ .exploreLink{position:relative;isolation:isolate;display:flex;padding:9px 16px 9px 10px;gap:12px;min-height:108px;justify-content:flex-start;text-align:left;overflow:hidden;border:1px solid transparent;border-radius:20px;background:var(--explore-bg);color:var(--explore-color)}
+ .exploreLab{--explore-bg:#cdf2f4;--explore-color:#114961}
+ .exploreGame{--explore-bg:#eae2ff;--explore-color:#463273}
+ .exploreArt{width:30%;max-width:118px;flex:none;overflow:visible}
+ .exploreLink b{display:block;font-size:20px;font-weight:930;letter-spacing:-.55px;line-height:1.2}
+ .exploreLink small{color:inherit;font-size:14px;font-weight:730;line-height:1.28}
+ .exploreLink .icon{margin-left:auto;width:30px;height:30px;padding:5px;background:#ffffffb0;border-radius:50%}
+ .exploreLink:hover,.exploreLink:focus-visible{border-color:var(--explore-color);transform:translateY(-2px);box-shadow:0 5px 12px #183c3112}
+ .exploreLink:is(:hover,:focus-visible) .icon{background:var(--explore-color);color:white}
+ .exploreLink:is(:hover,:focus-visible) .playPad{animation:playTilt .62s ease-out;transform-origin:center}
+ .exploreLink:is(:hover,:focus-visible) .orbitMoon{animation:moonBounce .68s ease-out}
+ @keyframes playTilt{25%{transform:rotate(-9deg)}60%{transform:rotate(8deg)}85%{transform:rotate(-2deg)}}
+ @keyframes moonBounce{35%{transform:translate(5px,-6px)}75%{transform:translate(-1px,1px)}}
+ .card .lesson>span:nth-child(2){min-width:0}
+ .card .lesson b{display:block;font-size:19px;letter-spacing:-.5px;line-height:1.22;overflow-wrap:anywhere;text-wrap:balance}
+ .card .line{flex-wrap:nowrap;gap:6px}
+ .card .line>span:first-child{display:flex;align-items:center;gap:6px;font-weight:760}
+ .card .line>span:first-child .icon{width:16px;height:16px;color:var(--tone)}
+ .card .arr{flex:none}
+ .card .lessonTrack{display:block;width:100%;margin-top:9px;height:5px;background:var(--pastel);border-radius:9px;overflow:hidden}
+ .lessonTrack span{display:block;height:100%;border-radius:inherit;background:var(--tone)}
+ .card:focus-visible .arr{background:var(--tone);color:white}
+ .card .bubble .art{transition:transform .16s ease-out}
+ .card:is(:hover,:focus-visible) .bubble .art{transform:rotate(-5deg) scale(1.05)}
+ .card:active,.exploreLink:active{transform:translateY(1px)}
+ @container (max-width:710px){
+  .exploreLink{padding:9px 12px 9px 8px;gap:8px;min-height:94px}
+  .exploreLink b{font-size:18px}
+  .exploreLink small{font-size:13px}
+  .exploreLink .icon{width:25px;height:25px;padding:3px}
+ }
+ @container (max-width:590px){
+  .exploreLink{flex-direction:column;align-items:flex-start;padding:11px 14px 14px;gap:6px;border-radius:17px}
+  .exploreLink .icon{position:absolute;right:11px;top:12px}
+  .exploreArt{width:77px}
+  .exploreLink b{font-size:17px}
+ }
+ @container (max-width:390px){
+  .exploreLink{padding:8px 11px 12px}
+  .exploreArt{width:68px}
+  .exploreLink b{font-size:16px}
+  .exploreLink small{font-size:12.5px}
+ }
+ @container (max-width:328px){
+  .exploreLink{padding:7px 9px 11px}
+  .exploreLink b{font-size:15px}
+ }
+}
+@media screen and (min-width:1380px){
+ .dash .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .dash .card{padding:16px 14px 11px}
+ .dash .lesson{gap:11px}
+ .dash .card .bubble{width:54px;height:54px}
+ .dash .card small{font-size:13px}
+}
+@media screen and (max-width:1270px){
+ .card .lesson b{font-size:18px}
+}
+@media screen and (min-width:751px) and (max-width:1055px){
+ .rail .nav{font-size:13px;padding:9px 6px;gap:5px}
+}
+@media screen and (max-width:861px){
+ .rail .fullNav{display:none}
+ .rail .smallNav{display:block}
+}
+@media screen and (max-width:600px){
+ :root{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ .rail nav{grid-template-columns:repeat(7,minmax(0,1fr));padding-inline:3px;box-shadow:0 -4px 20px #17393109}
+ .rail nav .nav{min-width:0;min-height:58px;justify-content:center;font-size:clamp(10px,2.76vw,12px);letter-spacing:-.1px;line-height:1.18}
+ .rail .smallNav{overflow-wrap:anywhere}
+ .rail nav .nav:focus-visible{outline-offset:-3px}
+ .dash .heroArt{width:45%;right:0;transform:translateY(46%)}
+ .hero .intro{width:59%}
+ .dash .hero{border-radius:21px}
+ .dash .hero h1{margin:8px 0 7px}
+ .dash .hero p{margin:7px 0 13px}
+ .dash .heading{margin:13px 0 9px}
+ .exploreLinks{gap:11px;margin-top:11px}
+ .card .lesson b{font-size:17px}
+ .card .line>span:first-child{margin-top:9px;gap:4px}
+ .card .line>span:first-child .icon{width:14px;height:14px}
+ .card .line .arr{background:white}
+ .card .lessonTrack{height:4px}
+}
+@media screen and (max-width:405px){
+ .card .lesson b{font-size:16px}
+ .card .line>span:first-child .icon{display:none}
+ .card .line,.card small{font-size:12px}
+ .dash .hero .primary{gap:5px;font-size:13px;padding:9px 8px}
+ .hero .intro{width:57%}
+ .dash .hero .primary .icon{display:none}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ .card,.card .bubble .art,.rail .nav,.dash .hero .primary,.dash .softBtn,.exploreLink{transition:none}
+ .card:is(:hover,:focus-visible),.card:is(:hover,:focus-visible) .bubble .art,.exploreLink:is(:hover,:focus-visible),.dash .hero .primary:hover{transform:none}
+ .exploreLink:is(:hover,:focus-visible) .playPad,.exploreLink:is(:hover,:focus-visible) .orbitMoon{animation:none}
+}

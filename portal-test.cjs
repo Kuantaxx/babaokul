@@ -1,0 +1,91 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+ const p=await b.newPage({viewport:{width:1440,height:996}})
+ const errors=[]
+ p.on('pageerror',e=>{console.log(e);errors.push(e)})
+ p.setDefaultTimeout(2500)
+ await p.goto(require('node:url').pathToFileURL(__dirname+'/index.html').href)
+ await p.evaluate(()=>document.fonts.ready)
+ const click=async a=>p.locator('[data-act="'+a+'"]:visible').first().click()
+ const snap=(file)=>p.screenshot({path:'/tmp/'+file+'.png'})
+ await snap('port')
+ await p.setViewportSize({width:390,height:844})
+ await snap('mport')
+ await click('filter:all')
+ assert.equal(await p.locator('.cards .card').count(),33)
+ await p.fill('#search','robotik')
+ await click('choose:robot')
+ await click('pin:robot')
+ await click('work:robot')
+ await p.fill('#workNote','Dört kez tekrarla, üç kare git, sağa dön.')
+ await p.locator('.workCheck').first().check()
+ await p.locator('.workCheck').last().check()
+ await click('workDone')
+ await p.reload()
+ assert.equal(await p.locator('.card').count(),15)
+ assert.equal(await p.evaluate(()=>ui.work.robot.done),true)
+ await click('choose:robot')
+ await click('quick:robot');await click('answer:1');await click('quizNext')
+ await click('mistakes');await click('revisit:0');await click('answer:0');await click('quizNext')
+ assert.equal(await p.evaluate(()=>weakItems().length),0)
+ await click('plan');await click('add')
+ await p.selectOption('[name=k]','bil')
+ await p.fill('[name=note]','Bir klasör tasarla')
+ await p.locator('#editor button[type=submit]').click()
+ await p.locator('.checkBtn').click()
+ assert.equal(await p.evaluate(()=>ui.plan[0].done),true)
+ await click('dates')
+ await p.fill('[name=bil]','2027-01-03')
+ await p.locator('#editor button[type=submit]').click()
+ await click('home')
+ await click('profile');await p.fill('[name=nick]','Deniz')
+ await p.locator('#editor button[type=submit]').click()
+ await p.reload()
+ assert.equal(await p.evaluate(()=>schedule()[0].k),'bil')
+ assert.equal(await p.evaluate(()=>ui.nick),'Deniz')
+ await click('catalog');await click('manage')
+ await p.locator('input[value=masal]').check()
+ await p.locator('#editor button[type=submit]').click()
+ assert.equal(await p.evaluate(()=>mine().length),15)
+ await click('plan')
+ await p.evaluate(()=>{ui.dates.mat=new Date(Date.now()+7*86400000).toISOString().slice(0,10)})
+ await click('suggest')
+ const jobs=await p.locator('input[name=job]').count()
+ assert.ok(jobs>0)
+ await p.locator('#editor button[type=submit]').click()
+ assert.equal(await p.evaluate(()=>ui.plan.length),jobs+1)
+ assert.equal(await p.evaluate(()=>suggest().length),0)
+ await click('home')
+ await p.setViewportSize({width:1280,height:900})
+ await snap('port2')
+ for(const width of [320,390,600,660,800,950,1070,1280,1440]){
+  await p.setViewportSize({width,height:870})
+  const issues=await p.evaluate(()=>{
+   const errors=[]
+   const check=(k)=>{
+   if(document.documentElement.scrollWidth>innerWidth+1 || /undefined|NaN/.test(main.innerHTML))errors.push([k,document.documentElement.scrollWidth])
+   }
+   home();check('home');filter='all';catalog();check('catalog')
+   planner();check('plan');stats();check('stats');guide();check('guide')
+   for(const k of keys){
+     if(tables[k]){course=k;form=2;scenario=0;detail();check(k)}
+     else{study(k);check(k);workView(k);check('work '+k)}
+     startQuiz(k)
+     for(const [i,q] of courses[k].quiz.entries()){
+       if(!q.explain||!q.prompt||new Set(q.choices).size!==3)errors.push('missing data '+k)
+       quizIndex=i;quizChoice=0;quizView();check('quiz '+k)
+     }
+   }
+   return errors
+  })
+  if(issues.length)console.log({width,issues})
+  assert.deepEqual(issues,[])
+ }
+ assert.deepEqual(errors,[])
+ console.log(await p.evaluate(()=>[keys.length,keys.reduce((n,k)=>n+courses[k].quiz.length,0),keys.filter(k=>courses[k].work).length]))
+ console.log('PASS')
+}finally{await b.close()}
+})()

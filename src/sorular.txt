@@ -1,0 +1,219 @@
+# MAT.5.3.5 Çokgenleri tanıma
+Bir robot düz çizgiler çizerek 3 m doğuya, 2 m kuzeye ve 3 m batıya gidiyor. Çizdiği yol şu anda çokgen midir? Tek bir hareketle nasıl bir dikdörtgen tamamlar?|Başlangıç ile bitiş birleşmediği için yol henüz kapalı değildir, çokgen olmaz.|2 m güneye giderek başlangıca döner ve dikdörtgen oluşur.
+Ece bir kenarı yay, diğer üç kenarı doğru parçası olan kapalı bir şekil çiziyor. Bu şekle dörtgen denebilir mi? Şekli nasıl düzeltirsin?|Hayır. Kapalı olsa da bir kenarı eğridir. Çokgenin tüm kenarları doğru parçası olmalıdır.|Yayı silip uçlarını düz bir doğru parçasıyla birleştiririm. Kenarlar birbirini kesmemelidir.
+# MAT.5.3.6 Çokgenin özellikleri
+Köşeleri sırayla A, B, C, D, E olan dışbükey bir beşgen çiz. A köşesinden çıkan kenarları ve köşegenleri ayrı ayrı yaz.|A’ya komşu köşelere giden AB ve AE kenardır.|Komşu olmayan köşelere giden AC ve AD köşegendir.
+Köşeleri sırayla K, L, M, N, P, R olan düzgün altıgende K’den hangi köşelere köşegen çizilir? Seçmediğin köşeleri neden eledin?|M, N ve P’ye çizilir. Üç köşegen vardır.|L ve R komşu köşelerdir. KL ve KR zaten birer kenardır.
+# MAT.5.3.7 Kesişen çemberler ve üçgenler
+@c1 A ve B merkezli çemberler C ve D’de kesişiyor. İkisinin de yarıçapı 5 cm, AB uzunluğu 6 cm’dir. ABC üçgeninin kenarlarını ve kenarlarına göre türünü gerekçenle yaz.|C iki çemberde de olduğundan AC ve BC birer yarıçaptır ve 5 cm’dir.|AB = 6 cm. İki kenarı eşit olduğundan ikizkenardır.
+@c2 İki çemberin merkezleri A ve B, kesişimleri C ve D’dir. AB = 5 cm, yarıçaplar sırasıyla 3 ve 4 cm’dir. ABD üçgeninin çevresini bul ve kenarlarına göre türünü açıkla.|AD = 3 cm ve BD = 4 cm birer yarıçaptır. Çevre 3 + 4 + 5 = 12 cm.|Üç kenarın uzunlukları farklıdır. Çeşitkenar üçgendir.
+Pergel açıklığını 4 cm’ye ayarlayan Arda bir çember çiziyor. Çember üzerindeki B noktasını merkez alıp açıklığı değiştirmeden ikinci çemberi çiziyor. İlk merkez A, kesişimlerden biri C ise ABC hangi tür üçgendir? Çevresi kaç cm olur?|AB ve AC ilk, BC ikinci çemberin yarıçapıdır. Üçü de 4 cm olduğundan eşkenardır.|Çevre 4 + 4 + 4 = 12 cm’dir.
+P ve R merkezli iki çember K ve L’de kesişiyor. PK = 7 cm, RK = 5 cm, PR = 7 cm. Bir öğrenci “PLR üçgeni çeşitkenardır.” diyor. Kenarları bularak bu görüşü değerlendir.|Aynı çemberin yarıçapları eşit olduğundan PL = PK = 7 cm ve RL = RK = 5 cm.|PR de 7 cm olduğundan iki kenar eşittir. Üçgen ikizkenardır, öğrenci yanılmıştır.
+# MAT.5.1.1 Çok basamaklı sayılar
+Bir müzenin ziyaret sayacında 304 027 051 yazıyor. Sayıyı yazıyla yaz ve 2 rakamının basamak değerini bul.|Üç yüz dört milyon yirmi yedi bin elli bir.|2 on binler basamağında, değeri 20 000.
+“Yedi milyar kırk iki milyon sekiz bin altı” sayısını rakamla yaz. Milyonlar ve binler bölüklerini üçer rakamla göster.|7 042 008 006.|Milyonlar 042, binler 008.
+Sayı kartlarında soldan sağa bölükler “18 / 005 / 090 / 407” olarak yazılmış. Sayıyı oku ve 5’in basamak değerini yaz.|On sekiz milyar beş milyon doksan bin dört yüz yedi.|5 milyonlar basamağında, değeri 5 000 000.
+“Altı yüz iki milyon yetmiş bin dokuz” sayısını rakamla yaz. 7 rakamının bulunduğu bölüğü ve basamağı belirt.|602 070 009.|Binler bölüğü, on binler basamağı.
+# MAT.5.1.2 Doğal sayılarla problemler
+Okul şenliğinde 24 masanın her birine 18 bardak limonata hazırlanacak. Hazır 156 bardak var. Her sürahiden 12 bardak çıktığına göre kaç sürahi daha gerekir? İşlemlerini göster.|24 × 18 = 432 bardak gerekir. 432 − 156 = 276 bardak eksik.|276 ÷ 12 = 23 sürahi.
+Bir kütüphane 8 kutu kitap aldı. Her kutuda 35 kitap var. Kitapların 64’ü sınıflara verildi. Kalanlar 9 rafa eşit yerleştirildi. Bir rafta kaç kitap var? İşlemlerini göster.|8 × 35 = 280 kitap. 280 − 64 = 216 kitap kaldı.|216 ÷ 9 = 24 kitap.
+Bir geziye 167 öğrenci ve 12 öğretmen katılıyor. Sürücü dışında 32 kişilik minibüslerden en az kaç tane gerekir? Son minibüste kaç boş yer kalır?|179 kişi vardır. 5 araç 160 kişi alır, kalan 19 kişi için altıncı araç gerekir.|6 × 32 − 179 = 13 boş yer kalır.
+Bir kırtasiyede defter 38 TL, kalem 16 TL. Zeynep 7 defter ve 5 kalem alarak 400 TL veriyor. Para üstünü bul ve sonucunu toplama ile kontrol et.|7 × 38 + 5 × 16 = 266 + 80 = 346 TL.|400 − 346 = 54 TL. Kontrol 346 + 54 = 400 TL.
+# MAT.5.4.1 Dikdörtgenin çevresi
+28 m çitle çevrili dikdörtgen bir bahçenin bir kenarı 5 m. Diğer kenarı bul. Aynı çitle, kenarları tam metre olan farklı bir dikdörtgen örneği ver.|İki komşu kenarın toplamı 28 ÷ 2 = 14 m. Diğeri 14 − 5 = 9 m.|Örneğin 6 m ve 8 m. 2 × (6 + 8) = 28 m. Toplamı 14 olan başka bir uygun çift de olur.
+Çevresi 18 cm olan, kenarları tam santimetre bir dikdörtgenin kısa kenarı en az 2 cm’dir. Olası tüm kenar çiftlerini bul ve neden başka çift olmadığını açıkla.|Komşu kenarların toplamı 9 cm. Çiftler (2, 7), (3, 6), (4, 5) cm.|1 cm koşula uymaz. 5’ten itibaren aynı kenarlar yer değiştirir.
+# MAT.5.4.2 Birim karelerle alan
+@g1 Kareli zemindeki dikdörtgenin tamamının alanını birimkare olarak bul. Boyalı bölüm çıkarılırsa kaç birimkare kalır? Nasıl saydığını yaz.|4 sıra ve her sırada 6 kare vardır. 4 × 6 = 24 birimkare.|6 boyalı kare çıkarılır. 24 − 6 = 18 birimkare.
+@g2 Şema ölçeksizdir. Her küçük karenin alanı 1 cm² ise dikdörtgenin alanı kaç cm² olur? Aynı alanı veren farklı bir dikdörtgenin kenar uzunluklarını yaz.|3 × 8 = 24 cm².|Örneğin 4 cm ve 6 cm. 4 × 6 = 24. Çarpımı 24 olan farklı çiftler kabul edilir.
+# DKAB.5.1.1 Evrendeki düzen
+Bir arı çiçekten besin alırken çiçek tozlarını başka bir çiçeğe taşır. Bu olayın hem arıya hem bitkiye yararını yaz ve doğadaki düzenle ilişkilendir.|Arı beslenir, tozlaşma sayesinde bitkinin meyve ve tohum oluşturması kolaylaşır.|Farklı canlıların birbirinin yaşamına katkısı doğadaki uyuma örnektir.
+Suyun buharlaşması, bulutların oluşması ve yağmurun yağması nasıl bir düzen gösterir? Bu düzenin canlılar için önemine bir örnek ver.|Su buharlaşır, soğuyup yoğunlaşır ve yağışla geri döner. Bu olaylar bir döngü oluşturur.|Örneğin yağış toprağı sulayarak bitkilerin büyümesini sağlar.
+# DKAB.5.1.2 Allah’ın varlığı ve birliği
+Gece ve gündüzün düzenli olarak birbirini izlemesi, İslam inancına göre Allah’ın varlığı ve birliğiyle nasıl ilişkilendirilir? İki düşünceni yaz.|Bu düzen, evreni yaratan ve yöneten Allah’ın varlığına işaret eder.|Evrendeki işleyişin bir bütün hâlinde uyumlu olması Allah’ın birliğiyle ilişkilendirilir.
+Bir öğrenci Güneş’in ışığı, su ve toprağın bir tohumun gelişiminde birlikte rol oynadığını gözlemliyor. Bu uyumu İslam inancındaki yaratıcı ve tevhid kavramlarıyla açıkla.|Bu uyum, varlıkları belli bir ölçüyle yaratan Allah’ın varlığına örnek gösterilir.|Tevhid Allah’ın bir olmasıdır. Farklı varlıkların aynı düzen içinde işlemesi bu inançla ilişkilendirilir.
+# DKAB.5.1.3 Allah’ın güzel isimleri
+“İçimden geçenleri bilir, fısıltıyla ettiğim duayı da işitir.” cümlesindeki iki özelliğin Allah’ın hangi güzel isimleriyle ilgili olduğunu anlamlarıyla yaz.|Alîm, her şeyi bilen.|Semî, her şeyi işiten.
+Elif, karanlıkta bir karıncanın da Allah tarafından görüldüğünü ve Allah’ın her şeye gücünün yettiğini söylüyor. Bu iki özelliği karşılayan isimleri anlamlarıyla yaz.|Basîr, her şeyi gören.|Kadîr, her şeye gücü yeten.
+# DKAB.5.1.4 İhlâs suresi
+İhlâs suresinde geçen “Ehad” ve “Samed” ifadeleri Allah hakkında ne öğretir? Kendi cümlelerinle açıkla.|Ehad, Allah’ın tek olduğunu bildirir.|Samed, herkesin Allah’a muhtaç olduğunu, Allah’ın hiçbir şeye muhtaç olmadığını anlatır.
+İhlâs suresini okuyan bir öğrenci “Allah’ın bir benzeri var mıdır, bir anne babası var mıdır?” diye soruyor. Surenin anlamından yararlanarak cevapla.|Allah’ın hiçbir dengi ya da benzeri yoktur.|Doğmamış ve doğurmamıştır. Anne babası yoktur.
+# DKAB.5.2.1 Namaz ibadeti
+Bir arkadaşına namazın nasıl bir ibadet olduğunu kısaca anlat ve beş vakit namazın adlarını sırasıyla yaz.|Namaz belirli vakitlerde, belirli söz ve hareketlerle Allah’a yönelerek yapılan bir ibadettir.|Sabah, öğle, ikindi, akşam ve yatsı.
+Günlük beş vakit namaz ile teravih namazını ibadet hükmü ve kılındıkları zaman bakımından karşılaştır.|Beş vakit namaz farzdır ve her gün belirli vakitlerde kılınır.|Teravih sünnettir ve ramazan ayında yatsı namazından sonra kılınır.
+# DKAB.5.2.2 Namazın kılınışı
+Bir öğrenci namazda önce ayakta duruyor, sonra ellerini dizlerine koyarak eğiliyor. Bu iki hareketin adını sırayla yazıp tariflerle eşleştir.|Ayakta durma kıyamdır.|Elleri dizlere koyarak eğilme rükûdur.
+Namaz kılan bir kişi alnını ve burnunu yere koyuyor. Son rekâtın sonunda oturup Tahiyyat okuyor. Bu iki bölümün adı nedir?|Yere kapanma secdedir.|Son oturuş ka‘de-i ahîredir.
+Zehra namazdan önce abdest alıyor ve Kâbe yönüne dönüyor. Bu davranışlar namaza hazırlığın hangi iki şartına karşılık gelir?|Abdest almak hadesten taharetle, yani ibadet için gerekli manevi temizlikle ilgilidir.|Kâbe yönüne dönmek istikbâl-i kıbledir.
+Bir kişi namazdan önce elbisesindeki pisliği temizliyor ve örtülmesi gereken yerlerini örtüyor. Bu hazırlık şartlarını isimleriyle yaz.|Elbisedeki pisliğin temizlenmesi necasetten taharettir.|Gerekli yerleri örtmek setr-i avrettir.
+Bir öğrenci bir rekâttaki bölümleri “secde, rükû, kıyam” diye sıralıyor. Bu üç hareketi doğru sıraya koy ve bir rekâtta kaç secde olduğunu belirt.|Kıyam, rükû, secde sırasıyla yapılır.|Bir rekâtta iki secde vardır.
+Bir gösterimde öğrenci namaza başlarken “Allahu ekber” diyor ve ayakta Kur’an’dan ayetler okuyor. Bu iki uygulamanın namazdaki adlarını yaz.|Başlangıç tekbirine iftitah tekbiri denir.|Kur’an’dan okumaya kıraat denir.
+# DKAB.5.2.3 Namazın kazandırdıkları
+Eren oyun ve ödev saatlerini namaz vakitlerini dikkate alarak planlıyor. Bu davranışın geliştirdiği iki beceriyi örnekle açıkla.|Zaman yönetimi gelişir, işlerini vakitlere göre planlar.|Sorumluluk ya da öz disiplin gelişir, oyunu gerektiğinde bırakır.
+Camide birlikte namaz kılan komşular, uzun zamandır göremedikleri yaşlı bir komşularını ziyaret ediyor. Bu olayda cemaatle namazın iki toplumsal katkısını göster.|Düzenli buluşmalar tanışmayı ve komşuluk bağlarını güçlendirir.|Eksikliği fark edilen kişiyi ziyaret etmek dayanışma ve ilgiyi artırır.
+Bir öğrenci namazdan sonra gün içinde kırdığı arkadaşını hatırlayıp özür diliyor. Bu olaydan yola çıkarak namazın kişinin kendisi ve arkadaşlığı üzerindeki etkisini açıkla.|Kişi kendi davranışını değerlendirir ve yanlışını fark eder.|Özür dilemek kırgınlığı giderip güveni güçlendirebilir.
+Defne namazda sahip olduğu nimetleri düşünüyor ve sonrasında israf etmemeye çalışıyor. Burada hangi duygu ve hangi davranış arasında bağ vardır?|Nimetler için şükür ve değer bilme duygusu oluşur.|Nimetleri değerli gören kişi suyu ve yiyeceği gereksiz tüketmemeye özen gösterebilir.
+Bir kişi “Namaz kılmak davranışlarımı hiç etkilemez.” diyor. Dürüstlük ve sabır üzerinden bu görüşe iki örnekle cevap ver.|Allah’a karşı sorumluluğu hatırlamak, örneğin bulduğum bir eşyayı sahibine vermeye yöneltebilir.|Düzenli ibadet sabrı besleyebilir. Örneğin sıra beklerken daha sakin davranabilirim.
+Aynı safta farklı mesleklerden insanlar omuz omuza namaz kılıyor. Bu görüntünün eşitlik ve birlik açısından iki mesajını yorumla.|Meslek veya gelir farkı kimseyi ibadette üstün kılmaz.|Aynı amaçla yan yana durmak kardeşlik ve aidiyet duygusunu besler.
+# DKAB.5.2.4 Tahiyyat duası
+Tahiyyat duasının sonunda yer alan şehadet bölümünde hangi iki temel inanç dile getirilir?|Allah’tan başka ilah olmadığı.|Hz. Muhammed’in Allah’ın kulu ve elçisi olduğu.
+Tahiyyat duasında Peygamberimize yönelik hangi güzel dilekler bulunur? Ardından kimlere selamet dilenir?|Peygamberimize selam, Allah’ın rahmeti ve bereketi dilenir.|Kendimize ve Allah’ın iyi kullarına selam dilenir.
+# FB.5.1.2 Ay’ın hareketleri
+Bir gözlemci Ay’ın her zaman yaklaşık aynı yüzünü görüyor. Arkadaşı “Demek ki Ay hiç dönmüyor.” diyor. Bu görüşü Ay’ın iki hareketinin sürelerini karşılaştırarak değerlendir.|Ay hem kendi ekseninde döner hem Dünya’nın çevresinde dolanır.|Bu iki hareketin süreleri yaklaşık eşit olduğu için Dünya’dan yaklaşık aynı yüzü görünür. Arkadaşı yanılmıştır.
+Deniz, bir topun üzerine yıldız yapıştırıyor. Bir arkadaşının çevresinde yürürken yıldızın hep arkadaşına dönük kalmasını istiyor. Bir turda topu kendi ekseninde nasıl çevirmeli? Bu model Ay’ın hangi özelliğini açıklar?|Bir dolanma sırasında topu aynı yönde kendi ekseninde bir tam tur döndürmeli.|Ay’ın dönme ve dolanma sürelerinin eşitliği nedeniyle Dünya’ya yaklaşık aynı yüzünü göstermesini açıklar.
+# FB.5.1.3 Ay’ın evreleri
+Bir takvim modeli için dolunaydan başlayarak dört ana evreyi sıraya koy. İki ardışık ana evre arasına yaklaşık kaç gün yazarsın?|Dolunay → son dördün → yeni ay → ilk dördün.|Yaklaşık bir hafta, 7–8 gün.
+Bir lamba Güneş’i, başın Dünya’yı ve küçük bir top Ay’ı temsil ediyor. Yeni ayı ve dolunayı göstermek için topu lambaya göre nerelerde tutarsın? Gölgenin topa düşmediğini varsay.|Yeni ay için top başım ile lamba arasında olur, karanlık yüzüne bakarım.|Dolunay için lamba arkamda ve top önümde olur, aydınlık yüzünü görürüm.
+Bir ay takviminde 1. gün yeni ay evresiyle başlıyor. Yaklaşık 8, 15 ve 22. günlere hangi ana evreleri eklersin? Sıranı açıkla.|8. gün ilk dördün, 15. gün dolunay.|22. gün son dördün. Ana evreler yaklaşık birer hafta arayla birbirini izler.
+Kuzey yukarıda olacak biçimde Ay’ın iki evresi çizilecek. İlkinde sağ yarısı, ikincisinde sol yarısı aydınlık bir disk var. Bunların evre adlarını yaz ve aralarında gerçekleşen ana evreyi belirt.|Sağ yarısı aydınlık olan ilk dördün, sol yarısı aydınlık olan son dördündür.|İlk dördünden sonra ve son dördünden önce dolunay görülür.
+# FB.5.1.4 Güneş, Dünya ve Ay modeli
+Bir basketbol topu, bir tenis topu ve bir bilyeyle Güneş, Dünya ve Ay’ı modelle. Büyüklüklerine göre eşleştir ve dolanma hareketlerini oklarla veya yazıyla göster.|Basketbol topu Güneş, tenis topu Dünya, bilye Ay’dır.|Bilye tenis topunun çevresinde, tenis topu da bilyeyle birlikte basketbol topunun çevresinde dolanır.
+Bir modelde Ay Dünya’dan büyük, Dünya Güneş’ten büyük yapılmış. Ayrıca Güneş Dünya çevresinde, Dünya da Ay çevresinde dolanıyor. Boyut ve hareket hatalarını düzelt.|Büyükten küçüğe Güneş, Dünya, Ay olmalıdır.|Ay Dünya’nın çevresinde, Dünya da Ay ile birlikte Güneş’in çevresinde dolanır.
+# FB.5.2.1 Kuvvetin ölçülmesi
+@d1 Dinamometre ölçeğinde 0 N ile 30 N arası 6 eşit aralığa bölünmüş. Bir aralığın kaç N olduğunu ve okun gösterdiği kuvveti işleminle bul.|30 ÷ 6 = 5 N.|Ok 4. aralıktadır. 4 × 5 = 20 N.
+Biri en fazla 10 N, diğeri en fazla 50 N ölçen iki dinamometrenin her biri 10 eşit aralıklıdır. 15 N kuvveti ölçmek için hangisini seçersin? Gösterge sıfırdan kaç aralık ilerler?|10 N sınırı aşılacağı için 50 N ölçen seçilir.|50 ÷ 10 = 5 N. 15 ÷ 5 = 3 aralık.
+# FB.5.2.3 Kütle ve ağırlık
+Bir çantanın Dünya’da kütlesi 6 kg, ağırlığı yaklaşık 60 N. Ay’daki yer çekimi Dünya’dakinin yaklaşık altıda biri ise aynı çantanın Ay’daki kütlesi ve ağırlığı ne olur? Neden?|Madde miktarı değişmediğinden kütle 6 kg kalır.|Ağırlık çekime bağlıdır. 60 ÷ 6 = 10 N olur.
+Bir kutu Dünya’dan Ay’a götürülüyor. Kutuya hiçbir şey eklenmiyor. Eşit kollu terazi ve dinamometreyle ölçülen hangi nicelikler nasıl değişir?|Teraziyle ölçülen kütle aynı kalır. Madde miktarı değişmez.|Dinamometreyle ölçülen ağırlık azalır çünkü Ay’ın çekimi daha azdır.
+Bir öğrenci “Kalemliğimin kütlesini dinamometreyle 3 N, ağırlığını teraziyle 300 g ölçtüm.” diyor. Araç ve değerleri koruyarak iki ifadeyi düzelt.|Teraziyle ölçülen kütle 300 g’dır.|Dinamometreyle ölçülen ağırlık 3 N olarak okunur.
+Dünya’da 1 kg kütleli bir cismin ağırlığını yaklaşık 10 N kabul et. 4 kg’lık bir topun ağırlığını bul. Aynı topun çekimi daha az bir yerde hangi özelliği aynı kalır, hangisi azalır?|4 × 10 = 40 N.|Kütlesi 4 kg kalır. Ağırlığı azalır.
+# FB.5.2.4 Sürtünme kuvveti
+Aynı oyuncak araba rampada aynı noktadan itilmeden bırakılıyor. Yalnız yatay zemin değişiyor. Düz bölümde halıda 45 cm, tahtada 110 cm, camda 160 cm yol alıp duruyor. Sürtünmeyi büyükten küçüğe sırala ve gerekçeni yaz.|Halı, tahta, cam.|Diğer koşullar aynıyken daha kısa yolda durma, sürtünmenin daha büyük olduğuna işaret eder.
+Aynı biçimdeki açık iki paraşüt aynı havada aynı hızla aşağı inerken birinin havaya karşı alanı diğerinden büyüktür. O anda hangisine daha büyük hava direnci etki eder? Hızın neden aynı verildiğini açıkla.|Diğer koşullar aynıyken havaya karşı alanı daha büyük olan paraşüte daha büyük hava direnci etki eder.|Hız da hava direncini etkiler. Alanın etkisini ayırt etmek için aynı hızdaki anlar karşılaştırılır.
+Bir bisiklette fren pabuçları pürüzlü yapılırken zincir yağlanıyor. İki yerde de sürtünme neden aynı şekilde değiştirilmiyor?|Frenlerde sürtünme artırılarak tekerleğin yavaşlaması sağlanır.|Zincirde sürtünme azaltılarak hareket kolaylaştırılır ve aşınma azaltılır.
+Bir cisim aynı hızla suda geniş yüzü önde çekildiğinde 8 N, dar yüzü önde çekildiğinde 3 N kuvvet gerekiyor. Su direnciyle ilgili çıkarımın nedir? Bir tekne tasarımına uygula.|Suyla karşılaşan yüzey genişledikçe direnç artar. Geniş yüz için 5 N daha fazla kuvvet gerekmiştir.|Teknenin ön kısmını suyu kolay yaracak biçimde dar veya sivri tasarlarım.
+Özdeş iki tahta kutu aynı zeminde sabit hızla çekiliyor. Altına tekerlek takılan kutu için 2 N, diğer kutu için 9 N gerekiyor. Bu verilerden bir sonuç çıkarıp günlük hayattan benzer örnek ver.|Bu deneyde tekerlek kullanımı hareketi zorlaştıran sürtünme etkisini azaltmıştır.|Örneğin bavulun tekerlekli olması onu hareket ettirmeyi kolaylaştırır.
+Kalecinin eldiveni topu kavramaya, kayakların altındaki özel kaplama ise hızlanmaya yardımcı oluyor. İki ürünün sürtünmeye etkisini gerekçelendir.|Eldiven sürtünmeyi artırır, topun elden kaymasını azaltır.|Kaplama karla sürtünmeyi azaltır, kaymayı kolaylaştırır.
+# FB.5.3.1 Bitki ve hayvan hücresi
+Mikroskopta K hücresinde hücre duvarı ve kloroplast görülüyor. L hücresinde ikisi de yok. Biri bitki, diğeri hayvan hücresi ise eşleştir. İkisinde de bulunan iki yapı yaz.|Hücre duvarı ve kloroplast K’nin bitki hücresi olduğunu gösterir. L hayvan hücresidir.|Örneğin hücre zarı ve sitoplazma. Tipik hücrelerde çekirdek ve mitokondri de kabul edilir.
+Bir öğrenci hayvan hücresi modeline hücre duvarı ekliyor, bitki hücresi modeline ise “Duvarı var, zar gerekmez.” diyerek zar koymuyor. İki modeli nasıl düzeltirsin?|Hayvan hücresinde hücre duvarı yoktur, çıkarırım.|Bitki hücresinde duvarın iç kısmına hücre zarı eklerim. İkisinde de zar vardır.
+Bir yaprak hücresinde büyük bir merkezî koful ve kloroplast görülüyor. Tipik bir hayvan hücresiyle bu iki yapı açısından karşılaştır.|Yetişkin bitki hücresinde koful genellikle büyük, hayvan hücresinde daha küçük ve çok sayıdadır.|Yeşil yaprak hücresinde kloroplast vardır, hayvan hücresinde bulunmaz.
+İki hücre modeline de mitokondri ve kloroplast eklenmiş. Biri yeşil yaprak, diğeri kas hücresi. Hangi organeli hangi modelden çıkarırsın? Diğer organeli neden korursun?|Kas hücresi hayvan hücresidir, kloroplastı çıkarırım. Yeşil yaprakta kalır.|İki hücre de enerjiye ihtiyaç duyar. Mitokondri her ikisinde de bulunur.
+# FB.5.3.2 Hücreden organizmaya
+“İnsan, kalp kası dokusu, dolaşım sistemi, kalp, kalp kası hücresi” kavramlarını basitten karmaşığa sırala. Kalp hangi yapı düzeyindedir ve neden?|Kalp kası hücresi → kalp kası dokusu → kalp → dolaşım sistemi → insan.|Kalp bir organdır çünkü farklı dokular belirli bir görev için bir araya gelmiştir.
+Bir öğrenci küçükten büyüğe “hücre → organ → doku → sistem → organizma” yazıyor. Sırayı düzelt ve mide ile sindirim sistemini uygun basamaklara yerleştir.|Hücre → doku → organ → sistem → organizma.|Mide organdır. Sindirim sistemi, mide gibi organların birlikte çalıştığı sistemdir.
+# SB.5.1.1 Gruplar ve roller
+İdil okulda sınıf temsilcisi, voleybol takımında oyuncudur. Bu iki gruptaki rolü için birer sorumluluk yaz.|Sınıf temsilcisi olarak sınıfın önerilerini öğretmenine iletir.|Oyuncu olarak antrenmanlara katılır ve takım kurallarına uyar.
+Can evde ağabey, okul gazetesinde editördür. Her bir rolüne uygun bir görev ver ve görevlerin neden farklı olduğunu açıkla.|Örneğin kardeşine yardım eder ve gazetede yazıları gözden geçirir.|Her grubun amacı ve ihtiyaçları farklı olduğu için rolleri ve sorumlulukları değişir.
+# SB.5.1.2 Kültürel farklılıklara saygı
+Yeni bir öğrencinin yöresel konuşmasıyla alay ediliyor. Böyle bir durumda ne yaparsın? Davranışının sınıfta birlikte yaşamaya etkisini açıkla.|Alay edilmesine karşı çıkar, arkadaşımı saygıyla dinlerim.|Kendisini kabul edilmiş hisseder, sınıf içindeki güven ve dayanışma güçlenir.
+Sınıf şenliğinde sadece bir yörenin oyunlarına yer veriliyor. Farklı kültürleri de kapsayacak bir öneri sun ve sonucunu açıkla.|Farklı yörelerden gönüllü öğrencilerin kendi oyunlarını tanıtabileceği bir program yaparım.|Birbirimizin kültürünü tanımak önyargıları azaltır ve aidiyeti güçlendirir.
+# SB.5.1.3 Yardımlaşma ve dayanışma
+Okul kitaplığını zenginleştirmek için bir dayanışma kampanyası düzenle. Kendi görevini, bir arkadaşının görevini ve beklediğin toplumsal katkıyı yaz.|Örneğin ben ihtiyaç listesini çıkarırım, arkadaşım bağışlanan kitapları sınıflandırır.|Kitaba erişim kolaylaşır ve birlikte başarma duygusu güçlenir.
+Okula yeni gelen öğrenciler için gönüllü destek grubu kuruyorsun. Yapacağın iki işi ve bunların sınıf birliğine etkisini yaz.|Okulu gezdiririm ve teneffüste onları oyunlara davet ederim.|Yalnızlık azalır, yeni öğrenciler gruba katılır ve arkadaşlık bağları gelişir.
+# SB.5.2.1 Göreceli konum
+Kendi ilini tanıtan bir gezi kartı hazırla. Bir komşu ile bir doğal unsuru yön belirterek kullan. İstersen örnekteki bilgileri kullanabilirsin. Antalya’nın kuzeyinde Burdur, güneyinde Akdeniz vardır.|Örneğin Antalya, Burdur’un güneyinde yer alır. Kendi iline uygun doğru yön de kabul edilir.|Antalya’nın güneyinde Akdeniz bulunur. Kendi iline uygun ikinci bir doğal konum ilişkisi de olur.
+Bir ziyaretçiye yaşadığın ili iki farklı yerle ilişkilendirerek tarif et. Örnek olarak İzmir’i de kullanabilirsin. İzmir’in batısında Ege Denizi, doğusunda Manisa vardır.|Örneğin İzmir, Ege Denizi’nin doğu kıyısındadır.|Manisa’nın batısında yer alır. Başka bir ilin doğru yön ilişkileri de kabul edilir.
+# SB.5.2.2 Çevrede değişim
+Bir ilçenin eski fotoğrafında dere kıyısında tarlalar, yenisinde aynı yerde evler ve yollar görülüyor. Bu değişimin olası bir insan kaynaklı nedenini ve doğaya bir etkisini yaz.|Nüfus artışıyla konut ve ulaşım ihtiyacı artmış olabilir.|Yeşil alanlar veya suyun toprağa sızabildiği alanlar azalmış olabilir.
+Bir kasabanın yanına tren istasyonu yapıldı. Birkaç yıl sonra yolcu sayısı arttı ve çevrede dükkânlar açıldı. Değişimin nedenini ve ekonomik sonucunu ilişkilendir.|İstasyon ulaşımı kolaylaştırıp yolcu sayısını artırmıştır.|Yolcuların ihtiyaçları ticareti canlandırmış, yeni iş alanları açılmıştır.
+Bir bölgede yıllarca az yağış görülünce göl küçülmüş ve balıkçılar başka işlere yönelmiş. Doğal çevredeki değişimi nedeniyle, beşerî çevredeki sonucu da örneğiyle yaz.|Yağış azalınca göle ulaşan su azalmış ve göl küçülmüştür.|Balıkçılık zorlaşmış, insanların geçim kaynakları değişmiştir.
+İlinde yeni bir baraj yapıldığını düşün. Bu projenin doğal çevreye ve insanların yaşamına birer etkisini nedenleriyle açıkla.|Su birikmesiyle vadinin bir bölümü göl hâline gelebilir.|Örneğin depolanan suyla sulama kolaylaşır veya bazı yerleşimler taşınabilir.
+# SB.5.2.3 Afet farkındalığı
+Okulunda deprem öncesi hazırlık için bir afiş yapacaksın. Bir slogan ve sınıfta öğretmenle birlikte uygulanabilecek bir hazırlık etkinliği yaz.|Örneğin “Hazırlığını bugünden yap!” gibi hazırlıkla ilgili bir çağrı.|Öğretmenle birlikte sınıftaki sabitlenmesi gereken eşyaları belirleyip okul yönetimine bildirmek.
+Dere çevresinde sel riskine dikkat çekmek için bir okul etkinliği tasarla. Kime ulaşacağını ve farkındalığı nasıl ölçeceğini belirt.|Örneğin öğrencilere sel riski olan bölgeleri tanıtan bir harita sergisi hazırlarım.|Sergi öncesi ve sonrası riskli yerleri tanıma sorularına verilen yanıtları karşılaştırırım.
+Orman yangınlarını önleme konusunda okul radyosu için iki cümlelik bir duyuru yaz. İlkinde bir risk, ikincisinde o riski azaltan bir davranış olsun.|Örneğin kuru otların yanında ateş yakılması yangına yol açabilir.|Ormanlık alanlarda ateş yakmayalım. Aynı riskle ilişkili başka uygun önlemler kabul edilir.
+Okulda ailelerin afet hazırlığını artırmak için bir hafta sürecek bir çalışma planla. Bir somut ürün ve bu ürünü ailelere ulaştırma yöntemi yaz.|Örneğin aile afet planı hazırlama kontrol listesi oluştururum.|Hafta sonunda velilerle yapılan okul toplantısında listeleri dağıtır ve kullanımını anlatırım.
+# SB.5.2.4 Kara komşularımız
+Bir atlasın notlarında “Sofya – Bulgaristan, Atina – Yunanistan, Roma – İtalya” yazıyor. Türkiye ile kara sınırı olan iki ülkeyi başkentleriyle gezi defterine yaz.|Bulgaristan’ın başkenti Sofya’dır.|Yunanistan’ın başkenti Atina’dır.
+Gezginin notları şöyle. “Gürcistan’ın başkenti Tiflis, İran’ın başkenti Tahran. Sarp Sınır Kapısı Gürcistan’a, Gürbulak ise İran’a açılıyor.” İki sınır kapısı için ülke ve başkent bilgisi içeren kartlar yaz.|Sarp → Gürcistan → Tiflis.|Gürbulak → İran → Tahran.
+Bir atlas Türkiye’nin güneyindeki kara komşularını Suriye ve Irak olarak gösteriyor. Başkent listesinde Şam, Bağdat ve Bakü var. İki komşuyu başkentleriyle eşleştirerek tanıt.|Suriye’nin başkenti Şam’dır.|Irak’ın başkenti Bağdat’tır.
+Kafkasya dosyasında “Erivan – Ermenistan, Bakü – Azerbaycan, Tiflis – Gürcistan” yazıyor. Türkiye ile Nahçıvan üzerinden komşu olan ülkeyi ve başkentini yaz. Sonra Erivan’ın hangi komşumuza ait olduğunu belirt.|Nahçıvan üzerinden Azerbaycan ile komşuyuz. Başkenti Bakü’dür.|Erivan, Ermenistan’ın başkentidir.
+# SB.5.3.1 Ortak miras
+Yaşadığın ilden bir tarihî yapıyı seç. Sınıf panosu için yapının adını ve önemini anlatan bir tanıtım cümlesi ile koruma çağrısı yaz. İstersen İstanbul’daki Galata Kulesi’ni kullan.|Örneğin Galata Kulesi, İstanbul’un geçmişini günümüze taşıyan tarihî bir yapıdır. Başka doğru yerel örnek de olur.|Örneğin tarihî duvarlara yazı yazmayalım ve geçmişimizi birlikte koruyalım.
+İlindeki geleneksel bir el sanatını tanıtan iki cümlelik müze etiketi yaz. Nasıl yapıldığını ve gelecek kuşaklara nasıl aktarılabileceğini belirt. İstersen ebru sanatını seç.|Örneğin ebruda su yüzeyinde boyalarla oluşturulan desenler kâğıda aktarılır.|Ustaların gençlere uygulamalı atölyeler düzenlemesiyle bu miras yaşatılabilir.
+# T.O.5.5 Bağlamdan anlam çıkarma
+@t1 Öyküdeki “ürkek” sözcüğünün anlamını tahmin et. Tahminine dayanak olan davranışı yaz.|Kolayca korkan, çekingen.|Yavru kedinin en küçük seste bile kutunun arkasına saklanması bu anlamı destekler.
+@t2 Öyküdeki “özenle” sözcüğünün anlamını tahmin et. Metindeki hangi ayrıntı sana ipucu verdi?|Dikkat ve titizlik göstererek.|Yırtık sayfaların kenarlarını tek tek hizalaması bir ipucudur.
+# T.O.5.6 Metindeki açık bilgiler
+@t1 Çocuklar kutunun içine ne serdiler? Daha sonra yardım için kimi çağırdılar?|Eski bir havlu serdiler.|Nöbetçi öğretmeni çağırdılar.
+@t2 Defter nerede bulundu? Çocuklar defteri onardıktan sonra nereye koydu?|Kitaplığın alt rafında bulundu.|Okuma köşesindeki masaya koydular.
+# T.O.5.7 Görseli yorumlama
+@b1 Grafiğe göre en çok hangi tür kitap ödünç alınmış? Bu tür ile şiir arasındaki fark kaç kitaptır?|Öykü, 12 kitapla ilk sıradadır.|12 − 6 = 6 kitap.
+@b2 Grafiğe göre hangi kulübe en az öğrenci katılmıştır? En kalabalık kulüple arasındaki farkı hesapla.|Satranç, 8 öğrenci.|Müzik 15 öğrencidir. Fark 15 − 8 = 7 kişi.
+# T.O.5.11 Sınıflandırma
+“Dut, leylek, serçe, çınar, kırlangıç, kavak” sözcüklerini iki gruba ayır ve gruplara ad ver.|Ağaçlar bölümüne dut, çınar ve kavak yazılır.|Kuşlar bölümüne leylek, serçe ve kırlangıç yazılır.
+“Pusula, heyecan, sevinç, harita, kaygı, dürbün” sözcüklerini iki anlam grubuna ayırıp başlıklandır.|Araçlar grubunda pusula, harita ve dürbün yer alır.|Duygular grubunda heyecan, sevinç ve kaygı yer alır.
+# T.O.5.13 Hikâye unsurları
+@t1 Öykünün iki çocuk kahramanını, olayın geçtiği yeri, zamanı ve temel olayı yaz.|Ada ve Mert, okul bahçesinde.|Yağmurlu bir pazartesi sabahı, yavru kediye yardım etmeleri.
+@t2 Defterle ilgili olay nerede ve ne zaman yaşanıyor? İki çocuğun adını ve birlikte ne yaptıklarını yaz.|Duru ve Efe, okul kütüphanesinde.|Cuma günü öğle arasında, eski bir defteri onarıp yeniden kullanıma sunmaları.
+# T.O.5.15 Anahtar kelimeler
+@t1 Öykünün konusunu yansıtan üç anahtar kelime seç. Birinin neden önemli olduğunu açıkla.|Örneğin yavru kedi, yağmur, yardım. Metni temsil eden üç kelime veya kelime grubu kabul edilir.|Yardım, çocukların yavru kedi için yaptıklarını bir araya getiren ana düşüncedir.
+@t2 Öyküyü hatırlatacak üç anahtar kelime seç. Bunlardan birinin olayla bağını açıkla.|Örneğin defter, kütüphane, onarım. Başka uygun üç seçim kabul edilir.|Onarım, çocukların eski defteri yeniden kullanılabilir hâle getirmesini anlatır.
+# T.O.5.17 Şiirin biçimi
+@p1 Şiirin kaç dizeden ve kaç dörtlükten oluştuğunu belirt. Dize sonlarında tekrarlanan sözcüğü yaz.|Dört dize, bir dörtlük.|Birinci ve üçüncü dizelerde “bugün” tekrarlanır.
+@p2 Şiirde kaç bölüm ve toplam kaç dize var? Her bölümün sonundaki ortak sözcüğü yaz.|İki bölüm ve toplam altı dize vardır.|İki bölümün de sonunda “yol” sözcüğü vardır.
+# T.O.5.18 Düşünceyi geliştirme yolları
+“Göç, canlıların bir yerden başka bir yere gitmesidir. Örneğin leylekler sonbaharda daha sıcak bölgelere uçar.” İki cümlede kullanılan düşünceyi geliştirme yollarını gerekçeleriyle yaz.|İlk cümle tanımlamadır çünkü göçün ne olduğunu açıklar.|İkinci cümle örneklendirmedir çünkü leyleklerin göçünü örnek verir.
+“Bisiklet otomobilden daha az yer kaplar. Okulumuzdaki araştırmada bir otomobilin park alanına sekiz bisiklet sığdığı görüldü.” İki cümledeki farklı düşünceyi geliştirme yollarını kanıtlarıyla belirt.|İlk cümlede karşılaştırma vardır. Araçlar kapladıkları alan bakımından karşılaştırılır.|İkinci cümlede sayısal verilerden yararlanılır. Bir alana sekiz bisiklet sığması ölçümle anlatılır.
+# T.O.5.19 Söz sanatları
+“Uykulu sokak sabah bana gülümsedi.” cümlesindeki söz sanatını ve bu sanatı oluşturan ifadeyi açıkla.|Kişileştirme vardır.|Uyumak veya gülümsemek gibi insana özgü bir özellik sokağa verilmiştir.
+“Gökyüzünde pamuk gibi beyaz bulutlar yüzüyordu.” cümlesindeki benzetmenin iki temel unsurunu yaz ve ortak özelliği belirt.|Benzeyen bulutlar, kendisine benzetilen pamuktur.|Ortak özellik beyazlıktır.
+# T.O.5.20 Sözcükler ve anlamları
+“Dar geçitten geçtikten sonra geniş bir meydana çıktık.” cümlesindeki karşıt anlamlı kelimeleri bul. “Dar” kelimesini farklı bir anlamda cümle içinde kullan.|Dar ve geniş karşıt anlamlıdır.|Örneğin “Dar bir zamanda işi tamamladık.” Burada sürenin azlığı anlatılır.
+“Gül bahçedeki kırmızı gülü kokladı.” cümlesinde büyük harfle yazılan sözcük ve çiçek adı dışında “gül” sözcüğünün başka bir anlamını cümle içinde göster. Üç kullanımı açıkla.|İlki kişi adı, ikincisi çiçek adıdır.|“Biraz gül, fotoğrafını çekeyim.” cümlesinde gülmek eylemidir.
+# T.Y.5.5 Yaratıcı yazma
+“Sıranın gözünde bana yazılmış bir mektup buldum.” cümlesiyle başlayan 4–6 cümlelik bir öykü yaz. Mektubun kimden geldiğini ve seni nasıl şaşırttığını göster.|Girişe uygun kişi ve olay ile şaşırtıcı bir ayrıntı kurulmuş. Örnek başlangıç “Sıranın gözünde bana yazılmış bir mektup buldum. İmza bana aitti!”|4–6 cümlelik tutarlı bir son var. Örnek devam “Bir yıl önceki hâlim bana cesaret vermek istemişti. Mektubu cebime koyup sahneye çıktım.”
+“Bir sabah gölgem benden önce okula gitti.” cümlesiyle başlayan 4–6 cümlelik bir öykü yaz. Karşılaştığın sorunu ve çözümünü anlat.|Özgün bir sorun var. Örnek “Bir sabah gölgem benden önce okula gitti. Sırama oturmuş, beni içeri almıyordu.”|4–6 cümle içinde olay çözümlenmiş. Örnek devam “Perdeyi açınca ışık yön değiştirdi. Gölgem yere kaydı, ben de sırama oturdum.”
+# T.Y.5.8 Yazıda sınıflandırma
+Çantanı düzenlerken dört okul eşyasını kullanım amaçlarına göre iki gruba ayır. Grup adlarını ve eşyaları içeren iki cümle yaz.|İki açık grup ve doğru eşleştirilmiş en az dört eşya var. Örneğin yazı araçları ve çizim araçları.|Sınıflandırma iki cümleyle anlatılmış. “Yazı için kurşun kalem ve dolma kalem aldım. Çizim için cetvel ve pergel koydum.”
+Bir hayvan dergisi için dört hayvanı yaşam alanlarına göre iki grupta tanıtan iki cümle yaz.|Dört hayvan ortak bir ölçüte göre iki gruba ayrılmış.|Örneğin “Suda yaşayan hayvanlara balina ve hamsi örnektir. Karada yaşayanlara ise fil ve tavşan örnek verilebilir.”
+# T.Y.5.13 Söz varlığını zenginleştirme
+Bir yarışmada ödül aldığın anı “etekleri zil çalmak” deyimi ve bir benzetme kullanarak iki cümleyle anlat.|Deyim büyük sevinç anlamında kullanılmış. Örneğin “Adım okununca eteklerim zil çaldı.”|Uygun bir benzetmeyle devam edilmiş. Örneğin “Bir kuş gibi sahneye uçtum.”
+Kaybettiğin bir eşyayı bulduğun anı “içi rahatlamak” ifadesi ve bir benzetme kullanarak iki cümleyle anlat.|Örneğin “Anahtarımı cebimde bulunca içim rahatladı.” İfade kaygının geçmesi anlamında.|Aynı olay uygun bir benzetmeyle zenginleştirilmiş. “Kendimi bir tüy gibi hafif hissettim.”
+# T.Y.5.15 Bağlantı ifadeleri
+“Bahçede oynamak istedik. Yağmur başladı. Sınıfta satranç oynadık.” cümlelerini “ama” ve “bu yüzden” kullanarak anlamlı biçimde bağla.|“Bahçede oynamak istedik ama yağmur başladı.” Karşıtlık doğru kurulmuş.|“Bu yüzden sınıfta satranç oynadık.” Sonuç doğru bağlanmış.
+“Kitabı bitiremedim. Elektrikler kesildi. Sabah erken kalkıp okumayı tamamladım.” cümlelerini “çünkü” ve “bu nedenle” ile bağla.|“Kitabı bitiremedim çünkü elektrikler kesildi.” Gerekçe doğru.|“Bu nedenle sabah erken kalkıp okumayı tamamladım.” Sonuç doğru.
+# T.Y.5.16 Yazım ve noktalama
+“ayşe cumartesi günü ankaraya gidecek mi” cümlesini büyük harflere ve noktalama işaretlerine dikkat ederek yeniden yaz.|Ayşe ve Ankara büyük harfle, cumartesi küçük harfle yazılır.|“Ayşe cumartesi günü Ankara’ya gidecek mi?” Özel adın eki kesmeyle ayrılır, soru işareti konur.
+“yarın izmire sen de geliyormusun” cümlesini yazım ve noktalama kurallarına uygun biçimde yeniden yaz.|“Yarın İzmir’e” ifadesinde büyük harfler ve kesme işareti doğru.|“Yarın İzmir’e sen de geliyor musun?” Bağlaç ve soru eki ayrı, sonda soru işareti var.
+# ENG.5.1.R2 School Life · Hızlı okuma
+Read the notice quickly. “GREEN SCHOOL • Art Club • Friday • Room 12 • Bring your paints!” What is the club? Where does it meet?|The Art Club.|In Room 12.
+Read the poster. “River School • Chess Club • Tuesday • Library • All students welcome!” Which club is it? On what day does it meet?|The Chess Club.|On Tuesday.
+# ENG.5.1.R3 School Life · Okuduğunu anlama
+“Lily is from Italy. She loves singing, but the music club meets on Monday. She has swimming lessons on Mondays, so she joins the drama club on Friday.” Which club does Lily join? Why can’t she join the music club?|She joins the drama club.|She has swimming lessons on Mondays, when the music club meets.
+“Ali wants to borrow a book after lunch. The school library closes at noon on Fridays, so he goes there before his first lesson.” Where does Ali go? Why does he go early on Friday?|He goes to the school library.|It closes at noon on Fridays.
+# ENG.5.1.V1 School Life · Kelimeler
+You want to read a book quietly. Name the school place you need and write one rule for that place in English.|The library.|For example, “Be quiet in the library.” An appropriate rule is enough.
+Name the place where you have lunch at school and the person who teaches you English. Use both words in sentences.|For example, “I have lunch in the canteen.” Cafeteria is also possible.|“My English teacher teaches me English.”
+# ENG.5.1.G1 School Life · Dil bilgisi
+Tom is from Canada. His friends are from Türkiye. Write two sentences about their nationalities. Start with “He” and “They”.|He is Canadian.|They are Turkish.
+Write two school rules with “must” and “mustn’t”. Use “respect others” and “run in the corridors”.|We must respect others.|We mustn’t run in the corridors.
+# ENG.5.1.W3 School Life · Örnekten yazma
+Model: “I am Amy. I am from Spain. I am in the art club.” Write a similar introduction for Leo from Italy in the chess club.|I am Leo. I am from Italy.|I am in the chess club. The text follows the model.
+Model: “This is Mina. She is from Japan. She loves music.” Introduce Ben from the UK. His favourite activity is swimming.|This is Ben. He is from the UK.|He loves swimming. The text follows the model.
+# ENG.5.1.W4 School Life · Yazma
+Write three sentences about an imaginary school. Include its name, a place in it and a school club.|The name and place are clear. For example, “My school is Star School. It has a big library.”|A club is included in a coherent three-sentence text. “I am in the science club.”
+Write three sentences to a new pupil. Welcome the pupil, name a place at school and give one rule for it.|A welcome and a place. For example, “Welcome to our school! This is the library.”|An appropriate rule completes the message. “Please be quiet here.”
+# ENG.5.2.R2 Classroom Life · Hızlı okuma
+Look at the timetable. “Monday 09.00 Maths / 10.00 Music • Tuesday 09.00 Science / 10.00 Art”. What is the first lesson on Monday? When is Art? Give the day and time.|Maths.|On Tuesday at ten o’clock.
+Read the class board. “Wednesday 08.30 English / 09.30 PE • Thursday 08.30 History / 09.30 Science”. What is the second lesson on Wednesday? When is History? Give the day and time.|PE or physical education.|On Thursday at 8.30.
+# ENG.5.2.R3 Classroom Life · Okuduğunu anlama
+“Today is Tuesday. We have art before lunch and maths after lunch. I need a ruler for maths. I leave my paints in the art room.” Which lesson is in the afternoon? What does the pupil need for it?|Maths.|A ruler.
+“Our first lesson is music at nine. The next lesson starts at ten. We do experiments in the science lab then.” What is the second lesson? What time does it start?|Science.|At ten o’clock.
+# ENG.5.2.V1 Classroom Life · Kelimeler
+You make a mistake in pencil and then need to draw a straight line. Name the two classroom objects you use, in order.|First, an eraser or a rubber.|Then, a ruler.
+Your pencil has a broken tip. You also need to cut some paper. Write the English names of the two tools you need, in order.|A pencil sharpener.|Scissors.
+# ENG.5.2.G1 Classroom Life · Dil bilgisi
+A visitor asks about your classroom. Write two sentences with “there is” and “there are”. You have one board and twelve desks.|There is one board.|There are twelve desks.
+Turn these instructions into polite requests with “Can you …, please?” Ask a friend to open the window and pass you a ruler.|Can you open the window, please?|Can you pass me a ruler, please?
+# ENG.5.2.W3 Classroom Life · Örnekten yazma
+Model: “We have science on Monday. It starts at nine.” Write about English using “Friday / 10.30”.|We have English on Friday.|It starts at half past ten. “At ten thirty” is also correct.
+Model: “My favourite lesson is maths. I need a ruler.” Write about art and a paintbrush in the same way.|My favourite lesson is art.|I need a paintbrush.
+# ENG.5.2.W4 Classroom Life · Yazma
+Write three sentences about your favourite school day. Name the day, two lessons and the time of one lesson.|The day and two lessons are clear. “I like Friday. We have English and art.”|A suitable time completes the text. “Art starts at eleven.”
+Write a short classroom poster with three rules. Include something to do, something not to do and a polite request.|One positive and one negative rule. “Raise your hand. Don’t shout.”|A polite request. “Please keep the classroom clean.”
+# ENG.5.3.R2 Personal Life · Hızlı okuma
+Read the profile. “Alex • blue eyes • short brown hair • green jacket • black jeans”. What colour are Alex’s eyes? What is Alex wearing over the shirt?|Blue.|A green jacket.
+Read the routine. “Mia • 07.00 get up • 07.30 breakfast • 08.00 walk to school • 16.00 play tennis”. When does Mia get up? What sport does she play?|At seven o’clock.|Tennis.
+# ENG.5.3.R3 Personal Life · Okuduğunu anlama
+“Ella has long dark hair. Her sister May has short fair hair. Both wear blue coats, but only May wears glasses.” Who wears glasses? How is her hair different from Ella’s?|May wears glasses.|May has short fair hair, but Ella has long dark hair.
+“Max walks to school on sunny days. On rainy days he takes the bus and wears his boots. Today he is on the bus in his boots.” What is the weather probably like? Give one clue.|It is probably rainy.|He is wearing boots or he is taking the bus.
+# ENG.5.3.V1 Personal Life · Kelimeler
+It is snowy. Name one item of clothing for your hands and one for your neck. Write which body part each item protects.|Gloves or mittens protect my hands.|A scarf protects my neck.
+Write two simple sentences. Name the body part you use to smell flowers and the body parts you use to hear music.|I smell flowers with my nose.|I hear music with my ears.
+# ENG.5.3.G1 Personal Life · Dil bilgisi
+“I get up at seven. I go to school at eight.” Rewrite the sentences about Sara. Start each sentence with “She”.|She gets up at seven.|She goes to school at eight.
+“Leo plays tennis on Sundays.” Write a yes/no question about this routine and give a short negative answer.|Does Leo play tennis on Sundays?|No, he doesn’t.
+# ENG.5.3.W3 Personal Life · Örnekten yazma
+Model: “I get up at seven. I eat breakfast at eight.” Follow the model with these notes. “06.30 get up / 07.00 eat breakfast”.|I get up at half past six. “At six thirty” is also correct.|I eat breakfast at seven.
+Model: “She has curly hair. She wears a red dress.” Write a similar description of a boy with straight hair and a blue coat.|He has straight hair.|He wears a blue coat.

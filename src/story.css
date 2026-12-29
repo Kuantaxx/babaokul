@@ -1,0 +1,52 @@
+#storyLab{container-type:inline-size;overflow-wrap:anywhere}
+#storyLab h1{margin:15px 0 8px}
+#storyLab p{line-height:1.55;margin:6px 0 14px}
+#storyLab h2{font-size:24px;margin:8px 0 12px}
+#storyLab small{font-size:14px;font-weight:800}
+.taleGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:18px;align-items:start}
+.taleDeck,.taleWrite,.eventBox,#taleShelf details,.talePreview{border:1px solid var(--edge);background:#fff;border-radius:20px;overflow:hidden}
+.taleStage{width:100%;display:block}
+.talePicks,.taleWrite,.eventBox,.talePreview,#taleShelf article{padding:22px}
+.talePicks{display:grid;gap:12px}
+.talePicks label{display:grid;align-items:center;grid-template-columns:90px minmax(0,1fr);gap:8px}
+#storyLab label{font-weight:900}
+#storyLab input,#storyLab select{display:block;min-width:0;width:100%;border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:#f7f9f6;min-height:45px;padding:8px;border:1px solid #bbcdc6}
+#storyLab textarea{margin:4px 0 10px;min-height:112px}
+#storyLab #taleWhy{min-height:84px}
+.taleClue{background:#fff2cd;padding:14px 16px;color:#614216;border-radius:15px}
+#storyLab .taleClue p{margin:5px 0 0}
+.taleSteps,.taleBar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.taleBar{justify-content:space-between}
+.taleSteps button{padding:9px 11px;border-radius:12px;background:#eaf0ec;font-size:15px;min-height:42px}
+.taleSteps button[aria-pressed=true]{background:#245449;color:white}
+#taleCount{display:block;margin-top:8px;color:var(--muted)}
+#taleShelf{margin-top:20px}
+#taleShelf details{margin:8px 0}
+#taleShelf summary{padding:14px 20px}
+#taleShelf article,.talePreview{margin:auto;max-width:720px}
+#storyLab article p{white-space:pre-wrap;font-size:18px}
+#storyLab article svg{border-radius:14px;margin-bottom:15px}
+.eventBox{background:linear-gradient(135deg,#123e4f,#286762);color:white}
+.eventBox svg{display:block;margin:0 auto 18px;width:100%;max-width:360px}
+#storyLab .eventBox p{font-size:19px}
+.eventBox a{display:inline-block;color:#ffdf87;font-size:14px;margin:4px 0}
+#storyLab .valueChoice{display:flex;text-align:left;justify-content:flex-start;width:100%;padding:14px;border:1px solid #b1c8c2;margin:10px 0;border-radius:12px}
+#storyLab .valueChoice:hover{background:#e0f5ee}
+#storyLab #valueFeedback,#storyLab #taleMessage{color:#83420d;font-weight:800}
+@container(max-width:740px){
+ .taleGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .talePicks,.taleWrite,.eventBox,.talePreview,#taleShelf article{padding:14px}
+ .talePicks{gap:8px}
+ .talePicks label{grid-template-columns:75px minmax(0,1fr);font-size:14px}
+ .talePicks select{font-size:15px!important}
+ .eventBox svg{max-width:210px;margin-bottom:10px}
+ #storyLab .eventBox p{font-size:17px}
+ .taleSteps{gap:5px}
+ .taleSteps button{font-size:14px;flex:1 0 auto;padding:8px}
+ .taleBar button{flex:1}
+}
+#storyLab .eventBox p,#storyLab .eventBox small{color:#f1fffc}
+@container(max-width:480px){
+ #valueRoot .taleSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #valueRoot .taleSteps button{padding:7px 3px;font-size:13px}
+}

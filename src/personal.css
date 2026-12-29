@@ -1,0 +1,70 @@
+@media screen{
+ .coachBanner{width:100%;text-align:left;justify-content:flex-start;background:#ecf6ef;border:1px solid #cee6d7;border-radius:17px;padding:11px 18px;gap:14px;margin:16px 0 20px}
+ .coachBanner:hover,.coachPick:hover{background:#e1f4e9}
+ .coachBanner .icon{margin-left:auto}
+ .coachArt{display:block;width:77px;flex:none}
+ .coachBanner b{font-size:18px;letter-spacing:-.45px}
+ .coachBanner small{font-size:14px;margin:2px 0 0;font-weight:730;color:#436056}
+ .coachPage{max-width:900px;margin:auto}
+ .coachTitle,.coachStatus,.coachHead,.coachActs,.coachHero,.coachSteps{display:flex;align-items:center;gap:12px}
+ .coachTitle,.coachStatus,.coachHero{justify-content:space-between;flex-wrap:wrap}
+ .coachTitle h1{font-size:clamp(26px,3vw,36px)}
+ .coachPage h2,.coachReview h2{font-size:clamp(21px,2vw,26px)}
+ .coachPage>h2{margin-top:28px}
+ .coachHero{background:#ddf4e6;background-image:linear-gradient(#ffffff45 1px,transparent 1px),linear-gradient(90deg,#ffffff45 1px,transparent 1px);background-size:25px 25px;padding:24px 30px;border-radius:22px;margin:20px 0;flex-wrap:nowrap}
+ .coachHero>div{min-width:0;overflow-wrap:anywhere}
+ .coachHero p{margin:8px 0 16px;max-width:50ch}
+ .coachHero .coachArt{width:27%;max-width:210px}
+ .coachHero small,.coachHead small,.coachWhen,.coachStatus{font-size:14px;font-weight:780;color:#475f55}
+ .coachMeter{height:9px;border-radius:10px;overflow:hidden;background:#fff;max-width:340px;margin:6px 0}
+ .coachMeter span{display:block;background:var(--green);height:100%;border-radius:9px}
+ .coachRow,.coachMore{background:white;border:1px solid var(--edge);border-radius:18px;margin:12px 0;padding:20px 24px}
+ .coachHead .bubble,.coachPick .bubble{height:51px;width:51px;border-radius:15px;flex:none}
+ .coachHead small{margin:0 0 3px}
+ .coachHead h3{font-size:20px}
+ .coachHead>div{min-width:0}
+ .coachWhen{background:var(--pastel);color:var(--tone);border-radius:10px;padding:6px 10px;margin-left:auto;flex:none}
+ .coachStatus{border-top:1px solid var(--edge);margin-top:14px;padding:13px 0}
+ .coachSteps{gap:5px}
+ .coachSteps i{display:block;width:22px;height:8px;border-radius:20px;background:#dce6e0}
+ .coachSteps i.passed{background:#248063}
+ .coachSteps i:last-child{margin-right:5px}
+ .coachActs{flex-wrap:wrap;gap:9px}
+ .coachActs .btn,.coachActs .primary{font-size:15px;padding:9px 13px}
+ .coachRow>small{margin:0 0 9px}
+ .coachDate{margin:18px 0 0;font-size:17px;color:var(--green)}
+ .coachPage>.panel{margin-top:18px}
+ .coachStart>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .coachPick{text-align:left;justify-content:flex-start;border:1px solid var(--edge);border-radius:13px;padding:10px;overflow-wrap:anywhere}
+ .coachReview details{background:#f2f7f5;border-radius:13px;padding:14px;margin-top:19px}
+ .coachReview summary,.coachMore summary{line-height:1.5}
+ .coachReview .coachExample{padding:12px 0}
+ .coachNote{background:#eef7f2;border-radius:14px;padding:14px 16px;margin:16px 0 0}
+ .coachNote small{font-size:14px;line-height:1.6}
+ .coachNote button{margin-top:6px}
+ .coachPage .single{overflow-wrap:anywhere}
+ .coachReview .title{overflow-wrap:anywhere}
+ .coachReview h1{font-size:clamp(24px,3vw,31px)}
+}
+@media screen and (max-width:730px){
+ .coachHero,.coachRow,.coachMore{padding:16px}
+ .coachHead{flex-wrap:wrap;gap:9px}
+ .coachHead>div{flex:1 1 62%}
+ .coachWhen{margin-left:0;font-size:13px}
+ .coachStatus{gap:7px}
+ .coachStart>div{grid-template-columns:1fr 1fr}
+ .coachPick{display:grid;gap:6px;align-content:start;padding:11px;font-size:15px}
+ .coachHero .coachArt{width:25%}
+ .coachBanner{gap:8px;padding:12px;margin:12px 0 16px}
+ .coachBanner b{font-size:16px}
+ .coachBanner small{font-size:13px}
+ .coachBanner .coachArt{width:56px}
+ .coachTitle .btn{padding:7px 11px;font-size:14px}
+}
+
+@media screen{
+ .coachAgenda{margin:10px 0 15px;padding:12px 15px;border-radius:14px;background:#ecf6ef}
+ .coachAgenda>small{color:#225a48;font-weight:850;margin:0 0 6px}
+ .coachAgenda .single{width:100%;min-height:46px;text-align:left;font-size:15px;padding:10px 0}
+ .coachAgenda .single+.single{border-top:1px solid #ccdfd6}
+}

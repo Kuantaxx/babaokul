@@ -1,0 +1,57 @@
+.atHolder{container-type:inline-size}
+@media screen{
+ .atelier{max-width:1060px;margin:auto;--at:#235289;--tint:#eaf3ff;scroll-margin-top:16px}
+ .atelier.town{--at:#176251;--tint:#e6f5ed}
+ .atHead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 18px}
+ .atHead h1{font-size:clamp(26px,3vw,36px)}
+ .atScore{background:var(--tint);color:var(--at);font-size:14px;padding:8px 14px;border-radius:20px}
+ .atGrid.panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(304px,1fr);gap:24px;padding:18px}
+ .atBoard{min-width:0}
+ .atScene{background:radial-gradient(ellipse at 34% 55%,#234b74,#0b1e36);border-radius:18px;overflow:hidden}
+ .atScene svg{display:block;width:100%;height:auto}
+ .atReading{padding:12px 15px;background:var(--tint);color:var(--at);margin-top:10px;border-radius:14px;line-height:1.4;overflow-wrap:anywhere}
+ .atReading b{font-weight:900}
+ .atTask{padding:6px 4px;min-width:0;align-self:start}
+ .atTask h2{font-size:23px;margin:8px 0 16px;text-wrap:pretty}
+ .atTask small{font-weight:900;color:var(--at)}
+ .atTask summary{padding:12px 0;color:var(--at);font-weight:850}
+ .atTask details{margin-top:8px;line-height:1.4}
+ .atTask .primary{width:100%;background:var(--at);border-color:var(--at);margin-top:9px}
+ .atTask .primary:hover{filter:brightness(.87)}
+ .atRadius{padding:11px 13px;border-radius:14px;background:#e4f9f4;--bar:#0d725f;margin-bottom:12px}
+ .atRadius+.atRadius{background:#fff0f4;--bar:#a53d64}
+ .atRadius label,.atRadius>div,.atEdit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .atRadius label{color:var(--bar);font-weight:850;margin-bottom:8px}
+ .atRadius button,.atSteps button{background:white;border-radius:12px;min-height:44px;padding:6px;color:var(--bar);border:1px solid #163c402b}
+ .atRadius button{width:44px;font-size:21px}
+ .atRadius input[type=range]{flex:1;min-width:36px;width:50%;accent-color:var(--bar);margin:0;padding:0;min-height:38px;border:none;background:none}
+ .atRadius button:hover:enabled,.atSteps button:hover:enabled{box-shadow:0 0 0 1px currentColor}
+ .atSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:6px;background:var(--tint);border-radius:15px}
+ .atSteps button:first-child,.atSteps button:last-child{grid-column:2}
+ .atSteps button:nth-child(2){grid-area:2/1}
+ .atSteps button:nth-child(3){grid-area:2/3}
+ .atSteps button{font-size:15px;padding:4px 1px;color:var(--at)}
+ .atSteps:after{content:'✥';grid-area:2/2;align-self:center;text-align:center;color:#3b8171;font-size:29px}
+ .atEdit{border-bottom:1px solid var(--edge)}
+ .atEdit button{min-height:44px}
+ .atResponse:not(:empty){background:#fff4d4;color:#634710;border-radius:13px;padding:12px 14px;line-height:1.45;margin:8px 0}
+ .atControls[hidden]+.atResponse{background:#e4f9f4;color:#185746}
+}
+@container (max-width:760px){
+ .atGrid.panel{display:contents}
+ .atelier{max-width:520px;display:flex;flex-direction:column}
+ .atHead{gap:6px;margin:8px 0}
+ .atTask{display:contents}
+ .atTask small{order:1}
+ .atTask h2{order:2;font-size:19px;margin:5px 0 12px}
+ .atBoard{order:3}
+ .atControls{order:4}
+ .atResponse{order:5}
+ .atCheck{order:6}
+ .atReading{font-size:14px;padding:9px;margin:6px 0 12px}
+ .atRadius{padding:7px 10px;margin-bottom:7px}
+ .atRadius label{margin-bottom:2px;font-size:15px}
+ .atSteps{padding:6px;gap:3px}
+ .atSteps button{font-size:14px}
+ .atFlip{width:100%}
+}

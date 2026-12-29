@@ -1,0 +1,56 @@
+@media screen{
+ .gmBoard{max-width:914px;margin:0 auto;--gc:#19568a;--gp:#ebf5ff;--gs:#a6dff8;--gf:#fff1bc;--gs2:#e5f7ff}
+ .gmBoard.gmWord{--gc:#116452;--gp:#e6f7ee;--gs:#ffd793;--gs2:#fff5d1}
+ .gmBoard>.row{margin-bottom:12px}
+ .gmBoard>.row>b{font-size:14px;color:var(--muted)}
+ .gmMap{height:clamp(160px,18vw,218px);position:relative;isolation:isolate;background:linear-gradient(var(--gs),var(--gs2));border-radius:25px 25px 0 0;overflow:hidden}
+ .gmScenery{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+ .gmFly{position:absolute;top:6%;height:66%;transform:translateX(-50%);max-width:18%;transition:left .85s cubic-bezier(.38,.03,.28,1);display:flex;align-items:flex-end}
+ .gmMascot{width:100%;height:100%;animation:gmFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 6px 3px #0e352b30)}
+ .gmTrack{display:flex;justify-content:space-between;align-items:center;position:absolute;left:9%;right:9%;bottom:15%;border-top:3px dashed #fff6d5}
+ .gmTrack span{display:grid;place-items:center;position:absolute;width:clamp(26px,4vw,36px);aspect-ratio:1;transform:translateX(-50%);border:3px solid white;border-radius:50%;background:#155849;color:white;box-shadow:0 2px 0 #11332a;font-weight:950}
+ .gmTrack span:nth-child(2){left:20%}.gmTrack span:nth-child(3){left:40%}.gmTrack span:nth-child(4){left:60%}.gmTrack span:nth-child(5){left:80%}.gmTrack span:nth-child(6){left:100%}
+ .gmTrack .gmDone{background:#ffdd75;color:#233b3c}
+ .gmPanel{padding:clamp(17px,3vw,32px);background:white;border:1px solid var(--edge);border-top:0;border-radius:0 0 24px 24px;box-shadow:0 5px 0 #123e3009}
+ .gmHeading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+ .gmHeading h1{font-size:clamp(21px,3vw,30px)}
+ .gmHeading>b{font-size:14px;white-space:nowrap;color:var(--gc)}
+ .gmTask{padding:15px 24px;border-radius:16px;background:var(--gp);font-size:clamp(19px,2.5vw,25px);font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+ .gmTask b{color:var(--gc);font-weight:1000;border-bottom:3px dotted currentColor}
+ .gmMath .gmTask{text-align:center;font-size:clamp(31px,4vw,42px);font-weight:950;letter-spacing:.04em;line-height:1.2;color:var(--gc)}
+ .gmPanel h2{font-size:clamp(18px,2.3vw,23px);margin:18px 0 14px;line-height:1.4;outline:none}
+ .gmPanel h2 small{font-size:12px;color:var(--gc);letter-spacing:.1em;margin-bottom:4px;font-weight:900}
+ .gmChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:11px}
+ .gmChoices button{min-height:61px;background:white;border:2px solid #cedcd6;border-radius:15px;box-shadow:0 3px 0 #dae4e0;padding:12px 15px;line-height:1.4;text-align:left;overflow-wrap:anywhere;font-size:17px}
+ .gmMath .gmChoices button{font-size:clamp(17px,2vw,22px);text-align:center}
+ .gmChoices button:active{transform:translateY(2px);box-shadow:none}
+ .gmChoices .gmTry{color:#924409;border-color:#d89b56;background:#fff5db}
+ .gmPanel .link{min-height:44px;color:var(--gc)}
+ .gmInput{display:flex;gap:10px;margin:14px 0;max-width:440px}
+ .gmInput input[type=text]{font-size:20px;font-weight:850;flex:1}
+ .gmInput button{flex-shrink:0;padding-inline:14px}
+ .gmHint,.gmReward,.gmResponse:not(:empty),.gmChosen{padding:14px 18px;line-height:1.5;border-radius:14px;background:#fff4cf}
+ .gmResponse:not(:empty){background:#fff0dd;color:#7b3803}
+ .gmReward,.gmChosen{background:#e3f7ed;color:#115d48;font-size:17px;font-weight:760;margin:12px 0}
+ .gmChosen{display:flex;gap:9px;align-items:center}
+ .gmReward{background:var(--gp);color:var(--gc);margin-bottom:18px}
+ .gmReward h2{margin:0 0 5px}
+ .gmEnd{margin-bottom:20px}
+ .gmEnd details{border-bottom:1px solid var(--edge);padding:10px 0;line-height:1.55}
+ .gmEnd summary{font-weight:850;color:var(--gc);padding:5px 0}
+ @keyframes gmFloat{0%,100%{transform:translateY(-2%)}50%{transform:translateY(3%)}}
+}
+@media screen and (hover:hover){
+ .gmChoices button:hover{color:var(--gc);border-color:var(--gc);background:var(--gp)}
+}
+@media screen and (max-width:720px){
+ .gmMap{height:clamp(116px,32vw,155px)}
+ .gmChoices{grid-template-columns:1fr;gap:10px}
+ .gmChoices button{justify-content:flex-start;font-size:16px;padding:10px 12px;min-height:48px}
+ .gmMath .gmChoices button{justify-content:center;font-size:19px}
+ .gmTask{padding:12px 14px}
+ .gmHeading{margin-bottom:11px}
+ .gmTrack span{width:23px;font-size:13px;border-width:2px}
+ .gmTrack span .icon{width:16px;height:16px}
+}
+@media (prefers-reduced-motion:reduce){.gmBoard *{transition:none;animation:none}}

@@ -1,0 +1,149 @@
+@media screen{
+ .labTitle .labTabs{flex-wrap:wrap}
+ .labTitle .labTabs button{white-space:nowrap;padding:10px 13px}
+ .explorer h1{font-size:29px}
+ .explorer h2{font-size:26px}
+ .explorer p{line-height:1.45;margin:8px 0}
+ .explorer summary{padding:8px 0;color:#105846}
+ .explorer small{font-size:14px;line-height:1.45}
+ .cellLab{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(316px,1fr);gap:22px;background:white;border-radius:23px;padding:20px;border:1px solid var(--edge)}
+ .cellFrame{position:relative;background:radial-gradient(ellipse at 51% 44%,#327581 0%,#1d495f 47%,#0a1e37 83%);overflow:hidden;border-radius:18px;isolation:isolate;aspect-ratio:1.18}
+ .cellFrame:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background-image:radial-gradient(circle,#9be9fe66 1.25px,transparent 2px),radial-gradient(circle,#a7dffa66 2px,transparent 3px);background-position:14px 0,0 33px;background-size:61px 47px,83px 105px}
+ #cutaway{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background-size:100% 100%;filter:drop-shadow(2px 18px 14px #03172899)}
+ #cutaway:active{cursor:grabbing}
+ #cutaway:focus-visible{outline:3px solid #f5d375;outline-offset:-5px}
+ .scopeTag,.cellPointer,.scopeTools{position:absolute}
+ .scopeTag{left:14px;top:14px;color:#d2fbff;font-weight:900;font-size:14px;pointer-events:none}
+ .scopeTools:not([hidden]){display:flex;align-items:center;gap:3px;padding:4px;background:#0b2339ed;color:#f5ffff;border:1px solid #98deef55;left:50%;bottom:10px;transform:translateX(-50%);border-radius:15px}
+ .scopeTools button{width:39px;height:36px;border-radius:10px;font:600 22px Arial}
+ .scopeTools button:hover{background:#2a5369}
+ .scopeTools button:focus-visible{outline-color:#ffdc85}
+ .cellPointer{pointer-events:none;z-index:2;width:16px;height:16px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #213645aa,0 1px 7px #15374666;transform:translate(-50%,-50%)}
+ .cellPointer:before{content:"";position:absolute;bottom:100%;left:4px;height:24px;border-left:2px solid white;filter:drop-shadow(0 0 2px #0006)}
+ .cellPointer b{position:absolute;bottom:calc(100% + 22px);left:50%;transform:translateX(calc(-50% + var(--shift,0px)));white-space:nowrap;box-shadow:0 4px 15px #113f5366;padding:5px 10px;background:#fff;border-radius:9px;font-size:14px;font-weight:900}
+ .cellPointer.below:before{top:100%;bottom:auto}
+ .cellPointer.below b{top:calc(100% + 22px);bottom:auto}
+ .cellPanel{padding:5px 6px 0 0}
+ .scopeHelp{font-size:14px;color:#4c635c}
+ .partNote{background:#f2f8f7;border-left:5px solid var(--part);border-radius:13px;padding:14px 18px;margin-top:10px}
+ .partNote h3{font-size:21px}
+ .specimens{background:#eaf1ee;display:flex;gap:3px;padding:4px;border-radius:15px;margin-top:12px}
+ .specimens button{flex:1;border-radius:11px;min-height:43px;font-size:15px}
+ .specimens [aria-pressed=true]{background:#14634f;color:white}
+ .partMenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}
+ .partMenu button,.sciAnswers button[data-choice]{border:1px solid #d3e0de;text-align:left;justify-content:flex-start;min-height:43px;padding:9px 11px;border-radius:12px;font-size:15px}
+ .partMenu button i{background:var(--part);width:13px;height:13px;box-shadow:inset 0 -2px 0 #21394929;border-radius:50%;flex:none}
+ .partMenu button:hover,.sciAnswers button[data-choice]:hover{background:#eff7f2}
+ .partMenu [aria-pressed=true]{background:#f0f7f6;box-shadow:inset 0 0 0 1px #175947;border-color:#175947}
+ .cellPanel details{border-top:1px solid var(--edge);padding:6px 0}
+ .sciTask.panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#fffaec;border-color:#f4dfa7;padding:20px 24px;margin-top:16px}
+ .sciTask small{color:#7a4a0c;font-weight:880;margin:0 0 6px}
+ .sciTask h3{font-size:19px;line-height:1.35}
+ .sciAnswers{display:grid;gap:7px}
+ .sciAnswers button[data-choice]{background:white}
+ .sciAnswers button.correct{background:#d5f4e4;color:#09503c;border-color:#1e815d;opacity:1}
+ .sciAnswers button.tryAgain{border-color:#b45525}
+ .sciAnswers [role=status]:empty{display:none}
+ .sciAnswers #labNext{margin-left:0}
+}
+@container (max-width:835px){
+ .cellLab,.sciTask.panel{grid-template-columns:1fr;gap:14px;padding:14px}
+ .cellFrame{max-width:560px;margin:auto}
+ .cellPanel{padding:0}
+ .partMenu{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+}
+@container (max-width:450px){
+ .labTitle .labTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+ .labTitle .labTabs button{grid-column:span 2;white-space:normal;font-size:13px;padding:5px 1px}
+ .labTitle .labTabs button:nth-child(n+4){grid-column:span 3}
+ .cellFrame{aspect-ratio:.94}
+ .cellLab{padding:9px}
+ .scopeTools button{width:33px;height:33px}
+ .scopeTools:not([hidden]){bottom:6px}
+ .scopeTag{font-size:12px;top:10px;left:11px}
+ .cellPointer b{font-size:12px}
+ .cellPointer:before{height:14px}
+ .cellPointer b{bottom:calc(100% + 13px)}
+ .partMenu{grid-template-columns:1fr 1fr}
+ .partMenu button{gap:5px;padding:9px 6px;font-size:13px;overflow-wrap:anywhere}
+ .partNote{padding:10px 12px}
+ .cellPanel h2{font-size:22px}
+ .partMenu button i{width:10px;height:10px}
+}
+@media screen{
+ .moonLab{background:white;border:1px solid var(--edge);border-radius:24px;padding:16px}
+ .moonBox{background:#0b1b34;border-radius:18px;overflow:hidden;color:white}
+ .skyWindows{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#284062}
+ .skyWindows>div{position:relative;isolation:isolate;min-width:0}
+ .skyWindows canvas{width:100%;display:block}
+ #orbitMap{cursor:crosshair;touch-action:none}
+ .skyWindows h3,.skyWindows small,.moonRead{position:absolute;pointer-events:none;left:0;right:0;display:block;padding:0 17px}
+ .skyWindows h3{top:12px;font-size:clamp(16px,1.5vw,21px);color:#f4fcff}
+ .skyWindows small,.moonRead{bottom:10px;margin:0;color:#daedff;line-height:1.15;font-weight:750}
+ .moonRead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .moonRead b{color:#ffde85;font-weight:900;font-size:17px}
+ .moonBar{display:flex;align-items:center;gap:22px;padding:14px 19px 12px}
+ .moonBar button{color:#fff;min-height:43px;padding:8px 15px;font-weight:900;border-radius:13px;border:1px solid #91b6cf}
+ .moonBar .moonPlay{background:#ffda73;border-color:#ffda73;color:#142d43;min-width:120px}
+ .moonBar .moonPlay:hover{background:#ffe8a2}
+ .moonBar button:focus-visible,.moonBar input:focus-visible{outline-color:white}
+ .moonScrub{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;color:#c8ebff;font-size:14px;font-weight:800}
+ #moonDay{font-weight:900;color:white}
+ #moonTime{grid-column:1/-1;border:none;accent-color:#ffd66e;min-height:30px;width:100%;padding:0;margin:0}
+ .phaseStrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0 20px}
+ .phaseStrip button{display:flex;flex-direction:column;padding:10px 4px 7px;border:1px solid #d7e1e4;border-radius:14px;gap:6px;justify-content:flex-start;font-size:14px;line-height:1.14;min-height:96px;color:#263e56}
+ .phaseStrip canvas{width:39px;aspect-ratio:1;border-radius:50%;background:#0b203c;box-shadow:0 2px 5px #18325036}
+ .phaseStrip button:hover{background:#ecf6fa}
+ .phaseStrip button[aria-pressed=true]{background:#1a3a58;color:#fff5cb;border-color:#1a3a58;box-shadow:inset 0 -4px #ffce61}
+ .lunarStory{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start;padding:2px 8px 6px}
+ .lunarStory h2{font-size:22px}
+ .lunarStory details{background:#edf6f5;padding:5px 16px;border-radius:13px}
+ .lunarStory p{margin:7px 0 0}
+}
+@container (max-width:880px){
+ .skyWindows>div{background:#0b1934;padding:6px 0}
+ .skyWindows h3{font-size:16px;top:7px;padding:0 10px}
+ .skyWindows small,.moonRead,.moonRead b{font-size:13px;bottom:6px}
+ .phaseStrip{grid-template-columns:repeat(4,1fr)}
+ .phaseStrip button{min-height:74px;padding:8px}
+ .skyWindows small,.moonRead{padding:0 8px}
+}
+@container (max-width:708px){
+ .skyWindows{grid-template-columns:1fr}
+ .skyWindows>div{background:#0b1934;padding:8px 0}
+ .skyWindows canvas{max-width:410px;margin:auto}
+ .skyWindows h3{text-align:center}
+ .skyWindows small{text-align:center}
+ .moonRead{justify-content:center;gap:13px}
+ .moonLab{padding:8px;border-radius:18px}
+ .moonBox{border-radius:13px}
+ .moonBar{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px;padding:10px}
+ .moonScrub{grid-row:1;grid-column:1/-1}
+ .moonBar button{font-size:14px;padding:7px;min-width:0}
+ .moonBar .moonPlay{min-width:0}
+ .phaseStrip button{padding:7px 3px;font-size:13px;min-height:70px;overflow-wrap:anywhere}
+ .phaseStrip canvas{width:32px}
+ .lunarStory{grid-template-columns:1fr;gap:10px}
+ .phaseStrip{margin:9px 0}
+}
+@container (max-width:370px){
+ .skyWindows h3{font-size:14px;top:4px}
+ .skyWindows>div{padding:11px 0}
+ .moonRead{gap:6px;flex-wrap:wrap}
+ .skyWindows small,.moonRead,.moonRead b{font-size:12px;bottom:5px}
+ .skyWindows small{padding:0 10px}
+ .phaseStrip{gap:4px}
+ .phaseStrip button{font-size:12px}
+}
+.cellLab .partSelect{display:none}
+.fixedCell #cutaway{cursor:pointer;touch-action:pan-y}
+.fixedCell{aspect-ratio:1.18}
+@container (max-width:835px){
+ .cellLab .partSelect{display:block;width:100%;font-weight:800}
+ .cellLab{display:flex;flex-direction:column}
+ .cellPanel{display:contents}
+ .cellPanel h2{order:-2}
+ .cellPanel .specimens{order:-1;margin:0}
+ .cellVisual{min-width:0}
+ .cellPanel .partMenu{margin:0}
+}

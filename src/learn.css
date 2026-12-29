@@ -1,0 +1,72 @@
+@media screen{
+ .discover{max-width:1100px;margin:auto}
+ .skyPanel{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 85% 56%,#265e82,#123754 61%);color:white;border-radius:26px}
+ .skyPanel>div{padding:clamp(20px,3vw,36px);padding-right:0}
+ .skyPanel h1{font-size:clamp(30px,3vw,43px)}
+ .skyPanel p{max-width:36ch;color:#e0f7fc;font-size:clamp(16px,1.6vw,19px);margin:12px 0 24px}
+ .skyPanel>div>div{display:flex;flex-wrap:wrap;gap:9px}
+ .skyLink{min-height:45px;background:#ffde81;color:var(--ink);border-radius:14px;gap:6px;padding:10px 14px}
+ .skyLink:focus-visible{outline-color:white}
+ .skyLink:hover{background:#ffedb8}
+ .discoverySky{width:100%;align-self:end}
+ .discover h2{margin:28px 0 14px}
+ .discover>p{margin:-4px 0 15px;color:var(--muted)}
+ .gameShelf{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .playRoute{background:#dcedff;justify-content:flex-start;padding:16px;gap:16px;text-align:left;min-height:158px;border-radius:20px}
+ .playRoute.tur{background:#dcf2e3}
+ .playRoute b{font-size:23px;letter-spacing:-.6px}
+ .playRoute span span{display:block;font-weight:680;margin:4px 0 12px;line-height:1.35}
+ .playRoute strong{display:flex;align-items:center;gap:8px;color:#174a68}
+ .playRoute.tur strong{color:#165b47}
+ .discoveryArt{width:32%;max-width:160px;flex:none}
+ .routeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,294px),1fr));border:1px solid var(--edge);background:var(--edge);gap:1px;border-radius:18px;overflow:hidden}
+ .routePick{padding:17px;text-align:left;justify-content:flex-start;gap:13px;background:white}
+ .routePick .bubble,.routePopup .bubble{height:50px;width:50px;border-radius:13px;flex:none}
+ .routePick .icon{margin-left:auto}
+ .routePick:focus-visible{outline-offset:-4px}
+ .routePick small{font-weight:720;margin-bottom:3px}
+ .routePick:hover{background:#eff8f4}
+ .routePopup h2{margin:18px 0 10px}
+ .routePopup p{font-size:18px;max-width:48ch}
+ .routePopup details{padding:0 14px;background:#ecf6f0;margin:10px 0;border-radius:12px}
+ .routePopup summary{padding:14px 0;min-height:44px;font-weight:850}
+ .routePopup details p{padding-bottom:16px}
+ .routePopup .primary{margin-top:8px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .skyCat{animation:clubFloat 5s ease-in-out infinite alternate}
+ @keyframes clubFloat{from{transform:translateY(-3px)}to{transform:translateY(7px)}}
+ .playRoute .discoveryArt{transition:transform .23s}
+ .playRoute:hover .discoveryArt{transform:rotate(-4deg) translateY(-3px)}
+}
+@media screen and (max-width:820px){
+ .playRoute{gap:10px;padding:12px}
+ .playRoute b{font-size:20px}
+ .skyPanel{grid-template-columns:1.6fr 1fr}
+ .discoverySky{width:119%;margin-left:-12%;align-self:center}
+ .skyLink{font-size:14px}
+}
+@media screen and (max-width:650px){
+ .skyPanel{display:block;position:relative}
+ .skyPanel>div{padding:20px;position:relative;z-index:1}
+ .skyPanel h1{font-size:26px}
+ .skyPanel p{max-width:29ch;margin:9px 0 16px}
+ .skyPanel>div>div{display:grid;justify-items:start}
+ .skyLink{padding:10px;min-height:41px}
+ .discoverySky{width:min(70%,290px);position:absolute;right:-5%;bottom:0}
+ .gameShelf{grid-template-columns:1fr;gap:12px}
+ .playRoute{min-height:135px}
+ .discover h2{font-size:23px;margin:22px 0 12px}
+ .discoveryArt{max-width:115px}
+}
+@media screen and (max-width:390px){
+ .discoverySky{width:62%;right:-11%;bottom:13%}
+ .skyLink{font-size:13px;gap:4px}
+}
+@media screen{
+ main.arrival:focus,h1.arrival:focus{outline:none}
+ .discover .skyPanel .discoverySky{overflow:visible}
+ .discover .skyPanel h1:focus-visible{outline:2px solid #fbde84;outline-offset:3px}
+}
+@media screen and (max-width:820px){.skyPanel .discoverySky{align-self:end}}
+@media screen and (max-width:390px){.skyPanel .discoverySky{bottom:0}}

@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+Yazili-Kulubu-*.json
+test-results/
+playwright-report/

@@ -1,0 +1,70 @@
+#labDesk {container-type:inline-size}
+.labTitle,.labLabel,.labFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.labTitle{margin:14px 0 22px;gap:16px}
+.labTabs{display:flex;background:#e8f0ed;padding:5px;border-radius:16px;gap:3px}
+.labTabs button{flex:1 1 auto;padding:10px 16px;border-radius:12px;color:#245444;min-height:44px}
+.labTabs button:hover,.labAdjust button:hover{background:#d5e9dc}
+.labTabs button[aria-pressed=true]{background:white;color:#0b5949;box-shadow:0 2px 5px #153c341f,inset 0 0 0 1px #10594916}
+.labScene{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:clamp(18px,2.3vw,34px);background:white;border:1px solid var(--edge);border-radius:26px;padding:clamp(16px,2vw,27px);align-items:start}
+#labCanvas{border-radius:19px;overflow:hidden;background:#244763}
+#labCanvas svg{display:block;width:100%;height:auto;font-variant-numeric:tabular-nums}
+#labResult{margin-top:13px;background:#f1f7f8;color:#284b5f;font-weight:800;border-radius:14px;padding:15px 18px;line-height:1.4;font-variant-numeric:tabular-nums}
+#labController{min-width:0}
+#labController p{margin:8px 0 14px;line-height:1.4}
+#labController small{display:block;font-size:14px;line-height:1.4}
+#labController .labTabs button{padding:6px 10px}
+.labLabel{font-weight:900}
+#labController label{margin:15px 0 8px}
+#labNumber{color:#11644f;font-size:21px}
+.labAdjust{display:flex;align-items:center;gap:14px}
+.labAdjust button{border:1px solid #bdcfc6;border-radius:14px;font-weight:800;font-size:23px;width:44px;height:44px;flex-shrink:0}
+.labAdjust input[type=range]{margin:0;flex:1;min-width:0;height:38px;accent-color:#12634f}
+#labRun{width:100%;margin-top:14px}
+#labTask{padding:17px 19px;margin:18px 0 14px;border:1px solid #f4dda5;background:#fffae9;border-radius:18px}
+#labTask .labLabel{color:#714309;font-size:18px}
+#labTask .labTabs{padding:0;background:none;gap:6px}
+#labTask .labTabs button{background:#fff;border:1px solid #cccfbb}
+#labTask .labTabs button:hover{background:#e4f4ec}
+#labTask details{font-size:15px;margin-top:14px}
+#labTask summary{font-weight:900;color:var(--green)}
+#labMsg:not(:empty){color:#3c4b3e;margin-top:13px}
+#labNext{margin-left:8px}
+.labFoot{font-size:14px;margin-top:15px;justify-content:flex-start;gap:16px}
+.labFoot a{color:#40695b}
+.labFoot button{margin-left:auto}
+@container (max-width: 800px){
+ .labScene{grid-template-columns:minmax(0,1fr);gap:17px}
+ .labTitle{margin:10px 0 16px}
+ .labTitle h1{font-size:29px}
+ .labTitle .labTabs{width:100%}
+ #labCanvas{max-width:510px;margin:auto}
+}
+@container (max-width: 485px){
+ .labScene{padding:10px;border-radius:21px;gap:12px}
+ .labTabs{border-radius:14px;gap:0;padding:4px}
+ .labTabs button,#labController .labTabs button{font-size:14px;padding:7px 5px;line-height:1.2}
+ #labCanvas{border-radius:14px}
+ #labResult{font-size:15px;padding:10px 13px;margin-top:10px}
+ #labController{padding:6px}
+ #labController h2{font-size:23px}
+ #labTask{padding:13px}
+ .labFoot{gap:6px 15px}
+ .labFoot button{margin:0}
+}
+#labMsg.labSuccess:not(:empty){background:#e1f6e9;color:#10583e;padding:10px 13px;border-radius:12px}
+#labMsg.labSuccess:not(:empty)::before{content:"✓ ";font-weight:1000}
+@media (prefers-reduced-motion: no-preference){
+ #labMsg.labSuccess:not(:empty){animation:labConfirm .23s ease-out}
+ @keyframes labConfirm{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion: reduce){
+ #labDesk button{transition:none;transform:none}
+}
+#labApply{margin-top:14px;width:100%;background:#e6f4ef;color:#145744}
+.transferScale{display:block;max-width:400px;width:100%;margin:15px auto}
+.applyFields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.applyFields label{min-width:0;display:grid;align-content:end;font-weight:850}
+.applyFields input,.applyFields select{color:inherit;font:inherit;font-size:18px;width:100%;min-width:0;background:white;min-height:46px;padding:8px;border:1px solid #6a8983;border-radius:12px}
+.transferBars{display:grid;gap:8px;margin:14px 0}
+.transferBars div{display:flex;align-items:center;gap:10px}
+.transferBars span{display:block;background:#31947e;height:14px;border-radius:0 8px 8px 0}

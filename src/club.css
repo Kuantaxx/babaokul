@@ -1,0 +1,57 @@
+@media screen{
+ .jbActions,.jbHead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+ .jbHead{justify-content:space-between}
+ .jbActions .link{margin:0}
+ .jb.panel{margin:18px 0;padding:16px 22px;background:#fffcf1;border-color:#ecdfbb}
+ .jb summary{font-size:19px;color:#674521;font-weight:900}
+ .jb summary span{display:inline-block;font-size:14px;background:#ffe699;padding:5px 9px;border-radius:9px;margin-left:5px}
+ .jb textarea,.jbWhy textarea{font-weight:600;min-height:76px;margin:6px 0 9px;width:100%}
+ .jb label,.jbWhy label,.listenFields label{display:grid;gap:6px;font-weight:850;min-width:0}
+ .jb [role=status]{color:#855114;margin:8px 0}
+ .clubShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ .clubPick{border-radius:18px;gap:12px;padding:19px;text-align:left;justify-content:flex-start}
+ .clubPick:hover{box-shadow:inset 0 0 0 2px var(--green)}
+ .clubPick b{font-size:18px;line-height:1.18}
+ .clubPick small{font-size:14px;display:block;margin-top:4px;color:#42554e}
+ .clubPick .bubble{width:58px;height:58px;flex:none;background:#ffffffa8}
+ .clubPick .icon{margin-left:auto}
+ .listenPlayer{background:linear-gradient(120deg,#163456,#214b68);color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;border-radius:22px;padding:26px;margin:16px 0}
+ .listenPlayer small{color:#8ee6d7;letter-spacing:1px}
+ .listenPlayer h2{margin-top:7px}
+ .listenPlayer audio{width:100%;min-width:0}
+ .listenPlayer svg{max-width:205px}
+ .listenPlayer .btn{color:var(--ink)}
+ .listenDesk [aria-pressed=true]{background:#165f50;color:white}
+ .listenDesk #slow[aria-pressed=true]{background:#ffe699;color:var(--ink)}
+ .listenDesk details{margin:18px 0}
+ .listenFields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+ .listenFields select,.jbWhy select{width:100%;font:inherit}
+ .listenDesk .jbActions .btn{padding:8px 12px}
+ .shelfTop{margin:14px 0 20px}
+ .profileList .btn{overflow-wrap:anywhere;text-align:left;justify-content:space-between}
+ .profileList{display:grid;gap:10px;margin:15px 0}
+ .profileList [aria-current=true]{background:#dff6eb}
+}
+.obPair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+.obPair>div{padding:14px;border:1px solid #c3ddd5;background:white;border-radius:15px}
+.obPair b,.obPair small{display:block;margin-bottom:6px}
+.obPair p{margin:0}
+.journalSheet,.jbWhy,.jb{overflow-wrap:anywhere;break-inside:avoid}
+.journalSheet h3{margin-top:6px}
+.journalSheet p{white-space:pre-wrap}
+@media screen and (max-width:650px){
+ .listenPlayer{grid-template-columns:1fr;padding:18px;gap:12px}
+ .listenPlayer svg{display:none}
+ .listenFields,.obPair{grid-template-columns:1fr}
+ .jb.panel{padding:14px}
+ .listenDesk .jbActions{display:grid;grid-template-columns:1fr 1fr}
+ .clubPick{padding:14px}
+}
+@media print{.journalSheet{margin:20pt 0}.journalSheet p{margin:7pt 0}}
+#importPerson[hidden]{display:none} #createPerson{margin-bottom:22px} #personHint{margin:12px 0;overflow-wrap:anywhere}
+@media screen{
+ #createPerson label,#savePerson+label{display:grid;gap:7px;margin:14px 0 10px;font-weight:800}
+ #createPerson input,#readPerson{width:100%;min-width:0}
+ #createPerson{padding-top:2px;border-top:1px solid var(--edge)}
+ #savePerson+label{border-top:1px solid var(--edge);margin-top:22px;padding-top:18px}
+}
