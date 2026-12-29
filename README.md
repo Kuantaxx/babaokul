@@ -23,6 +23,15 @@ Aileye özel kurulum gerektirir. Paylaşım başlangıçta kapalıdır. Öğrenc
 
 Eski veli bağlantıları yalnızca okumaya izin verir. Puanlamak ve bildirim almak için tablette sayfayı yenileyin ve **Veli paneli → Veli telefonunu bağla** bölümündeki yeni QR kodunu telefonla okutun.
 
+### Yanlış soruları ödev olarak gönderme
+
+1. Veli telefonunda **Veli paneli** bölümünde puanlanmış sınavı bulun. **Ödev ver** ile tam puan almayan sorulardan istediklerinizi seçin. **Ödevi gönder** düğmesine dokunun. Henüz kontrol edilmemiş bir ödevde bulunan sorular aynı sınavdan tekrar gönderilemez.
+2. Tablette bildirime dokunun veya ana sayfada **Ödevlerim → Ödevi çöz** yolunu izleyin. Yeni cevap alanları boş açılır. Süre sınırı yoktur. Kalemle veya klavyeyle çalışabilirsiniz. Kaydedip daha sonra devam edebilirsiniz.
+3. **Ödevi teslim et** ile yanıtlar kilitlenir. Çevrimiçi aktarım tamamlanınca bildirim izni olan veli telefonuna haber verilir. Taslak yanıtlar paylaşılmaz.
+4. Telefonda **Verdiğim ödevler → Kontrol bekliyor** ile yeni çözümü açın. **İlk çözümü gör** ile önceki yanıt ve el yazısını karşılaştırın. **Ödevi kontrol et** ile yeniden puanlayın ve yorum yazın. Tablet sonucu ve yorumları alır. İlk sınav korunur. Ödev puanı tam sınav ortalamasına katılmaz.
+
+İki yönde bildirim almak için tablette sonuç bildirimlerini, telefonda sınav bildirimlerini açın. İzinler kapalıyken de uygulamayı internet bağlantısıyla açarak güncel ödevlere ulaşabilirsiniz. Ödevler ilgili öğrenci profilindeki asıl sınava bağlıdır. Ödevi kontrol edene kadar bu sınav kaydını saklayın.
+
 ### Soru yorumları ve sonuç bildirimi
 
 - Telefonda **Yanıtlar ve çözümler → Puanla** yolunu izleyin. Her soruya isteğe bağlı olarak 1.000 karaktere kadar yorum yazabilirsiniz. **Puanı kaydet → Kaydet** ile puan ve yorumlar birlikte şifrelenip gönderilir. **Veli puanını düzenle** ile yorumları değiştirebilir veya alanı boşaltarak silebilirsiniz.
@@ -34,7 +43,7 @@ Eski veli bağlantıları yalnızca okumaya izin verir. Puanlamak ve bildirim al
 
 - Telefonda **Bildirimleri aç** düğmesine dokunun, izin verin ve **Deneme bildirimi gönder** ile kontrol edin. **Bildirimleri kapat** bu telefondaki aboneliği kaldırır.
 - iPhone’da [iOS 16.4 ve sonraki sürümlerde](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) Safari’den **Paylaş → Ana Ekrana Ekle** seçin. Uygulamayı ana ekrandaki simgeden açın. Gerekirse Safari’deki panelden özel bağlantıyı kopyalayıp ana ekran uygulamasında **Veli paneli → QR yerine özel bağlantıyı kullan** bölümüne yapıştırın.
-- Bildirim yeni bir tam sınavın tablet tarafından aktarılmasıyla tetiklenir. Eski sınavlar, tekrarlar, ek çalışmalar, kişisel kontroller ve puan değişiklikleri veli telefonuna bildirim üretmez. Tablet çevrimdışıysa bağlantı geldiğinde uygulamayı açın. Bildirimin ulaşması için telefonun bildirim izni ve ağ bağlantısı gerekir.
+- Veli bildirimi, tablet yeni bir tam sınavı veya teslim edilen bir veli ödevini aktardığında gönderilir. Eski sınavlar, öğrencinin kendi başlattığı tekrarlar, ek çalışmalar, kişisel kontroller ve puan değişiklikleri veli telefonuna bildirim üretmez. Tablet çevrimdışıysa bağlantı geldiğinde uygulamayı açın. Bildirimin ulaşması için telefonun bildirim izni ve ağ bağlantısı gerekir.
 - Kilit ekranında ad, cevaplar ve puan gösterilmez. Web Push aboneliğinin adresi ve abonelik anahtarları bildirim gönderimi için özel depolama alanında tutulur. Paylaşımı kapatmak uzaktaki raporu, veli puanlarını ve abonelikleri kaldırır. Tablete ulaşmış sonuçlar tablette kalır.
 
 Özel bağlantılara erişen biri ilgili yetkiyi kullanabilir. Kodları ve cihazları koruyun. Tabletteki **Paylaşımı kapat ve uzaktaki raporu sil** güncel raporu siler. Telefonun bağlantıyı unutması o tarayıcının erişim bilgisini ve bildirim aboneliğini kaldırır. Tablet kayıtlarını temizlemeden önce paylaşımı kapatın ve öğrenci yedeğini indirin.

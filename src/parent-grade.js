@@ -36,7 +36,9 @@ async function pullParentGrades(){
  gradeLoading=true
  try{
   const data=await familyCall('feedback',d)
+  const newTasks=await syncAssignments(data,d)
   const changes=await gradeMatches(historyList,await unpackGrades(data,d))
+  if(d===familyDevice&&newTasks&&page==='home')home()
   if(d!==familyDevice||!changes.length)return
   // A different tablet tab may have saved a more recent attempt.
   if(JSON.stringify(historyList)!==localStorage.getItem(key))return familyNotice('Yeni veli puanı var. Sayfayı yenileyin.')
@@ -51,13 +53,14 @@ async function pullParentGrades(){
  finally{
   gradeLoading=false
   if(d===familyDevice&&requestedResult)openRequestedResult()
+  if(d===familyDevice)focusTask()
  }
 }
 function parentGradeHeader(t){
  if(!familyDevice.grader)return ''
  const editing=markDraft?.id===t.id
  return `<div class="gradeBar">
- ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':'Puanla'}</button>`}
+ ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':t.homework?'Ödevi kontrol et':'Puanla'}</button>`}
  </div>${editing?'<p>Doğru bölümleri işaretleyin. İşaretlenmeyen bölümler sıfır puan alır. Kaydettiğiniz puan gelişim hesabında kullanılır.</p>':''}`
 }
 function parentRubric(t,q,i){

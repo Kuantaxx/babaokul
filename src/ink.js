@@ -103,7 +103,7 @@ function inkExam(t,i){
  ${btn('typeMode',inkIcon('keys')+'<span>Klavye</span>','inkKeys','aria-label="Klavyeye dön"')}
  <div class="inkPager">${btn('go:'+(i-1),icon('back'),'inkPrev','aria-label="Önceki soru" '+(!i?'disabled':''))}
  <select aria-label="Soru seç">${t.q.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>Soru '+(j+1)+' / '+t.q.length+(t.flags[j]?' ⚑':'')+(hasWrittenInk(t,j)||t.answers[j].trim()?' ✓':'')+'</option>').join('')}</select>
- ${btn(last?'finish':'go:'+(i+1),last?'Bitir':icon('arrow'),'inkNext','aria-label="'+(last?'Sınavı bitir':'Sonraki soru')+'"')}</div>
+ ${btn(last?'finish':'go:'+(i+1),last?(t.homework?'Teslim et':'Bitir'):icon('arrow'),'inkNext','aria-label="'+(last?(t.homework?'Ödevi teslim et':'Sınavı bitir'):'Sonraki soru')+'"')}</div>
  <div class="inkClock"><span id="inkSaved" role="status"></span><b id="timer">${stamp(t.left)}</b></div>
  ${btn('home',icon('pause')+'<span>Kaydet ve çık</span>','inkLeave','aria-label="Kaydet ve çık"')}</div>
  <div class="inkTools" role="group" aria-label="Çizim araçları">
@@ -160,7 +160,7 @@ function inkExam(t,i){
   ${['İnce','Orta','Kalın'].map((v,j)=>'<button data-width="'+j+'" aria-pressed="'+(prefs.size===j)+'">'+v+'</button>').join('')}`:k==='settings'?`<select aria-label="Kâğıt türü" class="inkRule">${['Çizgili','Kareli','Düz'].map((v,j)=>'<option value="'+j+'" '+(s.paper===j?'selected':'')+'>'+v+'</option>').join('')}</select>
   <button data-ink="stylus" aria-pressed="${prefs.stylus}">Yalnızca kalem ${prefs.stylus?'✓':''}</button>
   ${control('clear','Temizle',true)}
-  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish','Sınavı bitir','link')}`:''
+  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir','link')}`:''
   if(k==='settings')opts.querySelector('select').onchange=e=>{s.paper=+e.target.value;paper.dataset.paper=s.paper;commit()}
   states()
  }

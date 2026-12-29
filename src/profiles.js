@@ -30,6 +30,7 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  if(t.homework!=null)requireValid(validTask(t.homework)&&t.retry===true&&t.q.length===t.homework.indices.length)
   if(t.parentComments!=null)requireValid(validComments(t.parentComments,t.q.length))
   if(t.parentTicket!=null)requireValid(familyValid(t.parentTicket))
   if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)

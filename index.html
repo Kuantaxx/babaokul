@@ -1632,7 +1632,23 @@ dialog{max-height:88dvh;overscroll-behavior:contain}
 .commentJump span,.commentJump small{display:block}
 .commentJump:hover,.latestGrade:hover{background:#dbf1e7}
 .latestGrade{background:#e9f7f0;border-color:#8ccbb6}
-[data-result-question]{scroll-margin-top:14px}</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>const clubTracks=[
+[data-result-question]{scroll-margin-top:14px}
+.taskBox{border:1px solid #a4cfc0;background:#edf9f3;margin:16px 0;scroll-margin-top:12px}
+.taskBox h2{margin:0 0 10px;font-size:1.25rem}
+.taskRow,.taskChoices label{display:flex;align-items:center;text-align:left;gap:12px;padding:14px;width:100%;border-radius:13px;background:white;border:1px solid var(--edge);margin-top:8px;line-height:1.35}
+.taskRow span,.taskChoices span{flex:1;min-width:0}
+.taskRow small{display:block;font-weight:700;color:var(--muted);margin-top:4px}
+.taskRow strong{font-size:.93rem;color:var(--green)}
+.taskRow .needsGrade{color:#8b4404}
+.taskRow:hover,.taskChoices label:has(:checked){border-color:#39826f;background:#f6fffb}
+.taskChoices{max-height:50vh;overflow:auto;margin:10px 0}
+.taskChoices label{cursor:pointer}
+.taskChoices input{height:22px;width:22px;accent-color:var(--green);flex-shrink:0}
+.taskChoices b{white-space:nowrap}
+.familyDesk .assignBtn{width:100%;margin-top:12px;background:#fff3d9;color:#73420f;border-color:#ebd2a0}
+.familyDesk .priorWork{background:#f3f4ef}
+.familyDesk .priorWork[open]{margin:14px 0 20px}
+@media(max-width:480px){.taskRow{flex-direction:column;align-items:flex-start;gap:8px}.taskChoices label{padding:12px 8px;gap:8px}}</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>const clubTracks=[
 ["eng","Science club","Our science club meets on Tuesday. Come to room twelve at three o'clock in the afternoon. Bring a pencil.","Tuesday","12","15.00"],
 ["eng","Art class","On Friday we have art in room eight. Our lesson starts at ten thirty in the morning. Please bring your crayons.","Friday","8","10.30"],
 ["eng","Music club","Do you like music? Meet us in room fifteen on Wednesday. We start at two o'clock in the afternoon.","Wednesday","15","14.00"],
@@ -6906,6 +6922,7 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  if(t.homework!=null)requireValid(validTask(t.homework)&&t.retry===true&&t.q.length===t.homework.indices.length)
   if(t.parentComments!=null)requireValid(validComments(t.parentComments,t.q.length))
   if(t.parentTicket!=null)requireValid(familyValid(t.parentTicket))
   if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)
@@ -7134,7 +7151,7 @@ function dateRows(upcoming){
 function home(){
  origin='home'
  const upcoming=schedule().filter(t=>t.date>=today())
- const active=historyList.find(t=>t.status!=='done')
+ const active=historyList.find(t=>t.status!=='done'&&!t.homework)
  const pick=upcoming[0]?.k||'mat'
  const plan=ui.plan.filter(t=>t.date===today())
  const done=plan.filter(t=>t.done).length
@@ -7144,6 +7161,7 @@ function home(){
  <h1>${welcome}</h1>
  <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
+ ${myAssignments()}
  ${exploreShortcuts()}
  ${latestAssessment()}
  ${guardianLink()}
@@ -9952,7 +9970,7 @@ function inkExam(t,i){
  ${btn('typeMode',inkIcon('keys')+'<span>Klavye</span>','inkKeys','aria-label="Klavyeye dön"')}
  <div class="inkPager">${btn('go:'+(i-1),icon('back'),'inkPrev','aria-label="Önceki soru" '+(!i?'disabled':''))}
  <select aria-label="Soru seç">${t.q.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>Soru '+(j+1)+' / '+t.q.length+(t.flags[j]?' ⚑':'')+(hasWrittenInk(t,j)||t.answers[j].trim()?' ✓':'')+'</option>').join('')}</select>
- ${btn(last?'finish':'go:'+(i+1),last?'Bitir':icon('arrow'),'inkNext','aria-label="'+(last?'Sınavı bitir':'Sonraki soru')+'"')}</div>
+ ${btn(last?'finish':'go:'+(i+1),last?(t.homework?'Teslim et':'Bitir'):icon('arrow'),'inkNext','aria-label="'+(last?(t.homework?'Ödevi teslim et':'Sınavı bitir'):'Sonraki soru')+'"')}</div>
  <div class="inkClock"><span id="inkSaved" role="status"></span><b id="timer">${stamp(t.left)}</b></div>
  ${btn('home',icon('pause')+'<span>Kaydet ve çık</span>','inkLeave','aria-label="Kaydet ve çık"')}</div>
  <div class="inkTools" role="group" aria-label="Çizim araçları">
@@ -10009,7 +10027,7 @@ function inkExam(t,i){
   ${['İnce','Orta','Kalın'].map((v,j)=>'<button data-width="'+j+'" aria-pressed="'+(prefs.size===j)+'">'+v+'</button>').join('')}`:k==='settings'?`<select aria-label="Kâğıt türü" class="inkRule">${['Çizgili','Kareli','Düz'].map((v,j)=>'<option value="'+j+'" '+(s.paper===j?'selected':'')+'>'+v+'</option>').join('')}</select>
   <button data-ink="stylus" aria-pressed="${prefs.stylus}">Yalnızca kalem ${prefs.stylus?'✓':''}</button>
   ${control('clear','Temizle',true)}
-  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish','Sınavı bitir','link')}`:''
+  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir','link')}`:''
   if(k==='settings')opts.querySelector('select').onchange=e=>{s.paper=+e.target.value;paper.dataset.paper=s.paper;commit()}
   states()
  }
@@ -12469,9 +12487,11 @@ var qrcode = function() {
 const pushPublic='BA4sHP76LKShAERQD_vBVIWj_nbFHMtPTiwWDlVKM-a6RXdstZd8GsmabhH-_i7sl5TnPK1TsgvjKzLAxZXAM-A'
 function examEnded(t){
  const d=familyDevice
- if(!d?.writer||t.retry||t.personal||t.extra)return
- if(d.event)(d.waiting??=[]).push(familyRandom())
- else d.event=familyRandom()
+ if(!d?.writer||(!t.homework&&(t.retry||t.personal||t.extra)))return
+ const event=familyRandom()
+ if(t.homework)(d.returns??={})[event]=t.homework.ticket
+ if(d.event)(d.waiting??=[]).push(event)
+ else d.event=event
  try{familyRemember(d)}catch{warn()}
  sendReport(true)
 }
@@ -12480,7 +12500,7 @@ function parentNotifications(){
  if(!d.grader)return '<div class="notifyBox"><b>Telefonu güncelleyin</b><p>Puanlama ve bildirimler için tablette Veli paneli → Veli telefonunu bağla bölümündeki yeni QR kodunu okutun. Eski bağlantı yalnızca okuma yetkisi verir.</p><button class="btn" id="upgradePhone">Yeni bağlantıyı yapıştır</button></div>'
  return `<section class="notifyBox">
  <h2>Sınav bildirimleri</h2>
- <p>Yeni bir tam sınav bittiğinde, puanlama öncesinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
+ <p>Yeni bir tam sınav bittiğinde veya ödev teslim edildiğinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
  <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
  <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
  <details><summary>iPhone’da nasıl açarım?</summary>
@@ -12491,7 +12511,7 @@ function parentNotifications(){
 function tabletNotifications(){
  return `<section class="notifyBox">
  <h2>Sonuç bildirimleri</h2>
- <p>Velin puanlamayı bitirdiğinde bu tablete haber gelsin. Puanın ve yorumlar kilit ekranında görünmez.</p>
+ <p>Velin ödev gönderdiğinde veya puanlamayı bitirdiğinde bu tablete haber gelsin. Puanın ve yorumlar kilit ekranında görünmez.</p>
  <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
  <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
  <details><summary>iPad’de nasıl açarım?</summary>
@@ -12589,6 +12609,189 @@ async function disconnectPhone(d){
   await familyCall('unsubscribe',d,{sub}).catch(()=>{})
  }
 }
+// Assignments reference the original answers by digest. Only a submitted retry is shared.
+let sentTasks=[],taskRevision='',requestedTask='',requestedSubmission=''
+const taskAttempt=(list,task)=>list.find(t=>t.homework?.ticket===task.ticket)
+const taskSource=(list,task)=>list.find(t=>t.id===task.source)
+function validTask(row){
+ return !!row&&familyValid(row.ticket)&&familyValid(row.stamp)&&Number.isSafeInteger(row.source)&&
+  Number.isSafeInteger(row.at)&&row.at>0&&row.at<8640000000000000&&Array.isArray(row.indices)&&
+  row.indices.length>0&&row.indices.length<=100&&row.indices.every((i,j)=>Number.isSafeInteger(i)&&i>=0&&i<100&&(!j||i>row.indices[j-1]))
+}
+async function readAssignments(data,d,exams){
+ if(!data.tasks)return []
+ const doc=await familyUnseal(data.tasks,d.secret,true)
+ if(!familyValid(data.taskRevision)||doc.type!=='assignments'||!Array.isArray(doc.list))throw Error('assignments')
+ const rows=[],seen=new Set(),stamps=new Map()
+ for(const row of doc.list){
+  if(!validTask(row)||seen.has(row.ticket))continue
+  const source=taskSource(exams,row)
+  if(!source||source.status==='exam'||row.indices.some(i=>!source.q[i]))continue
+  if(!stamps.has(source.id))stamps.set(source.id,await examStamp(source))
+  if(row.stamp!==stamps.get(source.id))continue
+  seen.add(row.ticket);rows.push(row)
+ }
+ return rows
+}
+async function syncAssignments(data,d){
+ if((data.taskRevision||'')===(d.taskRevision||''))return false
+ const rows=await readAssignments(data,d,historyList)
+ if(d!==familyDevice)return false
+ d.tasks=rows
+ d.taskRevision=data.taskRevision||''
+ familyRemember(d)
+ return true
+}
+function assignmentOptions(t){
+ const pending=new Set()
+ for(const task of sentTasks){
+  if(task.source!==t.id)continue
+  const attempt=taskAttempt(remoteReport.exams,task)
+  if(!attempt?.parentAt)for(const i of task.indices)pending.add(i)
+ }
+ return t.q.map((x,i)=>({i,x})).filter(({i})=>!t.marks[i].every(Boolean)&&!pending.has(i))
+}
+function assignmentButton(t){
+ if(!familyDevice.grader||t.status!=='done'||markDraft)return ''
+ const n=assignmentOptions(t).length
+ if(!n)return weak(t).length?'<small>Eksik sorular için ödev gönderildi.</small>':''
+ return `<button class="btn assignBtn" data-assign="${t.id}">${icon('book')} Ödev ver · ${n} soru</button>`
+}
+function chooseAssignment(t,node){
+ const choices=assignmentOptions(t)
+ if(!choices.length)return
+ const d=familyDevice,previous=taskRevision,gradeRevision=parentRevision
+ popup.innerHTML=`<h2>Ödev ver · ${short(t.k)}</h2>
+ <p>Eksik veya yanlış sorular seçili. Tekrar çözmesini istediğiniz soruları bırakın. İlk sınav puanı değişmez.</p>
+ <div class="taskChoices">${choices.map(({i,x})=>`<label><input type="checkbox" data-task-choice="${i}" checked><span>${i+1}. ${getQ(x).name}</span><b>${grade(t)[i]} / ${points(t.q.length,i)}</b></label>`).join('')}</div>
+ <p id="taskMessage" role="status"></p>
+ <div class="jbActions"><button id="taskCancel" class="btn">Vazgeç</button><button id="taskSend" class="primary">Ödevi gönder</button></div>`
+ popup.showModal()
+ const send=$('#taskSend'),msg=$('#taskMessage'),cancel=$('#taskCancel')
+ const inputs=[...popup.querySelectorAll('[data-task-choice]')]
+ const selected=()=>inputs.filter(el=>el.checked).map(el=>Number(el.dataset.taskChoice))
+ function count(){
+  send.disabled=!selected().length
+  send.textContent='Ödevi gönder ('+selected().length+')'
+ }
+ inputs.forEach(el=>el.onchange=count);count()
+ cancel.onclick=()=>popup.close()
+ send.onclick=async()=>{
+  const indices=selected()
+  if(!indices.length||send.disabled)return
+  send.disabled=cancel.disabled=true;inputs.forEach(el=>el.disabled=true)
+  msg.textContent='Ödev gönderiliyor…'
+  try{
+   const row={ticket:familyRandom(),source:t.id,indices,at:Date.now(),stamp:await examStamp(t)}
+   const list=[row,...sentTasks],version=familyRandom()
+   const box=await familySeal(familyEncoder.encode(JSON.stringify({type:'assignments',list})),d.secret)
+   const reply=await familyCall('assign',d,{box,version,previous,gradeRevision,ticket:row.ticket})
+   if(d!==familyDevice)return
+   sentTasks=list;taskRevision=version
+   if(send.isConnected)popup.close()
+   if(node.isConnected){
+    drawFamily(node)
+    const text='Ödev kaydedildi. '+(reply.alert==='sent'?'Tablete bildirim gönderildi.':reply.alert==='failed'?'Bildirim gönderilemedi. Ödev tablette uygulama açıldığında görünecek.':'Tablet bildirimleri kapalı. Ödev uygulamada görünecek.')
+    familyNotice(text)
+    const inbox=$('#taskInbox')
+    if(inbox){inbox.querySelector('[role=status]').textContent=text;inbox.scrollIntoView({block:'start'})}
+   }
+  }catch(e){
+   msg.textContent=e.message==='409'?'Kayıt değişti. Pencereyi kapatıp Yenile ile tekrar kontrol edin.':'Ödev gönderilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.'
+   cancel.disabled=false
+   if(e.message!=='409'){inputs.forEach(el=>el.disabled=false);count()}
+  }
+ }
+}
+function taskInbox(exams){
+ if(!sentTasks.length)return ''
+ const ranked=sentTasks.slice().sort((a,b)=>{
+  const rank=task=>{const t=taskAttempt(exams,task);return t?(t.parentAt?2:0):1}
+  return rank(a)-rank(b)
+ })
+ const rows=ranked.map(task=>{
+  const source=taskSource(exams,task),t=taskAttempt(exams,task)
+  if(!source)return ''
+  const status=t?(t.parentAt?'Kontrol edildi · '+sum(grade(t))+'/100':'Kontrol bekliyor'):'Öğrencide'
+  return `<button class="taskRow" data-task-open="${t?.id||source.id}">
+   <span><b>${short(source.k)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Soru ${task.indices.map(i=>i+1).join(', ')}</small></span>
+   <strong class="${t&&!t.parentAt?'needsGrade':''}">${status} →</strong></button>`
+ }).filter(Boolean)
+ if(!rows.length)return ''
+ return `<section class="panel taskBox" id="taskInbox"><h2>Verdiğim ödevler</h2><p role="status"></p>${rows.slice(0,4).join('')}${rows.length>4?'<details><summary>Diğer ödevler</summary>'+rows.slice(4).join('')+'</details>':''}</section>`
+}
+function openTaskReport(node,id){
+ familySubject='';familyOpen=id
+ drawFamily(node)
+ node.querySelector('[data-report="'+id+'"]')?.closest('article').scrollIntoView({block:'start'})
+}
+function bindAssignments(node){
+ for(const b of node.querySelectorAll('[data-assign]'))b.onclick=()=>chooseAssignment(remoteReport.exams.find(t=>t.id===Number(b.dataset.assign)),node)
+ for(const b of node.querySelectorAll('[data-task-open]')){
+  b.disabled=!!markDraft
+  b.onclick=()=>openTaskReport(node,Number(b.dataset.taskOpen))
+ }
+ if(requestedSubmission&&!markDraft){
+  const t=remoteReport.exams.find(t=>t.homework?.ticket===requestedSubmission)
+  if(t){requestedSubmission='';openTaskReport(node,t.id)}
+ }
+}
+function originalResponse(t,i){
+ if(!t.homework)return ''
+ const old=taskSource(remoteReport.exams,t.homework),j=t.homework.indices[i]
+ if(!old?.q[j]||tagOf(old.q[j])!==tagOf(t.q[i]))return '<h4>Yeni çözüm</h4>'
+ return `<details class="priorWork" data-old="${j}"><summary>İlk çözümü gör · ${j+1}. soru · ${grade(old)[j]} / ${points(old.q.length,j)} puan</summary>
+ ${writtenAnswer(old,j,getQ(old.q[j]),'İlk yanıtta ekran kaydı yok.')}${parentNote(old,j,'Önceki yorumunuz')}</details><h4>Yeni çözüm</h4>`
+}
+function myAssignments(){
+ if(!familyDevice?.writer)return ''
+ const cards=(familyDevice.tasks||[]).map(task=>{
+  const source=taskSource(historyList,task),t=taskAttempt(historyList,task)
+  if(!source||t?.status==='done')return ''
+  const title=t?.status==='review'?(taskQueued(t)?'Aktarım bekliyor':'Kontrol bekliyor'):t?'Devam et':'Ödevi çöz'
+  return `<button data-act="homework:${task.ticket}" class="taskRow" id="task-${task.ticket}"><span><b>${short(source.k)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Süresiz</small></span><strong>${title} →</strong></button>`
+ }).join('')
+ return cards?`<section id="myTasks" class="panel taskBox"><h2>Ödevlerim</h2>${cards}</section>`:''
+}
+function solveTask(ticket){
+ if(!familyDevice?.writer)return
+ const row=familyDevice.tasks?.find(a=>a.ticket===ticket)
+ if(!row)return
+ const pending=taskAttempt(historyList,row)
+ if(pending){current=pending;openCurrent();return}
+ const source=taskSource(historyList,row)
+ if(!source||row.indices.some(i=>!source.q[i]))return
+ course=source.k;form=source.f;scenario=source.s
+ begin(row.indices.map(i=>({...source.q[i]})),true,false,null,false,row)
+}
+function submittedTask(t){
+ show('review',`<section class="narrow"><article class="panel"><h1>Ödevini tamamladın</h1>
+ <h2>${short(t.k)} · ${t.q.length} soru</h2>
+ <p class="familyStatus" role="status">${taskQueued(t)?'Yanıtların tablette kayıtlı. Aktarım için internet bağlantını açık tut.':'Velinin kontrolünü bekliyor.'}</p>
+ <p>Velin kontrol ettikten sonra puanını ve yorumlarını Gelişimim bölümünde görebilirsin.</p>
+ ${btn('home','Ana sayfa','primary')}</article></section>`)
+}
+const taskQueued=t=>Object.values(familyDevice?.returns||{}).includes(t.homework.ticket)
+function taskLink(hash){
+ const m=/^(odev|kontrol)=([a-f0-9]{64})$/.exec(hash)
+ if(!m||!familyDevice||markDraft)return false
+ if(m[1]==='odev'&&familyDevice.writer){
+  if(page==='exam'||popup.open)return true
+  requestedTask=m[2]
+  home();pullParentGrades()
+  return true
+ }
+ if(m[1]==='kontrol'&&!familyDevice.writer){
+  requestedSubmission=m[2];familySubject='';guardianView()
+  return true
+ }
+ return false
+}
+function focusTask(){
+ if(!requestedTask||page!=='home')return
+ const el=$('#task-'+requestedTask)
+ if(el){requestedTask='';el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
+}
 let parentScores=[],parentRevision='',markDraft=null,gradeSending=false,gradeLoading=false
 const graderURL=d=>familyUrl+'#veli='+d.reader+'.'+d.secret+(d.grader?'.'+d.grader:'')
 const examStamp=t=>familyDigest(JSON.stringify([t.id,t.k,t.s,t.f,t.q,t.answers,t.ink,t.edges]))
@@ -12627,7 +12830,9 @@ async function pullParentGrades(){
  gradeLoading=true
  try{
   const data=await familyCall('feedback',d)
+  const newTasks=await syncAssignments(data,d)
   const changes=await gradeMatches(historyList,await unpackGrades(data,d))
+  if(d===familyDevice&&newTasks&&page==='home')home()
   if(d!==familyDevice||!changes.length)return
   // A different tablet tab may have saved a more recent attempt.
   if(JSON.stringify(historyList)!==localStorage.getItem(key))return familyNotice('Yeni veli puanı var. Sayfayı yenileyin.')
@@ -12642,13 +12847,14 @@ async function pullParentGrades(){
  finally{
   gradeLoading=false
   if(d===familyDevice&&requestedResult)openRequestedResult()
+  if(d===familyDevice)focusTask()
  }
 }
 function parentGradeHeader(t){
  if(!familyDevice.grader)return ''
  const editing=markDraft?.id===t.id
  return `<div class="gradeBar">
- ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':'Puanla'}</button>`}
+ ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':t.homework?'Ödevi kontrol et':'Puanla'}</button>`}
  </div>${editing?'<p>Doğru bölümleri işaretleyin. İşaretlenmeyen bölümler sıfır puan alır. Kaydettiğiniz puan gelişim hesabında kullanılır.</p>':''}`
 }
 function parentRubric(t,q,i){
@@ -12774,7 +12980,7 @@ const familyValid=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s)
 async function familyCall(op,d,more={}){
  const id=await familyDigest(d.reader)
  const result=await fetch(familyAPI,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['grade','subscribe','unsubscribe','test','prefs'].includes(op)?d.grader:d.writer)},
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['assign','grade','subscribe','unsubscribe','test','prefs'].includes(op)?d.grader:d.writer)},
   body:JSON.stringify({op,id,...more}),signal:AbortSignal.timeout(25000)})
  if(!result.ok)throw Error(String(result.status))
  return result.json()
@@ -12800,8 +13006,8 @@ async function familyUnseal(box,secret,grades=false){
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,legacy}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy}=t
+  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
@@ -12839,15 +13045,16 @@ async function sendReport(force=false){
   const box=await familySeal(familyEncoder.encode(JSON.stringify(doc)),device.secret)
   if(box.length>4000000)throw Error('large')
   familyNotice('Sonuçlar aktarılıyor…')
-  const response=await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom(),event,grader:await familyDigest(device.grader)})
+  const response=await familyCall('save',device,{box,grant:await familyDigest(device.reader),version:familyRandom(),event,returned:device.returns?.[event],grader:await familyDigest(device.grader)})
   if(event&&device.event===event){
+   if(device.returns)delete device.returns[event]
    device.event=device.waiting?.shift()
    if(device.event)familyAgain=true
   }
   if(device!==familyDevice)return
   familyLast=signature
   device.signature=signature;device.sent=doc.at;familyRemember(device)
-  familyNotice('Son aktarım · '+familyTime(doc.at)+(response.alert==='failed'?' · Bildirim gönderilemedi.':''))
+  familyNotice((page==='review'&&current?.homework?'Ödevin velinle paylaşıldı · ':'Son aktarım · ')+familyTime(doc.at)+(response.alert==='failed'?' · Bildirim gönderilemedi.':''))
   if(force)pullParentGrades()
  }catch(e){
   familyNotice(e.message==='large'?'Rapor aktarım sınırını aşıyor. Tablet kayıtları korundu.':e.message==='403'?'Tablet bağlantısı geçersiz. Kurulum kodunu kontrol edin.':'Aktarım bekliyor. İnternet gelince yeniden denenecek.')
@@ -12872,7 +13079,7 @@ function familyFrame(body){
 function guardianView(){
  if(familyPending){
   familyFrame(`<div class="panel"><h2>Bu tableti bağla</h2><p>Seçili profil · <b>${nick()}</b></p>
-   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar, veli yorumları ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan ve yorum verebilir, sınav bildirimlerini açabilir.</p>
+   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar, veli yorumları ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan ve yorum verebilir, ödev gönderebilir, sınav bildirimlerini açabilir.</p>
    <p>Devam eden sınavlar ve çalışma planındaki kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
    <button class="primary" id="familyEnable">Bu profil için paylaşımı aç</button>
    <button class="btn" id="familyCancel">Vazgeç</button><p class="familyStatus" role="status"></p></div>`)
@@ -12907,7 +13114,7 @@ function guardianView(){
   familyFrame(`<section class="panel"><h2>Tablet bağlı · ${nick()}</h2><p class="familyStatus" role="status">${escapeHtml(familyMsg||(d.sent?'Son aktarım · '+familyTime(d.sent):'Aktarım bekleniyor'))}</p>
    <button class="primary" id="familySync">Şimdi aktar</button>
    ${tabletNotifications()}
-   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Bu kod yanıtları okuma, puanlama ve bildirim alma yetkisi verir. Veli telefonunun kamerasıyla okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
+   <details id="familyPair"><summary>Veli telefonunu bağla</summary><p>Bu kod yanıtları okuma, puanlama, ödev gönderme ve bildirim alma yetkisi verir. Veli telefonunun kamerasıyla okutun. Kodu veya bağlantıyı başka kişilerle paylaşmayın.</p><div class="pairCode"></div><button class="btn" id="copyFamily">Özel veli bağlantısını kopyala</button><p id="copyState" role="status"></p></details>
    <p>Yalnızca bu profilde biten sınavlar ve son yedi günün çalışma sayıları aktarılır. Bağlantı kesilirse siteyi internete bağlıyken tekrar açın.</p>
    <button id="familyRevoke" class="link">Paylaşımı kapat ve uzaktaki raporu sil</button></section>`)
   bindNotifications(d)
@@ -12937,25 +13144,28 @@ function guardianView(){
  bindNotifications(d)
  let busy=false
  async function refreshRemote(){
+  if(popup.open&&$('#taskSend'))return
   if(markDraft){familyNotice('Puanlama bitince rapor güncellenecek.');return}
   if(busy||!node.isConnected||document.hidden)return
   busy=true
   if(!remoteReport)familyNotice('Rapor alınıyor…')
   try{
    const data=await familyCall('read',d,{version:familyRevision})
-   if(!node.isConnected)return
-   const changed=!data.same||parentRevision!==(data.revision||'')
+   if(!node.isConnected||(popup.open&&$('#taskSend')))return
+   const changed=!data.same||taskRevision!==(data.taskRevision||'')||parentRevision!==(data.revision||'')
    if(changed){
     const doc=data.same?remoteReport:await familyUnseal(data.box,d.secret)
     const rows=await unpackGrades(data,d)
+    const tasks=await readAssignments(data,d,doc.exams)
     const changes=await gradeMatches(doc.exams,rows)
     if(!node.isConnected||markDraft)return
     for(const [t,r] of changes)installGrade(t,r)
     parentRevision=data.revision||'';parentScores=rows
+    taskRevision=data.taskRevision||'';sentTasks=tasks
     if(!data.same)familyRevision=data.version
     remoteReport=doc
    }
-   if(changed||!node.childElementCount)drawFamily(node)
+   if(changed||!node.childElementCount||requestedSubmission)drawFamily(node)
    familyNotice('Tablet güncellemesi · '+familyTime(remoteReport.at))
   }catch(e){
    if(!node.isConnected)return
@@ -12966,7 +13176,7 @@ function guardianView(){
  $('#familyReload').onclick=refreshRemote
  $('#familyForget').onclick=async()=>{
   await disconnectPhone(d).catch(()=>{})
-  parentRevision='';parentScores=[]
+  parentRevision='';parentScores=[];sentTasks=[];taskRevision='';requestedSubmission=''
   familyRemember(null);remoteReport=null;familyRevision='';familyMsg='';familyOpen=null;guardianView()
  }
  familyPoll=setInterval(refreshRemote,90000)
@@ -12992,7 +13202,7 @@ function drawFamily(node){
  const lastWeek=exams.filter(t=>t.status==='done'&&!t.extra&&!t.personal&&!t.retry&&coachDay(t.gradedAt||t.id)>=coachPlus(w.day,-6)&&coachDay(t.gradedAt||t.id)<=w.day)
  const delta=scores[0]-scores[1]
  const n=x=>Number.isSafeInteger(x)?x:0
- node.innerHTML=`<section class="familyWeek"><h2>Son 7 gün · tüm dersler</h2>
+ node.innerHTML=`${taskInbox(exams)}<section class="familyWeek"><h2>Son 7 gün · tüm dersler</h2>
  <p>${lastWeek.length} tam sınav puanlandı. ${n(w.tasks)} etkinlik tamamlandı. ${w.tracked?n(w.tracked)+' değerlendirmeden '+n(w.solo)+' tanesi yardımsız yapıldı.':''} ${w.planned?'Planlanan '+n(w.planned)+' görevin '+n(w.done)+' tanesi bitti.':''}</p>
  <small>Tablet güncellemesiyle biten yedi gün</small></section>
  <label class="familyBar">Ders seç<select id="familyFilter"><option value="">Tüm dersler</option>${keys.map(k=>'<option value="'+k+'" '+(k===familySubject?'selected':'')+'>'+name(k)+'</option>').join('')}</select></label>
@@ -13008,15 +13218,20 @@ function drawFamily(node){
  <div class="familyBar"><strong>${t.status==='done'?sum(grade(t))+' / 100':'Puanlama bekliyor'}</strong>
  <button class="btn" data-report="${t.id}" aria-expanded="${t===detail}">${t===detail?'Yanıtları kapat':'Yanıtlar ve çözümler'}</button></div>
  ${t.parentAt?'<small>Veli puanı · '+familyTime(t.parentAt)+(Array.isArray(t.selfMarks)?' · Önceki puan '+sum(grade({...t,marks:t.selfMarks}))+'/100':'')+'</small>':''}
+ ${assignmentButton(t)}
  ${t===detail?parentGradeHeader(t):''}
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
   return `<section class="familyQuestion"><h4>${i+1}. ${q.name}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
-   ${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}${workedSolution(q)}${parentRubric(t,q,i)}</section>`
+   ${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){
   bindGrade(node,detail)
-  node.querySelectorAll('.familyQuestion').forEach((el,i)=>drawSegments(el,detail.edges?.[i]||[]))
+  node.querySelectorAll('.familyQuestion').forEach((el,i)=>{
+   drawSegments(el.querySelector('.currentWork'),detail.edges?.[i]||[])
+   const prior=el.querySelector('[data-old]')
+   if(prior)drawSegments(prior,taskSource(exams,detail.homework)?.edges?.[prior.dataset.old]||[])
+  })
   const fit=fitSheets()
   for(const sheet of node.querySelectorAll('.inkRead')){
    const zoom=document.createElement('button')
@@ -13038,6 +13253,7 @@ function drawFamily(node){
   drawFamily(node)
   node.querySelector('[data-report="'+id+'"]').closest('article').scrollIntoView({block:'start'})
  }
+ bindAssignments(node)
 }
 function familyAccept(hash){
  const tablet=/^tablet=([a-f0-9]{64})$/.exec(hash)
@@ -13065,6 +13281,10 @@ function startGuardian(){
  }catch{warn()}
  function link(){
   const hash=location.hash.slice(1)
+  if(taskLink(hash)){
+   history.replaceState(null,'',location.pathname+location.search)
+   return true
+  }
   if(/^sonuc=[a-f0-9]{64}$/.test(hash)&&familyDevice?.writer){
    history.replaceState(null,'',location.pathname+location.search)
    requestResult(hash.slice(6))
@@ -13085,6 +13305,7 @@ function startGuardian(){
   if(other)familyNotice('Bağlantı başka bir sekmede değişti. Bu sayfayı yenileyin.')
  })
  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
+  if(typeof e.data==='string'&&taskLink(e.data))return
   if(typeof e.data==='string'&&e.data.startsWith('sonuc='))requestResult(e.data.slice(6))
   if(e.data==='veli-panel'&&familyDevice&&!familyDevice.writer&&!markDraft){
    familySubject='';familyOpen=null;guardianView()
@@ -13125,7 +13346,7 @@ const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${
 const name=k=>courses[k].title
 const theme=k=>`--pastel:${tint(k)[0]};--tone:${tint(k)[1]}`
 const short=k=>k==='din'?'Din Kültürü':name(k)
-const label=t=>t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
+const label=t=>t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
  stopInk()
@@ -13220,8 +13441,9 @@ function detail(top=true){
  ${[...new Set(ss[scenario])].map(code=>`<div class="topic row spread"><div>${bank[code].name}<small>${code}</small></div><b>${q.filter(j=>j.code===code).length} soru</b></div>`).join('')}
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
-function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false){
+function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null){
  current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+ if(homework)current.homework=homework
  historyList.unshift(current);mix=null;save();openCurrent()
 }
 let deadline
@@ -13242,8 +13464,8 @@ function exam(){
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n} <em>·</em> ${points(n,i)} puan</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
  <div class="inkLaunch">${btn('handMode',inkIcon('pen')+(hasInk(t,i)?'El yazımı aç':'Kalemle çöz'))}<small>Kalem veya parmağınla sorunun üzerine yaz.</small></div>
  <div lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">${stimulus(q.fig)}${answerBoxes(t,i,q)}</div>
- <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish','Sınavı bitir'+icon('check'),'primary')}</div>
- </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish','Sınavı bitir','link'):''}</div></div>`)
+ <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir'+icon('check'),'primary')}</div>
+ </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir','link'):''}</div></div>`)
  wireAnswer(t,i,q)
  geometryTool(t,i)
 }
@@ -13265,6 +13487,7 @@ function solution(q,n,i,interactive=false){
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
 }
 function review(){
+ if(current.homework&&familyDevice?.writer)return submittedTask(current)
  const t=current,n=t.q.length
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
@@ -13303,7 +13526,7 @@ function stats(){
  ${guardianLink()}
  ${coachBanner()}
  ${overview()}${discoveryStats()}
- ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>Veli puanı · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
+ ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>Veli puanı · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
  show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
@@ -13328,6 +13551,8 @@ function guide(){
  <h2>Veli telefondan nasıl takip eder?</h2>
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
+ <h2>Veli ödevini nasıl çözerim?</h2>
+ <p>Velin puanlanmış bir sınavdaki eksik sorulardan sana ödev verebilir. Ana sayfada Ödevlerim’i aç. Cevabını yaz veya kalemle çöz. Ödevi teslim et seçeneğiyle yeni cevaplarını gönder. Velin kontrol edince Gelişimim bölümünde puanını ve yorumlarını göreceksin.</p>
  <h2>Çalışmalarımı nasıl taşırım?</h2>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>
  ${btn('profiles','Profiller ve yedekler')}
@@ -13411,6 +13636,7 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'homework':solveTask(arg);break
  case 'seeNote':{
   const panel=main.querySelector('[data-result-question="'+j+'"]')
   if(panel){panel.open=true;panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
@@ -13468,6 +13694,10 @@ document.addEventListener('click',e=>{
  case 'flag':current.flags[current.i]=!current.flags[current.i];save();exam();break
  case 'finish':{
   const n=current.answers.filter((x,i)=>!hasWrittenInk(current,i)&&(!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))).length,flags=current.flags.filter(Boolean).length
+  if(current.homework){
+   ask('Ödevini teslim ediyor musun?',(n?n+' soruda boş alan var. ':'')+'Teslimden sonra cevaplarını değiştiremezsin. Velin yeni çözümünü inceleyip sana yorum gönderebilir.','review','Ödevi teslim et')
+   break
+  }
   ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+(current.q.some((_,i)=>hasWrittenInk(current,i))?'Kalemle veya cetvelle çizim olan sayfaları yanıtlı saydım. Tüm bölümleri kontrol et. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
  case 'review':finish();break
  case 'complete':{

@@ -18,7 +18,7 @@ const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${
 const name=k=>courses[k].title
 const theme=k=>`--pastel:${tint(k)[0]};--tone:${tint(k)[1]}`
 const short=k=>k==='din'?'Din Kültürü':name(k)
-const label=t=>t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
+const label=t=>t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
  stopInk()
@@ -113,8 +113,9 @@ function detail(top=true){
  ${[...new Set(ss[scenario])].map(code=>`<div class="topic row spread"><div>${bank[code].name}<small>${code}</small></div><b>${q.filter(j=>j.code===code).length} soru</b></div>`).join('')}
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
-function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false){
+function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null){
  current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+ if(homework)current.homework=homework
  historyList.unshift(current);mix=null;save();openCurrent()
 }
 let deadline
@@ -135,8 +136,8 @@ function exam(){
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n} <em>·</em> ${points(n,i)} puan</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
  <div class="inkLaunch">${btn('handMode',inkIcon('pen')+(hasInk(t,i)?'El yazımı aç':'Kalemle çöz'))}<small>Kalem veya parmağınla sorunun üzerine yaz.</small></div>
  <div lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">${stimulus(q.fig)}${answerBoxes(t,i,q)}</div>
- <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish','Sınavı bitir'+icon('check'),'primary')}</div>
- </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish','Sınavı bitir','link'):''}</div></div>`)
+ <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir'+icon('check'),'primary')}</div>
+ </section><div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir','link'):''}</div></div>`)
  wireAnswer(t,i,q)
  geometryTool(t,i)
 }
@@ -158,6 +159,7 @@ function solution(q,n,i,interactive=false){
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
 }
 function review(){
+ if(current.homework&&familyDevice?.writer)return submittedTask(current)
  const t=current,n=t.q.length
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
  <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
@@ -196,7 +198,7 @@ function stats(){
  ${guardianLink()}
  ${coachBanner()}
  ${overview()}${discoveryStats()}
- ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>Veli puanı · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
+ ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>Veli puanı · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
  show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
@@ -221,6 +223,8 @@ function guide(){
  <h2>Veli telefondan nasıl takip eder?</h2>
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
+ <h2>Veli ödevini nasıl çözerim?</h2>
+ <p>Velin puanlanmış bir sınavdaki eksik sorulardan sana ödev verebilir. Ana sayfada Ödevlerim’i aç. Cevabını yaz veya kalemle çöz. Ödevi teslim et seçeneğiyle yeni cevaplarını gönder. Velin kontrol edince Gelişimim bölümünde puanını ve yorumlarını göreceksin.</p>
  <h2>Çalışmalarımı nasıl taşırım?</h2>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>
  ${btn('profiles','Profiller ve yedekler')}
@@ -304,6 +308,7 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'homework':solveTask(arg);break
  case 'seeNote':{
   const panel=main.querySelector('[data-result-question="'+j+'"]')
   if(panel){panel.open=true;panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
@@ -361,6 +366,10 @@ document.addEventListener('click',e=>{
  case 'flag':current.flags[current.i]=!current.flags[current.i];save();exam();break
  case 'finish':{
   const n=current.answers.filter((x,i)=>!hasWrittenInk(current,i)&&(!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))).length,flags=current.flags.filter(Boolean).length
+  if(current.homework){
+   ask('Ödevini teslim ediyor musun?',(n?n+' soruda boş alan var. ':'')+'Teslimden sonra cevaplarını değiştiremezsin. Velin yeni çözümünü inceleyip sana yorum gönderebilir.','review','Ödevi teslim et')
+   break
+  }
   ask('Sınavı bitiriyor musun?',(n?n+' soruda boş yanıt alanı var. Kâğıtta çözdüysen sorun yok. ':'Tüm sorulara yanıt yazdın. ')+(flags?flags+' işaretli sorun var. ':'')+(current.q.some((_,i)=>hasWrittenInk(current,i))?'Kalemle veya cetvelle çizim olan sayfaları yanıtlı saydım. Tüm bölümleri kontrol et. ':'')+'Puanlamaya geçince yanıtların kilitlenir.','review','Puanlamaya geç');break}
  case 'review':finish();break
  case 'complete':{

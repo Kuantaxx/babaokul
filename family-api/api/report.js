@@ -23,9 +23,9 @@ function subscription(s){
  if(typeof auth!=='string'||typeof p256dh!=='string'||!/^[\w-]{22}={0,2}$/.test(auth)||!/^[\w-]{87}=?$/.test(p256dh))return
  return {endpoint:url.href,keys:{auth,p256dh}}
 }
-async function notify(sub,test=false,ticket){
+async function notify(sub,test=false,ticket,kind){
  try{
-  await sendNotification(sub,JSON.stringify({test,ticket}),{TTL:test?300:86400,urgency:'high',timeout:6000,
+  await sendNotification(sub,JSON.stringify({test,ticket,kind}),{TTL:test?300:86400,urgency:'high',timeout:6000,
    vapidDetails:{subject:'https://kuantaxx.github.io/babaokul/',publicKey,privateKey:process.env.PUSH_PRIVATE}})
   return 'sent'
  }catch(e){return [404,410].includes(e.statusCode)?'expired':'failed'}
@@ -43,7 +43,7 @@ export default async function report(req,res){
  if(req.method==='OPTIONS')return res.status(204).end()
  if(req.method!=='POST')return res.status(405).end()
  const token=req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
- const {id,op,box,grant,version,grader,previous,event,sub,ticket}=req.body||{}
+ const {id,op,box,grant,version,grader,previous,event,sub,ticket,returned}=req.body||{}
  if(!valid(id)||!token)return res.status(401).end()
  const path='reports/'+id+'.json',settings='feedback/'+id+'.json'
  const deny=()=>res.status(403).end(),bad=()=>res.status(400).end(),missing=()=>res.status(404).end()
@@ -55,10 +55,10 @@ export default async function report(req,res){
    if(!file)return missing()
    const data=file.value
    if(!equal(data.grant,id))return deny()
-   const {grades=null,revision=''}=meta?.value||{}
-   return ok({...(version===data.version?{same:true}:data),grades,revision})
+   const {grades=null,revision='',tasks=null,taskRevision=''}=meta?.value||{}
+   return ok({...(version===data.version?{same:true}:data),grades,revision,tasks,taskRevision})
   }
-  const parent=['grade','subscribe','unsubscribe','test','prefs'].includes(op)
+  const parent=['assign','grade','subscribe','unsubscribe','test','prefs'].includes(op)
   if(!parent&&!equal(digest(token),process.env.TABLET_HASH))return deny()
   if(op==='check')return ok({ready:true})
   if(op==='remove'){
@@ -68,11 +68,20 @@ export default async function report(req,res){
   const meta=await load(settings)
   const state=meta?.value||{phones:[],revision:'',grades:null}
   const store=()=>put(settings,JSON.stringify(state),{...opts,...(meta?{ifMatch:meta.etag,allowOverwrite:true}:{allowOverwrite:false})})
-  if(op==='feedback')return ok({grades:state.grades,revision:state.revision})
+  if(op==='feedback')return ok({grades:state.grades,revision:state.revision,tasks:state.tasks,taskRevision:state.taskRevision})
   const tablet=['tablet-prefs','tablet-test','tablet-subscribe','tablet-unsubscribe'].includes(op)
   if(parent||tablet){
    if(!meta)return missing()
    if(parent&&!equal(digest(token),state.grader))return deny()
+   if(op==='assign'){
+    if(!ciphertext(box,500000)||!valid(version)||!valid(ticket))return bad()
+    if(previous!==(state.taskRevision||'')||req.body.gradeRevision!==state.revision)return res.status(409).end()
+    state.tasks=box
+    state.taskRevision=version
+    await store()
+    const alert=state.tablet?await notify(state.tablet,false,ticket,'assignment'):'off'
+    return ok({saved:true,alert})
+   }
    if(op==='grade'){
     if(!ciphertext(box,2000000)||!valid(version)||(ticket!==undefined&&!valid(ticket)))return bad()
     if(previous!==state.revision)return res.status(409).end()
@@ -109,7 +118,7 @@ export default async function report(req,res){
    await store()
    return ok({active:op==='subscribe'})
   }
-  if(op!=='save'||!equal(grant,id)||!ciphertext(box,4000000)||!valid(version)||(event&&!valid(event))||(grader&&!valid(grader)))return bad()
+  if(op!=='save'||!equal(grant,id)||!ciphertext(box,4000000)||!valid(version)||(returned!==undefined&&(!valid(returned)||!valid(event)))||(event&&!valid(event))||(grader&&!valid(grader)))return bad()
   await put(path,JSON.stringify({box,grant,version}),{...opts,allowOverwrite:true})
   const fresh=event&&state.event!==event
   if((grader&&!state.grader)||fresh){
@@ -118,7 +127,7 @@ export default async function report(req,res){
    await store()
   }
   if(fresh&&state.phones.length){
-   const results=await Promise.all(state.phones.map(p=>notify(p)))
+   const results=await Promise.all(state.phones.map(p=>notify(p,false,returned,returned?'submitted':undefined)))
    if(results.includes('expired')){
     // Do not overwrite a newer grade or a recently added phone.
     const latest=await load(settings)

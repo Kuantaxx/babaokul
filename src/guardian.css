@@ -63,3 +63,19 @@
 .commentJump:hover,.latestGrade:hover{background:#dbf1e7}
 .latestGrade{background:#e9f7f0;border-color:#8ccbb6}
 [data-result-question]{scroll-margin-top:14px}
+.taskBox{border:1px solid #a4cfc0;background:#edf9f3;margin:16px 0;scroll-margin-top:12px}
+.taskBox h2{margin:0 0 10px;font-size:1.25rem}
+.taskRow,.taskChoices label{display:flex;align-items:center;text-align:left;gap:12px;padding:14px;width:100%;border-radius:13px;background:white;border:1px solid var(--edge);margin-top:8px;line-height:1.35}
+.taskRow span,.taskChoices span{flex:1;min-width:0}
+.taskRow small{display:block;font-weight:700;color:var(--muted);margin-top:4px}
+.taskRow strong{font-size:.93rem;color:var(--green)}
+.taskRow .needsGrade{color:#8b4404}
+.taskRow:hover,.taskChoices label:has(:checked){border-color:#39826f;background:#f6fffb}
+.taskChoices{max-height:50vh;overflow:auto;margin:10px 0}
+.taskChoices label{cursor:pointer}
+.taskChoices input{height:22px;width:22px;accent-color:var(--green);flex-shrink:0}
+.taskChoices b{white-space:nowrap}
+.familyDesk .assignBtn{width:100%;margin-top:12px;background:#fff3d9;color:#73420f;border-color:#ebd2a0}
+.familyDesk .priorWork{background:#f3f4ef}
+.familyDesk .priorWork[open]{margin:14px 0 20px}
+@media(max-width:480px){.taskRow{flex-direction:column;align-items:flex-start;gap:8px}.taskChoices label{padding:12px 8px;gap:8px}}

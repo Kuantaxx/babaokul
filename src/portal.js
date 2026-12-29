@@ -128,7 +128,7 @@ function dateRows(upcoming){
 function home(){
  origin='home'
  const upcoming=schedule().filter(t=>t.date>=today())
- const active=historyList.find(t=>t.status!=='done')
+ const active=historyList.find(t=>t.status!=='done'&&!t.homework)
  const pick=upcoming[0]?.k||'mat'
  const plan=ui.plan.filter(t=>t.date===today())
  const done=plan.filter(t=>t.done).length
@@ -138,6 +138,7 @@ function home(){
  <h1>${welcome}</h1>
  <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
+ ${myAssignments()}
  ${exploreShortcuts()}
  ${latestAssessment()}
  ${guardianLink()}

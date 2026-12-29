@@ -1,9 +1,11 @@
 const pushPublic='BA4sHP76LKShAERQD_vBVIWj_nbFHMtPTiwWDlVKM-a6RXdstZd8GsmabhH-_i7sl5TnPK1TsgvjKzLAxZXAM-A'
 function examEnded(t){
  const d=familyDevice
- if(!d?.writer||t.retry||t.personal||t.extra)return
- if(d.event)(d.waiting??=[]).push(familyRandom())
- else d.event=familyRandom()
+ if(!d?.writer||(!t.homework&&(t.retry||t.personal||t.extra)))return
+ const event=familyRandom()
+ if(t.homework)(d.returns??={})[event]=t.homework.ticket
+ if(d.event)(d.waiting??=[]).push(event)
+ else d.event=event
  try{familyRemember(d)}catch{warn()}
  sendReport(true)
 }
@@ -12,7 +14,7 @@ function parentNotifications(){
  if(!d.grader)return '<div class="notifyBox"><b>Telefonu güncelleyin</b><p>Puanlama ve bildirimler için tablette Veli paneli → Veli telefonunu bağla bölümündeki yeni QR kodunu okutun. Eski bağlantı yalnızca okuma yetkisi verir.</p><button class="btn" id="upgradePhone">Yeni bağlantıyı yapıştır</button></div>'
  return `<section class="notifyBox">
  <h2>Sınav bildirimleri</h2>
- <p>Yeni bir tam sınav bittiğinde, puanlama öncesinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
+ <p>Yeni bir tam sınav bittiğinde veya ödev teslim edildiğinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
  <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
  <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
  <details><summary>iPhone’da nasıl açarım?</summary>
@@ -23,7 +25,7 @@ function parentNotifications(){
 function tabletNotifications(){
  return `<section class="notifyBox">
  <h2>Sonuç bildirimleri</h2>
- <p>Velin puanlamayı bitirdiğinde bu tablete haber gelsin. Puanın ve yorumlar kilit ekranında görünmez.</p>
+ <p>Velin ödev gönderdiğinde veya puanlamayı bitirdiğinde bu tablete haber gelsin. Puanın ve yorumlar kilit ekranında görünmez.</p>
  <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
  <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
  <details><summary>iPad’de nasıl açarım?</summary>
