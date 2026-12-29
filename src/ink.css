@@ -101,3 +101,12 @@
  #inkSaved{display:block}
  .inkClock{gap:8px}
 }
+@media screen{
+ .inkEdit{touch-action:none;overflow-anchor:none}
+ .inkFocus .inkTop,.inkFocus .inkOptions,.inkFocus .inkTools{display:none}
+ .inkEdit .inkSize{flex-shrink:0}
+ .inkDesk .inkFoot{padding-inline:5px;gap:4px}
+ .inkFoot .inkInfo{min-width:0}
+ .inkDesk .inkFoot button{min-height:44px;min-width:44px}
+ @media(max-width:400px){.inkDesk .inkFoot button{padding:4px;font-size:13px}}
+}

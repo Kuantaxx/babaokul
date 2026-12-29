@@ -255,7 +255,7 @@ function drawFamily(node){
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
   return `<section class="familyQuestion"><h4>${i+1}. ${q.name}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
-   ${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${workedSolution(q)}${parentRubric(t,q,i)}</section>`
+   ${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${isChoice(t)?choiceSolution(q):workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){
   bindGrade(node,detail)

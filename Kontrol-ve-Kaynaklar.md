@@ -4,6 +4,8 @@
 
 [Masal ve Destanlarımız denemeleri](Masal-ve-Destanlarimiz-Denemeler.pdf) · [Masal ve Destanlarımız cevap anahtarları](Masal-ve-Destanlarimiz-Cevap-Anahtarlari.pdf) · [Oyunlar, deneyler ve geliştirme planı](Gelisim-Plani.md)
 
+[Soru incelemesi ve yapılan düzeltmeler](Soru-Inceleme.md)
+
 Uygulama E kitapçığını seçili açar. Öğretmenin bildirdiği senaryoyu seçin. Yeni bir deneme için aynı senaryoda F’ye geçin. Senaryo bilinmiyorsa son sütundaki denemeler birlikte dersin tablosundaki bütün öğrenme çıktılarını kapsar. Tekrar eden soruları atlamak için uygulamanın Çalışma rehberindeki tekrarsız çalışma listelerini kullanabilirsiniz. 40 dakika ve 100 puan ev çalışması için belirlenmiştir. Benzer anlamı doğru ifade eden farklı cevaplar da kabul edilebilir.
 
 | Ders | Senaryo sayısı | E sayfaları | F sayfaları | Her iki anahtarda sayfa | Bütün konular için senaryolar |
@@ -13,10 +15,10 @@ Uygulama E kitapçığını seçili açar. Öğretmenin bildirdiği senaryoyu se
 | Fen Bilimleri | 5 | 35–54 | 32–52 | 11–15 | 1, 4 |
 | Türkçe | 7 | 55–79 | 53–76 | 16–22 | 2, 3, 6 |
 | İngilizce | 5 | 80–95 | 77–92 | 23–27 | 1, 2, 3, 4, 5 |
-| Sosyal Bilgiler | 7 | 96–121 | 93–115 | 28–34 | 1, 3, 7 |
-| Almanca | 10 | 122–140 | 116–134 | 35–44 | 1, 3 |
-| Siyer | 5 | 141–154 | 135–147 | 45–49 | 1 |
-| Kur’an’ın iç düzeni | Ek | 155 | — | E 50 | İsteğe bağlı |
+| Sosyal Bilgiler | 7 | 96–123 | 93–115 | 28–34 | 1, 3, 7 |
+| Almanca | 10 | 124–142 | 116–134 | 35–44 | 1, 3 |
+| Siyer | 5 | 143–156 | 135–147 | 45–49 | 1 |
+| Kur’an’ın iç düzeni | Ek | 157 | — | E 50 | İsteğe bağlı |
 
 ## Masal ve Destanlarımız 1
 

@@ -100,10 +100,10 @@ function inkExam(t,i){
  const last=i===t.q.length-1
  show('exam',`<section class="inkDesk" aria-label="Kalemle çöz">
  <div class="inkTop">
- ${btn('typeMode',inkIcon('keys')+'<span>Klavye</span>','inkKeys','aria-label="Klavyeye dön"')}
+ ${btn('typeMode',inkIcon('keys')+'<span>'+(isChoice(t)?'Şıklar':'Klavye')+'</span>','inkKeys',isChoice(t)?'aria-label="Şıklara dön"':'aria-label="Klavyeye dön"')}
  <div class="inkPager">${btn('go:'+(i-1),icon('back'),'inkPrev','aria-label="Önceki soru" '+(!i?'disabled':''))}
- <select aria-label="Soru seç">${t.q.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>Soru '+(j+1)+' / '+t.q.length+(t.flags[j]?' ⚑':'')+(hasWrittenInk(t,j)||t.answers[j].trim()?' ✓':'')+'</option>').join('')}</select>
- ${btn(last?'finish':'go:'+(i+1),last?(t.homework?'Teslim et':'Bitir'):icon('arrow'),'inkNext','aria-label="'+(last?(t.homework?'Ödevi teslim et':'Sınavı bitir'):'Sonraki soru')+'"')}</div>
+ <select aria-label="Soru seç">${t.q.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>Soru '+(j+1)+' / '+t.q.length+(t.flags[j]?' ⚑':'')+((!isChoice(t)&&hasWrittenInk(t,j))||t.answers[j].trim()?' ✓':'')+'</option>').join('')}</select>
+ ${btn(last?'finish':'go:'+(i+1),last?(t.homework?'Teslim et':'Bitir'):icon('arrow'),'inkNext','aria-label="'+(last?(t.homework?'Ödevi teslim et':isChoice(t)?'Testi bitir':'Sınavı bitir'):'Sonraki soru')+'"')}</div>
  <div class="inkClock"><span id="inkSaved" role="status"></span><b id="timer">${stamp(t.left)}</b></div>
  ${btn('home',icon('pause')+'<span>Kaydet ve çık</span>','inkLeave','aria-label="Kaydet ve çık"')}</div>
  <div class="inkTools" role="group" aria-label="Çizim araçları">
@@ -112,8 +112,9 @@ function inkExam(t,i){
  </div>
  <div class="inkOptions" hidden></div>
  ${inkSheet(t,i,true)}
+ ${isChoice(t)?choiceButtons(t,i,getQ(t.q[i]),true):''}
  <div class="inkFoot"><span class="inkInfo"></span><button data-ink="extend">+ Yazma alanı</button>
- <button data-ink="minus" aria-label="Uzaklaştır">−</button><button data-ink="fit" aria-label="Sayfayı sığdır">%100</button><button data-ink="plus" aria-label="Yakınlaştır">+</button></div>
+ <button data-ink="focus" aria-label="Odak modu" aria-pressed="false" title="Odak modu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><button data-ink="minus" aria-label="Uzaklaştır">−</button><button data-ink="fit" aria-label="Sayfayı sığdır">%100</button><button data-ink="plus" aria-label="Yakınlaştır">+</button></div>
  </section>`)
  document.body.classList.add('usingInk')
  const desk=$('.inkDesk'),win=$('.inkEdit'),paper=win.querySelector('.inkPaper'),layer=paper.querySelector('.inkLayer')
@@ -131,19 +132,19 @@ function inkExam(t,i){
   for(const [k] of tools)find(k).setAttribute('aria-pressed',prefs.tool===k)
   find('color').style.color=inkColors[color()]
   find('undo').disabled=!undo.length;find('redo').disabled=!redo.length
-  find('minus').disabled=zoom<=1;find('plus').disabled=zoom>=2.5
+  find('minus').disabled=zoom<=.65;find('plus').disabled=zoom>=3.5
   find('fit').textContent='%'+Math.round(zoom*100)
   find('extend').disabled=s.extra>=6
   const pan=prefs.tool==='hand'
   win.classList.toggle('inkPan',pan)
   win.classList.toggle('onlyPen',prefs.stylus)
   layer.style.cursor=prefs.tool==='erase'?'cell':'crosshair'
-  desk.querySelector('.inkInfo').textContent=pan?'Sayfayı kaydırabilir, ses kaydını dinleyebilirsin.':prefs.stylus?'Kalemle yaz, parmağınla kaydır.':prefs.tool==='erase'?'Silmek için çizginin üzerine dokun.':'Kalemle veya parmağınla yaz. Taşımak için Kaydır’ı seç.'
+  desk.querySelector('.inkInfo').textContent=pan?'Bir parmakla kaydır, iki parmakla yakınlaştır.':prefs.stylus?'Kalemle yaz. İki parmakla yakınlaştır.':prefs.tool==='erase'?'Silmek için çizginin üzerine dokun.':'İki parmakla büyüt, küçült veya kaydır.'
   for(const k of ['color','settings'])find(k).setAttribute('aria-expanded',option===k)
  }
  function commit(){
   status.textContent=save()?'Kaydedildi':'Kayıt alanı dolu'
-  pager.options[i].textContent='Soru '+(i+1)+' / '+t.q.length+(t.flags[i]?' ⚑':'')+(hasWrittenInk(t,i)||t.answers[i].trim()?' ✓':'')
+  pager.options[i].textContent='Soru '+(i+1)+' / '+t.q.length+(t.flags[i]?' ⚑':'')+((!isChoice(t)&&hasWrittenInk(t,i))||t.answers[i].trim()?' ✓':'')
   states()
  }
  function history(old){
@@ -160,7 +161,7 @@ function inkExam(t,i){
   ${['İnce','Orta','Kalın'].map((v,j)=>'<button data-width="'+j+'" aria-pressed="'+(prefs.size===j)+'">'+v+'</button>').join('')}`:k==='settings'?`<select aria-label="Kâğıt türü" class="inkRule">${['Çizgili','Kareli','Düz'].map((v,j)=>'<option value="'+j+'" '+(s.paper===j?'selected':'')+'>'+v+'</option>').join('')}</select>
   <button data-ink="stylus" aria-pressed="${prefs.stylus}">Yalnızca kalem ${prefs.stylus?'✓':''}</button>
   ${control('clear','Temizle',true)}
-  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish',t.homework?'Ödevi teslim et':'Sınavı bitir','link')}`:''
+  ${btn('flag',t.flags[i]?'İşareti kaldır':'İşaretle','link')}${btn('finish',t.homework?'Ödevi teslim et':isChoice(t)?'Testi bitir':'Sınavı bitir','link')}`:''
   if(k==='settings')opts.querySelector('select').onchange=e=>{s.paper=+e.target.value;paper.dataset.paper=s.paper;commit()}
   states()
  }
@@ -170,6 +171,7 @@ function inkExam(t,i){
   if(k==='stylus'){prefs.stylus=!prefs.stylus;ui.penOnly=prefs.stylus;persist();return options('settings')}
   options('')
   if(tools.some(([id])=>id===k)){prefs.tool=k;states();return}
+  if(k==='focus')find(k).setAttribute('aria-pressed',desk.classList.toggle('inkFocus'))
   if(k==='undo'||k==='redo'){
    const src=k==='undo'?undo:redo,dest=k==='undo'?redo:undo
    if(!src.length)return
@@ -186,11 +188,8 @@ function inkExam(t,i){
    fit();win.scrollTop=win.scrollHeight;commit()
   }
   if(['minus','plus','fit'].includes(k)){
-   const cx=win.scrollLeft+win.clientWidth/2,cy=win.scrollTop+win.clientHeight/2,old=zoom
-   zoom=k==='fit'?1:Math.min(2.5,Math.max(1,zoom+(k==='plus'?.25:-.25)))
-   win.dataset.zoom=zoom;fit()
-   win.scrollLeft=cx*zoom/old-win.clientWidth/2
-   win.scrollTop=cy*zoom/old-win.clientHeight/2
+   const r=win.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
+   place(anchor(x,y),x,y,k==='fit'?1:zoom+(k==='plus'?.25:-.25))
    states()
   }
  }
@@ -207,7 +206,7 @@ function inkExam(t,i){
  }
  function key(e){
   if(popup.open)return
-  if(e.key==='Escape'){if(option)options('');else desk.querySelector('.inkKeys').click()}
+  if(e.key==='Escape'){if(desk.classList.contains('inkFocus'))command('focus');else if(option)options('');else desk.querySelector('.inkKeys').click()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();command(e.shiftKey?'redo':'undo')}
  }
  document.addEventListener('keydown',key)
@@ -270,9 +269,81 @@ function inkExam(t,i){
   }
   preview=null
  }
+ // Keep the point beneath the fingers fixed in the paper's logical coordinates.
+ const fingers=new Map()
+ let gesture,dragging=false
+ function anchor(x,y){
+  const r=paper.getBoundingClientRect()
+  return {u:(x-r.left)/r.width,v:(y-r.top)/r.width,zoom}
+ }
+ function place(a,x,y,z){
+  zoom=Math.min(3.5,Math.max(.65,z))
+  win.dataset.zoom=zoom;fit()
+  const r=paper.getBoundingClientRect()
+  win.scrollLeft+=r.left+a.u*r.width-x
+  win.scrollTop+=r.top+a.v*r.width-y
+  find('fit').textContent='%'+Math.round(zoom*100)
+  find('minus').disabled=zoom<=.65;find('plus').disabled=zoom>=3.5
+ }
+ function pair(){
+  const [a,b]=fingers.values()
+  return [(a.x+b.x)/2,(a.y+b.y)/2,Math.max(8,Math.hypot(a.x-b.x,a.y-b.y))]
+ }
+ function resetPair(){
+  if(fingers.size<2){gesture=null;return}
+  const [x,y,d]=pair()
+  gesture={...anchor(x,y),d}
+ }
+ function cancelTouch(){
+  if(active==null||!fingers.has(active))return
+  active=null
+  preview?.remove();preview=null
+  if(tool==='erase'){s.lines=before;redraw()}
+ }
+ win.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||e.target.closest('audio,button,input,select,a'))return
+  if((active!=null&&!fingers.has(active))||Date.now()-lastPen<450)return
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(fingers.size>1){
+   cancelTouch()
+   dragging=true;resetPair()
+   for(const id of fingers.keys())win.setPointerCapture(id)
+  }else if(prefs.tool==='hand'||!layer.contains(e.target)){
+   dragging=true;win.setPointerCapture(e.pointerId)
+  }
+  if(dragging)e.stopPropagation()
+ },true)
+ win.addEventListener('pointermove',e=>{
+  const point=fingers.get(e.pointerId)
+  if(!point)return
+  const x=point.x,y=point.y
+  point.x=e.clientX;point.y=e.clientY
+  if(!dragging)return
+  e.stopPropagation()
+  if(gesture){
+   const [cx,cy,d]=pair()
+   place(gesture,cx,cy,gesture.zoom*d/gesture.d)
+  }else win.scrollBy(x-point.x,y-point.y)
+ },true)
+ function lift(e){
+  if(!fingers.delete(e.pointerId))return
+  if(dragging)e.stopPropagation()
+  if(fingers.size===0)dragging=false
+  resetPair()
+ }
+ win.addEventListener('pointerup',lift,true)
+ win.addEventListener('pointercancel',lift,true)
+ win.addEventListener('lostpointercapture',e=>{if(e.target===win)lift(e)})
+ win.addEventListener('wheel',e=>{
+  if(!(e.ctrlKey||e.metaKey)||active!=null)return
+  e.preventDefault()
+  place(anchor(e.clientX,e.clientY),e.clientX,e.clientY,zoom*Math.exp(-e.deltaY*.008))
+ },{passive:false})
+
  layer.onpointerdown=e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return
   if(e.pointerType==='pen'){
+   cancelTouch();fingers.clear();dragging=false;gesture=null
    lastPen=Date.now()
    if(active!=null&&tool==='pan')end()
   }

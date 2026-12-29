@@ -2,7 +2,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base='https://kuantaxx.github.io/babaokul/'
 const api='https://babaokul-veli.vercel.app/api/report'
-async function run({activation,live=false,push=false}={}){
+async function run({activation,live=false,push=false,choice=false}={}){
  const launch=()=>chromium.launchPersistentContext('',{channel:'chrome',permissions:push?['notifications']:[],ignoreDefaultArgs:push?['--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-sync']:[]})
  const [student,phone]=await Promise.all([launch(),launch()])
  const p=await student.newPage(),v=await phone.newPage()
@@ -44,16 +44,25 @@ async function run({activation,live=false,push=false}={}){
    })
    await page.goto(base)
   }
-  d=await p.evaluate(async token=>{
+  d=await p.evaluate(async ({token,choice})=>{
+   if(choice){
+    course='art';startChoice(0)
+    current.q.forEach((x,i)=>{
+     const q=getQ(x)
+     current.answers[i]=i===3?'':q.choices[(q.correct+(i===0?1:0))%4]
+    })
+   }else{
    course='mat';scenario=0;form=7;begin()
    current.answers[0]='İlk deneme'
+   }
    current.ink={0:{paper:1,extra:0,lines:[['pen',0,2,inkPack([[100,100],[125,110]])]]}}
-   finish();current.marks.forEach(m=>m.fill(true))
-   current.marks[0][0]=false;current.marks[3].fill(false);gradeComplete()
+   finish();if(!choice){current.marks.forEach(m=>m.fill(true))
+   current.marks[0][0]=false;current.marks[3].fill(false);gradeComplete()}
    const device={reader:familyRandom(),secret:familyRandom(),grader:familyRandom(),writer:token}
    familyRemember(device);await sendReport(true);guardianView();return device
-  },activation||'b'.repeat(64))
+  },{token:activation||'b'.repeat(64),choice})
   assert.ok(d.sent)
+  const first=await p.evaluate(()=>current.answers[0])
   const original=await p.evaluate(()=>sum(grade(current)))
   await v.evaluate(hash=>{location.hash=hash},await p.evaluate(()=>graderURL(familyDevice).split('#')[1]))
   await v.waitForSelector('[data-assign]')
@@ -92,12 +101,17 @@ async function run({activation,live=false,push=false}={}){
   if(!activation)await p.screenshot({path:'/tmp/yk-tasks-home.png'})
   await p.click('#myTasks button')
   assert.ok(await p.evaluate(()=>current.q.length===1&&current.answers[0]===''&&!current.ink&&current.left===null&&current.retry&&tagOf(current.q[0])===tagOf(historyList[1].q[0])))
+  if(choice)await p.click('[data-act="pick:'+await p.evaluate(()=>getQ(current.q[0]).correct)+'"]')
+  else{
   await p.fill('#answer','Yeni çözüm')
   await p.fill('#part1','İşlem kontrolü')
+  }
+  const second=await p.evaluate(()=>current.answers[0])
   await p.evaluate(()=>home())
   await p.reload()
   await p.click('#myTasks button')
-  assert.equal(await p.inputValue('#answer'),'Yeni çözüm')
+  if(choice)assert.equal(await p.locator('.mcOption[aria-pressed=true]').count(),1)
+  else assert.equal(await p.inputValue('#answer'),'Yeni çözüm')
   await p.click('[data-act="finish"]')
   await p.click('[data-act="review"]')
   if(push)console.log('Submitted',await p.evaluate(()=>[current.status,!!familyDevice.event,document.visibilityState]))
@@ -109,13 +123,16 @@ async function run({activation,live=false,push=false}={}){
   await v.evaluate(hash=>{location.hash=hash},review)
   await v.waitForSelector('.priorWork')
   await v.click('.priorWork summary')
-  assert.ok((await v.locator('.priorWork').innerText()).includes('İlk deneme'))
+  assert.ok((await v.locator('.priorWork').innerText()).includes(first))
   await v.waitForSelector('.priorWork .inkLayer path')
-  assert.ok((await v.locator('.currentWork').innerText()).includes('Yeni çözüm'))
+  assert.ok((await v.locator('.currentWork').innerText()).includes(second))
   assert.equal(await v.locator('.familyCounts b').nth(1).textContent(),String(original))
   await v.click('#startGrade')
+  if(choice)assert.equal(await v.locator('[data-mark]').count(),0)
+  else{
   await v.check('[data-mark="0,0"]')
   await v.check('[data-mark="0,1"]')
+  }
   await v.fill('[data-comment="0"]','Bu kez doğru!')
   await v.click('#submitGrade')
   await v.click('#confirmGrade')
@@ -143,4 +160,4 @@ async function run({activation,live=false,push=false}={}){
  }
 }
 module.exports=run
-if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1})
+if(require.main===module)run({choice:process.argv.includes("--choice")}).catch(e=>{console.error(e);process.exitCode=1})

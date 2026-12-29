@@ -18,7 +18,7 @@ const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${
 const name=k=>courses[k].title
 const theme=k=>`--pastel:${tint(k)[0]};--tone:${tint(k)[1]}`
 const short=k=>k==='din'?'Din Kültürü':name(k)
-const label=t=>t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
+const label=t=>isChoice(t)?choiceLabel(t):t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
  stopInk()
@@ -27,6 +27,11 @@ function show(p,html,top=true){
  if(page==='listen')main.querySelector('audio')?.pause()
  const arriving=page!==p
  page=p; nav();main.innerHTML=html
+ main.querySelectorAll('.stim svg.diagram,.stim img').forEach(el=>{
+  if(el.closest('.inkPaper,button'))return
+  el.setAttribute('tabindex','0')
+  el.setAttribute('aria-keyshortcuts','Enter')
+ })
  main.removeAttribute("tabindex")
  if(arriving&&['learn','game','lab','coach','coachInfo','listen','workshop','week','family','story','journal'].includes(p)){
   const topHeading=main.querySelector('h1')||main
@@ -86,6 +91,7 @@ function detail(top=true){
  if(active)q=active.q
  const repeated=q.filter(x=>seen.has(tagOf(x))).length
  show('detail',`${back()}<div style="${theme(k)}"><div class="row title">${tile(k)}<div><h1>${name(k)}</h1><div class="muted">${dateLabel(k)} · 1. dönem 2. yazılı</div></div></div>
+ ${choiceEntry(k)}
  ${practiceBar(k)}
  ${localSlots[k]?'<p class="small localNote">Sakarya 2026–2027 örnek dağılımı · Okul yazılısı için açık uçlu prova. Okulunun duyurduğu konular ve tarih önceliklidir. '+(k==='de'?'ÇYDEM Almanca · Yanıtlarını Almanca yaz. Dinleme sorularında kaydı iki kez dinleyebilirsin.':btn('work:pey','Emanet etkinliği','link'))+'</p>':''}
  ${programNote(k)}
@@ -96,7 +102,7 @@ function detail(top=true){
  ${form===5&&tegmCourses.includes(k)?'<p class="small localNote">E · Yazılıya Hazırlanıyorum &nbsp; · &nbsp; MEB TEGM çalışma dosyasına göre hazırlanmış özgün sorular. Her alt maddeyi kendi kutusunda yanıtla.</p>':''}
  ${k==='eng'?'<p>Standart İngilizce programı içindir. Çoklu yabancı dil sınıflarında öğretmenin duyurduğu kapsamı izleyin.</p>':''}
  <div class="columns"><section class="panel"><h2>Senaryonu seç</h2><p>Öğretmenin bir numara duyurduysa onu seç. Henüz bilmiyorsan herhangi biriyle başlayabilirsin.</p>
- <div class="tabs">${ss.map((_,i)=>btn('scenario:'+i,(i+1)+(historyList.some(t=>t.k===k&&t.s===i&&t.status==='done'&&!t.retry&&!t.extra)?' ✓':''),'tab',`aria-label="Senaryo ${i+1}" aria-pressed="${scenario===i}"`)).join('')}</div>
+ <div class="tabs">${ss.map((_,i)=>btn('scenario:'+i,(i+1)+(historyList.some(t=>t.k===k&&t.s===i&&t.status==='done'&&!isChoice(t)&&!t.retry&&!t.extra)?' ✓':''),'tab',`aria-label="Senaryo ${i+1}" aria-pressed="${scenario===i}"`)).join('')}</div>
  <h3>Kitapçık</h3>
  <div class="tabs editions">${[...editions(k),4].map(i=>{
  const n=(i===4?selectedQuestions(k,scenario,4):questions(k,scenario,i)).filter(x=>!seen.has(tagOf(x))).length
@@ -114,7 +120,7 @@ function detail(top=true){
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
 function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null){
- current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&!extra?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+ current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&(!extra||form===choiceForm)?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(form===choiceForm?1:getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
  if(homework)current.homework=homework
  historyList.unshift(current);mix=null;save();openCurrent()
 }
@@ -131,6 +137,7 @@ function stamp(n){return n===null?'Süresiz':String(Math.floor(n/60)).padStart(2
 function exam(){
  let t=current,i=t.i,q=getQ(t.q[i]),n=t.q.length
  if(t.handMode)return inkExam(t,i)
+ if(isChoice(t))return choiceExam(t,i,q)
  show('exam',`<div class="narrow"><div class="row spread topbar"><div><h2>${short(t.k)}</h2><div class="muted">${label(t)}</div></div><div class="row timer">${icon('clock')}<b id="timer">${stamp(t.left)}</b></div></div>
  <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j].trim()||hasWrittenInk(t,j)?'filled':''),`aria-label="Soru ${j+1}"`)).join('')}</div>
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n} <em>·</em> ${points(n,i)} puan</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
@@ -149,11 +156,25 @@ function tick(){
 }
 setInterval(tick,300)
 window.addEventListener('pagehide',()=>{tick()})
+function hasGap(t,i){
+ const x=t.answers[i]
+ if(isChoice(t))return !x
+ return !hasWrittenInk(t,i)&&(!x.trim()||t.fields?.[i]?.some(v=>!v.trim())||Object.values(t.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))
+}
+function examLinks(t){
+ const links=t.q.map((_,i)=>{
+  const open=hasGap(t,i)
+  if(!open&&!t.flags[i])return ''
+  const hint=[open?'Boş':'',t.flags[i]?'İşaretli':''].filter(Boolean).join(' · ')
+  return btn('go:'+i,(i+1)+'. '+hint,'btn','aria-label="Soru '+(i+1)+' · '+hint+'"')
+ }).join('')
+ return links?'<section class="checkLinks"><b>Bir soruya geri dön</b><div>'+links+'</div></section>':''
+}
 function ask(title,html,action,yes){
- popup.innerHTML=`<h2>${title}</h2><p>${html}</p><div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
+ popup.innerHTML=`<h2>${title}</h2><p>${html}</p>${action==='review'?examLinks(current):''}<div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){stopInk();current.status='review';save();examEnded(current);review()}
+function finish(){stopInk();if(isChoice(current))return finishChoice();current.status='review';save();examEnded(current);review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -181,15 +202,16 @@ function weak(t){return t.q.filter((x,i)=>!t.marks[i].every(Boolean))}
 function result(){
  const t=current,scores=grade(t),lost=weak(t)
  show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${name(t.k)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
- ${t.parentAt?'<p>Velin puanladı · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
+ ${t.parentAt?'<p>'+(isChoice(t)?'Velin inceledi':'Velin puanladı')+' · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
+ ${isChoice(t)?choiceBreakdown(t):''}
  ${parentSummary(t)}
- <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>getQ(x).name))].join(' · '):'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
- ${labFollowUp(lost)}
+ <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>getQ(x).name))].join(' · '):isChoice(t)?'Tüm soruları doğru yanıtladın.':'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
+ ${isChoice(t)?'':labFollowUp(lost)}
  ${coachResult(t)}
- <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
- <p>${t.extra?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
+ <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${isChoice(t)?btn('testHub:'+t.k,'Testlere dön'):t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${isChoice(t)?'<b>Otomatik puan</b>':t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!isChoice(t)&&!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
+ <p>${t.extra&&!isChoice(t)?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${workedSolution(q)}${solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
 }
@@ -198,10 +220,12 @@ function stats(){
  ${guardianLink()}
  ${coachBanner()}
  ${overview()}${discoveryStats()}
- ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>Veli puanı · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
+ ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>'+(isChoice(t)?'Velin inceledi':'Veli puanı')+' · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
  show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
+ <p>Ana sayfadaki <b>Dört seçenekli testler</b> ile 33 dersten birini seçebilirsin. Mini testler tam testteki soruları iki gruba ayırır. Çizimin yanında şıkkını da seç. Sınav sonunda cevapları ve açıklamaları göreceksin.</p>
+ <p>Profilinin yanındaki yarım daireden temayı ve soru yazısının büyüklüğünü seç. Kalem ekranında iki parmağını açarak yakınlaştırabilir, birleştirerek uzaklaştırabilirsin. Alttaki odak düğmesi araçları gizler. Aynı düğmeden geri açabilirsin.</p>
  <p>Dersi açınca E kitapçığı seçili gelir. Öğretmeniniz bir senaryo numarası verdiyse o numarayı seçin. Henüz bilinmiyorsa aşağıdaki öneriler her dersin tüm konularını en az bir kez kapsar. Kitapçıklar aynı konu dağılımını farklı sorularla ölçer. Matematikte G, H, I ve J de seçilebilir. C, D, E ve F bağlam temellidir. Karma deneme C ve D’den seçilir.</p>
  ${Object.entries(covers()).map(([k,s])=>`<div class="row spread topic"><b>${short(k)}</b><span>Senaryo ${s.join(', ')}</span></div>`).join('')}
  <p>İlk denemede 40 dakika ayırın. Puanlama sonrası “Eksikleri çalış” ile kaçırdığınız sorulara dönün. Ertesi gün aynı senaryonun F kitapçığını deneyin. Kâğıt kullanıyorsanız “Sınavı yazdır” ve “Cevap anahtarı” ayrı çıktılar verir.</p>
@@ -223,6 +247,8 @@ function guide(){
  <h2>Veli telefondan nasıl takip eder?</h2>
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
+ <h2>Dört seçenekli testler</h2><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. İki mini test aynı soruları beşerli gruplar hâlinde içerir.</p>
+ ${btn('testList','Tüm testler')}
  <h2>Veli ödevini nasıl çözerim?</h2>
  <p>Velin puanlanmış bir sınavdaki eksik sorulardan sana ödev verebilir. Ana sayfada Ödevlerim’i aç. Cevabını yaz veya kalemle çöz. Ödevi teslim et seçeneğiyle yeni cevaplarını gönder. Velin kontrol edince Gelişimim bölümünde puanını ve yorumlarını göreceksin.</p>
  <h2>Çalışmalarımı nasıl taşırım?</h2>
@@ -308,6 +334,13 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'appearance':appearanceMenu();break
+ case 'testList':choiceCatalog();break
+ case 'testHub':duration=0;choiceHub(arg);break
+ case 'testTime':duration=j;main.querySelectorAll('.mcTimes button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));break
+ case 'testStart':startChoice(j);break
+ case 'pick':pickChoice(j);break
+ case 'unpick':pickChoice(-1);break
  case 'homework':solveTask(arg);break
  case 'seeNote':{
   const panel=main.querySelector('[data-result-question="'+j+'"]')
@@ -365,7 +398,13 @@ document.addEventListener('click',e=>{
  case 'go':current.i=j;save();exam();break
  case 'flag':current.flags[current.i]=!current.flags[current.i];save();exam();break
  case 'finish':{
-  const n=current.answers.filter((x,i)=>!hasWrittenInk(current,i)&&(!x.trim()||current.fields?.[i]?.some(v=>!v.trim())||Object.values(current.cells?.[i]||{}).some(list=>list.some(v=>!v.trim())))).length,flags=current.flags.filter(Boolean).length
+  if(isChoice(current)){
+   const blank=current.answers.filter(x=>!x).length
+   const flags=current.flags.filter(Boolean).length
+   ask(current.homework?'Ödevi teslim ediyor musun?':'Testi bitiriyor musun?',(blank?blank+' soruyu boş bıraktın. ':'Tüm soruları yanıtladın. ')+(flags?flags+' soru işaretli. ':'')+'Puanın seçtiğin şıklara göre hesaplanacak. Kalem çizimleri cevap yerine geçmez.','review',current.homework?'Ödevi teslim et':'Testi bitir')
+   break
+  }
+  const n=current.answers.filter((x,i)=>hasGap(current,i)).length,flags=current.flags.filter(Boolean).length
   if(current.homework){
    ask('Ödevini teslim ediyor musun?',(n?n+' soruda boş alan var. ':'')+'Teslimden sonra cevaplarını değiştiremezsin. Velin yeni çözümünü inceleyip sana yorum gönderebilir.','review','Ödevi teslim et')
    break
@@ -378,7 +417,7 @@ document.addEventListener('click',e=>{
   else{gradeComplete()}break}
  case 'done':gradeComplete();break
  case 'open':current=b.dataset.id?historyList.find(t=>t.id===Number(b.dataset.id)):historyList[j];openCurrent();break
- case 'edit':current.status='review';save();review();break
+ case 'edit':if(isChoice(current))break;current.status='review';save();review();break
  case 'zoom':{
   const box=b.closest('.sourceCase')
   const visual=box.querySelector('.pictureRow, img, svg')

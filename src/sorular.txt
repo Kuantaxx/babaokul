@@ -1,6 +1,6 @@
 # MAT.5.3.5 Çokgenleri tanıma
 Bir robot düz çizgiler çizerek 3 m doğuya, 2 m kuzeye ve 3 m batıya gidiyor. Çizdiği yol şu anda çokgen midir? Tek bir hareketle nasıl bir dikdörtgen tamamlar?|Başlangıç ile bitiş birleşmediği için yol henüz kapalı değildir, çokgen olmaz.|2 m güneye giderek başlangıca döner ve dikdörtgen oluşur.
-Ece bir kenarı yay, diğer üç kenarı doğru parçası olan kapalı bir şekil çiziyor. Bu şekle dörtgen denebilir mi? Şekli nasıl düzeltirsin?|Hayır. Kapalı olsa da bir kenarı eğridir. Çokgenin tüm kenarları doğru parçası olmalıdır.|Yayı silip uçlarını düz bir doğru parçasıyla birleştiririm. Kenarlar birbirini kesmemelidir.
+Ece bir kenarı yay, diğer üç kenarı doğru parçası olan kapalı bir şekil çiziyor. Bu şekle dörtgen denebilir mi? Şekli nasıl düzeltirsin?|Hayır. Kapalı olsa da bir kenarı eğridir. Çokgenin tüm kenarları doğru parçası olmalıdır.|Yayı silip uçlarını düz bir doğru parçasıyla birleştiririm. Komşu kenarlar yalnızca ortak uçlarında birleşmeli, komşu olmayan kenarlar kesişmemelidir.
 # MAT.5.3.6 Çokgenin özellikleri
 Köşeleri sırayla A, B, C, D, E olan dışbükey bir beşgen çiz. A köşesinden çıkan kenarları ve köşegenleri ayrı ayrı yaz.|A’ya komşu köşelere giden AB ve AE kenardır.|Komşu olmayan köşelere giden AC ve AD köşegendir.
 Köşeleri sırayla K, L, M, N, P, R olan düzgün altıgende K’den hangi köşelere köşegen çizilir? Seçmediğin köşeleri neden eledin?|M, N ve P’ye çizilir. Üç köşegen vardır.|L ve R komşu köşelerdir. KL ve KR zaten birer kenardır.
@@ -174,7 +174,7 @@ Read the poster. “River School • Chess Club • Tuesday • Library • All 
 “Ali wants to borrow a book after lunch. The school library closes at noon on Fridays, so he goes there before his first lesson.” Where does Ali go? Why does he go early on Friday?|He goes to the school library.|It closes at noon on Fridays.
 # ENG.5.1.V1 School Life · Kelimeler
 You want to read a book quietly. Name the school place you need and write one rule for that place in English.|The library.|For example, “Be quiet in the library.” An appropriate rule is enough.
-Name the place where you have lunch at school and the person who teaches you English. Use both words in sentences.|For example, “I have lunch in the canteen.” Cafeteria is also possible.|“My English teacher teaches me English.”
+Write two sentences. Where can pupils have lunch at school? Who teaches English? Use a job title.|For example, “I have lunch in the canteen.” Cafeteria is also possible.|“Our English teacher helps us learn English.”
 # ENG.5.1.G1 School Life · Dil bilgisi
 Tom is from Canada. His friends are from Türkiye. Write two sentences about their nationalities. Start with “He” and “They”.|He is Canadian.|They are Turkish.
 Write two school rules with “must” and “mustn’t”. Use “respect others” and “run in the corridors”.|We must respect others.|We mustn’t run in the corridors.
@@ -213,7 +213,7 @@ It is snowy. Name one item of clothing for your hands and one for your neck. Wri
 Write two simple sentences. Name the body part you use to smell flowers and the body parts you use to hear music.|I smell flowers with my nose.|I hear music with my ears.
 # ENG.5.3.G1 Personal Life · Dil bilgisi
 “I get up at seven. I go to school at eight.” Rewrite the sentences about Sara. Start each sentence with “She”.|She gets up at seven.|She goes to school at eight.
-“Leo plays tennis on Sundays.” Write a yes/no question about this routine and give a short negative answer.|Does Leo play tennis on Sundays?|No, he doesn’t.
+“Leo plays tennis only on Saturdays.” Ask if Leo plays tennis on Sundays. Give a short answer.|Does Leo play tennis on Sundays?|No, he doesn’t.
 # ENG.5.3.W3 Personal Life · Örnekten yazma
 Model: “I get up at seven. I eat breakfast at eight.” Follow the model with these notes. “06.30 get up / 07.00 eat breakfast”.|I get up at half past six. “At six thirty” is also correct.|I eat breakfast at seven.
 Model: “She has curly hair. She wears a red dress.” Write a similar description of a boy with straight hair and a blue coat.|He has straight hair.|He wears a blue coat.

@@ -49,18 +49,19 @@ const tint=k=>lessons[k]?.slice(3)||colors[courses[k].pic]||lessons[courses[k].p
 const tile=k=>'<span class="bubble" style="'+theme(k)+'">'+(k==='masal'?taleBook:figure(courses[k].pic))+'</span>'
 const scoreFor=k=>Object.values(ui.quiz[k]||{}).filter(x=>x===0).length
 const completed=k=>historyList.filter(t=>t.k===k&&!t.retry&&!t.extra&&t.status==='done')
-const doneCount=k=>new Set(completed(k).map(t=>t.s)).size
+const doneCount=k=>new Set(completed(k).filter(t=>!isChoice(t)).map(t=>t.s)).size
 const courseName=k=>courses[k].group&&['smuz','dil'].includes(k)?'Seçmeli '+name(k):name(k)
 const shortName=k=>({bil:'Bilişim Teknolojileri',spor:'Beden Eğitimi',reh:'Rehberlik',din:'Din Kültürü',pey:'Siyer'})[k]||courseName(k)
 const menu=[['home','Ana sayfa','home'],['catalog','Derslerim','book'],['learn','Keşfet','explore'],['plan','Çalışma planım','calendar'],['stats','Gelişimim','stats'],['mistakes','Tekrar defteri','repeat'],['guide','Rehber','help']]
 let filter='core',search='',quizIndex=0,quizSet=[],quizChoice=null,quizPicks=[],origin='home'
 function nav(){
- const parent=({parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
+ const parent=({testHub:'catalog',parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
  const title=menu.find(([k])=>k===parent)?.[1]||'Derslerim'
  $('header').innerHTML=`<div class="rail"><div class="brandbox">${btn('home',logo+'Yazılı Kulübü','brand')}<small>5. sınıf &nbsp; · &nbsp; 1. dönem</small></div>
  <nav>${menu.map(([id,t,i])=>btn(id,icon(i)+'<span class="fullNav">'+t+'</span><span class="smallNav">'+({catalog:'Dersler',plan:'Plan',stats:'Gelişim',mistakes:'Tekrar'}[id]||t)+'</span>','nav '+(parent===id?'active':''),'aria-label="'+t+'" '+(parent===id?'aria-current="page"':''))).join('')}</nav>
  <div class="railbottom">${btn('manage',icon('settings')+'Dersleri düzenle','nav')}<small>2026–2027 eğitim yılı</small></div></div>
  <div class="mast row spread"><div class="stateTitle">${title}</div><div class="row headright"><span class="today row">${icon('calendar')}${dateText(today(),{day:'numeric',month:'long',weekday:'long'})}</span>
+ ${btn('appearance',svg('24 24','<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>','icon'),'viewSettings','aria-label="Görünüm ve karanlık mod" title="Görünüm ve karanlık mod"')}
  ${btn('profile','<span class="avatar">'+escapeHtml((ui.nick.trim()[0]||'Ö').toLocaleUpperCase('tr'))+'</span><span class="user">'+nick()+'</span>'+icon('down'),'profile','aria-label="Öğrenci profilini düzenle"')}</div></div>`
 }
 // Ev ekranındaki çizimler çevrimdışı da kullanılabilir.
@@ -139,6 +140,7 @@ function home(){
  <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
  ${myAssignments()}
+ ${btn('testList',icon('book')+'Dört seçenekli testler'+icon('arrow'),'btn mcAll')}
  ${exploreShortcuts()}
  ${latestAssessment()}
  ${guardianLink()}
@@ -160,6 +162,7 @@ function catalog(){
  origin='catalog'
  show('catalog',`<div class="row spread catalogTitle"><h1>Ders kitaplığım</h1>${btn('manage',icon('settings')+'Dersleri düzenle','btn')}</div>
  <p>Bir ders seçerek konu tekrarı yapabilir, deneme çözebilir veya etkinliklere katılabilirsin.</p>
+ ${btn('testList',icon('book')+'Dört seçenekli testler · '+keys.length+' ders'+icon('arrow'),'btn mcAll')}
  <div class="filters"><div class="tabs">${[['core','Derslerim',mine().length],['all','Tümü',keys.length],['exam','Yazılılar',Object.keys(tables).length],['elect','Seçmeliler',keys.filter(k=>courses[k].group).length]].map(([v,l,n])=>btn('filter:'+v,l+' ('+n+')','tab',`aria-pressed="${filter===v}"`)).join('')}</div>
  <input id="search" type="search" aria-label="Ders ara" placeholder="Ders ara…" value="${escapeHtml(search)}"></div>
  <div id="listing"></div>`)
@@ -262,6 +265,7 @@ function study(k){
  const c=courses[k],w=c.work
  show('study',`${back()}<div class="row title">${tile(k)}<div><h1>${courseName(k)}</h1><small>${groups[c.group]}${examDay(k)?' · '+dateLabel(k):''}</small></div></div>
  ${programNote(k)}
+ ${choiceEntry(k)}
  ${practiceBar(k)}
  <div class="columns"><section class="panel"><h2>Kısa tekrar</h2><p>Bir cevap seç ve açıklamayı hemen gör.</p>
  ${c.quiz.map((q,i)=>btn('single:'+i,`<span>${q.title}</span><span>${ui.quiz[k]?.[i]===0?'Doğru':ui.quiz[k]?.[i]!=null?'Tekrar et':'Başla'} ${icon('arrow')}</span>`,'topic row spread single')).join('')}
@@ -325,7 +329,7 @@ function mistakes(){
  if(!sub.length)return ''
  return `<section class="panel"><div class="row">${tile(k)}<h2>${shortName(k)}</h2></div>${sub.map(item=>{
  const m=items.indexOf(item)
- return btn('revisit:'+m,'<span>'+(item.x?getQ(item.x).name:courses[k].quiz[item.quiz].title)+'<small>'+(item.x?'Açık uçlu soru':'Kısa tekrar')+'</small></span>'+icon('arrow'),'topic row spread single')
+ return btn('revisit:'+m,'<span>'+(item.x?getQ(item.x).name:courses[k].quiz[item.quiz].title)+'<small>'+(item.x?(isChoice(item)?'Dört seçenekli test':'Açık uçlu soru'):'Kısa tekrar')+'</small></span>'+icon('arrow'),'topic row spread single')
  }).join('')}</section>`
  }).join(''):'<section class="panel"><h2>Şu an tekrar sorusu yok.</h2><p>Bir dersten kısa tekrar yaparak başlayabilirsin.</p>'+btn('catalog','Derslerime git','primary')+'</section>'}</div>`)
 }

@@ -42,7 +42,7 @@
  const clockFace=(x,h,m)=>{
   const tip=(deg,r)=>[x+Math.sin(deg*Math.PI/180)*r,78-Math.cos(deg*Math.PI/180)*r]
   const path=(a,b,w)=>'<path stroke-width="'+w+'" d="M'+a.join(' ')+'L'+b.join(' ')+'"/>'
-  return '<circle cx="'+x+'" cy="78" r="74" fill="#fff"/>'+Array.from({length:60},(_,i)=>path(tip(i*6,70),tip(i*6,i%5?67:62),i%5?1:2.4)).join('')+Array.from({length:12},(_,i)=>{const [a,b]=tip(i*30,52);return words(a,b+5,i||12,14)}).join('')+path([x,78],tip(30*h+m/2,33),5)+path([x,78],tip(m*6,60),2.2)+'<circle cx="'+x+'" cy="78" r="3" fill="#213734"/>'
+  return '<circle cx="'+x+'" cy="78" r="74" fill="#fff"/>'+Array.from({length:60},(_,i)=>path(tip(i*6,70),tip(i*6,i%5?67:62),i%5?1:2.4)).join('')+Array.from({length:12},(_,i)=>{const [a,b]=tip(i*30,52);return words(a,b+5,i||12,14)}).join('')+path([x,78],tip(30*h+m/2,33),5)+path([x,78],tip(m*6,m%5?60:43),2.2)+(m%5?"":path(tip(m*6,60),tip(m*6,62),2.2))+'<circle cx="'+x+'" cy="78" r="3" fill="#213734"/>'
  }
  Object.assign(visuals,{
  fMissing:svg('354 128',squares(8,6,4,false)+squares(190,7,5,true)+'<path d="M344 30V118H212" stroke-dasharray="5 4" stroke-width="1.2"/>','diagram wide','Solda altı sütun ve dört sıra. Sağda yalnız üst satırdaki yedi ve sol sütundaki beş birim kare çizili.'),

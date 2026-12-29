@@ -11,6 +11,20 @@
 
 [Özellikler ve kullanım](Gelisim-Plani.md) · [Sınav kapsamı ve kaynaklar](Kontrol-ve-Kaynaklar.md) · [İlk yazılı incelemesi](Ilk-Yazili-Analizi.md)
 
+## Dört seçenekli testler
+
+Ana sayfadan **Dört seçenekli testler** bölümünü açın. 33 derste toplam 330 soru var. Her derste 10 soruluk tam test veya aynı soruları iki gruba ayıran 5’er soruluk mini testler seçebilirsiniz. Süre seçenekleri 10, 15, 20 dakika ve süresizdir.
+
+**Kalemle çöz** ekranında işlemleri yazıp alttaki A, B, C veya D düğmesinden yanıtı seçin. Puanı işaretlenen şık belirler. Bitirmeden önce boş veya işaretli sorulara dönebilirsiniz. Sonuçta her sorunun doğru cevabı ve açıklaması gösterilir. **Eksikleri çalış** yanlış ve boş soruları açar.
+
+Veli, sonucu inceleyebilir, her soruya yorum gönderebilir ve eksikleri ödev olarak atayabilir. Test puanı otomatik hesaplanır. Tam testler tam sınav ortalamasına ve bildirimlerine dahildir. Mini testler ayrı kaydedilir. Açık uçlu yazılılarda veli puanlaması sürer.
+
+## Görünüm ve büyütme
+
+Profilin yanındaki yarım daire simgesinden **Cihaz**, **Açık** veya **Karanlık** temasını ve soru yazısı boyutunu seçin. Çizimler ve el yazısı kâğıdı özgün renklerini korur. Soru çizimine dokunarak ayrı pencerede üç kata kadar büyütebilirsiniz.
+
+[Soru incelemesi](Soru-Inceleme.md) · [Karanlık temada örnek soru](Test-Ekrani.png)
+
 ![Keşfet ekranı](Kesfet.png)
 
 ## Veli paneli
@@ -61,6 +75,7 @@ Ders ve kitapçık seçince **Kalemle başla** düğmesine dokunun. Açık bir s
 ![Tablet kalemi ve cetvelle örnek çözüm](Tablet-Kalem.png)
 
 - **Renk paleti** altı renk ve üç kalınlık sunar. **Cetvel** başlangıç ve bitiş noktalarını düz çizgiyle birleştirir. **Silgi** dokunduğunuz çizgiyi kaldırır.
+- İki parmakla sayfayı taşıyın, parmaklarınızı açıp kapatarak %65 ile %350 arasında yakınlaştırın. Yüzde düğmesi sayfayı genişliğe sığdırır. Dört köşe düğmesiyle odak moduna girip çıkabilirsiniz.
 - **Kaydır** aracıyla sayfayı hareket ettirin. Ekranın altından yakınlaştırın veya **+ Yazma alanı** ile sayfayı uzatın. Sesli sorularda kaydı dinlemek için Kaydır açık olmalıdır.
 - Tablet, dijital kalemi parmak temasından ayırabiliyorsa sayfa ayarlarından **Yalnızca kalem** seçeneğini açın. Parmakla kaydırabilir, kalemle yazabilirsiniz. Pasif uçlu kalemler parmak gibi algılanabilir.
 - Çizimler her kalem kaldırıldığında tarayıcıya kaydedilir. Geri alma ve yineleme geçmişi sayfa yenilenene kadar korunur. Tarayıcı kayıt alanı sınırlıdır. Aralıklı olarak yedek alın.
@@ -79,7 +94,8 @@ Kaynak kod ve görsel malzemeler `src/` içindedir. Python 3 ile `python3 build.
 ```sh
 npm install --no-save --no-package-lock playwright
 python3 build.py
-for suite in test.cjs *-test.cjs; do node "$suite" || exit 1; done
+for suite in test.cjs *-test.cjs question-audit.cjs; do node "$suite" || exit 1; done
+node homework-test.cjs --choice
 ```
 
 Hücre modelinin görünüşünü değiştirdiğinizde ilk derlemenin ardından `node cell-previews.cjs` çalıştırıp uygulamayı yeniden derleyin. Veli hizmetinin kodu `family-api/` dizinindedir. Ayrı bir Vercel projesi, özel Blob alanı, `BLOB_READ_WRITE_TOKEN` ile `TABLET_HASH` ve `PUSH_PRIVATE` ortam değişkenleri kullanılır. Kurulum bilgileri depoya eklenmez. Veli testi yerel örnek veri ve taklit sunucu kullanır. Three.js, qrcode-generator ve Nunito lisansları kaynak dizininde yer alır. Resmî materyallerin ve görsellerin kaynakları [kontrol belgesinde](Kontrol-ve-Kaynaklar.md) ve ilgili etkinliklerde verilmiştir.

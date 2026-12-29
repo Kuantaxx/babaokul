@@ -39,10 +39,10 @@ const extraMath={}
     const n=5+a+(s===4?1:0),letters='ABCDEFGHK'.slice(0,n),p=(s+a)%n
     const v=letters[p],other=[...letters].filter((x,i)=>![p,(p+1)%n,(p+n-1)%n].includes(i))
     const edges=[letters[(p+n-1)%n],letters[(p+1)%n]]
-    return [site+' ışıkları',`Dışbükey bir sahnenin köşelerine lambalar konuyor. ${v} lambasından diğer bütün lambalara düz kablolar çekilecek.`,shape(n,letters,0),
+    return [site+' ışıkları',`Şekildeki sahnenin her köşesine bir lamba konuyor. ${v} lambasından diğer bütün lambalara düz kablolar çekilecek.`,shape(n,letters,0),
      `${v} köşesinden çıkan hangi iki kablo sahnenin kenarındadır?`,edges.map(x=>v+x).join(' ve ')+' kenardır.',
      'Sahnenin içinden geçen kabloları adlandır. Kaç tane olduğunu açıkla.',other.map(x=>v+x).join(', ')+' köşegendir. '+n+' − 3 = '+other.length+' köşegen vardır.',
-     [`${v} harfinin hemen önündeki ve arkasındaki köşeleri bul.`,`${edges.join(' ve ')} komşu olduğundan bu iki bağlantı birer kenar olur.`,`${n} köşeden başlangıcı ve iki komşuyu çıkar. Geriye ${other.length} hedef kalır.`]]
+     [`${v} harfinin hemen önündeki ve arkasındaki köşeleri bul.`,`${edges.join(' ve ')}, ${v} köşesinin komşularıdır. Bu nedenle ${v} ile bu köşeleri birleştiren kablolar kenarlar üzerindedir.`,`${n} köşeden başlangıcı ve iki komşuyu çıkar. Geriye ${other.length} hedef kalır.`]]
    }
    case 'MAT.5.3.7':{
     const x=4+u+j,y=x+[0,1,2][(u+j)%3],d=(u+j)%3===0?x:x+1+(j?1:0)
@@ -52,7 +52,7 @@ const extraMath={}
     if(j){
      const length=2*(x+y),roll=length+3+s
      return [site+' · Uçurtma iskeleti',`Merkezleri A ve B olan çemberlerin yarıçapları sırasıyla ${x} ve ${y} cm’dir. C ile D kesişim noktalarıdır. Uçurtmanın dış sınırı A–C–B–D–A yoludur. Elde ${roll} cm şerit var.`,circlePair(x,y,d,'both','cm',Math.min(16,320/(x+y+d))),
-      `ABC ve ABD üçgenlerinin kenar uzunluklarını karşılaştır. AB = ${d} cm olduğuna göre bu üçgenler kenarlarına göre hangi türdedir?`,`AC = AD = ${x} cm, BC = BD = ${y} cm. AB ortak olduğundan iki üçgen de ${label} üçgendir.`,
+      `ABC ve ABD üçgenlerinin kenar uzunluklarını karşılaştır. AB = ${d} cm olduğuna göre bu üçgenler kenarlarına göre hangi türdedir?`,`AC = AD = ${x} cm, BC = BD = ${y} cm. Ortak kenar AB = ${d} cm. Her iki üçgenin de kenarları ${x}, ${y} ve ${d} cm olduğundan ikisi de ${label} üçgendir.`,
       'Yalnızca dış sınıra bir sıra şerit yapıştırılırsa kaç santimetre şerit kalır?',`${roll} − ${length} = ${roll-length} cm kalır.`,
       ['C ve D iki çemberin de üzerindedir. Aynı merkezden çizilen yarıçaplar eşittir.',`AB içeride kalır. Dışarıda iki çift yarıçap var. 2 × (${x} + ${y}) = ${length} cm.`,`Toplam şeritten kullanılanı çıkar → ${roll} − ${length} = ${roll-length} cm.`]]
     }
@@ -98,7 +98,7 @@ const extraMath={}
       [`${buses} × ${size} = ${size*buses} ürün tam kutulara girer.`,`${n} − ${size*buses} = ${rem} ürün için bir kutu daha aç.`,`Kontrol et → ${buses+1} × ${size} − ${n} = ${size-rem} boş yer.`]]
     }
     const pack=18+s*3+a,units=12+u,extra=47+t,used=86+u*3,total=pack*units+extra
-    if(a===1||a===3)return [site+' · Kayıp irsaliye',`Depoya eşit sayıda ${thing} içeren ${pack} koli ve ayrıca ${extra} ${thing} geldi. ${used} tanesi dağıtıldıktan sonra ${total-used} ${thing} kaldı. Koli etiketi kayıp.`,'',
+    if(a===1||a===3)return [site+' · Kayıp koli etiketi',`Depoya eşit sayıda ${thing} içeren ${pack} koli ve ayrıca ${extra} ${thing} geldi. ${used} tanesi dağıtıldıktan sonra ${total-used} ${thing} kaldı. Koli etiketi kayıp.`,'',
      `Dağıtım öncesinde kaç ${thing} vardı? ${pack} kolideki toplamı bul.`,`${total-used} + ${used} = ${total}. Kolilerde ${total} − ${extra} = ${pack*units} tane vardı.`,
      'Bir kolide kaç ürün olduğunu bul ve sonucunu kontrol et.',`${pack*units} ÷ ${pack} = ${units}. Kontrol → ${pack} × ${units} + ${extra} − ${used} = ${total-used}.`,
      ['Geriye doğru çalış. Dağıtılanları elde kalanlara ekle.',`Ayrı gelen ${extra} taneyi çıkarınca sadece kolilerde bulunanlar kalır.`,`${pack*units} ürünü ${pack} koliye eşit böl. Bulduğun ${units} sayısını ilk öyküde yerine koy.`]]

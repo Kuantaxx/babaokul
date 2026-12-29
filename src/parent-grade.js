@@ -15,6 +15,7 @@ async function gradeMatches(exams,rows){
   const r=byId.get(t.id)
   if(!r||t.status==='exam'||r.marks.length!==t.q.length)continue
   if(r.at===t.parentAt&&(!r.comments||t.parentComments)&&(!r.ticket||t.parentTicket))continue
+  if(isChoice(t)&&r.marks.some((m,i)=>m?.[0]!==t.marks[i][0]))continue
   if(r.comments!=null&&!validComments(r.comments,t.q.length))continue
   if(!r.marks.every((m,i)=>Array.isArray(m)&&m.length===t.marks[i].length&&m.every(v=>typeof v==='boolean')))continue
   if(r.stamp===await examStamp(t))pending.push([t,r])
@@ -22,7 +23,7 @@ async function gradeMatches(exams,rows){
  return pending
 }
 function installGrade(t,r){
- if(!t.parentAt&&t.status==='done')t.selfMarks=t.marks.map(m=>m.slice())
+ if(!isChoice(t)&&!t.parentAt&&t.status==='done')t.selfMarks=t.marks.map(m=>m.slice())
  t.marks=r.marks.map(m=>m.slice())
  t.status='done'
  t.parentAt=r.at
@@ -60,14 +61,14 @@ function parentGradeHeader(t){
  if(!familyDevice.grader)return ''
  const editing=markDraft?.id===t.id
  return `<div class="gradeBar">
- ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">Puanı kaydet</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${t.parentAt?'Veli puanını düzenle':t.homework?'Ödevi kontrol et':'Puanla'}</button>`}
- </div>${editing?'<p>Doğru bölümleri işaretleyin. İşaretlenmeyen bölümler sıfır puan alır. Kaydettiğiniz puan gelişim hesabında kullanılır.</p>':''}`
+ ${editing?`<strong id="gradeTotal">${sum(grade(markDraft))} / 100</strong><button class="primary" id="submitGrade">${isChoice(t)?'Yorumları gönder':'Puanı kaydet'}</button><button class="link" id="cancelGrade">Vazgeç</button>`:`<button class="primary" id="startGrade">${isChoice(t)?(t.parentAt?'Yorumu düzenle':'Yorum yaz'):t.parentAt?'Veli puanını düzenle':t.homework?'Ödevi kontrol et':'Puanla'}</button>`}
+ </div>${editing&&isChoice(t)?'<p>Bu test otomatik puanlandı. Her soruya yorum yazabilirsiniz.</p>':editing?'<p>Doğru bölümleri işaretleyin. İşaretlenmeyen bölümler sıfır puan alır. Kaydettiğiniz puan gelişim hesabında kullanılır.</p>':''}`
 }
 function parentRubric(t,q,i){
  if(markDraft?.id!==t.id)return parentNote(t,i,'Yorumunuz')
  const pts=splitPts(t.q.length,i,t.marks[i].length)
  return `<fieldset class="gradeParts"><legend>${i+1}. soru · <span data-subtotal="${i}">${grade(markDraft)[i]}</span> / ${points(t.q.length,i)} puan</legend>
- ${(q.keys||[q.a,q.b]).map((answer,j)=>`<label class="criterion"><input type="checkbox" data-mark="${i},${j}" ${markDraft.marks[i][j]?'checked':''}><span>${letter(j)} ${answer}</span><b>+${pts[j]}</b></label>`).join('')}
+ ${isChoice(t)?'<p>'+(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş')+'</p>':(q.keys||[q.a,q.b]).map((answer,j)=>`<label class="criterion"><input type="checkbox" data-mark="${i},${j}" ${markDraft.marks[i][j]?'checked':''}><span>${letter(j)} ${answer}</span><b>+${pts[j]}</b></label>`).join('')}
  <label class="commentLabel">${i+1}. soru için yorum <small>İsteğe bağlı</small>
  <textarea data-comment="${i}" rows="3" maxlength="1000" placeholder="Neyi iyi yaptı? Hangi adımı tekrar deneyebilir?">${escapeHtml(markDraft.comments[i])}</textarea></label>
  <small class="commentCount">${markDraft.comments[i].length} / 1000</small></fieldset>`
@@ -101,7 +102,7 @@ function bindGrade(node,t){
  })
  $('#submitGrade').onclick=()=>{
   const count=markDraft.comments.filter(x=>x.trim()).length
-  const blank=markDraft.marks.filter(row=>!row.some(Boolean)).length
+  const blank=isChoice(t)?0:markDraft.marks.filter(row=>!row.some(Boolean)).length
   popup.innerHTML=`<h2>${name(t.k)} · ${sum(grade(markDraft))} / 100</h2>
    <p>${blank?blank+' soruya sıfır puan verdiniz. ':''}${count?count+' soruya yorum yazdınız. ':''}Değerlendirmeyi gönderelim mi? Bildirim açıksa tablete haber verilecek.</p>
    <p id="gradeMessage" role="status"></p><div class="jbActions"><button id="backGrade" class="btn">Geri dön</button><button id="confirmGrade" class="primary">Kaydet</button></div>`

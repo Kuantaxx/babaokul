@@ -16,10 +16,10 @@ function springPictures(){
  const blocks=depths.map((cm,i)=>{
   const bottom=31+cm*10
   const coil=Array.from({length:13},(_,j)=>[(j===0||j===12)?40:j%2?32:48,31+j*cm*10/12].join(',')).join(' ')
-  return '<g transform="translate('+i*121+' 0)">'+words(60,15,['I','II','III','IV'][i],16)+
+  return '<g transform="translate('+i*121+' 0)">'+words(60,20,['I','II','III','IV'][i],16)+
    '<path d="M15 30H66" stroke-width="4"/><polyline points="'+coil+'" stroke-width="2.1"/><path d="M40 '+bottom+'H70" stroke="#a83a36" stroke-width="2" stroke-dasharray="3 3"/>'+
    Array.from({length:11},(_,j)=>'<path d="M70 '+(31+j*10)+'h'+(j%2?5:10)+'" stroke-width="1.5"/>'+(j%2?'':words(92,35+j*10,j,12))).join('')+
-   '<path d="M70 31v100" stroke-width="1.5"/>'+words(91,151,'cm',12)+
+   '<path d="M70 31v100" stroke-width="1.5"/>'+words(91,157,'cm',12)+
    (i?'<path d="M40 '+bottom+'v6"/><rect x="15" y="'+(bottom+6)+'" width="50" height="24" rx="4" fill="#d9eeed"/>'+words(40,bottom+23,['','3 N','6 N','?'][i],14):words(36,159,'Yüksüz',13))+'</g>'
  }).join('')
  return svg('484 169',blocks,'diagram teachFig','I yüksüz 4 cm, II 3 N ile 6 cm, III 6 N ile 8 cm, IV bilinmeyen yükle 10 cm.')

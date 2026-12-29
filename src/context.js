@@ -5,7 +5,7 @@ const visuals={
  tentE:circlePair(6,6,6,'onlyC','cm',13),
  stampE:grid(9,5,'block'),
  forceE:scaleDiagram(32,8,3),
- mapE:svg('354 120',words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,115,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
+ mapE:svg('354 128',words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,121,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
  libraryE:bars('Onarılan kitap sayısı',[['Ocak',16],['Şubat',10],['Mart',20]]),
  poemE:'Bazen kuşun kanadında<br>Bazen ince bir zarfta<br>Yolunu bulur bir mektup<br><br>Karlı dağları aşar<br>Uzak evlere ulaşır<br>Yolunu bulur bir mektup',
  sprinkler:circlePair(4,4,6,'onlyC','m',18),

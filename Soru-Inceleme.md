@@ -1,0 +1,37 @@
+# 5. sınıf soru incelemesi
+
+Bu rapor Yazılı Kulübü’nün birinci dönem ikinci yazılı hazırlığı için kullanılan dijital soru havuzunu kapsar. İnceleme, beş farklı rolde çalışan yapay zekâ ajanlarının taramalarını ve tarayıcı testlerini birleştirir. İnsan uzman kurulu onayı, MEB onayı veya her sorunun tek tek bağımsız kaynaklarla doğrulandığı anlamına gelmez.
+
+## Kapsam
+
+| İçerik | Adet | Denetim |
+|---|---:|---|
+| Açık uçlu yazılı ve ek çalışma | 790 | 332 denemedeki tekrarlar tekilleştirildi. 788 soru ile iki ek çalışma sorusunun metin ve cevap alanları tarandı. |
+| Dört seçenekli alıştırma | 330 | Her derste 10 ayrı soru, dört farklı seçenek, bir anahtar ve açıklama kontrol edildi. |
+| Kısa tekrar | 82 | Mevcut üç seçenekli hızlı tekrarlar ayrı tutuldu. Seçenekler ve açıklama alanları tarandı. |
+| Görsel | 140 SVG ve 13 resim | Tarayıcıda yükleme ve SVG açıklamaları kontrol edildi. 19 yeni test sorusunda çizim veya çizelge kullanıldı. Bazı çizimler birden fazla soruda kullanılıyor. |
+
+Açık uçlu yazılılar ve testler ayrı çalışmalardır. Dört seçenekli sorular evde pratik içindir. Her derste tam test, aynı havuzun ilk beş ve son beş sorusuyla oluşturulan iki mini test vardır. Yeniden başlarken sıra değişir. Yarım kalan denemelerde sıra korunur. Seçmeli yabancı dil ve yaşayan diller derslerinde belirli bir dil bilgisi verilmediği için genel iletişim becerileri kullanılmıştır.
+
+## Beş inceleme rolünden örnekler
+
+| Rol | Tespit ve düzenleme |
+|---|---|
+| Alan bilgisi | Kök hücresi ifadesi bitkinin toprak altındaki kökünden alınan hücre olarak açıklandı. Bitki hücresi duvarı, verilen hayvan hücresiyle karşılaştırıldı. Matematikte işlem eşitlikleri tarandı. |
+| Ölçme ve değerlendirme | Üç ses gözlemi isteyen etkinlikte örnek yanıt üç kaynağı kapsayacak şekilde düzenlendi. Seçenek sırasına bağlı açıklamalar yenilendi. Dört seçenekli testlerde doğru yanıt konumları tam testte harf başına iki veya üç kez kullanılıyor. |
+| Görsel tasarım | Çember merkezleri ve kesişim harfleri için boşluk açıldı. Saatte yelkovanın rakamı örtmesi, haritada Konya ile ölçek açıklamasının yakınlığı ve ölçekte birim yerleşimi düzeltildi. Kareli alan sorusunda renge ek olarak tarama kullanıldı. |
+| Dil | İngilizce etkinliklerinde altı fiilin her birini kullanıp birini dışarıda bırakma çelişkisi giderildi. Türkçe anlatım ve Arapça harf kartlarının sıralaması gözden geçirildi. |
+| Öğretmen bakışı | Leo’nun hangi gün tenis oynadığıyla ilgili öncül ve cevap uyumlu hâle getirildi. Çokgende iki komşunun başlangıç köşesiyle ilişkisi açıklandı. Kütle ve ağırlık örneğinde kilogram ve newton ayrıldı. |
+
+Dijital yazılıların yanı sıra A ve B, C, D, E, F, Din Kültürü–Almanca–Siyer ve Matematik–Almanca–Siyer E paketleri ile cevap anahtarları yeniden üretildi. PDF üretiminde soru adedi, puan toplamı ve yer imleri denetlendi. Her baskı sayfası gözle incelenmedi.
+
+## Yeniden kontrol
+
+- `node question-audit.cjs` etkin havuzu 320, 375 ve 768 pikselde yükler. Şıkların taşmasını ve gömülü resimlerin açılmasını sınar.
+- `node choice-test.cjs` 33 dersin tam ve mini testlerini, süreyi, doğru ve yanlış yanıtları, boşları, kayıt ve tekrar akışını sınar.
+- `node tablet-test.cjs` iki parmakla ölçeklemeyi, silgi hareketinin iptalini, odak modunu, tema ve yazı ayarlarını sınar.
+- `node homework-test.cjs --choice` ayrı öğrenci ve veli oturumlarında testten ödev oluşturma, yeniden teslim, puanın korunması ve geri bildirimi yerel servis benzetimiyle sınar.
+
+Bu kontroller gerçek bir iPad ve telefon üzerindeki bildirim teslimini, öğrenci başarısına göre madde güçlüğünü veya çeldiricilerin gerçek ayırt ediciliğini ölçmez. Deneylerin ve oyunların rastgele üretilen adımları soru sayılarına dahil değildir.
+
+[Kaynaklar ve senaryolar](Kontrol-ve-Kaynaklar.md) · [Kullanım kılavuzu](README.md)
