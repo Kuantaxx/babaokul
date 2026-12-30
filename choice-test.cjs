@@ -50,7 +50,7 @@ const url=process.env.LIVE?'https://kuantaxx.github.io/babaokul/?check='+Date.no
     historyList=[];duration=0
     choiceHub(k);width(k+' hub')
     const ids=new Set()
-    for(const s of [0,1,2]){
+    for(const s of (choiceBank[k].length===30?[0,1,2,0]:[0,1,2])){
      startChoice(s)
      const t=current,counts=[0,0,0,0]
      check(t.q.length===(s?5:10),k,s)
@@ -59,8 +59,8 @@ const url=process.env.LIVE?'https://kuantaxx.github.io/babaokul/?check='+Date.no
       check(validChoiceRef(x,k)&&q.why&&q.choices.length===4&&new Set(q.choices.map(v=>v.slice(3).toLowerCase())).size===4,k,i)
       check(q.choices[q.correct].slice(3)===choiceBank[k][x.idx].options[0],k,'key',i)
       counts[q.correct]++
-      if(s)ids.add(x.idx)
-      else{
+      ids.add(x.idx)
+      {
        check(!prompts.has(q.prompt),k,q.prompt)
        prompts.add(q.prompt)
        t.i=i;exam();width(k+' '+i)
@@ -73,13 +73,13 @@ const url=process.env.LIVE?'https://kuantaxx.github.io/babaokul/?check='+Date.no
      check(sum(grade(t))===100&&!weak(t).length&&t.status==='done',k,s)
      width(k+' results')
     }
-    check(ids.size===10,k,'mini')
+    check(ids.size===choiceBank[k].length,k,'coverage')
     validateBackup({format:'yk-profile-1',panel:ui,exams:historyList,games:[null,null]})
     stats();width(k+' stats')
    }
    return {lessons:keys.length,items:prompts.size,figures}
   })
-  assert.equal(checked.items,330)
+  assert.equal(checked.items,750)
   await p.evaluate(()=>{historyList=[];home();choiceHub('fen')})
   await click('testTime:10')
   await click('testStart:1')

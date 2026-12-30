@@ -28,9 +28,15 @@ function choiceMix(list){
  return list
 }
 function choiceRefs(k,s){
- const ids=choiceBank[k].map((_,i)=>i)
- const selected=choiceMix(s===1?ids.slice(0,5):s===2?ids.slice(5):ids)
- return orderedChoices(selected.map(idx=>({k,idx})))
+ const count=s?5:10
+ const pool=practicePool([k],'all',practiceHistory(historyList))
+ return pool.length<count?[]:pickPractice(pool,count)
+}
+function choiceProgress(k,h){
+ const total=choiceBank[k].length,available=practicePool([k],'all',h)
+ const fresh=available.filter(q=>!q.last).length,busy=total-available.length
+ const seen=choiceBank[k].filter((_,idx)=>h.seen.has(tagOf({code:'TEST.'+k,idx}))).length
+ return {total,fresh,busy,seen,label:total+' soru · '+fresh+' yeni'+(busy?' · '+busy+' ayrıldı':'')}
 }
 function orderedChoices(selected){
  const offsets=choiceMix([0,1,2,3])
@@ -59,13 +65,13 @@ function choiceVisual(k,idx,prompt){
  const id='pick_'+k+idx
  if(figs[id])return id
  let s=sceneFor(k,idx)
- if(k==='fen'&&prompt.includes('40 N')&&prompt.includes('6 aralık'))s=scaleDiagram(40,10,6)
- if(k==='mat'&&prompt.includes('düzgün altıgen')){
+ if(k==='fen'&&idx===4&&prompt.includes('40 N')&&prompt.includes('6 aralık'))s=scaleDiagram(40,10,6)
+ if(k==='mat'&&idx===1&&prompt.includes('düzgün altıgen')){
   const pts=Array.from({length:6},(_,j)=>[140+77*Math.cos(j*Math.PI/3),103+77*Math.sin(j*Math.PI/3)])
   s=svg('280 206','<polygon fill="#e2f4ef" stroke="#216456" points="'+pts.join(' ')+'"/>'+pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#187763"/>'+words(140+(x-140)*1.25,108+(y-103)*1.23,'ABCDEF'[j],15)).join(''),'diagram','Düzgün altıgenin köşeleri sırayla A, B, C, D, E ve F.')
  }
- if(k==='mat'&&prompt.includes('6 satır')&&prompt.includes('9 sütun')&&prompt.includes('8'))s=grid(9,6,'tiles').replaceAll('fill="white"','fill="#bedff9"').replace('koyu bloklar var.', 'yeşil taralı bloklar var. Diğer kareler mavi.')
- if(k==='eng'&&prompt.includes('art at 10.15'))s='<div class="mcSchedule">'+['09.00|Science','10.15|Art','11.30|Maths','12.45|Music'].map(v=>'<div>'+v.split('|').join('<br>')+'</div>').join('')+'</div>'
+ if(k==='mat'&&idx===8&&prompt.includes('6 satır')&&prompt.includes('9 sütun')&&prompt.includes('8'))s=grid(9,6,'tiles').replaceAll('fill="white"','fill="#bedff9"').replace('koyu bloklar var.', 'yeşil taralı bloklar var. Diğer kareler mavi.')
+ if(k==='eng'&&idx===4&&prompt.includes('art at 10.15'))s='<div class="mcSchedule">'+['09.00|Science','10.15|Art','11.30|Maths','12.45|Music'].map(v=>'<div>'+v.split('|').join('<br>')+'</div>').join('')+'</div>'
  if(!s)return ''
  figs[id]='<div class="mcPicture">'+s+'</div>'
  return id
@@ -76,29 +82,36 @@ function choiceEntry(k){
  return btn('testHub:'+k,'<span class="mcBadge">AB<br>CD</span><span><b>Dört seçenekli test</b><small>'+ (currentSet?'Yarım kalan testine devam et':'10 soru · Otomatik puan ve çözümler')+'</small></span>'+icon('arrow'),'familyEntry mcEntry')
 }
 function choiceCatalog(){
+ const h=practiceHistory(historyList)
  show('testHub',`<section class="narrow"><div class="row spread">${btn('catalog',icon('back')+'Derslerim','link')}<small>5. sınıf</small></div>
- <h1>Dört seçenekli testler</h1><p><b>${keys.length} ders · ${sum(keys.map(k=>choiceBank[k].length))} soru</b> · Her derste 10 soruluk tam test veya aynı sorulardan oluşan iki mini test var.</p>
+ <h1>Dört seçenekli testler</h1><p><b>${keys.length} ders · ${sum(keys.map(k=>choiceBank[k].length))} soru</b> · Tam testte 10, mini testte 5 soru var. Her çalışmada önce yeni sorular gelir.</p>
  <div class="mcReportLink">${btn('inspection',icon('book')+'Soru inceleme raporu'+icon('arrow'))}</div>
  ${practiceCard()}
  <div class="mcList">${keys.filter(k=>choiceBank[k]?.length).map(k=>{
   const last=historyList.find(t=>isChoice(t)&&!isPractice(t)&&t.k===k&&!t.retry&&t.status==='done')
-  return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+(last?choiceLabel(last)+' · '+sum(grade(last))+'/100':'10 soru · 2 mini test')+'</small></span>'+icon('arrow'),'familyEntry')
+  return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+choiceProgress(k,h).label+(last?'<br>Son puanın '+sum(grade(last))+'/100':'')+'</small></span>'+icon('arrow'),'familyEntry')
  }).join('')}</div></section>`)
 }
 function choiceHub(k){
  course=k
- const items=choiceBank[k]
+ const {total,seen,fresh,busy}=choiceProgress(k,practiceHistory(historyList))
  show('testHub',`<section class="narrow mcHub">${btn('choose:'+k,icon('back')+'Derse dön','link')}
  <div class="row title">${tile(k)}<h1>${shortName(k)}</h1></div>
  <section class="panel"><h2>Dört seçenekli test</h2>
  <p>Her soruda tek doğru cevap var. Testi bitirince puanını ve açıklamaları göreceksin. Yanlışların doğrularını götürmez.</p>
- <p class="small">İki mini test birlikte tam testteki 10 soruyu kapsar. Her denemede soru ve seçenek sırası değişebilir.</p>
+ <div class="mcPool">
+ <b>${seen} / ${total} soruyu gördün</b>
+ <progress value="${seen}" max="${total}" aria-label="Tamamlanan testlerde görülen sorular"></progress>
+ <span>${fresh?fresh+' yeni soru hazır.':seen===total?'Hepsini gördün!':'Kalan yeni sorular yarım testlerinde.'} ${busy?busy+' soru devam eden çalışmalara ayrıldı.':''}</span>
+ ${fresh?btn('prFresh:'+k,'Sadece yeni sorularla çalış '+icon('arrow'),'link'):''}
+ </div>
+ <p class="small">Önce yeni sorular gelir. Sayı yetmezse testi en uzun süredir çözmediğin sorularla tamamlarız.</p>
  <div class="mcTimes" role="group" aria-label="Test süresi">${[0,10,15,20].map(n=>btn('testTime:'+n,n?n+' dk':'Süresiz','tab','aria-pressed="'+(duration===n)+'"')).join('')}</div>
  ${[0,1,2].map(s=>{
   const attempts=historyList.filter(t=>t.k===k&&isChoice(t)&&!t.retry&&t.s===s)
   const active=attempts.find(t=>t.status==='exam'),last=attempts.find(t=>t.status==='done')
   const description=active?active.answers.filter(Boolean).length+' / '+active.q.length+' yanıt · '+stamp(active.left):last?'Son puanın '+sum(grade(last))+' / 100':'Henüz çözmedin'
-  return btn('testStart:'+s,'<span><b>'+['Tam test','Mini test 1','Mini test 2'][s]+' · '+(s?5:items.length)+' soru</b><small>'+description+'</small></span><strong>'+(active?'Devam et':last?'Tekrar çöz':'Başla')+' →</strong>','taskRow mcStart')
+  return btn('testStart:'+s,'<span><b>'+['Tam test','Mini test 1','Mini test 2'][s]+' · '+(s?5:10)+' soru</b><small>'+description+'</small></span><strong>'+(active?'Devam et':last?'Yeni test':'Başla')+' →</strong>','taskRow mcStart')
  }).join('')}
  <p class="small">Ev çalışması · Açık uçlu yazılılardan ayrı bir alıştırmadır.</p></section>
  <div class="mcReportLink">${btn('testList','Tüm testler'+icon('arrow'),'link')}${btn('practice:'+k,'Kendi testini oluştur','link')}${btn('inspection:'+k,'Soruları önizle','link')}</div></section>`)
@@ -106,8 +119,14 @@ function choiceHub(k){
 function startChoice(s){
  const active=historyList.find(t=>t.k===course&&isChoice(t)&&!t.retry&&t.s===s&&t.status==='exam')
  if(active){current=active;openCurrent();return}
+ const refs=choiceRefs(course,s)
+ if(!refs.length){
+  popup.innerHTML='<h2>Yarım kalan bir testi tamamla</h2><p>Devam eden çalışmalarındaki soruları ayırdık. Bu test için yeterli soru kalmadı.</p>'+btn('stats','Çalışmalarımı aç','primary')+btn('close','Geri dön','link')
+  popup.showModal()
+  return
+ }
  scenario=s;form=choiceForm
- begin(choiceRefs(course,s),false,s!==0)
+ begin(refs,false,s!==0)
 }
 function choiceButtons(t,i,q,compact=false){
  return `<div class="mcAnswers${compact?' mcCompact':''}" role="group" aria-label="Seçenekler">

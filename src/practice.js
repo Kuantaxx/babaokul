@@ -42,19 +42,19 @@ function practicePool(lessons,kind,h){
  return pool
 }
 function pickPractice(pool,n,daily=false,day=today()){
- // Distribute equally among eligible subjects. Old mistakes come before unseen
- // questions in the daily set, then the least recently practised correct ones.
+ // All default modes exhaust unseen questions first, regardless of previous mode.
+ // A shuffle breaks ties for questions completed in the same attempt.
  const picked=[],counts=new Map(),candidates=pool.slice()
  const turn=Math.floor(Date.parse(day)/86400000)
  const upcoming=new Map(daily?schedule().filter(t=>t.date>=day&&t.date<=coachPlus(day,7)).map(t=>[t.k,t.date]):[])
- const rank=x=>!x.last?1:x.last.right?2:0
+ const rank=x=>x.last?1:0
  if(!daily)choiceMix(candidates)
  else if(candidates.length)candidates.push(...candidates.splice(0,turn%candidates.length))
  while(picked.length<n&&candidates.length){
-  candidates.sort((a,b)=>(daily?rank(a)-rank(b):0)||
+  candidates.sort((a,b)=>rank(a)-rank(b)||
    (counts.get(a.k)||0)-(counts.get(b.k)||0)||
-   (daily?(upcoming.get(a.k)||'z').localeCompare(upcoming.get(b.k)||'z')||
-    (a.last?.stamp||0)-(b.last?.stamp||0):0))
+   (a.last?.stamp||0)-(b.last?.stamp||0)||
+   (daily?(upcoming.get(a.k)||'z').localeCompare(upcoming.get(b.k)||'z'):0))
   const x=candidates.shift()
   picked.push(x);counts.set(x.k,(counts.get(x.k)||0)+1)
  }
@@ -68,7 +68,7 @@ function todayPractice(){
 function practiceCard(){
  const t=todayPractice()
  const done=t?.status==='done'
- const caption=done?sum(grade(t))+' puan · Çözümleri gör':t?t.answers.filter(Boolean).length+' / 5 yanıt · Devam et':'Önce eksikler, sonra yeni sorular'
+ const caption=done?sum(grade(t))+' puan · Çözümleri gör':t?t.answers.filter(Boolean).length+' / 5 yanıt · Devam et':'Önce görmediğin sorular'
  return `<section class="prQuick" aria-label="Kişisel testler">
  ${btn('dailyFive','<span class="prFive">'+(done?icon('check'):'5')+'</span><span><b>Günün 5 Sorusu</b><small>'+caption+'</small></span>'+icon('arrow'),'prDay')}
  ${btn('practice',icon('settings')+'<span><b>Kendi testini oluştur</b><small>Ders, süre ve soru seç</small></span>','prMake')}
@@ -135,7 +135,7 @@ function practiceBuilder(subject='',mode='all'){
   const kind=value('mode')
   pool=practicePool(selected,kind,h)
   const n=Math.min(pool.length,+value('count'))
-  const labels={all:'Tüm sorular arasından seçilir.',new:'Bitirdiğin testlerde henüz karşına çıkmayan sorular.',missed:'Son denemende yanlış yaptığın veya boş bıraktığın sorular.',flag:'Son denemende bayrakla işaretlediğin sorular.'}
+  const labels={all:'Önce yeni sorular, sonra en uzun süredir çözmediklerin seçilir.',new:'Bitirdiğin testlerde henüz karşına çıkmayan sorular.',missed:'Son denemende yanlış yaptığın veya boş bıraktığın sorular.',flag:'Son denemende bayrakla işaretlediğin sorular.'}
   $('#prPool').textContent=labels[kind]+' Uygun soru sayısı '+pool.length+'.'
   $('#prPlan').textContent=!selected.size?'Önce bir ders seç.':n?n+' soru · '+(value('time')==='0'?'Süresiz':value('time')+' dakika'):'Bu seçimde uygun soru yok. Başka bir havuz veya ders seç.'
   $('#prStart').disabled=!n

@@ -8,7 +8,7 @@ Yeni veli QR koduyla bağlanan telefonlar tamamlanan tam sınavlar için bildiri
 
 ## Dört seçenekli sorularla kişisel çalışma
 
-Günlük çalışma İstanbul tarihine göre açılır. Yarım kalan günlük çalışma varsa önce ona devam edilir. Seçili derslerin soruları son yanıta göre sıralanır. Önce yanlış veya boş, ardından yeni, son olarak daha önce doğru yanıtlanan sorular seçilir. Aynı grupta dersler dengelenir ve önümüzdeki yedi gün içindeki yazılılar öne alınır. Öğrenci aynı soruyu yeni seçenek sırasıyla görse de gelişim kaydı korunur.
+Günlük çalışma İstanbul tarihine göre açılır. Yarım kalan günlük çalışma varsa önce ona devam edilir. Tam, mini, günlük ve özel testlerde varsayılan seçim önce yeni sorulara öncelik verir. Ardından ders başına en eski tamamlanan sorulara dönülür. Yarım çalışmalardaki sorular ayrılır. Aynı grupta dersler dengelenir. Günlük seçimde eşitlik hâlinde önümüzdeki yedi gün içindeki yazılılar öne alınır. Öğrenci aynı soruyu yeni seçenek sırasıyla görse de gelişim kaydı korunur.
 
 Özel testler tek dersli veya karma olabilir. İşaretli havuzu, sorunun son tamamlanan denemedeki bayrak durumunu kullanır. Öğrenci karma testte hangi soruyu çözerse kalem sayfası o derse göre açılır. Veli filtresi karma çalışmayı içerdiği her dersin altında bulabilir.
 

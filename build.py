@@ -12,7 +12,37 @@ voices=[b64encode((p/f'de{i}.mp3').read_bytes()).decode() for i in range(6)]
 media={f.stem:'data:image/'+('jpeg' if f.suffix=='.jpg' else 'png')+';base64,'+b64encode(f.read_bytes()).decode() for f in (p/'tegm').glob('*') if f.suffix in ('.jpg','.png')}
 textures={f.stem:'data:image/'+('jpeg' if f.suffix=='.jpg' else 'webp')+';base64,'+b64encode(f.read_bytes()).decode() for f in (p/'space').glob('*') if f.suffix in ('.jpg','.webp')}
 clips=[b64encode((p/'listen'/f'{i}.mp3').read_bytes()).decode() for i in range(8)]
-choice='\n'.join(read('test-'+k+'.txt') for k in ('alan','dil','olcme'))
+# Existing attempts point to a course and an index. Only append complete batches.
+def choice_bank():
+ bank={}
+ prompts=set()
+ core={'mat','fen','sos','tur','eng','de','din','pey','masal'}
+ groups=('alan','dil','olcme')
+ for prefix,files in (('test',groups),('yeni',groups),('yeni',('yazili',))):
+  batch={}
+  for group in files:
+   path=f'{prefix}-{group}.txt'
+   key=None
+   for i,line in enumerate(read(path).splitlines(),1):
+    if not line.strip():continue
+    if line.startswith('# '):
+     key=line[2:].strip()
+     if key in batch:raise ValueError(f'{path}:{i} duplicate course {key}')
+     batch[key]=[]
+     continue
+    fields=[' '.join(f.casefold().split()) for f in line.split('|')]
+    if key is None or len(fields)!=7 or not all(fields) or len(set(fields[2:6]))!=4 or fields[1] in prompts:
+     raise ValueError(f'{path}:{i} invalid or duplicate question')
+    prompts.add(fields[1])
+    batch[key].append(line)
+  if bank and set(batch)!=(core if files==('yazili',) else set(bank)):
+   raise ValueError(f'Unexpected courses in {files}')
+  for key,lines in batch.items():
+   if len(lines)!=10:raise ValueError(f'{key} has {len(lines)} questions in {files}')
+   bank.setdefault(key,[]).extend(lines)
+ if len(bank)!=33:raise ValueError('Missing test courses')
+ return '\n'.join('# '+key+'\n'+'\n'.join(lines) for key,lines in bank.items())
+choice=choice_bank()
 js='const choiceSource='+json.dumps(choice,ensure_ascii=False)+';\nconst clubTracks='+read('listen/tracks.json')+',clubClips='+json.dumps(clips)+';\nconst labTextures='+json.dumps(textures)+';\n'+'/*'+read('lib/three-LICENSE.txt')+'*/\n'+read('lib/three.js')+'\n'+'const fSource='+json.dumps(read('f.txt'),ensure_ascii=False)+';\nconst media5='+json.dumps(media)+';\nconst tegmSource='+json.dumps(read('tegm.txt')+'\n'+read('uc-ders.txt'),ensure_ascii=False)+';\nconst eSource='+json.dumps(read('e.txt'),ensure_ascii=False)+';\nconst voices='+json.dumps(voices)+';\nconst extraItems='+json.dumps(read('ek.txt'),ensure_ascii=False)+';\nconst alternative='+json.dumps(read('alternatif.txt'),ensure_ascii=False)+';\nconst schoolSource='+json.dumps(read('dersler.txt'),ensure_ascii=False)+';\nconst contexts='+json.dumps(read('baglam.txt'),ensure_ascii=False)+';\nconst source='+json.dumps(read('sorular.txt'),ensure_ascii=False)+';\n'+'\n'.join(read(n+'.js') for n in ('tables','art','diagrams','model','context','ek','uc-ders','f-figures','tegm','revisions','masal','math-extra','references','profiles','portal','appearance','scenes','choice','practice','inspection','learn','game','microscope','lunar','science','lab','personal','journal','club','atolye','story','week','ink','lib/qrcode','parent-push','homework','parent-grade','guardian','app'))
 # Provide light/dark pairs for legacy component colours while keeping their light
 # declarations as fallbacks on older WebKit. Print and illustration surfaces stay light.

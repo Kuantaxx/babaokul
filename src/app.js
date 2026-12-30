@@ -249,10 +249,10 @@ function guide(){
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
  <h2>Günün 5 Sorusu ve özel testler</h2>
- <p>Günün 5 Sorusu seçtiğin derslerden önce yanlış ve boş bıraktıklarını, sonra yeni soruları getirir. Yaklaşan sınavların da dikkate alınır. Yarım kaldıysa aynı düğmeden devam et.</p>
+ <p>Günün 5 Sorusu seçtiğin derslerden önce görmediğin soruları getirir. Yaklaşan sınavların da dikkate alınır. Yarım kaldıysa aynı düğmeden devam et.</p>
  <p>Kendi testini oluştururken birden çok ders, süre ve soru sayısı seçebilirsin. İşaretli havuzu her sorunun son tamamlanan denemesindeki bayrağı kullanır. Yarım kalan testlerdeki sorular ayrılır. Gelişimim ekranında son yanıtına göre hangi sorularını düzelttiğini görebilirsin.</p>
  ${btn('practice','Kendi testini oluştur')}
- <h2>Dört seçenekli testler</h2><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. İki mini test aynı soruları beşerli gruplar hâlinde içerir.</p>
+ <h2>Dört seçenekli testler</h2><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. Mini testler 5 sorudur. Tüm test türlerinde önce yeni sorular, sonra en uzun süredir çözmediklerin gelir. İstersen sadece yeni sorularla çalışabilirsin.</p>
  ${btn('testList','Tüm testler')}
  <h2>Veli ödevini nasıl çözerim?</h2>
  <p>Velin puanlanmış bir sınavdaki eksik sorulardan sana ödev verebilir. Ana sayfada Ödevlerim’i aç. Cevabını yaz veya kalemle çöz. Ödevi teslim et seçeneğiyle yeni cevaplarını gönder. Velin kontrol edince Gelişimim bölümünde puanını ve yorumlarını göreceksin.</p>
@@ -343,6 +343,7 @@ document.addEventListener('click',e=>{
  case 'inspection':inspectionView(keys.includes(arg)?arg:'');break
  case 'dailyFive':startDaily();break
  case 'practice':practiceBuilder(keys.includes(arg)?arg:'');break
+ case 'prFresh':practiceBuilder(keys.includes(arg)?arg:'','new');break
  case 'prRepeat':practiceBuilder(keys.includes(arg)?arg:'','missed');break
  case 'testList':choiceCatalog();break
  case 'testHub':duration=0;choiceHub(arg);break

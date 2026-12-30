@@ -24,6 +24,18 @@ function sceneFor(k,i){
  const art=(w,h,content,alt)=>svg(w+' '+h,content,'diagram wide',alt)
  const days=(title,v)=>bars(title,['Pazartesi','Salı','Çarşamba'].map((d,j)=>[d,v[j]]))
  switch(k+i){
+ case 'mat19':return art(324,116,Array.from({length:48},(_,j)=>`<rect x="${7+j%12*26}" y="${7+Math.floor(j/12)*26}" width="24" height="24" rx="3" fill="${j%2?'#b7e8de':'#d4effa'}" stroke="#32716a" stroke-width="1.3"/>`).join(''),'İlk diziliş, dört satır ve on iki sütunda eş kare taşlar.')
+ case 'mat20':return art(348,112,
+  '<rect x="12" y="49" width="324" height="56" rx="6" fill="#ffedbd" stroke="#a87628"/><rect x="84" y="10" width="216" height="28" rx="4" fill="#bd7547" stroke="#844227"/><path d="M84 38V70M300 38V70" stroke="#903827" stroke-dasharray="3 3"/>'+
+  Array.from({length:39},(_,j)=>`<path d="M${20+j*8} 49v${j%5&&j!==8?10:19}" stroke="#674514" stroke-width="1.4"/>`).join('')+
+  [0,5,8,15,20,25,30,35].map(n=>words(20+n*8,90,n,14)).join(''),
+  'Cetvel üzerinde çıtanın sol ucu 8, sağ ucu 35 santimetreye denk geliyor.')
+ case 'mat22':return art(310,174,'<circle cx="155" cy="88" r="78" fill="#d7f0ef" stroke="#256a6a"/><path d="M77 88H233" stroke="#874327" stroke-width="3"/><circle cx="155" cy="88" r="5" fill="#173954"/>'+words(155,73,'14 m')+words(155,114,'Merkez',14),'Merkezden geçen 14 metrelik şerit çemberin iki noktasını birleştiriyor.')
+ case 'mat28':return art(310,210,'<rect x="37" y="29" width="252" height="168" rx="2" fill="#dbefc7" stroke="#387154"/><rect x="94" y="82" width="63" height="63" fill="#9ed8f3" stroke="#216287"/>'+words(163,21,'12 m')+words(18,115,'8 m',14)+words(125,74,'3 m',14)+words(125,119,'Havuz',14),'12 metreye 8 metre dikdörtgenin içinde bir kenarı 3 metre olan kare havuz.')
+ case 'mat29':return art(300,107,Array.from({length:4},(_,j)=>`<rect x="${14+68*j}" y="30" width="68" height="68" stroke="#2c6667" stroke-width="2" fill="${j%2?'#dcf4eb':'#bfdfed'}"/>`).join('')+words(48,21,'5 cm',15),'Tek sıra halinde kenarları bitişik dört eş kare. Bir kenar 5 cm.')
+ case 'fen25':return bars('Durana kadar alınan yol (cm)',[['K',80],['L',30],['M',55]])
+ case 'sos13':return art(316,166,'<rect x="2" y="2" width="312" height="162" rx="12" fill="#e2f1eb" stroke="none"/><path d="M74 122V40H215" stroke="white" stroke-width="19" fill="none"/><path d="M74 122V40H215" stroke="#477669" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M280 79V33l-7 11m7-11 7 11" stroke="#26547a" stroke-width="3" fill="none"/>'+words(280,24,'K',14)+[[74,40,'Müze'],[215,40,'Meydan'],[74,122,'Postane']].map(([x,y,name])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ac4c2f" stroke="white"/>`+words(x,y===40?24:150,name,15)).join(''),'Kuzey yukarıdadır. Müze meydanın batısında, postane müzenin güneyindedir.')
+ case 'art11':return art(280,78,['white','#d4d4d4','#e4f2fa','#111'].map((c,i)=>`<rect x="${6+69*i}" y="8" width="60" height="60" rx="6" fill="${c}" stroke="#535963" stroke-width="1.5"/>`).join('')+words(174,47,'?',24),'Beyaz, açık gri, soru işaretli boşluk ve siyah.')
  case 'fen1':return islandScene(true)
  case 'tur0':return islandScene(false)
  case 'tur2':return days('Ödünç verilen kitap sayısı',[14,21,18])

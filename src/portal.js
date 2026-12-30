@@ -141,7 +141,7 @@ function home(){
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
  ${myAssignments()}
  ${practiceCard()}
- ${btn('testList',icon('book')+'<span class="mcTestShortcut"><b>Dört seçenekli testler</b><small>'+keys.length+' ders · Her derste 10 soru</small></span>'+icon('arrow'),'btn mcAll')}
+ ${btn('testList',icon('book')+'<span class="mcTestShortcut"><b>Dört seçenekli testler</b><small>'+keys.length+' ders · '+sum(keys.map(k=>choiceBank[k].length))+' soru</small></span>'+icon('arrow'),'btn mcAll')}
  ${exploreShortcuts()}
  ${latestAssessment()}
  ${guardianLink()}

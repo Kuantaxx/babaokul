@@ -36,7 +36,7 @@ function inspectionView(selected=''){
  show('testHub',`<section class="narrow inspect">
  <div class="row spread">${btn('testList',icon('back')+'Testler','link')}${btn('parent','Veli paneli','link')}</div>
  <h1>Soru inceleme raporu</h1>
- <p>Beş yapay zekâ ajanı, farklı inceleme rolleriyle soru havuzunu taradı. Bu çalışma insan uzman veya MEB onayı içermez.</p>
+ <p>İlk 330 soruyu beş yapay zekâ ajanı farklı rollerle inceledi. Sonraki 420 soru için yapay zekâ destekli içerik incelemesi ve otomatik biçim kontrolleri yapıldı. Bu çalışma insan uzman veya MEB onayı içermez.</p>
  <div class="inspectStats">${[[rows.length,'ders'],[totals('n'),'test sorusu'],[totals('options').toLocaleString('tr-TR'),'seçenek']].map(([v,label])=>'<div><b>'+v+'</b>'+label+'</div>').join('')}</div>
  <h2>Hangi kontroller yapıldı?</h2>
  <p>Bu sayfa açılırken <b>${totals('ok')} / ${totals('n')}</b> soru biçim kontrolünü geçti. Her soruda farklı bir soru kökü, dört farklı seçenek, kayıtlı bir cevap anahtarı ve açıklama aranıyor. Bu kontrol tek başına doğru cevabın bilimsel doğruluğunu göstermez.</p>
@@ -46,7 +46,7 @@ function inspectionView(selected=''){
  <h2>Derslere göre kontrol</h2>
  <p>Soruları, dört seçeneği ve açıklamalı cevapları görmek için bir dersi açın. Bu önizleme puan veya sınav kaydı oluşturmaz.</p>
  <label class="inspectLabel">Ders ara<input type="search" id="reviewSearch" placeholder="Örneğin Fen Bilimleri"></label>
- <div id="inspectionRows">${rows.map(({k,n,ok,options})=>`<details class="panel reviewCourse" data-course="${k}"><summary>${courseName(k)}<small>${ok}/${n} soru · ${options} seçenek${n!==10||ok!==n?' · Kontrol gerekli':''}</small></summary><div class="sample"></div></details>`).join('')}</div>
+ <div id="inspectionRows">${rows.map(({k,n,ok,options})=>`<details class="panel reviewCourse" data-course="${k}"><summary>${courseName(k)}<small>${ok}/${n} soru · ${options} seçenek${n<20||ok!==n?' · Kontrol gerekli':''}</small></summary><div class="sample"></div></details>`).join('')}</div>
  <p id="reviewEmpty" hidden>Bu adla eşleşen ders bulunamadı.</p>
  ${btn('testList','Testlere git'+icon('arrow'),'primary')}</section>`)
  const entries=[...main.querySelectorAll('.reviewCourse')]

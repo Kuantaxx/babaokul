@@ -34,7 +34,7 @@ const url=require('node:url').pathToFileURL(__dirname+'/index.html').href
     for(const k in tables)for(const f of editions(k))for(const s of tables[k].keys())questions(k,s,f).forEach(x=>validate(k,x))
     bonusList.forEach(x=>validate('din',x))
     for(const k of keys){
-     choiceRefs(k,0).forEach(x=>validate(k,x))
+     orderedChoices(choiceBank[k].map((_,idx)=>({k,idx}))).forEach(x=>validate(k,x))
      for(const q of courses[k].quiz){
       check(q.explain&&q.choices.length===3&&new Set(q.choices).size===3&&q.choices.every(s=>s.trim()),k+' '+q.title)
       quizzes.push(q.title)
@@ -52,8 +52,8 @@ const url=require('node:url').pathToFileURL(__dirname+'/index.html').href
    })
    console.log(width,info)
    assert.equal(info.written,790)
-   assert.equal(info.tests,330)
-   assert.equal(info.options,1320)
+   assert.equal(info.tests,750)
+   assert.equal(info.options,3000)
    assert.equal(info.quizzes,82)
   }
   assert.deepEqual(errors,[])

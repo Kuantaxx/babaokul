@@ -15,7 +15,9 @@
 
 [33 dersin testlerini açın](https://kuantaxx.github.io/babaokul/?sayfa=testler) · [İnceleme raporu ve tüm soruların önizlemesi](https://kuantaxx.github.io/babaokul/?sayfa=inceleme)
 
-Ana sayfadan **Dört seçenekli testler** bölümünü açın. 33 derste toplam 330 soru var. Her derste 10 soruluk tam test veya aynı soruları iki gruba ayıran 5’er soruluk mini testler seçebilirsiniz. Süre seçenekleri 10, 15, 20 dakika ve süresizdir.
+Ana sayfadan **Dört seçenekli testler** bölümünü açın. 33 derste 750 açıklamalı test sorusu var. Matematik, Türkçe, Fen Bilimleri, Sosyal Bilgiler, Din Kültürü ve Ahlak Bilgisi, İngilizce, Almanca, Siyer ve Masal ve Destanlarımız derslerinde 30’ar, diğer 24 derste 20’şer soru bulunuyor. Tam test 10, mini test 5 sorudur. Süre seçenekleri 10, 15, 20 dakika ve süresizdir.
+
+Ders ekranında kaç farklı soru gördüğünüzü ve kaç yeni soru kaldığını izleyebilirsiniz. Tam test, mini test, günlük ve özel çalışmalar aynı öğrenci profilinin geçmişini kullanır. Önce yeni sorular seçilir. Yeterli yeni soru yoksa en uzun süredir çözülmeyen sorularla sayı tamamlanır. **Sadece yeni sorularla çalış** düğmesi, kalan soru sayısı seçtiğinizden az olsa bile eski soru eklemez. Yarım çalışmalardaki sorular ayrılır. Ödevler veya yanlışları tekrar etme çalışmaları daha önce çözülmüş soruları bilerek kullanır. Kayıt silinirse o kaydın sağladığı geçmiş de silinir.
 
 **Kalemle çöz** ekranında işlemleri yazıp alttaki A, B, C veya D düğmesinden yanıtı seçin. Puanı işaretlenen şık belirler. Bitirmeden önce boş veya işaretli sorulara dönebilirsiniz. Sonuçta her sorunun doğru cevabı ve açıklaması gösterilir. **Eksikleri çalış** yanlış ve boş soruları açar.
 
@@ -25,11 +27,11 @@ Veli, sonucu inceleyebilir, her soruya yorum gönderebilir ve eksikleri ödev ol
 
 [Kendi testini oluştur](https://kuantaxx.github.io/babaokul/?sayfa=calisma) · [Test gelişim karnesi](https://kuantaxx.github.io/babaokul/?sayfa=karne)
 
-- Ana sayfadaki **Günün 5 Sorusu**, öğrencinin derslerinden önce yanlış veya boş bıraktığı soruları, sonra görmediği soruları getirir. Yaklaşan yazılılar da dikkate alınır. Aynı düğme yarım çalışmayı veya günün sonucunu açar.
+- Ana sayfadaki **Günün 5 Sorusu**, öğrencinin derslerinden öncelikle görmediği soruları getirir. Yaklaşan yazılılar da dikkate alınır. Aynı düğme yarım çalışmayı veya günün sonucunu açar.
 - **Kendi testini oluştur** bölümünde **Temizle** düğmesine dokunup istediğiniz dersleri seçin. Tümü, yeni, yanlış ve boş veya işaretli sorulardan bir havuz seçin. Soru sınırı 5, 10, 15 veya 20 olabilir. Süresiz çalışabilir ya da 5, 10 veya 20 dakika ayırabilirsiniz. Yarım kalan testlerdeki sorular ayrılır. Kalan havuz küçükse testteki gerçek soru sayısını başlamadan görürsünüz.
 - **Gelişimim** ve bağlı telefonun **Veli paneli**, her sorunun en son sonucunu ve son yedi gündeki çalışma sayısını gösterir. Öğrenci **Derslere göre incele** bölümünden eksik sorulara dönebilir. Veli, karma çalışmaya yorum yazabilir ve eksik sorulardan ödev gönderebilir.
 
-Bu alıştırmalar mevcut 330 soruyu kullanır. Tam sınav ortalamasına katılmaz ve tam sınav bildirimi oluşturmaz. Ödev teslimi bildirimleri devam eder.
+Bu alıştırmalar 750 soruluk ortak havuzu kullanır. Tam sınav ortalamasına katılmaz ve tam sınav bildirimi oluşturmaz. Ödev teslimi bildirimleri devam eder.
 
 ## Görünüm ve büyütme
 
