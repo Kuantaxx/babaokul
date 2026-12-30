@@ -36,7 +36,7 @@ function choiceProgress(k,h){
  const total=choiceBank[k].length,available=practicePool([k],'all',h)
  const fresh=available.filter(q=>!q.last).length,busy=total-available.length
  const seen=choiceBank[k].filter((_,idx)=>h.seen.has(tagOf({code:'TEST.'+k,idx}))).length
- return {total,fresh,busy,seen,label:total+' soru · '+fresh+' yeni'+(busy?' · '+busy+' ayrıldı':'')}
+ return {total,fresh,busy,seen,label:busy?'Yarım çalışman var':!seen?'Teste başla':fresh?fresh+' yeni soru kaldı':'Yeniden çalış'}
 }
 function orderedChoices(selected){
  const offsets=choiceMix([0,1,2,3])
@@ -79,18 +79,28 @@ function choiceVisual(k,idx,prompt){
 function choiceEntry(k){
  if(!choiceBank[k]?.length)return ''
  const currentSet=historyList.find(t=>t.k===k&&isChoice(t)&&!isPractice(t)&&t.status==='exam'&&!t.retry)
- return btn('testHub:'+k,'<span class="mcBadge">AB<br>CD</span><span><b>Dört seçenekli test</b><small>'+ (currentSet?'Yarım kalan testine devam et':'10 soru · Otomatik puan ve çözümler')+'</small></span>'+icon('arrow'),'familyEntry mcEntry')
+ return btn('testHub:'+k,'<span class="activityArt" aria-hidden="true"></span><span><b>Dört seçenekli test</b><small>'+ (currentSet?'Yarım kalan testine devam et':'Mini test veya tam test seç')+'</small></span>'+icon('arrow'),'familyEntry mcEntry')
 }
 function choiceCatalog(){
  const h=practiceHistory(historyList)
  show('testHub',`<section class="narrow"><div class="row spread">${btn('catalog',icon('back')+'Derslerim','link')}<small>5. sınıf</small></div>
- <h1>Dört seçenekli testler</h1><p><b>${keys.length} ders · ${sum(keys.map(k=>choiceBank[k].length))} soru</b> · Tam testte 10, mini testte 5 soru var. Her çalışmada önce yeni sorular gelir.</p>
- <div class="mcReportLink">${btn('inspection',icon('book')+'Soru inceleme raporu'+icon('arrow'))}</div>
+ ${pageHeading('check','Dört seçenekli testler','Mini testte 5, tam testte 10 soru var. Önce yeni sorular gelir.')}
  ${practiceCard()}
+ <div class="testPicker"><h2>Ders seç</h2><input type="search" id="findTest" aria-label="Testler içinde ders ara" placeholder="Ders ara…"></div>
+ <p id="noTest" role="status" hidden>Bu adla bir ders bulamadım. Daha kısa bir ad dene.</p>
  <div class="mcList">${keys.filter(k=>choiceBank[k]?.length).map(k=>{
   const last=historyList.find(t=>isChoice(t)&&!isPractice(t)&&t.k===k&&!t.retry&&t.status==='done')
-  return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+choiceProgress(k,h).label+(last?'<br>Son puanın '+sum(grade(last))+'/100':'')+'</small></span>'+icon('arrow'),'familyEntry')
- }).join('')}</div></section>`)
+  return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+choiceProgress(k,h).label+(last?'<br>Son puanın '+sum(grade(last))+'/100':'')+'</small></span>'+icon('arrow'),'familyEntry',`style="${theme(k)}" data-subject="${k}"`)
+ }).join('')}</div>
+ <div class="mcReportLink">${btn('inspection',icon('book')+'Soru inceleme raporu'+icon('arrow'))}</div></section>`)
+ $('#findTest').oninput=e=>{
+  const needle=courseSearchText(e.target.value.trim())
+  for(const row of main.querySelectorAll('.mcList button')){
+   const k=row.dataset.subject
+   row.hidden=!courseSearchText(courseName(k)+' '+shortName(k)).includes(needle)
+  }
+  $('#noTest').hidden=!!main.querySelector('.mcList button:not([hidden])')
+ }
 }
 function choiceHub(k){
  course=k
@@ -100,9 +110,9 @@ function choiceHub(k){
  <section class="panel"><h2>Dört seçenekli test</h2>
  <p>Her soruda tek doğru cevap var. Testi bitirince puanını ve açıklamaları göreceksin. Yanlışların doğrularını götürmez.</p>
  <div class="mcPool">
- <b>${seen} / ${total} soruyu gördün</b>
+ <b>${seen?'Gördüğün sorular · '+seen+' / '+total:'İlk testini seç'}</b>
  <progress value="${seen}" max="${total}" aria-label="Tamamlanan testlerde görülen sorular"></progress>
- <span>${fresh?fresh+' yeni soru hazır.':seen===total?'Hepsini gördün!':'Kalan yeni sorular yarım testlerinde.'} ${busy?busy+' soru devam eden çalışmalara ayrıldı.':''}</span>
+ <span>${fresh?seen?fresh+' yeni soru kaldı.':'İstersen sadece yeni soruları seçebilirsin.':seen===total?'Hepsini gördün!':'Kalan yeni sorular yarım testlerinde.'} ${busy?busy+' soru devam eden çalışmalara ayrıldı.':''}</span>
  ${fresh?btn('prFresh:'+k,'Sadece yeni sorularla çalış '+icon('arrow'),'link'):''}
  </div>
  <p class="small">Önce yeni sorular gelir. Sayı yetmezse testi en uzun süredir çözmediğin sorularla tamamlarız.</p>

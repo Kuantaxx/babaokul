@@ -52,7 +52,7 @@ function weekView(){
  const day=today(),limits=weekBudget(),draft=weekDraft(day,limits)
  show('week',`<section class="wkPage">
  ${btn('plan',icon('back')+'Çalışma planım','link')}
- <div class="wkTop"><h1>Haftamı dengele</h1>${btn('dates',icon('calendar')+'Sınav tarihleri')}</div>
+ ${pageHeading('calendar','Haftamı dengele','',btn('dates',icon('calendar')+'Sınav tarihleri'))}
  <p>Önündeki yedi gün için süre seç. Dinlenmek istediğin günlerde “Boş” seç. Seçtiğin süreler sonraki haftalarda da geçerli.</p>
  <section class="wkBoard">
  <div class="wkTop"><h2>${weekRange(day,draft.days[6].date)}</h2><b id="wkTotal"></b></div>
@@ -170,7 +170,7 @@ function familyView(start=weekStart(today())){
  const selections=()=>review.focus.map(x=>'<p>'+shortName(x.k)+' · '+escapeHtml(x.title)+'</p>').join('')||'<p>Konu seçilmedi.</p>'
  show('family',`<section class="wkPage">
  ${btn('stats',icon('back')+'Gelişimim','link')}
- <div class="wkTop"><h1>Haftalık veli özeti</h1><button id="wkPrint" class="btn">${icon('print')}Yazdır</button></div>
+ ${pageHeading('plant','Haftalık veli özeti','',`<button id="wkPrint" class="btn">${icon('print')}Yazdır</button>`)}
  <div class="wkTop wkNav"><button class="link" id="wkPrev">${icon('back')}Önceki hafta</button><b>${range}</b><button class="link" id="wkNext" ${active?'disabled':''}>Sonraki hafta${icon('arrow')}</button></div>
  <div class="wkMetrics">${summary}</div>
  <small>0 / 0 bu dönemde kayıt bulunmadığını gösterir. ${data.legacy?'Eski denemeler açılış gününe göre sayıldı. ':''}Tarihli etkinlik sayısı · ${data.events}</small>

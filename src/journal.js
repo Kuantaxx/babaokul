@@ -36,7 +36,7 @@ function journalPrint(items){
 }
 function journalView(){
  const list=ui.journal||[]
- show('journal',`<div class="narrow">${btn('learn',icon('back')+'Keşfet','link')}<div class="row spread jbHead"><h1>Deney defterim</h1>${list.length?'<button class="btn" id="jbPrint">Tümünü yazdır</button>':''}</div>
+ show('journal',`<div class="narrow">${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('flask','Deney defterim','',list.length?'<button class="btn" id="jbPrint">Tümünü yazdır</button>':'')}
  <p>Deneyi seç. Tahminini yaz, iki farklı gözlemi kaydet ve bulduklarını karşılaştır.</p>
  <div class="jbActions">${discoveryLabs.map(([,t],i)=>btn('observe:'+i,t+(ui.jDraft?.[i]?' · Devam et':'')+icon('arrow'))).join('')}</div>
  ${list.length?list.map((t,i)=>'<section class="panel">'+journalSheet(t)+'<button class="link" data-sheet="'+i+'">Bu sayfayı yazdır</button></section>').join(''):'<p class="panel">İlk deneyini tamamladığında burada göreceksin.</p>'}

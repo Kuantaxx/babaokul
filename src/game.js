@@ -133,7 +133,7 @@ const gameView=(()=>{
 
    const head='<div class="gmHeading"><h1>'+title+'</h1><b>'+done+' / 5 durak</b></div>'
    if(s.summary){
-    box.innerHTML=head+'<h2 tabindex="-1">Yolculuk tamamlandı!</h2><p>5 durağın '+(rounds-s.help.filter(Boolean).length)+' tanesini ilk denemede yardımsız geçtin. '+(s.help.some(Boolean)?'Yıldızlı durakları bir kez daha inceleyebilirsin.':'Tüm durakları kendi başına tamamladın!')+'</p><div class="gmEnd">'+deck.map((r,i)=>'<details><summary>'+(s.help[i]?'★ ':'')+(mat?r.task+' = '+r.answer:r.strategy)+' · '+(mat?r.strategy:r.answers[0])+'</summary>'+(mat?'':r.task+' '+r.paths[0]+'<br>')+r.reason+'</details>').join('')+'</div><button class="primary" data-new>'+icon('repeat')+' Yeni tur</button>'
+    box.innerHTML=head+clubPortrait('star')+'<h2 tabindex="-1">Yolculuk tamamlandı!</h2><p>5 durağın '+(rounds-s.help.filter(Boolean).length)+' tanesini ilk denemede yardımsız geçtin. '+(s.help.some(Boolean)?'Yıldızlı durakları bir kez daha inceleyebilirsin.':'Tüm durakları kendi başına tamamladın!')+'</p><div class="gmEnd">'+deck.map((r,i)=>'<details><summary>'+(s.help[i]?'★ ':'')+(mat?r.task+' = '+r.answer:r.strategy)+' · '+(mat?r.strategy:r.answers[0])+'</summary>'+(mat?'':r.task+' '+r.paths[0]+'<br>')+r.reason+'</details>').join('')+'</div><button class="primary" data-new>'+icon('repeat')+' Yeni tur</button>'
    }else{
     box.innerHTML=head+'<div class="gmTask">'+q.task+'</div>'+
       (s.stage?'<div class="gmChosen">'+icon('check')+q.paths[0]+'</div>':'')+

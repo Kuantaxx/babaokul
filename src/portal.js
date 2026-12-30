@@ -64,12 +64,28 @@ function nav(){
  ${btn('appearance',svg('24 24','<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>','icon'),'viewSettings','aria-label="Görünüm ve karanlık mod" title="Görünüm ve karanlık mod"')}
  ${btn('profile','<span class="avatar">'+escapeHtml((ui.nick.trim()[0]||'Ö').toLocaleUpperCase('tr'))+'</span><span class="user">'+nick()+'</span>'+icon('down'),'profile','aria-label="Öğrenci profilini düzenle"')}</div></div>`
 }
+// One transparent sprite sheet, bundled for offline use.
+function clubPortrait(role){
+ return `<span class="clubPortrait pose-${role}" aria-hidden="true"></span>`
+}
+function pageHeading(role,title,tip='',controls=''){
+ return `<div class="clubHead scene-${role}">
+ <div class="clubCopy"><h1>${title}</h1>${tip?'<p>'+tip+'</p>':''}
+ ${controls?'<div class="clubActions">'+controls+'</div>':''}</div>
+ <div class="clubScene" aria-hidden="true">
+ <svg viewBox="0 0 310 152" focusable="false" fill="none">
+ <path fill="white" opacity=".55" d="M0 152q15-21 41-18q13-38 51-24q30-36 72 0q19-16 49-2q26-36 54-14q24-32 66-23v81Z"/>
+ <path d="M13 98q36 3 45-19c18-37-27-36-16-8q17 27 63-19" stroke="currentColor" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round" opacity=".45"/>
+ <path d="m109 28 4 12 12 4-12 4-4 12-4-12-12-4 12-4zm171 22 3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="white"/>
+ <path d="m80 86 3 8 8 3-8 3-3 8-3-8-8-3 8-3zm187-72 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc444"/>
+ </svg>${clubPortrait(role)}</div></div>`
+}
 function homeActivities(){
  const daily=todayPractice()
  const status=daily?.status==='done'?sum(grade(daily))+' puan · Sonucu gör':daily?daily.answers.filter(Boolean).length+' / 5 yanıt · Devam et':'Kısa bir tur'
  const actions=[
   ['dailyFive','dailyStar','Günün 5 Sorusu',status],
-  ['testList','testBoard','Test çöz',sum(keys.map(k=>choiceBank[k].length))+' soru · 4 seçenek'],
+  ['testList','testBoard','Test çöz','Bir ders seç'],
   ['lab','labFlask','Fen laboratuvarı','Deneyleri keşfet'],
   ['learn:games','gamePad','Oyunla öğren','Bir oyun seç']
  ]
@@ -92,7 +108,7 @@ function subjectCard(k){
  const c=courses[k],isExam=!!tables[k], total=isExam?tables[k].length:c.quiz.length+1
  const n=isExam?doneCount(k):scoreFor(k)+Number(!!ui.work[k]?.done)
  const d=examDay(k)
- const sub=isExam?total+' senaryo · '+total*editions(k).length+' deneme':c.group?'Seçmeli · Etkinlik':c.quiz.length+' soru · 1 etkinlik'
+ const sub=isExam?'Yazılıya hazırlan':c.group?'Seçmeli ders':'Tekrar ve etkinlik'
  const status=n?n+' / '+total+(isExam?' senaryo':' adım')+' tamamlandı':d?dateText(d,{month:'long',day:'numeric',weekday:'long'}):'Çalışmaya başla'
  const art=tile(k)
  return btn('choose:'+k,`<span class="row lesson">${art}<span><b>${shortName(k)}</b><small>${sub}</small></span></span>
@@ -143,10 +159,9 @@ function home(){
 }
 function catalog(){
  origin='catalog'
- show('catalog',`<div class="row spread catalogTitle"><h1>Ders kitaplığım</h1>${btn('manage',icon('settings')+'Dersleri düzenle','btn')}</div>
- <p>Bir ders seçerek konu tekrarı yapabilir, deneme çözebilir veya etkinliklere katılabilirsin.</p>
- ${btn('testList',icon('book')+'Dört seçenekli testler · '+keys.length+' ders'+icon('arrow'),'btn mcAll')}
- <div class="filters"><div class="tabs">${[['core','Derslerim',mine().length],['all','Tümü',keys.length],['exam','Yazılılar',Object.keys(tables).length],['elect','Seçmeliler',keys.filter(k=>courses[k].group).length]].map(([v,l,n])=>btn('filter:'+v,l+' ('+n+')','tab',`aria-pressed="${filter===v}"`)).join('')}</div>
+ show('catalog',`${pageHeading('books','Ders kitaplığım','Bugün hangi dersi keşfetmek istersin?',
+ btn('testList',icon('book')+'Test çöz','primary')+btn('manage',icon('settings')+'Dersleri düzenle','btn'))}
+ <div class="filters"><div class="tabs">${[['core','Derslerim'],['all','Tümü'],['exam','Yazılılar'],['elect','Seçmeliler']].map(([v,l])=>btn('filter:'+v,l,'tab',`aria-pressed="${filter===v}"`)).join('')}</div>
  <input id="search" type="search" aria-label="Ders ara" placeholder="Ders ara…" value="${escapeHtml(search)}"></div>
  <div id="listing"></div>`)
  $('#search').oninput=e=>{search=e.target.value;listing()};listing()
@@ -235,7 +250,8 @@ function planPreview(){
 function planner(){
  const calendar=coachCalendar()
  const dates=[...new Set([...calendar.keys(),...ui.plan.map(x=>x.date)])].sort()
- show('plan',`<div class="row spread catalogTitle"><h1>Çalışma planım</h1>${btn('add',icon('plus')+'Çalışma ekle','primary')}</div><p>Derslerini günlere ayır. Bitirdiğin çalışmayı işaretle.</p><div class="planSuggest row spread"><div><b>Sınavlarına göre planla</b><small>Yaklaşan sınavların için çalışma ve tekrar günleri seç.</small></div><div class="jbActions">${btn('week','Haftamı dengele'+icon('calendar'))}${btn('suggest','Önerileri gör'+icon('arrow'))}</div></div>
+ show('plan',`${pageHeading('calendar','Çalışma planım','Bugün ne çalışacaksın? Bitirdiğinde yanına bir işaret koy.',btn('add',icon('plus')+'Çalışma ekle','primary'))}
+ <div class="planSuggest row spread"><div><b>Sınavlarına göre planla</b><small>Yaklaşan sınavların için çalışma ve tekrar günleri seç.</small></div><div class="jbActions">${btn('week','Haftamı dengele'+icon('calendar'))}${btn('suggest','Önerileri gör'+icon('arrow'))}</div></div>
  ${coachBanner()}
  <div class="dash"><div class="panel">${dates.length?dates.map(d=>`<h3 class="planDay">${d===today()?'Bugün · ':''}${dateText(d,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</h3>${coachCalendarRows(calendar.get(d))}${taskRows(ui.plan.filter(t=>t.date===d))}`).join(''):`<h2>İlk çalışmanı planla</h2><p>Bir dersle başla. Örneğin bugün matematikten 10 dakika tekrar yapabilirsin.</p>${btn('add','Planıma ekle'+icon('arrow'))}`}</div>
  <div class="panel side"><div class="row spread"><h3>Sınav takvimim</h3>${btn('dates',icon('edit'),'round','aria-label="Tarihleri düzenle"')}</div>${dateRows(schedule())}${btn('dates','Tarihleri düzenle','link')}</div></div>`)
@@ -255,7 +271,7 @@ function study(k){
  ${c.quiz.map((q,i)=>btn('single:'+i,`<span>${q.title}</span><span>${ui.quiz[k]?.[i]===0?'Doğru':ui.quiz[k]?.[i]!=null?'Tekrar et':'Başla'} ${icon('arrow')}</span>`,'topic row spread single')).join('')}
  <p class="small">${scoreFor(k)} / ${c.quiz.length} doğru · Son cevapların</p>
  ${btn('quick:'+k,'Tekrarı başlat'+icon('arrow'),'primary')}</section>
- <section class="panel workCard"><small>UYGULAMA ETKİNLİĞİ</small><h2>${w.title}</h2><p>${w.task}</p>${btn('work:'+k,(ui.work[k]?.done?'Çalışmamı gör':ui.work[k]?.text?'Devam et':'Etkinliği aç')+icon('arrow'))}</section></div>
+ <section class="panel workCard"><small>Uygulama etkinliği</small><h2>${w.title}</h2><p>${w.task}</p>${btn('work:'+k,(ui.work[k]?.done?'Çalışmamı gör':ui.work[k]?.text?'Devam et':'Etkinliği aç')+icon('arrow'))}</section></div>
  <p class="small">Bu ders için kısa ev çalışmaları hazırladık. Okulundaki etkinlik ve değerlendirme biçimi farklı olabilir.</p>`)
 }
 function startQuiz(k,ids=null){
@@ -271,7 +287,7 @@ function quizView(){
 }
 function quizSummary(){
  const k=course,c=courses[k]
- show('summary',`<div class="narrow"><section class="panel">${tile(k)}<h1 class="heading">${shortName(k)} · Kısa tekrar</h1>
+ show('summary',`<div class="narrow"><section class="panel">${pageHeading('star',shortName(k)+' · Kısa tekrar')}
  <h2>${quizPicks.filter(x=>x===0).length} / ${quizSet.length} doğru</h2>
  ${quizSet.map((i,j)=>'<div class="topic"><b>'+c.quiz[i].title+' · '+(quizPicks[j]===0?'Doğru':'Tekrar et')+'</b><p>'+c.quiz[i].explain+'</p></div>').join('')}
  ${coachBanner()}
@@ -280,7 +296,7 @@ function quizSummary(){
 function workView(k){
  course=k
  const w=courses[k].work,r=ui.work[k]||{text:'',checks:[false,false],done:false}
- show('work',`<div class="narrow">${btn('choose:'+k,icon('back')+shortName(k),'link')}<div class="panel"><small>UYGULAMA ETKİNLİĞİ</small><h1>${w.title}</h1><p>${w.task}</p>
+ show('work',`<div class="narrow">${btn('choose:'+k,icon('back')+shortName(k),'link')}<div class="panel">${pageHeading('write',w.title)}<p>${w.task}</p>
  <textarea maxlength="4000" id="workNote" aria-label="Çalışmam" placeholder="Yanıtını veya kâğıtta yaptığın çalışmanın kısa açıklamasını yaz.">${escapeHtml(r.text)}</textarea><small>Bu tarayıcıda otomatik kaydedilir.</small>
  <details class="hint"><summary>Örnek çalışma</summary><p>${w.sample}</p></details><h3>Kendimi değerlendireyim</h3>
  ${[w.a,w.b].map((txt,i)=>`<label class="selectRow"><input type="checkbox" class="workCheck" ${r.checks[i]?'checked':''}>${txt}</label>`).join('')}
@@ -306,7 +322,7 @@ function weakItems(){
 }
 function mistakes(){
  const items=weakItems()
- show('mistakes',`<div class="narrow"><h1>Tekrar defterim</h1><p>Son değerlendirmende eksik puan aldığın sorular burada. Bir soruyu tam yaptığında listeden çıkar.</p>
+ show('mistakes',`<div class="narrow">${pageHeading('ideas','Tekrar defterim','Zorlandığın soruları yeniden dene. Doğru çözdüklerin bu listeden çıkar.')}
  ${coachBanner()}
  ${items.length?keys.map(k=>{
  const sub=items.filter(t=>t.k===k)

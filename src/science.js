@@ -28,7 +28,7 @@ function scienceView(index,coach){
   link('https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/','Dünya · NASA Blue Marble')
  show('lab',`<section id="labDesk" class="explorer">
  ${btn(coach?'coach':'learn',icon('back')+(coach?'Kişisel çalışmam':'Keşfet'),'link')}
- <div class="labTitle"><h1>Fen laboratuvarı</h1><div class="labTabs" role="group" aria-label="Deney seç">${tabs}</div></div>
+ <div class="labTitle"><h1>${clubPortrait('flask')}Fen laboratuvarı</h1><div class="labTabs" role="group" aria-label="Deney seç">${tabs}</div></div>
  <section id="scienceHost"></section>
  <section class="sciTask panel" aria-label="Deney görevleri"></section>
  <div class="labFoot">${links}${btn('choose:fen','Fen yazılılarına git '+icon('arrow'),'link')}</div></section>`)

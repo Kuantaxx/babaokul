@@ -332,7 +332,7 @@ function coachView(){
  <div class="coachTitle"><h1>Kişisel çalışmam</h1>${btn('coachGoal',icon('settings')+'Günlük hedef · '+goal,'btn')}</div>
  <section class="coachHero"><div><h2>${count?'Bugün '+count+' konu çalıştın.':'Merhaba, '+nick()+'!'}</h2><p>${intro}</p>
  <div class="coachMeter" role="progressbar" aria-label="Bugünkü konu hedefi" aria-valuenow="${Math.min(goal,count)}" aria-valuemax="${goal}"><span style="width:${Math.min(100,count/goal*100)}%"></span></div>
- <small>${count} / ${goal} konu · ${p.done.length} konu pekişti</small></div>${coachArt}</section>
+ <small>${count} / ${goal} konu · ${p.done.length} konu pekişti</small></div>${clubPortrait('compass')}</section>
  ${p.due.length?'<h2>Bugün hazır</h2><p>Önce yakın sınavları, sonra bekleyen ve sık zorlandığın konuları seçtim.</p>'+rows(p.due.slice(0,n))+(p.due.length>n?'<details class="coachMore"><summary>Diğer hazır konular ('+(p.due.length-n)+')</summary>'+rows(p.due.slice(n))+'</details>':''):''}
  ${later.length?'<h2>Sıradaki kontroller</h2><p>Bugün ipucuna bakabilir veya ilgili etkinliği deneyebilirsin. Kontrol sorusu günü geldiğinde açılır.</p>'+later.map(day=>'<h3 class="coachDate">'+dateText(day,{weekday:'long',day:'numeric',month:'long'})+'</h3>'+rows(p.later.filter(v=>v.due===day))).join(''):''}
  ${p.quick.length?'<section class="panel"><h2>Kısa tekrarlar</h2><p>Bu derslerde aynı soruyu açıklamasıyla yeniden çalışabilirsin.</p>'+p.quick.map(v=>btn('coachQuick:'+v.k+'-'+v.quiz,'<span>'+shortName(v.k)+' · '+v.title+'<small>Önerilen gün · '+coachWhen(v.due,p.day)+'</small></span>'+icon('arrow'),'topic row spread single')).join('')+'</section>':''}

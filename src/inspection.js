@@ -25,7 +25,7 @@ function testInventory(){
  })
 }
 function inspectionView(selected=''){
- const rows=testInventory(),totals=key=>sum(rows.map(r=>r[key]))
+ const rows=testInventory(),valid=rows.every(row=>row.n>0&&row.ok===row.n)
  const changes=[
   ['Alan bilgisi','Fen Bilimleri · Kütle ve ağırlık','“20 N korunur” ifadesi ağırlığın değişmediği izlenimini veriyordu.','Kütle sabit kalır. Ay’daki çekim Dünya’dakinin altıda biri alındığında ağırlık 120 N’dan 20 N’a düşer.'],
   ['Ölçme ve değerlendirme','Kur’an-ı Kerim · Harfleri ayırt etme','Türkçe ve Arapça yazı yönleri farklı olduğu için “ikinci kart” ifadesi belirsizdi.','Kartlar te (ت) ve se (ث) adlarıyla belirtildi. Öğrenci iki harfin üzerindeki noktaları karşılaştırıyor.'],
@@ -35,18 +35,17 @@ function inspectionView(selected=''){
  ]
  show('testHub',`<section class="narrow inspect">
  <div class="row spread">${btn('testList',icon('back')+'Testler','link')}${btn('parent','Veli paneli','link')}</div>
- <h1>Soru inceleme raporu</h1>
- <p>İlk 330 soruyu beş yapay zekâ ajanı farklı rollerle inceledi. Sonraki 420 soru için yapay zekâ destekli içerik incelemesi ve otomatik biçim kontrolleri yapıldı. Bu çalışma insan uzman veya MEB onayı içermez.</p>
- <div class="inspectStats">${[[rows.length,'ders'],[totals('n'),'test sorusu'],[totals('options').toLocaleString('tr-TR'),'seçenek']].map(([v,label])=>'<div><b>'+v+'</b>'+label+'</div>').join('')}</div>
- <h2>Hangi kontroller yapıldı?</h2>
- <p>Bu sayfa açılırken <b>${totals('ok')} / ${totals('n')}</b> soru biçim kontrolünü geçti. Her soruda farklı bir soru kökü, dört farklı seçenek, kayıtlı bir cevap anahtarı ve açıklama aranıyor. Bu kontrol tek başına doğru cevabın bilimsel doğruluğunu göstermez.</p>
- <p>Ayrıca 790 açık uçlu soru ile 82 kısa tekrar sorusu tarandı. İşlemler, soru ve yanıt uyumu, görsel etiketleri ve dil açısından seçilen örnekler ayrıntılı incelendi.</p>
- <details class="panel examples"><summary>Beş düzeltme örneği</summary>
+ ${pageHeading('ideas','Soru inceleme raporu','Bir ders seçerek soruları ve çözümleri sınav kaydı oluşturmadan inceleyebilirsiniz.')}
+ <p id="formatStatus" role="status" class="${valid?'':'checkNeeded'}">${valid?'Biçim kontrolünde eksik bulunmadı.':'Kontrol gereken dersler aşağıda işaretlendi.'}</p>
+ <details class="panel"><summary>Hangi kontroller yapıldı?</summary>
+ <p>Otomatik kontrol, soru metninin tekrarlanıp tekrarlanmadığına, seçeneklerin farklı olmasına, cevap anahtarına ve açıklamaya bakar. Bu kontrol tek başına bilimsel doğruluğu göstermez.</p>
+ <p>Yapay zekâ desteğiyle seçilen örneklerde dil, görsel etiketler ve soru ile cevap uyumu incelendi. Bu çalışma insan uzman veya MEB onayı içermez.</p></details>
+ <details class="panel examples"><summary>Düzeltme örnekleri</summary>
  ${changes.map(([role,title,old,now])=>`<article><small>${role}</small><h3>${title}</h3><p><b>Önce</b> ${old}</p><p><b>Sonra</b> ${now}</p></article>`).join('')}</details>
  <h2>Derslere göre kontrol</h2>
- <p>Soruları, dört seçeneği ve açıklamalı cevapları görmek için bir dersi açın. Bu önizleme puan veya sınav kaydı oluşturmaz.</p>
+
  <label class="inspectLabel">Ders ara<input type="search" id="reviewSearch" placeholder="Örneğin Fen Bilimleri"></label>
- <div id="inspectionRows">${rows.map(({k,n,ok,options})=>`<details class="panel reviewCourse" data-course="${k}"><summary>${courseName(k)}<small>${ok}/${n} soru · ${options} seçenek${n<20||ok!==n?' · Kontrol gerekli':''}</small></summary><div class="sample"></div></details>`).join('')}</div>
+ <div id="inspectionRows">${rows.map(({k,n,ok})=>`<details class="panel reviewCourse" data-course="${k}"><summary>${courseName(k)}<small>${!n||ok!==n?'Kontrol gerekli':'Soruları ve çözümleri aç'}</small></summary><div class="sample"></div></details>`).join('')}</div>
  <p id="reviewEmpty" hidden>Bu adla eşleşen ders bulunamadı.</p>
  ${btn('testList','Testlere git'+icon('arrow'),'primary')}</section>`)
  const entries=[...main.querySelectorAll('.reviewCourse')]

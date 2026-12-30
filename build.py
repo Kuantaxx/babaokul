@@ -68,9 +68,9 @@ def themed(css):
   dual=re.sub(r'#[0-9a-fA-F]{3,8}\b|\b(?:white|black)\b',pair,value)
   return m[0]+(';'+key+':'+dual if dual!=value else '')
  return re.sub(r'([a-zA-Z-]+):([^;{}]+)(?=[;}])',prop,css)
-# Ship the two home illustrations with the single-file offline build.
-home_css=read('home.css')
-for asset in ('ucan-kitap','kulup-simgeleri'):
+# Ship the club illustrations with the single-file offline build.
+home_css=read('home.css')+read('pages.css')
+for asset in ('ucan-kitap','kulup-simgeleri','kulup-rehberleri'):
  encoded=b64encode((p/f'{asset}.webp').read_bytes()).decode()
  home_css=home_css.replace(f'url({asset}.webp)',f'url(data:image/webp;base64,{encoded})')
 html="""<!DOCTYPE html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./club-192.png"><meta name="theme-color" content="#134d43"><title>Yazılı Kulübü · 5. Sınıf</title><!--"""+read('Nunito-LICENSE.txt')+'--><style>'+fonts+themed(read('style.css')+read('portal.css')+read('design.css')+read('learn.css')+read('game.css')+read('lab.css')+read('science.css')+read('personal.css')+read('club.css')+read('atolye.css')+read('story.css')+read('week.css')+read('ink.css')+read('guardian.css')+read('choice.css')+read('practice.css'))+read('appearance.css')+home_css+'</style><body><header></header><main></main><aside id="warning" role="alert"></aside><dialog></dialog><div id="paper"></div><script>'+js+'</script></body></html>'

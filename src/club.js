@@ -18,7 +18,7 @@ function listenView(k,n){
  const labels=['Gün','Sınıf numarası','Saat']
  const choices=answers.map((v,i)=>ids.map(x=>clubTracks[x][3+i]).sort((a,b)=>a.localeCompare(b,lang==='eng'?'en':'de',{numeric:true})))
  const done=ids.filter(x=>logs[x]?.done),solo=done.filter(x=>!logs[x].help)
- show('listen',`<div class="narrow listenDesk">${btn('learn',icon('back')+'Keşfet','link')}<div class="row spread jbHead"><h1>${name(k)} dinleme</h1>${btn('listen:'+(k==='eng'?'de':'eng'),k==='eng'?'Almanca':'İngilizce')}</div>
+ show('listen',`<div class="narrow listenDesk">${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('ideas',name(k)+' dinleme','',btn('listen:'+(k==='eng'?'de':'eng'),k==='eng'?'Almanca':'İngilizce'))}
  <p>Okul duyurusunu dinle. Gün, sınıf ve saat bilgilerini seç. Kaydı istediğin kadar oynatabilirsin.</p>
  <div class="jbActions">${ids.map((x,i)=>'<button class="btn" data-track="'+x+'" aria-pressed="'+(x===n)+'">'+(logs[x]?.done?'✓ ':'')+(i+1)+'. kayıt</button>').join('')}</div>
  <section class="listenPlayer"><div><small>OKUL RADYOSU · ${ids.indexOf(n)+1} / 4</small><h2 lang="${k==='eng'?'en':'de'}">${title}</h2></div>

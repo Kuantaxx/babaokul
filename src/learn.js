@@ -75,7 +75,7 @@ function learnView(){
   <p>Hücrenin içine bak, Ay’ın değişimini izle veya kuvveti ölç.</p>
   <div>${[3,4,0,1,2].map(i=>btn('lab:'+i,discoveryLabs[i][1]+icon('arrow'),'skyLink')).join('')}</div></div>${discoverySky}</section>
   ${clubShelf()}
-  <h2 id="gamesHeading" tabindex="-1">Oyunla öğren</h2><div class="gameShelf">${Object.entries(gamesList).map(([k,[title,desc]])=>btn('game:'+k,discoveryArt[k]+'<span><b>'+title+'</b><span>'+desc+'</span><strong>Oyna '+icon('arrow')+'</strong></span>','playRoute '+k)).join('')}</div>
+  <h2 id="gamesHeading" tabindex="-1"><span class="activityArt" aria-hidden="true"></span>Oyunla öğren</h2><div class="gameShelf">${Object.entries(gamesList).map(([k,[title,desc]])=>btn('game:'+k,discoveryArt[k]+'<span><b>'+title+'</b><span>'+desc+'</span><strong>Oyna '+icon('arrow')+'</strong></span>','playRoute '+k)).join('')}</div>
   <h2>Çözüm ipuçları</h2><p>Bir ders seç. Önce kendin dene, sonra çözüm yoluna bak.</p>
   <div class="routeList">${Object.entries(studyRoutes).map(([k,[title]])=>btn('method:'+k,tile(k)+'<span><small>'+shortName(k)+'</small>'+title+'</span>'+icon('arrow'),'routePick')).join('')}</div></div>`)
 }

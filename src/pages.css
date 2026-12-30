@@ -1,0 +1,221 @@
+/* Reuse the home palette, with separate contrast pairs for night reading. */
+@media screen {
+ main{
+  --ocean:#123b60;--lagoon:#155853;--violet:#51317a;
+  --sky:#d9f1ff;--foam:#d3f6ec;--lilac:#efe6ff;--honey:#fff1c2;
+  --surface:white;--sunInk:#654011;--press:0 3px 0 #17394f16
+ }
+ [data-mode=dark] main{
+  --ocean:#d8eeff;--lagoon:#b7ffeb;--violet:#f1deff;
+  --sky:#203c58;--foam:#163e40;--lilac:#382e51;--honey:#463923;
+  --surface:#192c36;--sunInk:#ffe6a5;--press:0 3px 0 #0617209c
+ }
+ .clubPortrait{
+  display:block;aspect-ratio:1;flex:none;width:84px;
+  background:url(kulup-rehberleri.webp) 0 0/300% 300% no-repeat
+ }
+ .pose-check{background-position:50% 0}
+ .pose-calendar{background-position:100% 0}
+ .pose-plant{background-position:0 50%}
+ .pose-ideas{background-position:50% 50%}
+ .pose-flask{background-position:100% 50%}
+ .pose-compass{background-position:0 100%}
+ .pose-write{background-position:50% 100%}
+ .pose-star{background-position:100% 100%}
+ .clubHead{
+  --base:var(--sky);--glow:#5bccef;--type:var(--ocean);
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;min-height:140px;
+  padding:24px clamp(22px,3vw,38px);margin:6px 0 22px;
+  background:var(--base);background:linear-gradient(110deg,var(--base) 32%,color-mix(in srgb,var(--base),var(--glow) 56%));
+  color:var(--type);border-radius:25px;box-shadow:var(--press)
+ }
+ .scene-ideas,.scene-write{--base:var(--lilac);--type:var(--violet);--glow:#c699ff}
+ .scene-plant,.scene-flask{--base:var(--foam);--type:var(--lagoon);--glow:#45daba}
+ .scene-calendar,.scene-star,.scene-compass{--base:var(--honey);--type:var(--sunInk);--glow:#ffbd35}
+ [data-mode=dark] .clubHead{background:linear-gradient(115deg,var(--base) 41%,color-mix(in srgb,var(--base),var(--glow) 27%))}
+ .clubCopy{max-width:70%;overflow-wrap:anywhere}
+ main .clubHead h1{margin:0;color:inherit;font-size:clamp(28px,4vw,42px);line-height:1.11;letter-spacing:-.045em;font-weight:1000;text-wrap:balance}
+ main .clubHead p{color:inherit;font-size:16px;line-height:1.45;font-weight:730;margin:9px 0 0;max-width:50ch}
+ .clubScene{position:absolute;z-index:-1;right:0;bottom:0;width:min(46%,370px);height:100%;pointer-events:none}
+ .clubScene svg{position:absolute;bottom:0;right:0;width:100%}
+ [data-mode=dark] .clubScene svg{opacity:.44}
+ .clubScene .clubPortrait{position:absolute;right:11%;bottom:3%;width:50%;max-width:132px}
+ .clubHead:has(.clubActions){min-height:168px}
+ .clubHead:has(.clubActions) .clubPortrait{max-width:156px}
+ .clubActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+ .clubActions button{min-height:45px;padding:9px 15px;border-radius:14px;box-shadow:var(--press)}
+ .clubActions .btn{background:var(--surface);border-color:transparent;color:var(--ocean)}
+ .clubActions .primary{background:#123b60;color:white;border-color:#123b60}
+ .clubActions button:hover{transform:translateY(-2px)}
+ .clubActions button:active{transform:translateY(1px)}
+ .clubActions button:focus-visible{outline-color:var(--type)}
+ main[data-view=catalog] .filters{padding:10px;gap:10px;background:var(--surface);border:1px solid var(--edge);border-radius:19px}
+ main[data-view=catalog] .tabs{display:flex;flex-wrap:wrap;gap:6px}
+ main[data-view=catalog] .filters .tab{min-height:44px;padding:9px 14px}
+ main[data-view=catalog] .tab[aria-pressed=false]{border-color:transparent}
+ main[data-view=catalog] .tab[aria-pressed=false]:hover{background:var(--soft)}
+ .filters #search,.testPicker input{font:inherit;min-width:0;width:13rem;max-width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:13px;padding:10px 13px;min-height:46px}
+ #listing .card,.mcList .familyEntry{
+  background:linear-gradient(115deg,color-mix(in srgb,var(--pastel) 65%,white),white);
+  border-color:color-mix(in srgb,var(--tone) 23%,white);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--tone) 22%,white)
+ }
+ #listing .card:hover,.mcList .familyEntry:hover{border-color:var(--tone)}
+ #listing .bubble,.mcList .bubble{background:var(--pastel);box-shadow:0 2px 0 #19365114}
+ #listing .card .line{border-color:color-mix(in srgb,var(--tone) 22%,transparent)}
+ #listing .card b,.mcList .familyEntry b{color:var(--tone)}
+ [data-mode=dark] :is(#listing .card,.mcList .familyEntry){
+  background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 25%,var(--surface)),var(--surface));
+  border-color:color-mix(in srgb,var(--tone) 30%,var(--edge));box-shadow:var(--press)
+ }
+ [data-mode=dark] :is(#listing .card,.mcList .familyEntry) b{color:var(--ink)}
+ [data-mode=dark] #listing .card .line .icon{color:var(--ink)}
+ .mcList button[hidden]{display:none}
+ .testPicker{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:24px 0 12px}
+ .testPicker input{background:var(--surface)}
+ .testPicker~.mcList{margin-top:12px}
+ .mcList .familyEntry{border-radius:17px;min-height:82px;overflow-wrap:anywhere}
+ .mcList .familyEntry b{font-size:17px;letter-spacing:-.02em}
+ .mcList .familyEntry small{font-size:14px;margin-top:2px}
+ .mcList+.mcReportLink{margin-top:24px}
+ .prQuick .prDay{background:var(--honey);color:var(--sunInk)}
+ .prQuick .prMake{background:var(--lilac);color:var(--violet)}
+ .prQuick>button{border-color:transparent;box-shadow:var(--press)}
+ .prQuick button:hover{border-color:currentColor}
+ .prQuick .prFive{background:var(--surface)}
+ .prQuick button .activityArt,.mcEntry .activityArt{display:block;flex:none;width:49px;margin:0}
+ .prQuick .prMake .activityArt,.mcEntry .activityArt{background-position:100% 0}
+ .gmPanel>.clubPortrait{margin:4px auto 12px}
+ main input[type=search]::placeholder{color:var(--muted);opacity:1}
+ [data-mode=dark] main .localNote{background:#203c58;color:#d5eaff}
+ [data-mode=dark] .skyPanel .skyLink{background:#ffde81;color:#142e45}
+ [data-mode=dark] .playRoute strong{color:var(--ocean)}
+ [data-mode=dark] .playRoute.tur strong{color:var(--lagoon)}
+ .gmBoard .gmChoices button{min-height:48px;border-radius:15px}
+ .discover .clubPick,.discover .routePick,.discover .playRoute{border-radius:19px}
+ .discover .shelfTop .btn{background:var(--foam);color:var(--lagoon);box-shadow:var(--press)}
+ .discover #gamesHeading{display:flex;gap:10px;align-items:center}
+ #gamesHeading .activityArt{width:44px;margin:0;background-position:100% 100%}
+ .mcEntry .activityArt{width:45px}
+ #formatStatus.checkNeeded{background:var(--honey);color:var(--sunInk)}
+ .prBuild .panel h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .prBuild .panel{counter-reset:stage}
+ .prBuild .panel h2:before{counter-increment:stage;content:counter(stage);display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--sky);color:var(--ocean);font-size:18px}
+ .prBuild .panel h2:nth-of-type(2):before{background:var(--foam);color:var(--lagoon)}
+ .prBuild .panel h2:nth-of-type(3):before{background:var(--lilac);color:var(--violet)}
+ .prBuild .panel h2:nth-of-type(4):before{background:var(--honey);color:var(--sunInk)}
+ .prLessons button[aria-pressed=true]{background:var(--foam);border-color:var(--lagoon)}
+ [data-mode=dark] .prLessons button[aria-pressed=true] b{color:#12332b}
+ main:is([data-view=detail],[data-view=study],[data-view=coachInfo]) .title,.mcHub .title,.scoreHeading{
+  padding:19px 22px;margin:6px 0 18px;gap:17px;border-radius:22px;
+  background:var(--sky);color:var(--ocean);box-shadow:var(--press);overflow-wrap:anywhere
+ }
+ main[data-view=study] .title{background:var(--lilac);color:var(--violet)}
+ main[data-view=detail] .title{background:linear-gradient(105deg,var(--pastel),color-mix(in srgb,var(--pastel),white 33%));color:var(--tone)}
+ [data-mode=dark] main[data-view=detail] .title{background:var(--sky);color:var(--ocean)}
+ main:is([data-view=detail],[data-view=study],[data-view=coachInfo]) .title .bubble,.mcHub .title .bubble{background:#ffffffb5;transform:rotate(-5deg)}
+ main:is([data-view=detail],[data-view=study],[data-view=coachInfo]) .title :is(small,.muted){color:inherit}
+ .mcHub .title h1{margin:0;min-width:0}
+ .mcHub .mcStart{border-radius:16px;box-shadow:var(--press);gap:9px}
+ .mcStart[data-act="testStart:0"]{background:var(--foam);color:var(--lagoon)}
+ .mcStart[data-act="testStart:1"]{background:var(--sky);color:var(--ocean)}
+ .mcStart[data-act="testStart:2"]{background:var(--lilac);color:var(--violet)}
+ .mcStart:is(:hover,:focus-visible){border-color:currentColor}
+ .mcStart small,.mcStart strong{color:inherit}
+ .mcPool{border-radius:17px}
+ .practiceBar .pill,main:not([data-view=exam]) .link{min-height:44px}
+ .practiceBar .pill{box-shadow:var(--press);font-weight:820}
+ .columns .panel>h2:first-child,.sciTask h2{color:var(--ocean)}
+ .columns .panel:nth-child(2)>h2:first-child{color:var(--violet)}
+ .columns .editions .tab{min-height:62px;border-radius:14px}
+ .columns .editions .tab[aria-pressed=false]{background:var(--surface);box-shadow:var(--press)}
+ .columns .editions .tab:hover{border-color:var(--green)}
+ .scoreHeading{background:var(--foam);color:var(--lagoon)}
+ .scoreHeading>div{flex:1}
+ .scoreHeading .score{color:inherit}
+ .scoreHeading p{margin:5px 0;color:inherit}
+ .coachHero .clubPortrait{width:min(27%,160px)}
+ .coachHero{box-shadow:var(--press)}
+ main[data-view=plan] .planSuggest{background:var(--sky);color:var(--ocean);border-radius:20px}
+ main[data-view=plan] .planSuggest small{color:inherit}
+ main[data-view=plan] .planDay{color:var(--violet);background:var(--lilac);border-radius:13px;padding:12px 14px}
+ main[data-view=plan] :is(.round,.checkBtn){width:44px;height:44px}
+ main:is([data-view=stats],[data-view=plan],[data-view=mistakes]) :is(.coachBanner,.familyEntry),.coachPick,.prNumbers>div,.wkDay,.wkMetrics>div,.clubPick,.playRoute,.routePick,.mcEntry,.listenCard{box-shadow:var(--press)}
+ .prNumbers>div:nth-child(1),.wkMetrics>div:nth-child(1){background:var(--sky);color:var(--ocean)}
+ .prNumbers>div:nth-child(2),.wkMetrics>div:nth-child(2){background:var(--foam);color:var(--lagoon)}
+ .prNumbers>div:nth-child(3),.wkMetrics>div:nth-child(3){background:var(--lilac);color:var(--violet)}
+ .prNumbers>div:nth-child(4),.wkMetrics>div:nth-child(4){background:var(--honey);color:var(--sunInk)}
+ .guideBook>details.panel{padding:0 18px;box-shadow:var(--press);margin:12px 0}
+ .guideBook>details[open]{padding-bottom:18px}
+ .guideBook>details>summary,.inspect .panel>summary{padding:16px 0;cursor:pointer;font-weight:900;font-size:17px;color:var(--ocean)}
+ .guideBook>details[open]>summary{border-bottom:1px solid var(--edge);margin-bottom:10px}
+ .guideBook summary::marker,.inspect summary::marker{color:var(--green)}
+ .guideBook .topic{gap:8px;flex-wrap:wrap}
+ #formatStatus{padding:14px 16px;background:var(--foam);color:var(--lagoon);border-radius:15px;font-weight:800}
+ .labTitle h1,.atHead h1{display:flex;align-items:center;gap:10px}
+ :is(.labTitle,.atHead) .clubPortrait{width:54px}
+ .skyPanel{box-shadow:0 4px 0 #0b315629}
+ .skyPanel .skyLink{min-height:45px;box-shadow:0 3px 0 #0003}
+ .clubShelf .clubPick{border:1px solid transparent}
+ .clubShelf .clubPick:hover{border-color:var(--green)}
+ [data-mode=dark] .clubShelf .clubPick{background:var(--sky)!important;color:var(--ocean)}
+ [data-mode=dark] .clubShelf .clubPick:nth-child(even){background:var(--lilac)!important;color:var(--violet)}
+ [data-mode=dark] .clubPick small{color:inherit}
+ main[data-view=exam] .topbar h2{color:var(--ocean)}
+ main[data-view=exam] .narrow>.panel,main[data-view=quiz] .narrow>.panel{box-shadow:inset 0 4px 0 #56c6b5,var(--press)}
+ .mcExam .mcTrack i{background:#128571}
+ .mcExam .mcOption[aria-pressed=false] b{background:var(--sky);color:var(--ocean)}
+ .mcExam .mcOption[aria-pressed=false]:nth-child(2) b{background:var(--lilac);color:var(--violet)}
+ .mcExam .mcOption[aria-pressed=false]:nth-child(3) b{background:var(--honey);color:var(--sunInk)}
+ .mcExam .mcOption[aria-pressed=false]:nth-child(4) b{background:var(--foam);color:var(--lagoon)}
+ main[data-view=exam] .timer{color:var(--ocean);font-variant-numeric:tabular-nums}
+ @media(max-width:760px){
+  main[data-view=catalog] .filters #search{width:100%}
+  main[data-view=catalog] .filters .tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .clubScene{width:43%}
+  .clubCopy{max-width:72%}
+  .clubHead{padding:20px}
+ }
+ @media(max-width:600px){
+  .clubHead,.clubHead:has(.clubActions){min-height:110px;padding:17px 15px;border-radius:20px;margin:4px 0 17px}
+  main .clubHead h1{font-size:25px}
+  main .clubHead p{font-size:14px;margin-top:6px}
+  .clubHead{display:grid;grid-template-columns:minmax(0,1fr) min(28%,98px);align-content:center;column-gap:10px}
+  .clubCopy{display:contents}
+  .clubCopy h1{grid-area:1/1;align-self:end}
+  .clubCopy p{grid-area:2/1;align-self:start}
+  .clubCopy h1:last-child,.clubCopy h1:has(+.clubActions){grid-row:1 / 3;align-self:center}
+  .clubScene{position:static;grid-area:1/2/3/3;width:100%;height:auto}
+  .clubScene svg{display:none}
+  .clubScene .clubPortrait{position:static;width:100%}
+  .clubActions{grid-area:3/1/4/3;margin-top:12px;gap:8px}
+  .clubActions button{padding:8px 11px;font-size:14px;gap:6px}
+  .clubActions button .icon{width:17px}
+  main[data-view=catalog] .filters .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .testPicker input{flex:1;min-width:135px}
+  .testPicker h2{font-size:21px}
+  .mcList .familyEntry{min-height:70px}
+  .prQuick button .activityArt{width:43px}
+  main:is([data-view=detail],[data-view=study],[data-view=coachInfo]) .title,.mcHub .title,.scoreHeading{padding:14px;gap:12px}
+  .scoreHeading .clubPortrait{width:47px}
+  .scoreHeading{flex-wrap:wrap}
+  .scoreHeading h2{font-size:20px}
+  .scoreHeading .score{font-size:30px}
+  .scoreHeading small{font-size:12px}
+  .guideBook>details.panel{padding-inline:14px}
+  :is(.labTitle,.atHead) .clubPortrait{width:39px}
+ }
+ @media(max-width:370px){
+  .clubActions button{font-size:13px;padding:7px 9px}
+  .clubActions button .icon{display:none}
+  main .clubHead h1{font-size:22px}
+  .scoreHeading .clubPortrait{display:none}
+ }
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .mcList .familyEntry,.clubPick,.playRoute,.coachPick,.mcHub .mcStart{transition:transform .16s ease-out}
+  :is(.mcList .familyEntry,.clubPick,.playRoute,.coachPick,.mcHub .mcStart):hover{transform:translateY(-2px)}
+  .clubPick:hover .bubble{transform:rotate(-5deg)}
+ }
+ @media(prefers-reduced-motion:reduce){.clubActions button:is(:active,:hover){transform:none}}
+}

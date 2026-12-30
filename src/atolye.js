@@ -26,7 +26,7 @@ function atolyeView(kind){
  const state=all[kind]??={done:0,solo:0,...fresh(0)}
  show('workshop',`<div class="atHolder"><section class="atelier ${geo?'compasses':'town'}">
  <div class="row spread">${btn('learn',icon('back')+'Keşfet','link')}<small>${geo?'Matematik':'Sosyal Bilgiler'}</small></div>
- <div class="atHead"><h1>${title}</h1><div class="atScore"></div></div>
+ <div class="atHead"><h1>${clubPortrait(geo?'ideas':'compass')}${title}</h1><div class="atScore"></div></div>
  <div class="atGrid panel">
  <div class="atBoard"><div class="atScene"></div><div class="atReading" aria-live="polite"></div></div>
  <div class="atTask"></div>

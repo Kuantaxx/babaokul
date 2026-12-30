@@ -44,9 +44,6 @@
 .inspect{overflow-wrap:anywhere}
 .inspect h2{margin:24px 0 10px;font-size:1.35rem}
 .inspect h3{font-size:1.12rem;margin:6px 0 12px}
-.inspectStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.inspectStats div{background:var(--soft);border-radius:14px;padding:14px 4px;text-align:center;color:var(--green);font-size:.92rem}
-.inspectStats b{display:block;font-size:1.6rem}
 .inspect .panel{margin:9px 0;padding:0 17px}
 .inspect .panel>summary,.sampleQuestion summary{padding:14px 0;font-weight:850;min-height:46px;cursor:pointer;color:var(--green)}
 .inspect .panel[open]{padding-bottom:14px}

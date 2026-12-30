@@ -32,7 +32,7 @@ function taleStage([hero,place,problem],id="current"){
 
 function storyView(kind){
  const book=ui.story??={}
- const header=title=>btn('learn',icon('back')+'Keşfet','link')+'<h1>'+title+'</h1>'
+ const header=title=>btn('learn',icon('back')+'Keşfet','link')+pageHeading('write',title)
  if(kind==='cases')return valueCards(book,header)
  const decks=[['Gezgin tilki','Bilge baykuş','Meraklı tavşan'],['Fısıltı Ormanı','Buz Dağları','Günbatımı Sarayı'],['Yıldız söndü','Anahtar küçüldü','Deniz kabuğu sustu']]
  const clues=['Yıldız, birisi iyilik yaptığında bir anlığına parlıyormuş.','Anahtar, ay ışığına tutulduğunda biraz büyüyormuş.','Kabuğun içinde yalnızca şarkı söylenince bir uğultu duyuluyormuş.']

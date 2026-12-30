@@ -26,7 +26,7 @@ function show(p,html,top=true){
  if(page==='lab')stopScience()
  if(page==='listen')main.querySelector('audio')?.pause()
  const arriving=page!==p
- page=p; nav();main.innerHTML=html
+ page=p;main.dataset.view=p;nav();main.innerHTML=html
  main.querySelectorAll('.stim svg.diagram,.stim img').forEach(el=>{
   if(el.closest('.inkPaper,button'))return
   el.setAttribute('tabindex','0')
@@ -96,8 +96,8 @@ function detail(top=true){
  ${localSlots[k]?'<p class="small localNote">Sakarya 2026–2027 örnek dağılımı · Okul yazılısı için açık uçlu prova. Okulunun duyurduğu konular ve tarih önceliklidir. '+(k==='de'?'ÇYDEM Almanca · Yanıtlarını Almanca yaz. Dinleme sorularında kaydı iki kez dinleyebilirsin.':btn('work:pey','Emanet etkinliği','link'))+'</p>':''}
  ${programNote(k)}
  ${k==='masal'?masalNote():''}
- ${form===6&&k!=='masal'?'<p class="small localNote">F · '+(k==='mat'?'21 hazırlık görevi 20 farklı soruda birleştirildi. Beş senaryonun tümüne yayıldı.':sourceNotes[k]||'MEB’in hazırlık dosyasına göre yeni sorular. Her alt maddeyi kendi alanında yanıtla.')+'</p>':''}
- ${form>=7?'<p class="small localNote">Yeni matematik denemesi · İki bölümü de gerekçenle yanıtla. Sınav bitince adım adım çözümü açabilirsin.</p>':''}
+ ${form===6&&k!=='masal'?'<p class="small localNote">F · '+(k==='mat'?'İşlemlerini sırayla yaz ve sonucunu kontrol et.':sourceNotes[k]||'MEB’in hazırlık dosyasına göre yeni sorular. Her alt maddeyi kendi alanında yanıtla.')+'</p>':''}
+ ${form>=7?'<p class="small localNote">İki bölümü de gerekçenle yanıtla. Sınav bitince adım adım çözümü açabilirsin.</p>':''}
  ${form===5&&sourceNotes[k]?'<p class="small localNote">E · '+sourceNotes[k]+'</p>':''}
  ${form===5&&tegmCourses.includes(k)?'<p class="small localNote">E · Yazılıya Hazırlanıyorum &nbsp; · &nbsp; MEB TEGM çalışma dosyasına göre hazırlanmış özgün sorular. Her alt maddeyi kendi kutusunda yanıtla.</p>':''}
  ${k==='eng'?'<p>Standart İngilizce programı içindir. Çoklu yabancı dil sınıflarında öğretmenin duyurduğu kapsamı izleyin.</p>':''}
@@ -182,7 +182,7 @@ function solution(q,n,i,interactive=false){
 function review(){
  if(current.homework&&familyDevice?.writer)return submittedTask(current)
  const t=current,n=t.q.length
- show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
+ show('review',`<div class="narrow">${pageHeading('check',(t.left===0?'Süre doldu. ':'')+'Birlikte puanlayın')}
  <p>${recordName(t)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
  ${familyDevice?.writer?'<p class="familyStatus" role="status">Velin telefonundan puanlayabilir. Sınavı aktarırken internet bağlantısını açık tut.</p>':''}
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
@@ -201,7 +201,7 @@ document.addEventListener('change',e=>{
 function weak(t){return t.q.filter((x,i)=>!t.marks[i].every(Boolean))}
 function result(){
  const t=current,scores=grade(t),lost=weak(t)
- show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${recordName(t)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
+ show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title scoreHeading">${clubPortrait(lost.length?'plant':'star')}<div><h2>${recordName(t)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
  ${t.parentAt?'<p>'+(isChoice(t)?'Velin inceledi':'Velin puanladı')+' · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
  ${practiceResults(t)}${isChoice(t)?choiceBreakdown(t):''}
  ${parentSummary(t)}
@@ -216,7 +216,7 @@ function result(){
  fitSheets()
 }
 function stats(){
- show('stats',`<div class="narrow"><div class="row spread jbHead"><h1>Gelişimim</h1>${btn('family','Haftalık veli özeti'+icon('arrow'))}</div><p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
+ show('stats',`<div class="narrow">${pageHeading('plant','Gelişimim','Neleri öğrendin, hangi konuları tekrar etmek istersin?',btn('family','Haftalık veli özeti'+icon('arrow')))}<p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
  ${guardianLink()}
  ${coachBanner()}
  ${practiceMetrics(historyList)}
@@ -224,50 +224,54 @@ function stats(){
  ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${recordName(t)}</h3>${t.parentAt?'<small>'+(isChoice(t)?'Velin inceledi':'Veli puanı')+' · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
- show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
- <p>Ana sayfadaki <b>Dört seçenekli testler</b> ile 33 dersten birini seçebilirsin. Mini testler tam testteki soruları iki gruba ayırır. Çizimin yanında şıkkını da seç. Sınav sonunda cevapları ve açıklamaları göreceksin.</p>
+ show('guide',`<article class="narrow guideBook">${pageHeading('compass','Çalışma rehberi','Merak ettiğin başlığa dokun.')}
+ <details class="panel" open><summary>Nereden başlayalım?</summary>
+ <p>Ana sayfada <b>Test çöz</b> düğmesine dokun ve bir ders seç. Mini testte 5, tam testte 10 soru var. Önce görmediğin sorular gelir.</p>
+ <div class="jbActions">${btn('testList','Test çöz'+icon('arrow'),'primary')}${btn('catalog','Derslerimi aç')}</div>
+ </details><details class="panel"><summary>Görünümü nasıl ayarlarım?</summary>
  <p>Profilinin yanındaki yarım daireden temayı ve soru yazısının büyüklüğünü seç. Kalem ekranında iki parmağını açarak yakınlaştırabilir, birleştirerek uzaklaştırabilirsin. Alttaki odak düğmesi araçları gizler. Aynı düğmeden geri açabilirsin.</p>
+ </details><details class="panel"><summary>Yazılıya nasıl hazırlanırım?</summary>
  <p>Dersi açınca E kitapçığı seçili gelir. Öğretmeniniz bir senaryo numarası verdiyse o numarayı seçin. Henüz bilinmiyorsa aşağıdaki öneriler her dersin tüm konularını en az bir kez kapsar. Kitapçıklar aynı konu dağılımını farklı sorularla ölçer. Matematikte G, H, I ve J de seçilebilir. C, D, E ve F bağlam temellidir. Karma deneme C ve D’den seçilir.</p>
  ${Object.entries(covers()).map(([k,s])=>`<div class="row spread topic"><b>${short(k)}</b><span>Senaryo ${s.join(', ')}</span></div>`).join('')}
  <p>İlk denemede 40 dakika ayırın. Puanlama sonrası “Eksikleri çalış” ile kaçırdığınız sorulara dönün. Ertesi gün aynı senaryonun F kitapçığını deneyin. Kâğıt kullanıyorsanız “Sınavı yazdır” ve “Cevap anahtarı” ayrı çıktılar verir.</p>
  <details class="hint"><summary>E kitapçığında tekrarsız çalışma</summary>${practiceMap()}</details>
  <details class="hint"><summary>F kitapçığında tekrarsız çalışma</summary>${practiceMap(6)}</details>
  ${firstExamAnalysis()}
- <h2>Kişisel çalışmam</h2>
- <p>Dokuz yazılı dersinde kısa tekrardan veya değerlendirilen yazılıdan sonra zorlandığın konuları bulabilirsin. Kontrol soruları ertesi gün açılır. Farklı bir soruyu tam yapınca 3 gün, ardından 7 gün sonra birer kontrol daha gelir. Aynı soruyu tekrar çözmek için Tekrar Defteri’ni kullan.</p>
+ </details><details class="panel"><summary>Kişisel çalışmam</summary>
+ <p>Kısa tekrardan veya değerlendirilen yazılıdan sonra zorlandığın konuları bulabilirsin. Kontrol soruları ertesi gün açılır. Farklı bir soruyu tam yapınca 3 gün, ardından 7 gün sonra birer kontrol daha gelir. Aynı soruyu tekrar çözmek için Tekrar Defteri’ni kullan.</p>
  ${btn('coach','Kişisel çalışmam'+icon('arrow'))}
- <h2>Tablet kalemiyle çözme</h2>
+ </details><details class="panel"><summary>Tablet kalemiyle çözme</summary>
  <p>Sınavda Kalemle çöz’ü aç. Kalemle yaz, fosforlu kalemle metni işaretle, cetvelle düz çizgi çiz. Silgi dokunduğun çizgiyi kaldırır. Kaydır ile sayfayı taşıyabilir ve ses kaydını oynatabilirsin. Renk paleti çizgi kalınlığını da değiştirir.</p>
  <p>Ayarlar menüsünde kâğıt türünü seçebilirsin. Cihazın kalemi tanıyorsa Yalnızca kalem’i aç. Böylece parmağın yazmadan sayfayı kaydırır. + Yazma alanı sayfayı uzatır. Klavye düğmesiyle yazılı yanıtlarına dönersin. İkisini de puanlamada görebilirsin.</p>
- <h2>Atölyeler ve deney defteri</h2>
+ </details><details class="panel"><summary>Atölyeler ve deney defteri</summary>
  <p>Keşfet’te çemberlerden üçgen kurabilir, haritada yol bulabilir, masal yazabilir, olay kartı çözebilir veya İngilizce ve Almanca duyuruları dinleyebilirsin. Deney defterinde tahminini yazıp iki farklı gözlemi karşılaştır.</p>
  <div class="jbActions">${btn('learn','Atölyeleri aç')}${btn('journal','Deney defterim')}</div>
- <h2>Haftamı nasıl planlarım?</h2>
+ </details><details class="panel"><summary>Haftamı nasıl planlarım?</summary>
  <p>Çalışma planım içinde Haftamı dengele’yi aç. Her güne ayırabileceğin süreyi seç. Gelişimim içindeki haftalık veli özetinde birlikte çalışmak için iki konu belirleyebilirsin.</p>
  <div class="jbActions">${btn('week','Haftamı dengele')}${btn('family','Haftalık veli özeti')}</div>
- <h2>Veli telefondan nasıl takip eder?</h2>
+ </details><details class="panel"><summary>Veli telefondan nasıl takip eder?</summary>
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
- <h2>Günün 5 Sorusu ve özel testler</h2>
+ </details><details class="panel"><summary>Günün 5 Sorusu ve özel testler</summary>
  <p>Günün 5 Sorusu seçtiğin derslerden önce görmediğin soruları getirir. Yaklaşan sınavların da dikkate alınır. Yarım kaldıysa aynı düğmeden devam et.</p>
  <p>Kendi testini oluştururken birden çok ders, süre ve soru sayısı seçebilirsin. İşaretli havuzu her sorunun son tamamlanan denemesindeki bayrağı kullanır. Yarım kalan testlerdeki sorular ayrılır. Gelişimim ekranında son yanıtına göre hangi sorularını düzelttiğini görebilirsin.</p>
  ${btn('practice','Kendi testini oluştur')}
- <h2>Dört seçenekli testler</h2><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. Mini testler 5 sorudur. Tüm test türlerinde önce yeni sorular, sonra en uzun süredir çözmediklerin gelir. İstersen sadece yeni sorularla çalışabilirsin.</p>
+ </details><details class="panel"><summary>Dört seçenekli testler</summary><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. Mini testler 5 sorudur. Tüm test türlerinde önce yeni sorular, sonra en uzun süredir çözmediklerin gelir. İstersen sadece yeni sorularla çalışabilirsin.</p>
  ${btn('testList','Tüm testler')}
- <h2>Veli ödevini nasıl çözerim?</h2>
+ </details><details class="panel"><summary>Veli ödevini nasıl çözerim?</summary>
  <p>Velin puanlanmış bir sınavdaki eksik sorulardan sana ödev verebilir. Ana sayfada Ödevlerim’i aç. Cevabını yaz veya kalemle çöz. Ödevi teslim et seçeneğiyle yeni cevaplarını gönder. Velin kontrol edince Gelişimim bölümünde puanını ve yorumlarını göreceksin.</p>
- <h2>Çalışmalarımı nasıl taşırım?</h2>
+ </details><details class="panel"><summary>Çalışmalarımı nasıl taşırım?</summary>
  <p>Öğrenci profilinden Profiller ve yedekler’i aç. Yedeği indirip diğer cihazda aynı menüden seç. Önizlemeyi kontrol ettiğinde yeni bir profil açılır. Dosyada kişisel yanıtların yer alır. Yalnızca kendi yedeğini kullan.</p>
  ${btn('profiles','Profiller ve yedekler')}
- <h2>Deney ve oyunları nasıl kullanabilirim?</h2>
+ </details><details class="panel"><summary>Deney ve oyunları nasıl kullanabilirim?</summary>
  <p>Keşfet bölümünden deney veya oyun seç. Önce sonucu tahmin et, sonra ayarları değiştirip gözlemini anlat. İpucu istediğinde puan kaybetmezsin. Gelişimim bölümünde oyunlardaki son turunu ve tamamladığın deney görevlerini görebilirsin. Bu etkinlikler yazılı puanına katılmaz.</p>
  ${btn('learn','Keşfet'+icon('arrow'),'btn')}
- <h2>Bu denemeler nasıl hazırlandı?</h2>
+ </details><details class="panel"><summary>Bu denemeler nasıl hazırlandı?</summary>
  <p>Türkiye Yüzyılı Maarif Modeli (TYMM) kapsamındaki 5. sınıf için 2026–2027 ilk dönem ikinci yazılı tabloları kullanıldı. Ortak Yazılı Sınav Sistemi’nde (OYSS) okul zümresi senaryoyu seçer, kendi iki açık uçlu sorusunu ve puanlama anahtarını hazırlar. Soru puanlarını öğretmenler belirler.</p>
- <p>Altı OYSS dersindeki 34 senaryo ile Almanca, Siyer ve Masal ve Destanlarımız için eklenen 18 il senaryosunda konu başına soru sayısı tablolara göre belirlenmiştir. ${count} özgün alıştırma, farklı senaryolarda ortak olan konularda tekrar kullanılabilir. MEB’in gerçek sınav soruları kullanılmadı. 100 puanı sorulara yaklaşık eşit dağıttık. Sonuç, evdeki değerlendirmeyi gösterir. Türkçe ve İngilizcede yalnızca yazılı bölümü kapsar.</p>
+ <p>Her senaryoda konu başına kaç soru düşeceğini dağılım tablosu belirler. Ortak konularda bir soru farklı senaryolarda karşına çıkabilir. MEB’in gerçek sınav soruları kullanılmadı. 100 puanı sorulara yaklaşık eşit dağıttık. Sonuç, evdeki değerlendirmeyi gösterir. Türkçe ve İngilizcede yalnızca yazılı bölümü kapsar.</p>
  <p>Denemeden çıkınca süre durur. Çalışmalar aynı cihaz ve tarayıcıda tutulur. Kişisel bilgi girmeyin. Okulun bildirdiği tarih ve kapsam önceliklidir.</p>
- <h2>Diğer dersleri nasıl kullanabilirim?</h2><p>Standart 5. sınıf çizelgesindeki 11 zorunlu ders panelde yer alır. Derslerim bölümünde Tümü seçeneğiyle 21 seçmeli dersi ve ek Almanca kartını da görebilirsin. Dersleri düzenle ile kendi seçmelilerini ana sayfana ekle. Yabancı dil için zorunlu derste İngilizce esas alındı.</p><p>Her derste anında açıklamalı kısa tekrar var. Bunlar ev alıştırmasıdır. Dokuz dersin açık uçlu yazılılarını örnek anahtarla birlikte puanlayın. Diğer derslerde etkinlik yanıtlarını kendi kontrol listenle değerlendir. Gelişimim ekranında kısa tekrar için her sorunun en son yanıtı sayılır.</p>
- <h2>E ve F kitapçıklarının kaynakları</h2>
+ </details><details class="panel"><summary>Diğer dersleri nasıl kullanabilirim?</summary><p>Derslerim bölümünde Tümü ile diğer dersleri gör. Dersleri düzenle düğmesinden seçmeli derslerini ekleyebilirsin.</p><p>Her derste anında açıklamalı kısa tekrar var. Bunlar ev alıştırmasıdır. Dokuz dersin açık uçlu yazılılarını örnek anahtarla birlikte puanlayın. Diğer derslerde etkinlik yanıtlarını kendi kontrol listenle değerlendir. Gelişimim ekranında kısa tekrar için her sorunun en son yanıtı sayılır.</p>
+ </details><details class="panel"><summary>E ve F kitapçıklarının kaynakları</summary>
  <p>F, programlarda yer alan becerileri yeni bağlamlarda çalıştırır. Ders kartından ilgili MEB programına ulaşabilirsiniz. Siyer 2, 3 ve 4. senaryolarda soru sayıları sırasıyla 5, 5 ve 6 olarak düzeltildi.</p>
  <p>Matematik, Türkçe, Fen Bilimleri, Sosyal Bilgiler, İngilizce ve Din Kültürü denemelerini, paylaştığınız MEB Temel Eğitim Genel Müdürlüğü “Yazılıya Hazırlanıyorum” dosyalarındaki görev türlerine ve öğrenme çıktılarına göre düzenledik. Bu dosyalar yazılı öncesi çalışma amacı taşır. Bazı görseller doğrudan bu dosyalardan alınmıştır. Soru ve yanıtlar özgün ev çalışmalarıdır. Her alt maddeyi ayrı puanlayın.</p>
  <p>Din Kültürü dosyasındaki DKAB.5.3.1 konusunu beş senaryonun dışında ek çalışma olarak bulabilirsiniz. İngilizce dosyasındaki dokuz öğrenme çıktısına ek olarak senaryo tablosundaki diğer sekiz çıktı için de benzer görevler hazırladık. Matematik F’de 21 hazırlık sorusunun görevleri 20 farklı soruda çalışılır. İki alan görevi aynı sorunun alt maddeleridir. ÖDSGM’nin 2024–2025 örnekleri de incelendi.</p>
@@ -289,17 +293,17 @@ function guide(){
  ${link('https://www.yazilizamani.com/5-sinif-yazili-sinavlari/peygamberimizin-hayati/5-sinif-peygamberimizin-hayati-dersi-1-donem-2-yazili-sinavlari/','Yazılı Zamanı · Siyer yazılı örneği')}
  ${link('https://www.almancaeskisehir.com/ortaokul-almanca/5-sinif/1-donem-2-yazili/','Almanca Eskişehir · Yazılı örnekleri')}
  </div>
- <h2>MEB kaynakları</h2><div class="refs">
+ </details><details class="panel"><summary>MEB kaynakları</summary><div class="refs">
  ${link('https://ttkb.meb.gov.tr/meb_iys_dosyalar/2026_09/6aba1693eaf3b700797496_%C4%B0lk%C3%B6%C4%9Fretim_Kurumlar%C4%B1_%C4%B0lkokul_ve_Ortaokul_Haftal%C4%B1k_Ders_%C3%87izelgesi_115.pdf','2026–2027 haftalık ders çizelgesi · 5. sınıf')}
  ${link('https://odsgm.meb.gov.tr/www/1donem-konu-soru-dagilim-tablolari-2026-2027/icerik/1724','Altı dersin konu ve soru dağılımı')}
  ${link('https://www.meb.gov.tr/meb_iys_dosyalar/2026_12/6b2a6d915132f162893744_Ortak_Yazili_Sinav_Sistemi_OYSS_Uygulama_Kilavuzu.pdf','OYSS uygulama kılavuzu')}
  ${link('https://www.meb.gov.tr/meb_iys_dosyalar/2026_12/6b2a80370e5cf956989709_6b2a6da61ff1d791537068_Ortak_Yazili_Sinav_Sistemi_OYSS_Uygulama_Tarihleri.pdf','Ocak 2027 tarihleri ve süreler')}
  ${link('https://tymm.meb.gov.tr/','Türkiye Yüzyılı Maarif Modeli')}
  ${link('https://odsgm.meb.gov.tr/www/sss.php','Çoklu yabancı dil programı ve diğer istisnalar')}</div>
- <h2>İncelenen örnekler</h2><p>Materyaal’in Türkçe şiir çözümlemeleri ve matematikte işlem gösterme soruları ile YDS Publishing’in alt adımlara puan veren soru örneklerini inceledik. Kapsam ve soru sayılarında MEB tablolarını esas aldık.</p><div class="refs">
+ </details><details class="panel"><summary>İncelenen örnekler</summary><p>Materyaal’in Türkçe şiir çözümlemeleri ve matematikte işlem gösterme soruları ile YDS Publishing’in alt adımlara puan veren soru örneklerini inceledik. Kapsam ve soru sayılarında MEB tablolarını esas aldık.</p><div class="refs">
  ${link('https://www.materyaal.com/web/content/4592?download=true&unique=050f224a738d61c37d15bd4432b591bb393d0412','Materyaal · Türkçe')}
  ${link('https://www.materyaal.com/web/content/4598?download=true&unique=bab55d79360ed3581870eff429386c4ad9d6ad5f','Materyaal · Matematik')}
- ${link('https://oyss.ydspublishing.com/ogrenci/matematik/5/?senaryo=5','YDS Publishing · OYSS Soru Atölyesi')}</div></section></article>`)
+ ${link('https://oyss.ydspublishing.com/ogrenci/matematik/5/?senaryo=5','YDS Publishing · OYSS Soru Atölyesi')}</div></details></article>`)
 }
 function covers(){
  const res={}

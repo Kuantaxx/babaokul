@@ -70,8 +70,8 @@ function practiceCard(){
  const done=t?.status==='done'
  const caption=done?sum(grade(t))+' puan · Çözümleri gör':t?t.answers.filter(Boolean).length+' / 5 yanıt · Devam et':'Önce görmediğin sorular'
  return `<section class="prQuick" aria-label="Kişisel testler">
- ${btn('dailyFive','<span class="prFive">'+(done?icon('check'):'5')+'</span><span><b>Günün 5 Sorusu</b><small>'+caption+'</small></span>'+icon('arrow'),'prDay')}
- ${btn('practice',icon('settings')+'<span><b>Kendi testini oluştur</b><small>Ders, süre ve soru seç</small></span>','prMake')}
+ ${btn('dailyFive',(done?'<span class="prFive">'+icon('check')+'</span>':'<span class="activityArt" aria-hidden="true"></span>')+'<span><b>Günün 5 Sorusu</b><small>'+caption+'</small></span>'+icon('arrow'),'prDay')}
+ ${btn('practice','<span class="activityArt" aria-hidden="true"></span><span><b>Kendi testini oluştur</b><small>Dersi ve süreyi seç</small></span>','prMake')}
  </section>`
 }
 function startDaily(){
@@ -98,8 +98,7 @@ function practiceBuilder(subject='',mode='all'){
  const pending=historyList.filter(t=>isPractice(t)&&!t.retry&&t.status==='exam')
  show('testHub',`<section class="narrow prBuild">
  ${btn('testList',icon('back')+'Tüm testler','link')}
- <h1>Kendi testini oluştur</h1>
- <p>Bir veya birkaç ders seç. Bu alıştırma tam sınav ortalamanı değiştirmez.</p>
+ ${pageHeading('write','Kendi testini oluştur','Bir veya birkaç ders seç. Bu çalışma sınav ortalamanı değiştirmez.')}
  ${pending.length?'<details class="prPending"><summary>Yarım kalan çalışmalar · '+pending.length+'</summary>'+pending.map(t=>btn('open:0',label(t)+' · '+t.answers.filter(Boolean).length+' yanıt '+icon('arrow'),'btn','data-id="'+t.id+'"')).join('')+'</details>':''}
  <section class="panel">
  <h2>Dersler <small id="prSelected"></small></h2>
@@ -136,7 +135,7 @@ function practiceBuilder(subject='',mode='all'){
   pool=practicePool(selected,kind,h)
   const n=Math.min(pool.length,+value('count'))
   const labels={all:'Önce yeni sorular, sonra en uzun süredir çözmediklerin seçilir.',new:'Bitirdiğin testlerde henüz karşına çıkmayan sorular.',missed:'Son denemende yanlış yaptığın veya boş bıraktığın sorular.',flag:'Son denemende bayrakla işaretlediğin sorular.'}
-  $('#prPool').textContent=labels[kind]+' Uygun soru sayısı '+pool.length+'.'
+  $('#prPool').textContent=labels[kind]
   $('#prPlan').textContent=!selected.size?'Önce bir ders seç.':n?n+' soru · '+(value('time')==='0'?'Süresiz':value('time')+' dakika'):'Bu seçimde uygun soru yok. Başka bir havuz veya ders seç.'
   $('#prStart').disabled=!n
  }
