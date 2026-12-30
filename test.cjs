@@ -62,7 +62,7 @@ try{
  await p.screenshot({path:'/tmp/choose.png',fullPage:true})
  await click('begin')
  await p.screenshot({path:'/tmp/exam.png'})
- assert.equal(await p.locator('.construction path').count(),0)
+ assert.equal(await p.locator('.construction :is(path,line,polyline,polygon):not([data-paper-dots] *)').count(),0)
  for(const segment of ['AB','AC','BC'])await p.getByRole('button',{name:segment,exact:true}).click()
  assert.equal(await p.locator('.construction line').count(),3)
  await p.fill('#answer','5 cm <b>deneme</b>')

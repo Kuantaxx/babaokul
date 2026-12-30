@@ -13,7 +13,7 @@ Raporu **Veli paneli → Testler ve soru inceleme raporu** yolundan da açabilir
 | Açık uçlu yazılı ve ek çalışma | 790 | 332 denemedeki tekrarlar tekilleştirildi. 788 soru ile iki ek çalışma sorusunun metin ve cevap alanları tarandı. |
 | Dört seçenekli alıştırma | 750 | Dokuz derste 30, diğer 24 derste 20 ayrı soru, dört farklı seçenek, bir anahtar ve açıklama kontrol edildi. |
 | Kısa tekrar | 82 | Mevcut üç seçenekli hızlı tekrarlar ayrı tutuldu. Seçenekler ve açıklama alanları tarandı. |
-| Görsel | 148 SVG ve 13 resim | Tarayıcıda yükleme ve SVG açıklamaları kontrol edildi. 27 test sorusunda çizim veya çizelge kullanıldı. Bazı çizimler birden fazla soruda kullanılıyor. |
+| Görsel | 162 SVG ve 13 resim | Görsellerin yüklenmesi, açıklamaları ve küçük ekranlarda yerleşimi tarayıcıda kontrol edildi. Aynı çizim birden fazla soruda kullanılabiliyor. |
 
 Açık uçlu yazılılar ve testler ayrı çalışmalardır. Dört seçenekli sorular evde pratik içindir. Tam testler 10, mini testler 5 soru seçer. Önce aynı profildeki tamamlanan testlerde görülmeyenler, sonra en uzun süredir çözülmeyenler gelir. Öğrenci isterse yalnızca yeni soruları seçebilir. Yarım kalan denemelerde sıra korunur. Seçmeli yabancı dil ve yaşayan diller derslerinde belirli bir dil bilgisi verilmediği için genel iletişim becerileri kullanılmıştır.
 
@@ -35,7 +35,22 @@ Seçili içerikler için [TDV’nin siyer maddesi](https://islamansiklopedisi.or
 
 Dijital yazılıların yanı sıra A ve B, C, D, E, F, Din Kültürü–Almanca–Siyer ve Matematik–Almanca–Siyer E paketleri ile cevap anahtarları yeniden üretildi. PDF üretiminde soru adedi, puan toplamı ve yer imleri denetlendi. Her baskı sayfası gözle incelenmedi.
 
+## Matematik ve fen sorularındaki çizimler
+
+[Örnek görseller](Soru-Gorselleri.png) · [Matematik soruları](https://kuantaxx.github.io/babaokul/?sayfa=inceleme&ders=mat) · [Fen bilimleri soruları](https://kuantaxx.github.io/babaokul/?sayfa=inceleme&ders=fen)
+
+- Çemberler ve kesişim noktaları, sorudaki yarıçaplar ve merkezler arası uzaklık kullanılarak çizildi. Öğrencinin doğru parçalarını ekleyeceği çizimler başlangıçta boş bırakıldı. [MEB matematik ders kitabı](https://tymm.meb.gov.tr/upload/kitap/matematik_5_1.pdf#page=78)
+- Açıölçerde makasın iki kolu aynı merkezden çıkıyor. Ölçekler ters yönlerde ilerliyor. Kare bahçede duvar boyunca çit yok ve kapı aralığı kenarın 2/9’u kadar. Cetvelde çıtanın uçları 8 ve 35 cm çizgileriyle hizalı.
+- Yay deneyinde cetvel toplam boyu gösteriyor. Aynı yay her panelde aynı sarım sayısıyla çizildi. Dinamometrelerde aralık sayısı ve ibrenin konumu kontrol edildi. [MEB Kuvveti Tanıyalım](https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/368)
+- Ay kartlarında kuzey yukarıda. İlk dördünde sağ, son dördünde sol yarı aydınlık. Sıralama sorusunda kartlar bilinçli olarak karışık. Yeni ayı gösteren koyu diskin çevresindeki ince hat kartın sınırını belirtiyor. [NASA Ay evreleri](https://science.nasa.gov/moon/moon-phases/)
+- Yaprak hücresinde zar, hücre duvarının içinde. Yeşil taralı kloroplastlar yalnız yaprak hücresinde gösterildi. Çekirdek renkleri soruların kendi açıklamalarına göre seçildi. Bunlar şematik modellerdir. Soğan zarı ve yanak içi örneklerini gösteren özgün mikroskop fotoğrafı korundu. [MEB Fen Bilimleri](https://tymm.meb.gov.tr/upload/kitap/fen_bilimleri_5_1.pdf#page=113) · [OpenStax hücre yapıları](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells)
+
+Bu güncellemede hazır denemelerin soru PDF’leri yenilendi. Yeniden üretilen cevap anahtarlarıyla mevcut anahtarların sayfa sayıları ve metinleri karşılaştırıldı. Metinler eşleştiği için mevcut anahtarlar korundu. Kontroller otomatik ölçümlere ve ekran önizlemelerine dayanıyor. İnsan uzman onayı alınmadı.
+
 ## Yeniden kontrol
+
+- `node diagram-test.cjs` tarayıcıdaki gerçek çizimlerden açı, uzunluk, ibre konumu ve yay boyunu ölçer. Hücrelerdeki yapıların dağılımını, Ay kartlarını ve dokunarak büyütmeyi sınar.
+- `node visual-test.cjs` çember kesişimlerini, boyalı kare sayılarını, grafik ölçeklerini, Ay kartlarının aydınlık yönünü ve etiket sınırlarını denetler.
 
 - `node question-audit.cjs` etkin havuzu 320, 375 ve 768 pikselde yükler. Şıkların taşmasını ve gömülü resimlerin açılmasını sınar.
 - `node inspection-test.cjs` görünür düğmelerden 33 ayrı tam testi açar. Önizleme, veli bağlantısı, çözüm sayısı ve ders aramasını sınar.

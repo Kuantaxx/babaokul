@@ -15,7 +15,7 @@ const extraMath={}
   const pts=Array.from({length:n},(_,j)=>[134+67*Math.sin(2*Math.PI*j/n),94-67*Math.cos(2*Math.PI*j/n)])
   const path='M'+pts.join('L')+(breakKind===1?'':breakKind===2?'Q65 4 134 27':'Z')
   const tags=pts.map(([x,y],j)=>words(134+(x-134)*1.24,99+(y-94)*1.24,labels[j],14)).join('')
-  return svg('268 190','<path d="'+path+'" fill="'+(breakKind?'none':'#e4f3ee')+'" stroke="#216456" stroke-width="3"/>'+tags,'diagram pins','Köşeler '+labels+' sırasındadır. '+['Kapalı şekil.','Son köşe ilkine bağlı değil.','Kapanış eğri bir çizgidir.'][breakKind])
+  return svg('268 190',draftingPad(268,190)+'<path d="'+path+'" fill="'+(breakKind?'none':'#abece2')+'" stroke="#116882" stroke-width="3"/>'+pts.map(([x,y])=>peg(x,y)).join('')+tags,'diagram pins','Köşeler '+labels+' sırasındadır. '+['Kapalı şekil.','Son köşe ilkine bağlı değil.','Kapanış eğri bir çizgidir.'][breakKind])
  }
  function make(code,f,s,j){
   const a=f-7,u=a*5+s,t=2*u+j

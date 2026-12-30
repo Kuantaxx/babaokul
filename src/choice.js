@@ -67,8 +67,11 @@ function choiceVisual(k,idx,prompt){
  let s=sceneFor(k,idx)
  if(k==='fen'&&idx===4&&prompt.includes('40 N')&&prompt.includes('6 aralık'))s=scaleDiagram(40,10,6)
  if(k==='mat'&&idx===1&&prompt.includes('düzgün altıgen')){
-  const pts=Array.from({length:6},(_,j)=>[140+77*Math.cos(j*Math.PI/3),103+77*Math.sin(j*Math.PI/3)])
-  s=svg('280 206','<polygon fill="#e2f4ef" stroke="#216456" points="'+pts.join(' ')+'"/>'+pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#187763"/>'+words(140+(x-140)*1.25,108+(y-103)*1.23,'ABCDEF'[j],15)).join(''),'diagram','Düzgün altıgenin köşeleri sırayla A, B, C, D, E ve F.')
+  const pts=Array.from({length:6},(_,j)=>{
+   const a=j*Math.PI/3
+   return [145+64*Math.cos(a),77+64*Math.sin(a),18*Math.cos(a),5+18*Math.sin(a)]
+  })
+  s=pins(pts,true,'Düzgün altıgenin köşeleri sırayla A, B, C, D, E ve F.')
  }
  if(k==='mat'&&idx===8&&prompt.includes('6 satır')&&prompt.includes('9 sütun')&&prompt.includes('8'))s=grid(9,6,'tiles').replaceAll('fill="white"','fill="#bedff9"').replace('koyu bloklar var.', 'yeşil taralı bloklar var. Diğer kareler mavi.')
  if(k==='eng'&&idx===4&&prompt.includes('art at 10.15'))s='<div class="mcSchedule">'+['09.00|Science','10.15|Art','11.30|Maths','12.45|Music'].map(v=>'<div>'+v.split('|').join('<br>')+'</div>').join('')+'</div>'

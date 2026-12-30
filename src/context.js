@@ -1,11 +1,11 @@
 // Append new items after the A/B pairs so saved attempts keep their original questions.
 const visuals={
- signE:svg('346 112','<path d="M25 75L49 13H138L118 75Z" fill="#e5f5f0"/><path d="M195 75L219 13H308Q338 49 288 75Z" fill="#e5f5f0"/>'+words(82,101,'K')+words(254,101,'L'),'diagram wide','K kapalıdır, dört kenarı da düzdür. L kapalıdır, sağ tarafta eğri bir parça bulunur.'),
- parkE:svg('264 142','<polygon points="76,24 188,24 234,71 188,118 76,118 30,71" fill="#e5f5f0"/>'+[[72,17],[192,17],[248,76],[193,135],[72,135],[16,76]].map(([x,y],i)=>words(x,y,'ABCDEF'[i])).join(''),'diagram wide','Dış sınırı boyunca sırasıyla A, B, C, D, E, F köşeleri bulunan dışbükey altıgen.'),
+ signE:svg('346 112','<path d="M25 75L49 13H138L118 75Z" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/><path d="M195 75L219 13H308Q338 49 288 75Z" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/>'+words(82,101,'K')+words(254,101,'L'),'diagram wide','K kapalıdır, dört kenarı da düzdür. L kapalıdır, sağ tarafta eğri bir parça bulunur.'),
+ parkE:svg('264 142',draftingPad(264,142)+'<polygon points="76,24 188,24 234,71 188,118 76,118 30,71" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/>'+[[72,17],[192,17],[248,76],[193,135],[72,135],[16,76]].map(([x,y],i)=>words(x,y,'ABCDEF'[i])).join(''),'diagram wide','Dış sınırı boyunca sırasıyla A, B, C, D, E, F köşeleri bulunan dışbükey altıgen.'),
  tentE:circlePair(6,6,6,'onlyC','cm',13),
  stampE:grid(9,5,'block'),
  forceE:scaleDiagram(32,8,3),
- mapE:svg('354 128',words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,121,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
+ mapE:svg('354 128',figPanel(354,128,'#e9f6dd')+'<path d="M58 49H294M177 49V92" stroke="#fff" stroke-width="14"/><rect x="130" y="33" width="94" height="32" rx="13" fill="#ffdc86" stroke="none"/>'+words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,121,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
  libraryE:bars('Onarılan kitap sayısı',[['Ocak',16],['Şubat',10],['Mart',20]]),
  poemE:'Bazen kuşun kanadında<br>Bazen ince bir zarfta<br>Yolunu bulur bir mektup<br><br>Karlı dağları aşar<br>Uzak evlere ulaşır<br>Yolunu bulur bir mektup',
  sprinkler:circlePair(4,4,6,'onlyC','m',18),
@@ -15,12 +15,12 @@ const visuals={
  octagon:pins(octagon,true),
  stage:circlePair(5,3,4),
  scaleD:scaleDiagram(24,8,7),
- moonRow:moonChart(),
+ moonRow:phaseStrip('KLM',[1,0,-1]),
  cells:cellPair(),
- globes:svg('332 130',[['K',57,40],['L',164,11],['M',266,23]].map(([name,x,r])=>`<circle cx="${x}" cy="${85-r}" r="${r}" fill="#bee5df"/>${words(x,105,name)}`).join('')+words(166,125,'Ölçekli değildir.',14),'diagram wide','K en büyük küre, L en küçük küre, M orta boy küre. Ölçekli değil.'),
+ globes:modelOrbs(false),
  clubsD:bars('Kulüplere yeni katılan öğrenci sayısı',[['Doğa',18],['Resim',14],['Drama',10]]),
  poemD:'Ağlar iner tekneye<br>Bir yel değer yelkene<br>Uyanır küçük liman<br><br>Kuşlar süzülür suya<br>Güneş vurur kıyıya<br>Uyanır küçük liman',
- mapTR:svg('338 138',`<g stroke="none" font-size="16" font-weight="800" text-anchor="middle" fill="#17382f"><text x="167" y="22">Burdur</text><text x="57" y="73">Muğla</text><text x="274" y="73">Mersin</text><text x="167" y="73">Antalya</text><text x="167" y="126" fill="#27689a">Akdeniz</text><text x="309" y="21">K</text></g><path stroke-width="2" d="M167 30v19m0 34v21M90 68h34m88 0h27m70-21V27l-5 7m5-7 5 7"/>`,'diagram','Kuzey üsttedir. Şema ölçekli değildir. Antalya ortada, Burdur üstte, Akdeniz altta, Muğla solda, Mersin sağda.'),
+ mapTR:svg('338 138',figPanel(338,138,'#e4f5d3')+'<path d="M0 105Q48 87 126 107T250 100Q301 92 338 105V122Q338 138 322 138H16Q0 138 0 122Z" fill="#9ddfff" stroke="none"/><path d="M89 68H240M167 27V102" stroke="white" stroke-width="12"/><rect x="124" y="52" width="86" height="32" rx="12" stroke="none" fill="#ffdc86"/>'+`<g stroke="none" font-size="16" font-weight="800" text-anchor="middle" fill="#17382f"><text x="167" y="22">Burdur</text><text x="57" y="73">Muğla</text><text x="274" y="73">Mersin</text><text x="167" y="73">Antalya</text><text x="167" y="126" fill="#27689a">Akdeniz</text><text x="309" y="21">K</text></g><path stroke-width="2" d="M167 30v19m0 34v21M90 68h34m88 0h27m70-21V27l-5 7m5-7 5 7"/>`,'diagram','Kuzey üsttedir. Şema ölçekli değildir. Antalya ortada, Burdur üstte, Akdeniz altta, Muğla solda, Mersin sağda.'),
  reading:bars('Ödünç alınan kitap sayısı',[['Pazartesi',10],['Çarşamba',8],['Cuma',12]])
 }
 function dataTable(rows){

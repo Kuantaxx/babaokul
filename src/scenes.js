@@ -24,15 +24,17 @@ function sceneFor(k,i){
  const art=(w,h,content,alt)=>svg(w+' '+h,content,'diagram wide',alt)
  const days=(title,v)=>bars(title,['Pazartesi','Salı','Çarşamba'].map((d,j)=>[d,v[j]]))
  switch(k+i){
- case 'mat19':return art(324,116,Array.from({length:48},(_,j)=>`<rect x="${7+j%12*26}" y="${7+Math.floor(j/12)*26}" width="24" height="24" rx="3" fill="${j%2?'#b7e8de':'#d4effa'}" stroke="#32716a" stroke-width="1.3"/>`).join(''),'İlk diziliş, dört satır ve on iki sütunda eş kare taşlar.')
- case 'mat20':return art(348,112,
-  '<rect x="12" y="49" width="324" height="56" rx="6" fill="#ffedbd" stroke="#a87628"/><rect x="84" y="10" width="216" height="28" rx="4" fill="#bd7547" stroke="#844227"/><path d="M84 38V70M300 38V70" stroke="#903827" stroke-dasharray="3 3"/>'+
-  Array.from({length:39},(_,j)=>`<path d="M${20+j*8} 49v${j%5&&j!==8?10:19}" stroke="#674514" stroke-width="1.4"/>`).join('')+
-  [0,5,8,15,20,25,30,35].map(n=>words(20+n*8,90,n,14)).join(''),
-  'Cetvel üzerinde çıtanın sol ucu 8, sağ ucu 35 santimetreye denk geliyor.')
- case 'mat22':return art(310,174,'<circle cx="155" cy="88" r="78" fill="#d7f0ef" stroke="#256a6a"/><path d="M77 88H233" stroke="#874327" stroke-width="3"/><circle cx="155" cy="88" r="5" fill="#173954"/>'+words(155,73,'14 m')+words(155,114,'Merkez',14),'Merkezden geçen 14 metrelik şerit çemberin iki noktasını birleştiriyor.')
- case 'mat28':return art(310,210,'<rect x="37" y="29" width="252" height="168" rx="2" fill="#dbefc7" stroke="#387154"/><rect x="94" y="82" width="63" height="63" fill="#9ed8f3" stroke="#216287"/>'+words(163,21,'12 m')+words(18,115,'8 m',14)+words(125,74,'3 m',14)+words(125,119,'Havuz',14),'12 metreye 8 metre dikdörtgenin içinde bir kenarı 3 metre olan kare havuz.')
- case 'mat29':return art(300,107,Array.from({length:4},(_,j)=>`<rect x="${14+68*j}" y="30" width="68" height="68" stroke="#2c6667" stroke-width="2" fill="${j%2?'#dcf4eb':'#bfdfed'}"/>`).join('')+words(48,21,'5 cm',15),'Tek sıra halinde kenarları bitişik dört eş kare. Bir kenar 5 cm.')
+ case 'mat19':return art(324,116,Array.from({length:48},(_,j)=>`<rect x="${7+j%12*26}" y="${7+Math.floor(j/12)*26}" width="24" height="24" rx="3" fill="${(j+Math.floor(j/12))%2?'#79ddcb':'#b4e4ff'}" stroke="#32716a" stroke-width="1.3"/>`).join(''),'İlk diziliş, dört satır ve on iki sütunda eş kare taşlar.')
+ case 'mat20':return workshopRuler()
+ case 'mat21':return examAngle(false)
+ case 'mat23':return octagonalKite()
+ case 'mat27':return wireModels()
+ case 'mat10':return examAngle(true)
+ case 'mat11':return streetPlan()
+ case 'mat18':return gardenPlan(false)
+ case 'mat22':return art(310,174,draftingPad(310,174)+'<circle cx="155" cy="88" r="78" fill="#b6e5ff" stroke="#1b557a" stroke-width="3"/><path d="M77 88H233" stroke="#ca5220" stroke-width="5"/>'+peg(77,88)+peg(233,88)+peg(155,88)+words(155,73,'14 m')+words(155,114,'Merkez',14),'Merkezden geçen 14 metrelik şerit çemberin iki noktasını birleştiriyor.')
+ case 'mat28':return gardenPlan(true)
+ case 'mat29':return art(300,107,Array.from({length:4},(_,j)=>`<rect x="${14+68*j}" y="30" width="68" height="68" stroke="#2c6667" stroke-width="2" fill="${j%2?'#94eada':'#a9d6ff'}"/>`).join('')+words(48,21,'5 cm',15),'Tek sıra halinde kenarları bitişik dört eş kare. Bir kenar 5 cm.')
  case 'fen25':return bars('Durana kadar alınan yol (cm)',[['K',80],['L',30],['M',55]])
  case 'sos13':return art(316,166,'<rect x="2" y="2" width="312" height="162" rx="12" fill="#e2f1eb" stroke="none"/><path d="M74 122V40H215" stroke="white" stroke-width="19" fill="none"/><path d="M74 122V40H215" stroke="#477669" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M280 79V33l-7 11m7-11 7 11" stroke="#26547a" stroke-width="3" fill="none"/>'+words(280,24,'K',14)+[[74,40,'Müze'],[215,40,'Meydan'],[74,122,'Postane']].map(([x,y,name])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ac4c2f" stroke="white"/>`+words(x,y===40?24:150,name,15)).join(''),'Kuzey yukarıdadır. Müze meydanın batısında, postane müzenin güneyindedir.')
  case 'art11':return art(280,78,['white','#d4d4d4','#e4f2fa','#111'].map((c,i)=>`<rect x="${6+69*i}" y="8" width="60" height="60" rx="6" fill="${c}" stroke="#535963" stroke-width="1.5"/>`).join('')+words(174,47,'?',24),'Beyaz, açık gri, soru işaretli boşluk ve siyah.')
@@ -40,10 +42,18 @@ function sceneFor(k,i){
  case 'tur0':return islandScene(false)
  case 'tur2':return days('Ödünç verilen kitap sayısı',[14,21,18])
  case 'proje8':return days('Toplanan atık pil sayısı',[8,12,9])
- case 'mat2':return circlePair(4,7,6,'onlyC','cm',16).replace(words(125,136,'6 cm'),words(113,138,'6 cm',14)).replace(/\b[ABC]\b/g,c=>({A:'K',B:'L',C:'M'})[c]).replace('AB uzunluğu','KL uzunluğu')
+ case 'mat2':return circlePair(4,7,6,'onlyC','cm',16,false,'KLM')
  case 'mat3':return art(340,78,'<rect x="2" y="2" width="336" height="74" rx="15" fill="#163748"/>'+['80','036','005'].map((s,j)=>`<rect stroke="none" x="${10+j*109}" y="10" width="101" height="58" rx="9" fill="#21485a"/>${words(61+109*j,51,s,34,'middle','#bbf8de')}`).join(''),'Sayaçta 80 036 005 okunuyor.')
  case 'mat7':return art(352,180,'<rect x="72" y="32" width="216" height="128" fill="#e6b470" stroke="#824b28"/><rect x="85" y="45" width="190" height="102" fill="#c9eaf3" stroke="#824b28"/><g stroke="none"><circle cx="228" cy="72" r="17" fill="#ffc75e"/><path d="M85 128L146 74 184 124 214 99 275 145H85Z" fill="#60a69f"/><path d="M85 145L190 113 275 145Z" fill="#207b67"/></g>'+words(180,22,'? cm')+words(36,101,'16 cm'),'Dikdörtgen çerçevenin kısa kenarı 16 cm. Uzun kenar bilinmiyor.')
- case 'fen2':return art(414,144,'<g stroke="none"><rect width="414" height="144" rx="14" fill="#102942"/><path d="M92 59L293 16V128L92 85Z" fill="#ffed99" opacity=".38"/><rect x="22" y="55" width="63" height="34" rx="8" fill="#349c90"/><path d="M70 55L94 45V99L70 89Z" fill="#edaa42"/><rect x="93" y="45" width="9" height="54" rx="3" fill="#fff6aa"/><circle cx="294" cy="72" r="49" fill="#38516e"/><path d="M294 23a49 49 0 0 0 0 98Z" fill="#fff2bc"/><path d="M38 62H60" stroke="#92e6d6" stroke-width="5"/></g>','Soldaki el fenerine bakan yüzü aydınlanan bir top.')
+ case 'fen2':return lampExperiment(false)
+ case 'fen6':return cargoComparison()
+ case 'fen7':return pullExperiment()
+ case 'fen5':return gaugeChoices()
+ case 'fen10':return sunspotSeries()
+ case 'fen15':return springSet([10,14],['','? N'])
+ case 'fen17':return paperDrop()
+ case 'fen20':return lampExperiment(true)
+ case 'fen24':return bagGauges()
  case 'fen8':return cellPair()
  case 'sos3':return art(354,204,`<g stroke="none"><rect width="354" height="204" rx="14" fill="#d9ede6"/><path d="M76 0V204M264 0V204M0 145H354M0 48H354" stroke="#fff" stroke-width="21"/><path d="M165 0L141 108 170 204" stroke="#88c9eb" stroke-width="18"/></g>
  <path d="M32 68V26L22 43M32 26L42 43" stroke="#1a6059"/>${words(35,88,'Kuzey',15)}

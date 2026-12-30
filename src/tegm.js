@@ -11,19 +11,6 @@ function photo(id,alt){
 function strip(id,alts){
  return '<section class="pictureRow">'+alts.map((alt,i)=>'<figure>'+photo(id+'_'+i,alt)+'<figcaption>'+'ABCD'[i]+'</figcaption></figure>').join('')+'</section>'
 }
-function springPictures(){
- const depths=[4,6,8,10]
- const blocks=depths.map((cm,i)=>{
-  const bottom=31+cm*10
-  const coil=Array.from({length:13},(_,j)=>[(j===0||j===12)?40:j%2?32:48,31+j*cm*10/12].join(',')).join(' ')
-  return '<g transform="translate('+i*121+' 0)">'+words(60,20,['I','II','III','IV'][i],16)+
-   '<path d="M15 30H66" stroke-width="4"/><polyline points="'+coil+'" stroke-width="2.1"/><path d="M40 '+bottom+'H70" stroke="#a83a36" stroke-width="2" stroke-dasharray="3 3"/>'+
-   Array.from({length:11},(_,j)=>'<path d="M70 '+(31+j*10)+'h'+(j%2?5:10)+'" stroke-width="1.5"/>'+(j%2?'':words(92,35+j*10,j,12))).join('')+
-   '<path d="M70 31v100" stroke-width="1.5"/>'+words(91,157,'cm',12)+
-   (i?'<path d="M40 '+bottom+'v6"/><rect x="15" y="'+(bottom+6)+'" width="50" height="24" rx="4" fill="#d9eeed"/>'+words(40,bottom+23,['','3 N','6 N','?'][i],14):words(36,159,'Yüksüz',13))+'</g>'
- }).join('')
- return svg('484 169',blocks,'diagram teachFig','I yüksüz 4 cm, II 3 N ile 6 cm, III 6 N ile 8 cm, IV bilinmeyen yükle 10 cm.')
-}
 function routinePictures(){
  const drawings=[
  '<circle cx="55" cy="40" r="30" fill="white"/><path fill="#344657" d="M55 26l13 10-5 15H47l-5-15Z"/><path d="M55 26V10M42 36l-15-6m20 21-9 13m25-13 9 13M68 36l15-6"/>',
@@ -42,8 +29,8 @@ Object.assign(visuals,{
  flags:strip('en1',['Union Jack','Blue, red and green stripes with a crescent and star','Black, red and gold horizontal stripes','Green, white and red vertical stripes']),
  bag:strip('en3',['A history book','An eraser','A pencil case','A pencil']),
  routine:routinePictures(),
- springTest:springPictures(),
- quarterPair:svg('330 118',[67,263].map((x,i)=>'<circle cx="'+x+'" cy="40" r="31" fill="#fff"/><path fill="#223343" d="M'+x+' 9a31 31 0 0 '+i+' 0 62Z"/>'+words(x,91,i?'R':'P')).join('')+words(165,113,'Kuzey yukarıda',14),'diagram teachFig','Kuzey yukarıda. P’de sağ, R’de sol yarı beyaz.'),
+ springTest:springSet([4,6,8,10],['','3 N','6 N','?']),
+ quarterPair:phaseStrip('PR',[1,-1]),
  georgia:svg('400 96','<rect x="8" y="6" width="126" height="84" fill="white" stroke-width="1"/><path d="M71 6v84M8 48H134" stroke="#cc1426" stroke-width="16"/>'+[35,107].map(x=>[23,73].map(y=>'<g transform="translate('+x+' '+y+')" stroke="none" fill="#cc1426"><path d="M-3-10Q0-9 3-10Q1 0 3 10Q0 9-3 10Q-1 0-3-10Z"/><path d="M-10-3Q0-1 10-3Q9 0 10 3Q0 1-10 3Q-9 0-10-3Z"/></g>').join('')).join('')+words(269,32,'Türkiye’nin kuzeydoğusunda,',15)+words(269,54,'Karadeniz kıyısında.',15)+words(269,76,'Sarp Sınır Kapısı’ndan geçilir.',15),'diagram teachFig','Beyaz zemin üzerinde bir büyük dört küçük kırmızı haç. Türkiye’nin kuzeydoğusunda, Karadeniz kıyısında. Sarp Sınır Kapısı’ndan geçilir.')
 })
 const supplemental={name:'Kur’an-ı Kerim’in iç düzeni',items:[],offset:{5:0}}

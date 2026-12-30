@@ -38,6 +38,7 @@
  .inkPaper .prompt{margin:18px 0 10px;font-weight:800;font-size:18px}
  .inkPaper .prompt small{display:inline;font-size:14px}
  .inkPaper .stim{padding:16px;margin:14px 0;background:#f4f8f7;font-size:17px}
+ .inkPaper svg.diagram{aspect-ratio:var(--sheet-ratio,auto)}
  .inkPaper .case{font-size:17px;line-height:1.52}
  .inkPaper .case table,.inkPaper .case .bars{font-size:16px}
  .inkPaper .case td,.inkPaper .case th{padding:6px 8px;hyphens:manual}

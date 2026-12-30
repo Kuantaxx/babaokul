@@ -6,17 +6,15 @@ const sourceNotes={
 }
 const newCourses=Object.keys(sourceNotes)
 function barePair(r,s,d){
- const pair=circlePair(r,s,d,'both','',14)
- // Do not draw any sides for the student.
- return pair.replace(/<path [^>]*\/>/g,'').replace('diagram pair','diagram pair construction')
+ return circlePair(r,s,d,'both','',14,true)
 }
 Object.assign(visuals,{
- robotPaths:svg('370 118','<path d="M12 80L34 18H88L108 80Z M136 80L158 18H212L232 80 M260 80L282 18H336Q370 49 356 80Z" stroke-width="3"/>'+[60,184,308].map((x,i)=>words(x,105,'KLM'[i])).join(''),'diagram wide','K kapalı ve düz kenarlı. L’nin alt kenarı eksik. M kapalı ancak sağ kenarı eğri.'),
+ robotPaths:svg('370 118',draftingPad(370,118)+'<path stroke="#126889" d="M12 80L34 18H88L108 80Z M136 80L158 18H212L232 80 M260 80L282 18H336Q370 49 356 80Z" stroke-width="3"/>'+[60,184,308].map((x,i)=>words(x,105,'KLM'[i])).join(''),'diagram wide','K kapalı ve düz kenarlı. L’nin alt kenarı eksik. M kapalı ancak sağ kenarı eğri.'),
  newPair1:barePair(5,5,8),
  newPair2:barePair(4,6,7),
- boardFour:svg('228 208','<rect x="42" y="8" width="144" height="192" fill="#e1f3ec"/><path d="M42 56H186M90 56V200M138 56V200"/>'+words(114,37,'12 cm'),'diagram','Üstte yatay bir kart, altında yan yana üç dikey kart yer alıyor. Üstteki kartın uzun kenarı 12 cm.'),
- tileThree:svg('214 112',Array.from({length:18},(_,i)=>'<rect x="'+(5+i%6*34)+'" y="'+(5+Math.floor(i/6)*34)+'" width="34" height="34" fill="'+['#e2f0fa','#fff2d3','#e0f3ed'][Math.floor(i%6/2)]+'" stroke-width="1"/>').join('')+'<path d="M5 5H209V107H5ZM73 5V107M141 5V107" stroke-width="4"/>','diagram','Üç karo yan yana. Her karoda iki sütun ve üç satır var.'),
- noraTree:svg('340 155','<path d="M115 22H225M170 22V52H76V67M170 52H264V67M76 98V122"/>'+[[76,22,'Eva'],[264,22,'Max'],[76,82,'Ben'],[264,82,'Anna'],[76,136,'Nora']].map(([x,y,n])=>'<rect x="'+(x-46)+'" y="'+(y-15)+'" width="92" height="30" rx="9" fill="#e0f3ed"/>'+words(x,y+5,n)).join(''),'diagram wide','Eva und Max sind die Eltern von Ben und Anna. Ben ist Noras Vater.')
+ boardFour:svg('228 208',draftingPad(228,208)+'<rect x="42" y="8" width="144" height="48" fill="#ffdd88" stroke="#143d65"/>'+['#96eadc','#adceff','#e0c2ff'].map((color,i)=>`<rect x="${42+i*48}" y="56" width="48" height="144" fill="${color}" stroke="#143d65"/>`).join('')+words(114,37,'12 cm'),'diagram','Üstte yatay bir kart, altında yan yana üç dikey kart yer alıyor. Üstteki kartın uzun kenarı 12 cm.'),
+ tileThree:svg('214 112',Array.from({length:18},(_,i)=>'<rect x="'+(5+i%6*34)+'" y="'+(5+Math.floor(i/6)*34)+'" width="34" height="34" fill="'+['#addcff','#ffe4a6','#97edd9'][Math.floor(i%6/2)]+'" stroke-width="1"/>').join('')+'<path d="M5 5H209V107H5ZM73 5V107M141 5V107" stroke-width="4"/>','diagram','Üç karo yan yana. Her karoda iki sütun ve üç satır var.'),
+ noraTree:svg('340 155','<path d="M115 22H225M170 22V52H76V67M170 52H264V67M76 98V122"/>'+[[76,22,'Eva'],[264,22,'Max'],[76,82,'Ben'],[264,82,'Anna'],[76,136,'Nora']].map(([x,y,n])=>'<rect x="'+(x-46)+'" y="'+(y-15)+'" width="92" height="30" rx="9" fill="#97edd9"/>'+words(x,y+5,n)).join(''),'diagram wide','Eva und Max sind die Eltern von Ben und Anna. Ben ist Noras Vater.')
 })
 const familyPlan={0:['Person|Name|Alter|Beruf','Mutter'],1:['Person|Name|Alter|Beruf','Vater']}
 const newGrids={

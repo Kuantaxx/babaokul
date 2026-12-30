@@ -1412,6 +1412,7 @@ dialog{max-height:88dvh;overscroll-behavior:contain}
  .inkPaper .prompt{margin:18px 0 10px;font-weight:800;font-size:18px}
  .inkPaper .prompt small{display:inline;font-size:14px}
  .inkPaper .stim{padding:16px;margin:14px 0;background:#f4f8f7;background:light-dark(#f4f8f7,#203540);font-size:17px}
+ .inkPaper svg.diagram{aspect-ratio:var(--sheet-ratio,auto)}
  .inkPaper .case{font-size:17px;line-height:1.52}
  .inkPaper .case table,.inkPaper .case .bars{font-size:16px}
  .inkPaper .case td,.inkPaper .case th{padding:6px 8px;hyphens:manual}
@@ -6372,71 +6373,130 @@ const art={
  sos:`<path d="M28 84h41m-20-2v-9M21 15a39 39 0 1 1-5 55" stroke-width="5"/><g transform="rotate(15 46 41)"><circle cx="46" cy="41" r="31" fill="#79c5fc"/><path d="M20 25l13 1 6 9-6 5 4 7-9 2-12-5M53 12l4 9 10 7-6 8 10 6 5-5M49 46l9 2 6 9-9 12-8-4-3-8-6-2 4-8Z" fill="#80d292"/></g><path d="M28 84q0-7 9-7h23q9 0 9 7Z" fill="#ffc758"/>${star(82,13,.55,'#f58979')}`
 }
 const figure=k=>svg('96 96',art[k])
-// Distances in each geometric diagram use the same scale on both axes.
+// Each figure is self contained so the same geometry survives zoom, pen mode and print.
 function words(x,y,text,sz=16,anchor='middle',color=ink){
  return `<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" text-anchor="${anchor}" stroke="none" fill="${color}">${text}</text>`
 }
-function circlePair(r,s,d,side='both',unit='',factor=14){
+// A handwritten answer stores absolute coordinates on a fixed page.
+// Preserve the previous space reserved above it when a figure changes proportions.
+function sheetFigure(figure,ratio){
+ return figure.replace('<svg ',`<svg style="--sheet-ratio:${ratio}" `)
+}
+function drawSeries(n,draw){return Array.from({length:n},(_,i)=>draw(i)).join('')}
+function figGroup(x,y,body){return `<g transform="translate(${x} ${y})">${body}</g>`}
+function figPanel(w,h,bg='#edf7ff'){
+ return `<path fill="${bg}" stroke="none" d="M16 0H${w-16}q16 0 16 16V${h-16}q0 16-16 16H16Q0 ${h} 0 ${h-16}V16Q0 0 16 0Z"/>`
+}
+function draftingPad(w,h){
+ const dots=drawSeries(Math.floor((h-12)/14),i=>`M12 ${12+i*14}`+'h.01m14 0'.repeat(Math.floor((w-12)/14)))
+ return '<g data-paper-dots="" aria-hidden="true">'+figPanel(w,h)+`<path d="${dots}" stroke="#bcd7ed" stroke-width="1.8"/></g>`
+}
+function peg(x,y,name=''){
+ return `<circle data-point="${name}" cx="${x}" cy="${y}" r="4.4" fill="#ffbd37" stroke="#123b60" stroke-width="2"/>`
+}
+function circlePair(r,s,d,side='both',unit='',factor=14,bare=false,names='ABCD'){
  if(!(Math.abs(r-s)<d&&d<r+s))throw new Error('İki ayrı kesişim olmalı')
  const a=r*factor+13,b=a+d*factor,x=a+factor*(d*d+r*r-s*s)/(2*d)
  const h=Math.sqrt((factor*r)**2-(x-a)**2)
  const y=Math.max(r*factor+6,s*factor+6,h+32),w=b+s*factor+13
- const points=[[a,y,'A',-Math.max(14,(s-d)*factor+11),5],[b,y,'B',Math.max(14,(r-d)*factor+11),5],[x,y-h,'C',0,-13],[x,y+h,'D',0,26]]
- const base=`M${a} ${y}H${b}`
- const paths=points.slice(2).map(([u,v,id])=>id==='D'&&side==='onlyC'?'':`<path d="M${a} ${y}L${u} ${v}L${b} ${y}" stroke-width="2" ${side!=='both'&&!side.endsWith(id)?'stroke-dasharray="4 4"':''}/>`).join('')
- const tags=points.slice(0,side==='onlyC'?3:4).map(([u,v,id,dx,dy])=>`<circle data-point="${id}" cx="${u}" cy="${v}" r="3" fill="${ink}" stroke="none"/>${words(u+dx,v+dy,id)}`).join('')
- return svg(w+' '+(2*y),`<circle cx="${a}" cy="${y}" r="${r*factor}" fill="#73bff7" fill-opacity=".14" stroke="#22699a" stroke-width="2.3"/><circle cx="${b}" cy="${y}" r="${s*factor}" fill="#3fd2a4" fill-opacity=".12" stroke="#167455" stroke-width="2.3"/><path d="${base}" stroke-width="2"/>${paths}${tags}${unit?words((a+b)/2,y+18,d+' '+unit,unit==='m'?14:16):''}`,'diagram pair',`A ve B merkezli çemberler iki noktada kesişir. Üst kesişim C. ${side==='onlyC'?'':'Alt kesişim D.'} ${unit?'AB uzunluğu '+d+' '+unit+'.':''}`)
+ const points=[[a,y,-Math.max(16,(s-d)*factor+13),5],[b,y,Math.max(16,(r-d)*factor+13),5],[x,y-h,0,-13],[x,y+h,0,26]].slice(0,side==='onlyC'?3:4)
+ const rings=[[a,r,'#3365ce','#8ac5ff'],[b,s,'#008578','#52e4c0']].map(([cx,rad,color,tint])=>`<circle cx="${cx}" cy="${y}" r="${rad*factor}" fill="${tint}" fill-opacity=".37" stroke="${color}" stroke-width="2.7"/>`).join('')
+ const lines=bare?'':`<g stroke="#18385a" stroke-width="2.3"><path d="M${a} ${y}H${b}"/>`+points.slice(2).map(([u,v],i)=>`<path d="M${a} ${y}L${u} ${v}L${b} ${y}" ${side!=='both'&&!side.endsWith('CD'[i])?'stroke-dasharray="4 4"':''}/>`).join('')+'</g>'
+ const tags=points.map(([u,v,dx,dy],i)=>peg(u,v,names[i])+words(u+dx,v+dy,names[i],17,'middle','#123659')).join('')
+ const label=unit?figGroup((a+b)/2,y+16,'<rect x="-21" y="-10" width="42" height="20" rx="6" fill="white" stroke="none"/>'+words(0,5,d+' '+unit,14)):''
+ return svg(w+' '+(2*y),draftingPad(w,2*y)+rings+lines+tags+label,'diagram pair'+(bare?' construction':''),`${names[0]} ve ${names[1]} merkezli çemberler iki noktada kesişir. Üst kesişim ${names[2]}. ${side==='onlyC'?'':'Alt kesişim D.'} ${unit?names.slice(0,2)+' uzunluğu '+d+' '+unit+'.':''}`)
 }
 function grid(w,h,pattern=''){
  const filled=(x,y)=>pattern==='block'?x<3&&y<2:pattern==='mosaic'?x<4&&y<3:pattern==='tiles'?x<2&&y<2||x>=w-2&&y>=h-2:false
- const body=Array.from({length:w*h},(_,i)=>{
+ const body=drawSeries(w*h,i=>{
   const x=i%w,y=Math.floor(i/w),on=filled(x,y)
-  return `<rect x="${2+x*25}" y="${2+y*25}" width="25" height="25" stroke-width="1.4" fill="${on?'#437c6b':'white'}"/>${on?`<path stroke="white" stroke-width="1.4" d="M${x*25+7} ${y*25+22}l15-15"/>`:''}`
- }).join('')
+  return `<rect x="${2+x*25}" y="${2+y*25}" width="25" height="25" stroke="#245073" stroke-width="1.4" fill="${on?'#00855e':'white'}"/>`+(on?`<path stroke="#bcffe2" stroke-width="2.3" d="M${x*25+7} ${y*25+22}l15-15m-15 6l6-6m3 15l6-6"/>`:'')
+ })
  const alt={block:'İlk iki sıranın ilk üçer karesi boyalı.',mosaic:'İlk üç sıranın ilk dörder karesi boyalı.',tiles:'Sol üst ve sağ alt köşelerde ikişer satır ve ikişer sütunluk koyu bloklar var.'}
- return svg(w*25+4+' '+(h*25+4),body,'diagram gridpic',w+' sütun, '+h+' sıra. '+(alt[pattern]||''))
+ return svg(w*25+4+' '+(h*25+4),body+`<path d="M2 2h${w*25}v${h*25}H2Z" stroke="#143d5f"/>`,'diagram gridpic',w+' sütun, '+h+' sıra. '+(alt[pattern]||''))
+}
+function forceGauge(max,n,pos){
+ const x=i=>24+i*256/n
+ const marks=drawSeries(n+1,i=>`<line data-tick="${i}" x1="${x(i)}" x2="${x(i)}" y1="38" y2="59" stroke="#14385b" stroke-width="2.2"/>`)
+ const pointer=pos==null?'':`<g data-pointer="${x(pos)}" transform="translate(${x(pos)} 0)" stroke="#a82818"><path d="M-4 4H4V19H10L0 35L-10 19H-4Z" fill="#ff6441" stroke-width="1.7"/><path d="M-1 8V20" stroke="white" stroke-width="2"/></g>`
+ return `<rect x="3" y="28" width="298" height="46" rx="11" fill="#1a526d" stroke="#153654" stroke-width="2"/><rect x="4" y="26" width="296" height="43" rx="10" fill="#54d6cb" stroke="#153654" stroke-width="2"/><rect x="14" y="32" width="276" height="31" rx="6" fill="#fff" stroke="#1e7a88" stroke-width="1.5"/><path d="M24 59H280" stroke="#14385b"/>${marks}${pointer}${words(24,20,'0 N')}${max==null?'':words(280,20,max+' N')}`
 }
 function scaleDiagram(max,n,pos){
- const x=i=>24+i*256/n
- const marks=Array.from({length:n+1},(_,i)=>`<line data-tick="${i}" x1="${x(i)}" x2="${x(i)}" y1="38" y2="60"/>`).join('')
- return svg('304 78',`<rect x="6" y="29" width="292" height="44" rx="9" fill="#deefef" stroke="#335a53" stroke-width="1.6"/><rect x="11" y="34" width="282" height="34" rx="6" fill="white" stroke="none"/><path d="M24 60H280"/>${marks}
- <g data-pointer="${x(pos)}" transform="translate(${x(pos)} 0)" stroke="#a63721"><path d="M0 5V25" stroke-width="4"/><path d="M-6 21H6L0 33Z" fill="#a63721"/></g>${words(24,21,'0 N')}${words(280,21,max+' N')}`,'diagram scale',`0 ile ${max} N arasında ${n} eşit aralık bulunuyor. Ok sıfırdan ${pos} aralık ileride.`)
+ return svg('304 78',forceGauge(max,n,pos),'diagram scale',`0 ile ${max} N arasında ${n} eşit aralık bulunuyor. Ok sıfırdan ${pos} aralık ileride.`)
 }
 function bars(title,items){
  const max=Math.max(...items.map(t=>t[1]))
- const step=Math.ceil(max/4),u=210/(step*4)
- const axis=Array.from({length:5},(_,i)=>{
- const x=106+i*step*u
- return `<path d="M${x} 6V88" stroke="${i?'#abbeb8':'#20332f'}" stroke-width="${i?1:2}"/>${words(x,105,i*step,14)}`
- }).join('')
- const rows=items.map(([name,n],i)=>`${words(96,24+i*27,name,15,'end')}<rect x="106" y="${11+i*27}" width="${n*u}" height="15" rx="3" stroke="none" fill="${['#1d7767','#335a91','#a15529'][i%3]}"/>${words(112+n*u,24+i*27,n,15,'start')}`).join('')
- return '<section class="graph"><b>'+title+'</b>'+svg('354 110',axis+rows,'diagram chart',title+'. '+items.map(a=>a.join(' ')).join(', '))+'</section>'
+ const step=Math.ceil(max/4),u=210/(step*4),end=items.length*31+8
+ const axis=drawSeries(5,i=>{
+  const x=106+i*step*u
+  return `<path d="M${x} 6V${end}" stroke="${i?'#a7c4dd':'#204465'}" stroke-width="${i?1.4:2}" ${i?'stroke-dasharray="3 4"':''}/>${words(x,end+17,i*step,14)}`
+ })
+ const rows=items.map(([name,n],i)=>`${words(96,28+i*31,name,15,'end')}<rect x="106" y="${13+i*31}" width="${n*u}" height="18" rx="3" stroke="none" fill="${['#008676','#4165cf','#bf5328'][i%3]}"/>${words(112+n*u,28+i*31,n,15,'start')}<path d="M110 ${17+i*31}h${Math.max(0,n*u-8)}" stroke="white" stroke-opacity=".32" stroke-width="2"/>`).join('')
+ return '<section class="graph"><b>'+title+'</b>'+sheetFigure(svg('362 '+(end+24),figPanel(362,end+24,'#f3f9ff')+axis+rows,'diagram chart',title+'. '+items.map(a=>a.join(' ')).join(', ')),'354/110')+'</section>'
 }
-function pins(points,closed){
+function pins(points,closed,alt=''){
  const pts=points.map(([x,y])=>x+','+y).join(' ')
- const line=`<${closed?'polygon':'polyline'} points="${pts}" fill="${closed?'#e1f2f0':'none'}" stroke="#1e6455" stroke-width="3"/>`
- const names=points.map(([x,y,dx,dy],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>${words(x+dx,y+dy,'ABCDEFGH'[i],17)}`).join('')
- return svg('290 166','<g transform="translate(0 6)">'+line+names+'</g>','diagram pins',closed?'Düzgün sekizgenin köşeleri sırayla A, B, C, D, E, F, G, H.':'A sol altta, B sol üstte, C en tepede, D sağ üstte, E sağ altta. A ile E arası açık.')
+ const line=`<${closed?'polygon':'polyline'} points="${pts}" fill="${closed?'#abece2':'none'}" stroke="#116882" stroke-width="3.5"/>`
+ const names=points.map(([x,y,dx,dy],i)=>peg(x,y)+words(x+dx,y+dy,'ABCDEFGH'[i],17)).join('')
+ return svg('290 166',draftingPad(290,166)+figGroup(0,6,line+names),'diagram pins',alt||(closed?'Düzgün sekizgenin köşeleri sırayla A, B, C, D, E, F, G, H.':'A sol altta, B sol üstte, C en tepede, D sağ üstte, E sağ altta. A ile E arası açık.'))
 }
 const octagon=Array.from({length:8},(_,i)=>{
  const t=(i-2.5)*Math.PI/4
- return [145+57*Math.cos(t),77+57*Math.sin(t),15*Math.cos(t),15*Math.sin(t)+5]
+ return [145+57*Math.cos(t),77+57*Math.sin(t),17*Math.cos(t),17*Math.sin(t)+5]
 })
-function moonChart(){
- const phases=[['K',54,1],['L',170,0],['M',286,-1]]
- return svg('340 127','<rect width="340" height="127" rx="14" stroke="none" fill="#132946"/>'+Array.from({length:72},(_,i)=>'<circle r=".8" stroke="none" fill="#bad6ee" cx="'+(i*137%336+2)+'" cy="'+(i*i*29%95+2)+'"/>').join('')+phases.map(([letter,x,dir])=>`<g transform="translate(${x} 43)">
- <circle r="35" fill="white" stroke="#a2bcdf" stroke-width="1.5"/><g fill="#dfe6f0" stroke="none"><circle cx="-12" cy="-16" r="8"/><circle cx="14" cy="6" r="10"/><circle cx="-13" cy="14" r="5"/><circle cx="15" cy="-15" r="3"/></g>${dir?`<path d="M0 -35A35 35 0 0 ${dir===1?0:1} 0 35Z" fill="#223343" stroke="none"/>`:''}${words(0,99-43,letter,17,'middle','#ffffff')}</g>`).join('')+words(170,120,'Kuzey yukarıda • Şematik görünüm',14,'middle','#d2e4f9'),'diagram wide','Kuzey yukarıda. K diskinin sağ yarısı, L’nin tamamı ve M’nin sol yarısı beyazdır.')
+
+
+// North up. 1 = right lit, -1 = left lit, 0 = full, 2 = no illuminated area visible.
+function phaseStrip(letters,phases){
+ const w=Math.max(300,letters.length*104),gap=w/letters.length
+ const dark='#223151'
+ const stars=drawSeries(64,i=>`<circle cx="${5+i*147%(w-10)}" cy="${4+i*i*13%88}" r="${i%5?0.8:1.4}" fill="#c3eaff" stroke="none"/>`)
+ const cards=phases.map((phase,i)=>{
+  const relief=phase===2?'':[[13,10,9],[-13,-14,11],[17,-13,5],[-9,20,5],[3,-5,4],[-23,5,4],[22,0,2],[0,14,2],[-10,6,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d4e2f4" stroke="#e5effb" stroke-width="1.6"/>`).join('')
+  const shade=Math.abs(phase)===1?`<path data-shadow="" d="M0 -35A35 35 0 0 ${phase===1?0:1} 0 35Z" fill="${dark}" stroke="none"/>`:''
+  return figGroup(gap*(i+.5),46,`<circle r="40" fill="#36527b" stroke="none"/><circle data-disc="" r="35" fill="${phase===2?dark:'#fff'}" stroke="none"/>${relief}${shade}<circle r="35" stroke="#a9dcff" stroke-width="1.5"/>`+words(0,62,letters[i],19,'middle','#fff'))
+ }).join('')
+ const which={2:'karanlık',1:'sağ yarısı beyaz',0:'tamamı beyaz','-1':'sol yarısı beyaz'}
+ const ratio={2:'330/118',3:'340/127',4:'400/110'}[letters.length]
+ return sheetFigure(svg(w+' 139',figPanel(w,139,'#101f41')+stars+cards+words(w/2,130,'Kuzey yukarıda • Şematik görünüm',14,'middle','#bee6ff'),letters.length===3?'diagram wide':'diagram teachFig','Kuzey yukarıda. '+phases.map((n,i)=>letters[i]+', '+which[n]).join('. ')+'.'),ratio)
 }
-function cellPair(){
- const chloro=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="13" ry="6" fill="#80cc66" stroke="#186743"/><path d="M-6-3v6M0-4v8M6-3v6" stroke="#186743" stroke-width="2.5"/></g>`
- const nucleus=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#b396e4" stroke="#63378e"/><circle cx="${x-2}" cy="${y-2}" r="4" fill="#4b3c66" stroke="none"/>`
- return svg('348 145',`<g stroke-width="1.8">
- <rect x="17" y="10" width="143" height="106" rx="11" stroke-width="6" stroke="#235c48" fill="#f1f7df"/>
- <rect x="23" y="16" width="131" height="94" rx="7"/>
- <rect x="62" y="39" width="81" height="48" rx="13" fill="#bdeaf9" stroke="#53748d"/><path d="M70 52Q70 46 78 46H115" stroke="#fff" stroke-width="4"/>
- ${nucleus(42,64)}${chloro(52,29)}${chloro(95,29)}${chloro(129,97)}${chloro(63,97)}
- <path d="M207 29Q230 5 264 13L304 25Q335 41 320 80Q304 111 276 106Q250 120 217 104Q189 86 195 56Z" fill="#ffe0d0" stroke="#bc605a"/><path d="M208 49Q224 14 257 22M298 94Q321 69 312 46" stroke="#fff3e9" stroke-width="5"/>${nucleus(260,65)}</g>
- ${words(87,138,'X',18)}${words(259,138,'Y',18)}`,'diagram wide','X’te kalın bir dış sınır, ince bir iç sınır, taralı ovaller ve mor yuvarlak var. Y’de ince sınır ve mor yuvarlak var. Mor yuvarlak çekirdek.')
+function modelOrbs(hanging){
+ const radii=hanging?[24,43,11]:[43,11,24]
+ const orbs=radii.map((r,i)=>{
+  const x=60+120*i,y=hanging?62:100-r
+  const shade=['#2473aa','#723fae','#087762'][i],tint=['#5cc5ff','#ad87ff','#47d7b5'][i]
+  const base=hanging?`<path d="M${x} 5V${y-r}" stroke="#416183" stroke-width="2"/>`:`<ellipse cx="${x}" cy="101" rx="${r}" ry="4" fill="#9ec1d6" stroke="none"/>`
+  return base+figGroup(x,y,`<circle data-orb="" r="${r}" fill="${shade}" stroke="#193751" stroke-width="1.7"/><g transform="scale(${r/40})" stroke="none"><circle cx="-4" cy="-5" r="33" fill="${tint}"/><circle cx="-10" cy="-10" r="24" fill="white" opacity=".15"/><path d="M-24-13Q-20-23-9-25" stroke="#fff" stroke-width="5"/></g>`)+words(x,126,'KLM'[i],18)
+ }).join('')
+ return sheetFigure(svg('360 153',figPanel(360,153)+(hanging?'<path d="M32 6H328" stroke="#234762" stroke-width="6"/>':'<path d="M12 100H348" stroke="#779bb7" stroke-width="4"/>')+orbs+words(180,146,'Ölçekli değildir.',14),hanging?'diagram teachFig':'diagram wide',(hanging?'K orta, L en büyük, M en küçük küre.':'K en büyük, L en küçük, M orta boy küre.')+' Ölçekli değildir.'),hanging?'380/132':'332/130')
+}
+function cellPair(labels='XY',blue=false){
+ const chloro=(x,y,t)=>`<g transform="translate(${x} ${y}) rotate(${t})"><ellipse rx="15" ry="7.4" fill="#73d947" stroke="#19733e"/><path d="M-8-3v6M-3-4v8M2-4v8M7-3v6" stroke="#177541" stroke-width="2.7"/></g>`
+ const nucleus=(x,y)=>figGroup(x,y,`<circle data-nucleus="" r="16" fill="${blue?'#58abff':'#b98df4'}" stroke="${blue?'#174b96':'#673398'}" stroke-width="2.2"/><circle cx="3" cy="2" r="6" fill="${blue?'#205dba':'#7339ae'}" stroke="none"/><path d="M-11-4Q-9-10-3-11" stroke="#fff" stroke-width="3"/>`)
+ const mito=(x,y,t)=>`<g transform="translate(${x} ${y}) rotate(${t})"><path d="M-10-4C-4-8 1-2 7-4C16-6 15 5 6 6S-17 4-10-4Z" fill="#ffb95c" stroke="#ba4f23" stroke-width="1.5"/><path d="M-7 2l3-4 3 5 4-4 3 4" stroke="#b45620" stroke-width="1.5"/></g>`
+ const dots=[[38,54],[68,34],[86,125],[157,97],[47,107],[166,44],[257,41],[295,99],[322,84],[247,94],[287,35],[222,77],[314,53],[275,117],[243,70],[328,71],[346,93]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#284768" opacity=".47" stroke="none"/>`).join('')
+ const leaf=`<g data-cell="leaf"><rect x="11" y="9" width="174" height="133" rx="21" stroke-width="7" stroke="#267f67" fill="#aae9ac"/>
+ <rect x="18" y="16" width="160" height="119" rx="14" stroke="#184965" stroke-width="2" fill="#f0fbca"/>
+ <path d="M66 55Q66 40 85 40H134Q153 40 153 56V91Q153 111 135 111H77Q57 111 63 95Q69 79 66 55Z" fill="#94e1f8" stroke="#218aba"/>
+ <path d="M74 60Q71 48 85 48H119M128 48H134" stroke="#eaffff" stroke-width="4"/>
+ ${nucleus(43,76)}${chloro(45,34,-17)}${chloro(115,28,0)}${chloro(163,69,87)}${chloro(66,121,12)}${mito(79,27,-10)}${mito(135,123,-12)}</g>`
+ const cheek=`<g data-cell="cheek"><path d="M234 24Q275-1 319 17Q362 26 370 63Q387 99 344 121Q295 148 248 134Q202 129 205 84Q200 45 234 24Z" fill="#ffcfb6" stroke="#913d4d" stroke-width="2.4"/>
+ <path d="M218 68Q226 38 260 27M272 24L281 23" stroke="#fff4de" stroke-width="6"/>
+ <path d="M274 128Q314 132 353 104" stroke="#f5ad96" stroke-width="7"/>
+ ${nucleus(282,70)}${mito(245,57,-27)}${mito(323,105,-29)}${mito(255,112,17)}${mito(340,57,50)}</g>`
+ return sheetFigure(svg('386 171',figPanel(386,171,'#f2f8ff')+'<g stroke-width="1.8">'+leaf+cheek+dots+'</g>'+words(98,163,labels[0],19)+words(289,163,labels[1],19),blue?'diagram teachFig':'diagram wide',labels[0]+' modelinde kalın dış sınır, ince iç sınır, büyük açık mavi bölge ve yeşil taralı ovaller var. '+labels[1]+' modelinde tek ince sınır var. İki modelde de '+(blue?'mavi':'mor')+' daire çekirdeği gösteriyor.'),blue?'390/168':'348/145')
+}
+function springSet(lengths,loads){
+ const max=Math.max(...lengths),dy=112/max
+ const panels=lengths.map((cm,i)=>{
+  const bottom=32+cm*dy,turn=cm*dy/8
+  // The same eight turns stretch from the zero tick to the reading.
+  const coils=drawSeries(8,j=>figGroup(40,32+j*turn,`<path d="M0 0Q-17 0 -11 ${turn*.25}L11 ${turn*.75}Q17 ${turn} 0 ${turn}" stroke="#1d4666" stroke-width="2.8"/><path d="M-11 ${turn*.25}L11 ${turn*.75}" stroke="#82d9ff" stroke-width="1.2"/>`))
+  const ruler=drawSeries(max+1,j=>`<path d="M70 ${32+j*dy}h${j%2?6:11}" stroke-width="1.5"/>`+(j%2?'':words(94,36+j*dy,j,13)))
+  const mass=i?`<path d="M40 ${bottom}v7" stroke="#1d4666"/><rect x="14" y="${bottom+7}" width="52" height="25" rx="7" fill="#ffbf4f" stroke="#794821" stroke-width="2"/>${words(40,bottom+25,loads[i],16)}`:words(37,174,'Yüksüz',14)
+  return figGroup(i*120,0,figPanel(116,183)+words(57,19,['I','II','III','IV'][i],17)+'<path d="M11 32H70" stroke="#144364" stroke-width="4"/><rect x="70" y="23" width="40" height="131" rx="4" fill="#fff" stroke="#8eafc9" stroke-width="1.5"/><path d="M70 32V144" stroke-width="1.5"/>'+ruler+words(92,174,'cm',13)+coils+mass+`<line data-length="${cm}" x1="40" x2="70" y1="${bottom}" y2="${bottom}" stroke="#c03127" stroke-width="2" stroke-dasharray="4 3"/>`)
+ }).join('')
+ return sheetFigure(svg((lengths.length*120-4)+' 183',panels,'diagram teachFig',lengths.map((n,i)=>['I','II','III','IV'][i]+' '+(loads[i]||'yüksüz')+', toplam boy '+n+' cm').join('. ')),'484/169')
 }
 const lessons={
  mat:['Matematik',4,'Pazartesi','#e4eeff','#3466ae'],
@@ -6509,12 +6569,12 @@ const figs={
 function stimulus(id){return id?`<div class="stim">${figs[id]}</div>`:''}
 // Append new items after the A/B pairs so saved attempts keep their original questions.
 const visuals={
- signE:svg('346 112','<path d="M25 75L49 13H138L118 75Z" fill="#e5f5f0"/><path d="M195 75L219 13H308Q338 49 288 75Z" fill="#e5f5f0"/>'+words(82,101,'K')+words(254,101,'L'),'diagram wide','K kapalıdır, dört kenarı da düzdür. L kapalıdır, sağ tarafta eğri bir parça bulunur.'),
- parkE:svg('264 142','<polygon points="76,24 188,24 234,71 188,118 76,118 30,71" fill="#e5f5f0"/>'+[[72,17],[192,17],[248,76],[193,135],[72,135],[16,76]].map(([x,y],i)=>words(x,y,'ABCDEF'[i])).join(''),'diagram wide','Dış sınırı boyunca sırasıyla A, B, C, D, E, F köşeleri bulunan dışbükey altıgen.'),
+ signE:svg('346 112','<path d="M25 75L49 13H138L118 75Z" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/><path d="M195 75L219 13H308Q338 49 288 75Z" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/>'+words(82,101,'K')+words(254,101,'L'),'diagram wide','K kapalıdır, dört kenarı da düzdür. L kapalıdır, sağ tarafta eğri bir parça bulunur.'),
+ parkE:svg('264 142',draftingPad(264,142)+'<polygon points="76,24 188,24 234,71 188,118 76,118 30,71" fill="#9ce6c6" stroke="#116b68"/><path d="M98 63q20-20 42-4t-9 26q-46 1-33-22" fill="#5bbcf7" stroke="#317da8" stroke-width="1.5"/><path d="M138 43q6-7 12 0q6-7 12 0m-6 13q4-5 8 0q4-5 8 0" stroke="#244364"/>'+[[72,17],[192,17],[248,76],[193,135],[72,135],[16,76]].map(([x,y],i)=>words(x,y,'ABCDEF'[i])).join(''),'diagram wide','Dış sınırı boyunca sırasıyla A, B, C, D, E, F köşeleri bulunan dışbükey altıgen.'),
  tentE:circlePair(6,6,6,'onlyC','cm',13),
  stampE:grid(9,5,'block'),
  forceE:scaleDiagram(32,8,3),
- mapE:svg('354 128',words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,121,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
+ mapE:svg('354 128',figPanel(354,128,'#e9f6dd')+'<path d="M58 49H294M177 49V92" stroke="#fff" stroke-width="14"/><rect x="130" y="33" width="94" height="32" rx="13" fill="#ffdc86" stroke="none"/>'+words(177,54,'Ankara')+words(54,54,'Eskişehir')+words(294,54,'Kırıkkale')+words(177,97,'Konya')+words(325,18,'K')+'<path d="M98 49H135M219 49H250M177 61V79M325 37V22l-4 6m4-6 4 6" stroke-width="1.8"/>'+words(177,121,'Şema ölçekli değildir.',13),'diagram wide','Kuzey yukarıda. Ankara ortada, Eskişehir solda, Kırıkkale sağda, Konya aşağıda. Ölçekli değildir.'),
  libraryE:bars('Onarılan kitap sayısı',[['Ocak',16],['Şubat',10],['Mart',20]]),
  poemE:'Bazen kuşun kanadında<br>Bazen ince bir zarfta<br>Yolunu bulur bir mektup<br><br>Karlı dağları aşar<br>Uzak evlere ulaşır<br>Yolunu bulur bir mektup',
  sprinkler:circlePair(4,4,6,'onlyC','m',18),
@@ -6524,12 +6584,12 @@ const visuals={
  octagon:pins(octagon,true),
  stage:circlePair(5,3,4),
  scaleD:scaleDiagram(24,8,7),
- moonRow:moonChart(),
+ moonRow:phaseStrip('KLM',[1,0,-1]),
  cells:cellPair(),
- globes:svg('332 130',[['K',57,40],['L',164,11],['M',266,23]].map(([name,x,r])=>`<circle cx="${x}" cy="${85-r}" r="${r}" fill="#bee5df"/>${words(x,105,name)}`).join('')+words(166,125,'Ölçekli değildir.',14),'diagram wide','K en büyük küre, L en küçük küre, M orta boy küre. Ölçekli değil.'),
+ globes:modelOrbs(false),
  clubsD:bars('Kulüplere yeni katılan öğrenci sayısı',[['Doğa',18],['Resim',14],['Drama',10]]),
  poemD:'Ağlar iner tekneye<br>Bir yel değer yelkene<br>Uyanır küçük liman<br><br>Kuşlar süzülür suya<br>Güneş vurur kıyıya<br>Uyanır küçük liman',
- mapTR:svg('338 138',`<g stroke="none" font-size="16" font-weight="800" text-anchor="middle" fill="#17382f"><text x="167" y="22">Burdur</text><text x="57" y="73">Muğla</text><text x="274" y="73">Mersin</text><text x="167" y="73">Antalya</text><text x="167" y="126" fill="#27689a">Akdeniz</text><text x="309" y="21">K</text></g><path stroke-width="2" d="M167 30v19m0 34v21M90 68h34m88 0h27m70-21V27l-5 7m5-7 5 7"/>`,'diagram','Kuzey üsttedir. Şema ölçekli değildir. Antalya ortada, Burdur üstte, Akdeniz altta, Muğla solda, Mersin sağda.'),
+ mapTR:svg('338 138',figPanel(338,138,'#e4f5d3')+'<path d="M0 105Q48 87 126 107T250 100Q301 92 338 105V122Q338 138 322 138H16Q0 138 0 122Z" fill="#9ddfff" stroke="none"/><path d="M89 68H240M167 27V102" stroke="white" stroke-width="12"/><rect x="124" y="52" width="86" height="32" rx="12" stroke="none" fill="#ffdc86"/>'+`<g stroke="none" font-size="16" font-weight="800" text-anchor="middle" fill="#17382f"><text x="167" y="22">Burdur</text><text x="57" y="73">Muğla</text><text x="274" y="73">Mersin</text><text x="167" y="73">Antalya</text><text x="167" y="126" fill="#27689a">Akdeniz</text><text x="309" y="21">K</text></g><path stroke-width="2" d="M167 30v19m0 34v21M90 68h34m88 0h27m70-21V27l-5 7m5-7 5 7"/>`,'diagram','Kuzey üsttedir. Şema ölçekli değildir. Antalya ortada, Burdur üstte, Akdeniz altta, Muğla solda, Mersin sağda.'),
  reading:bars('Ödünç alınan kitap sayısı',[['Pazartesi',10],['Çarşamba',8],['Cuma',12]])
 }
 function dataTable(rows){
@@ -6675,17 +6735,15 @@ const sourceNotes={
 }
 const newCourses=Object.keys(sourceNotes)
 function barePair(r,s,d){
- const pair=circlePair(r,s,d,'both','',14)
- // Do not draw any sides for the student.
- return pair.replace(/<path [^>]*\/>/g,'').replace('diagram pair','diagram pair construction')
+ return circlePair(r,s,d,'both','',14,true)
 }
 Object.assign(visuals,{
- robotPaths:svg('370 118','<path d="M12 80L34 18H88L108 80Z M136 80L158 18H212L232 80 M260 80L282 18H336Q370 49 356 80Z" stroke-width="3"/>'+[60,184,308].map((x,i)=>words(x,105,'KLM'[i])).join(''),'diagram wide','K kapalı ve düz kenarlı. L’nin alt kenarı eksik. M kapalı ancak sağ kenarı eğri.'),
+ robotPaths:svg('370 118',draftingPad(370,118)+'<path stroke="#126889" d="M12 80L34 18H88L108 80Z M136 80L158 18H212L232 80 M260 80L282 18H336Q370 49 356 80Z" stroke-width="3"/>'+[60,184,308].map((x,i)=>words(x,105,'KLM'[i])).join(''),'diagram wide','K kapalı ve düz kenarlı. L’nin alt kenarı eksik. M kapalı ancak sağ kenarı eğri.'),
  newPair1:barePair(5,5,8),
  newPair2:barePair(4,6,7),
- boardFour:svg('228 208','<rect x="42" y="8" width="144" height="192" fill="#e1f3ec"/><path d="M42 56H186M90 56V200M138 56V200"/>'+words(114,37,'12 cm'),'diagram','Üstte yatay bir kart, altında yan yana üç dikey kart yer alıyor. Üstteki kartın uzun kenarı 12 cm.'),
- tileThree:svg('214 112',Array.from({length:18},(_,i)=>'<rect x="'+(5+i%6*34)+'" y="'+(5+Math.floor(i/6)*34)+'" width="34" height="34" fill="'+['#e2f0fa','#fff2d3','#e0f3ed'][Math.floor(i%6/2)]+'" stroke-width="1"/>').join('')+'<path d="M5 5H209V107H5ZM73 5V107M141 5V107" stroke-width="4"/>','diagram','Üç karo yan yana. Her karoda iki sütun ve üç satır var.'),
- noraTree:svg('340 155','<path d="M115 22H225M170 22V52H76V67M170 52H264V67M76 98V122"/>'+[[76,22,'Eva'],[264,22,'Max'],[76,82,'Ben'],[264,82,'Anna'],[76,136,'Nora']].map(([x,y,n])=>'<rect x="'+(x-46)+'" y="'+(y-15)+'" width="92" height="30" rx="9" fill="#e0f3ed"/>'+words(x,y+5,n)).join(''),'diagram wide','Eva und Max sind die Eltern von Ben und Anna. Ben ist Noras Vater.')
+ boardFour:svg('228 208',draftingPad(228,208)+'<rect x="42" y="8" width="144" height="48" fill="#ffdd88" stroke="#143d65"/>'+['#96eadc','#adceff','#e0c2ff'].map((color,i)=>`<rect x="${42+i*48}" y="56" width="48" height="144" fill="${color}" stroke="#143d65"/>`).join('')+words(114,37,'12 cm'),'diagram','Üstte yatay bir kart, altında yan yana üç dikey kart yer alıyor. Üstteki kartın uzun kenarı 12 cm.'),
+ tileThree:svg('214 112',Array.from({length:18},(_,i)=>'<rect x="'+(5+i%6*34)+'" y="'+(5+Math.floor(i/6)*34)+'" width="34" height="34" fill="'+['#addcff','#ffe4a6','#97edd9'][Math.floor(i%6/2)]+'" stroke-width="1"/>').join('')+'<path d="M5 5H209V107H5ZM73 5V107M141 5V107" stroke-width="4"/>','diagram','Üç karo yan yana. Her karoda iki sütun ve üç satır var.'),
+ noraTree:svg('340 155','<path d="M115 22H225M170 22V52H76V67M170 52H264V67M76 98V122"/>'+[[76,22,'Eva'],[264,22,'Max'],[76,82,'Ben'],[264,82,'Anna'],[76,136,'Nora']].map(([x,y,n])=>'<rect x="'+(x-46)+'" y="'+(y-15)+'" width="92" height="30" rx="9" fill="#97edd9"/>'+words(x,y+5,n)).join(''),'diagram wide','Eva und Max sind die Eltern von Ben und Anna. Ben ist Noras Vater.')
 })
 const familyPlan={0:['Person|Name|Alter|Beruf','Mutter'],1:['Person|Name|Alter|Beruf','Vater']}
 const newGrids={
@@ -6746,26 +6804,26 @@ function geometryTool(t,i){
 {
  const fig=(w,h,body,desc)=>svg(w+' '+h,body,'diagram teachFig',desc)
  const at=(x,y,body)=>'<g transform="translate('+x+' '+y+')">'+body+'</g>'
- const box=(w,h,col='#eff7f4')=>'<rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="9" fill="'+col+'" stroke-width="1.5"/>'
+ const box=(w,h,col='#eff7f4')=>'<rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="12" fill="'+col+'" stroke="#789abb" stroke-width="1.4"/><path d="M18 9H'+(w-18)+'" stroke="white" stroke-width="3" opacity=".85"/>'
  const dot=(x,y,r,col)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'
  const row=(items,dx,fn)=>items.map((v,i)=>at(dx*i,0,fn(v,i))).join('')
- const cards=(items,w=150,h=100,size=16)=>fig(items.length*w,h,row(items,w,(lines,i)=>box(w,h,['#e0f2f4','#fff2dc','#e9ebff','#f1f4df','#f9e6ed'][i])+lines.map((v,j)=>words(w/2,h/2+(j-(lines.length-1)/2)*(size+6)+5,v,size)).join('')),items.map(l=>l.join(', ')).join('. '))
+ const cards=(items,w=150,h=100,size=16)=>fig(items.length*w,h,row(items,w,(lines,i)=>box(w,h,['#d4f5fb','#fff0c0','#e1e2ff','#d3f4d8','#f9e6ed'][i])+lines.map((v,j)=>words(w/2,h/2+(j-(lines.length-1)/2)*(size+6)+5,v,size)).join('')),items.map(l=>l.join(', ')).join('. '))
  const label=(x,y,v)=>words(x,y,v,15)
  const faucet='<path d="M15 44H68Q105 44 105 76V80H85V74Q85 64 73 64H15Z" fill="#acd7eb"/><path d="M46 44V26" stroke-width="8"/>'
  const prohibition='<circle r="49" stroke="#b72a33" stroke-width="7"/><path d="M-35 -35L35 35" stroke="#b72a33" stroke-width="6"/>'
- const house='<path d="M7 16V31H30V16L18 6Z" fill="#ffe3c1"/><path d="M4 18L18 5 33 18M16 31V22H22V31"/>'
- const tree='<path d="M18 31V14"/>'+dot(18,13,10,'#98d9a5')
+ const house='<path d="M7 16V31H30V16L18 6Z" fill="#ffe3a1" stroke="#653a32" stroke-width="1.6"/><path d="M3 18L18 4 34 18Z" fill="#fa7656" stroke="#944137" stroke-width="1.7"/><path d="M16 31V22H22V31" fill="#ad6446" stroke="#783f30" stroke-width="1.4"/>'
+ const tree='<path d="M18 31V14" stroke="#845931" stroke-width="4"/><path d="M8 23Q4 17 10 13Q11 2 19 3Q27 4 28 13Q35 24 21 25Z" fill="#45bc64" stroke="#14714b" stroke-width="1.8"/><path d="M14 14Q15 9 19 8" stroke="#b1f18f" stroke-width="3"/>'
  const land=n=>Array.from({length:12},(_,i)=>at(10+i%4*38,7+Math.floor(i/4)*38,'<rect width="38" height="38" stroke-width="1" fill="#fff"/>'+(i<n?tree:house))).join('')
  const seasons=['İlkbahar','Yaz','Sonbahar','Kış']
  Object.assign(visuals,{
- fWire:fig(360,118,'<path d="M12 80L57 12 102 80ZM138 80V15H221V80M305 8L350 37 335 80H273L258 37Z" stroke-width="3"/>'+[57,180,304].map((x,i)=>words(x,105,'KLM'[i])).join(''),'K üç düz kenarla kapalı, L altta açık, M beş düz kenarla kapalı.'),
+ fWire:fig(360,118,draftingPad(360,118)+'<path stroke="#126889" d="M12 80L57 12 102 80ZM138 80V15H221V80M305 8L350 37 335 80H273L258 37Z" stroke-width="3"/>'+[57,180,304].map((x,i)=>words(x,105,'KLM'[i])).join(''),'K üç düz kenarla kapalı, L altta açık, M beş düz kenarla kapalı.'),
  fEqual:barePair(6,6,6), fUnequal:barePair(3,5,5),
  fDigits:cards([['24'],['006'],['180'],['009']],94,55,23),
- fMoon:fig(400,110,row(['K','L','M','N'],100,(v,i)=>dot(50,43,34,i===0?'#203644':'#fff')+([1,2].includes(i)?'<path d="M50 9A34 34 0 0 '+(i===1?0:1)+' 50 77Z" fill="#203644"/>':'')+words(50,101,v)),'K karanlık, L sağ yarısı beyaz, M sol yarısı beyaz, N tümü beyaz.'),
- fBodies:fig(380,132,[[60,23],[182,46],[310,10]].map(([x,r],i)=>dot(x,98-r,r,['#aed8f7','#ffcf75','#d8dde0'][i])+words(x,121,'KLM'[i])).join(''),'K orta, L en büyük, M en küçük küre.'),
- fScales:fig(397,180,[20,40].map((max,j)=>at(47,90*j,scaleDiagram(max,10,j?3:6).replace(/^<svg[^>]*>|<\/svg>$/g,'')+words(-22,53,j?'B':'A'))).join(''),'A 0 ile 20 N arasında 10 aralık, ok 6. aralık sonunda. B 0 ile 40 N arasında 10 aralık, ok 3. aralık sonunda.'),
+ fMoon:phaseStrip('KLMN',[2,1,-1,0]),
+ fBodies:modelOrbs(true),
+ fScales:fig(397,180,[20,40].map((max,j)=>at(47,90*j,forceGauge(max,10,j?3:6)+words(-22,53,j?'B':'A'))).join(''),'A 0 ile 20 N arasında 10 aralık, ok 6. aralık sonunda. B 0 ile 40 N arasında 10 aralık, ok 3. aralık sonunda.'),
  fSlide:bars('Durana kadar alınan yol (cm)',[['P',40],['R',20],['S',60]]),
- fCell:fig(390,168,'<rect x="12" y="9" width="165" height="124" rx="9" fill="#cfefc0" stroke-width="5"/><rect x="20" y="17" width="149" height="108" rx="9" fill="#f4fbe4"/><rect x="61" y="32" width="90" height="72" rx="21" fill="#fff" stroke-width="1.3"/>'+dot(40,66,14,'#7cb6ff')+[[45,31],[96,112],[41,100],[118,24],[158,56]].map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="5" fill="#42934b" stroke-width="1.2"/>').join('')+'<path d="M213 70 Q215 11 282 10T376 76Q365 140 303 133T213 70Z" fill="#ffe9dd"/>'+dot(288,70,21,'#7cb6ff')+words(93,157,'K')+words(294,157,'L'),'K iki ayrı dış katman, yeşil oval yapılar ve çekirdek içerir. L tek sınır ve bir çekirdek içerir.'),
+ fCell:cellPair('KL',true),
  fPoem:'Sokağın ucunda bir fırın<br>Camında buğudan bulutlar<br>Bir kapı açılır usulca<br>Uyanır bizim sokak<br><br>Bir kedi gerinir eşikte<br>Çaydanlık seslenir mutfaktan<br>Çınlar ilk bisiklet zili<br>Uyanır bizim sokak',
  fWater:fig(350,142,at(14,0,faucet+'<path d="M24 26H68" stroke-width="8"/><path d="M95 88Q76 113 95 113Q114 113 95 88Z" fill="#73c7fa"/>'+dot(95,130,5,'#73c7fa'))+'<path d="M148 68H201L187 55M201 68L187 81" stroke-width="4"/>'+at(221,0,faucet+'<path d="M39 26H53" stroke-width="9"/>'),'Soldaki musluktan damlalar düşüyor. Ok, kolu çevrilmiş ve damlatmayan musluğa yöneliyor.'),
  fMap:visuals.mapE,
@@ -6782,15 +6840,15 @@ function geometryTool(t,i){
  })
 }
 {
- const squares=(x,w,h,partial)=>Array.from({length:w*h},(_,i)=>partial&&i>=w&&i%w?'':'<rect x="'+(x+22*(i%w))+'" y="'+(8+22*Math.floor(i/w))+'" width="22" height="22" fill="#f7fcff" stroke-width="1.5"/>').join('')
+ const squares=(x,w,h,partial)=>Array.from({length:w*h},(_,i)=>partial&&i>=w&&i%w?'':'<rect x="'+(x+22*(i%w))+'" y="'+(8+22*Math.floor(i/w))+'" width="22" height="22" fill="#d9f4ff" stroke="#22648b" stroke-width="1.5"/>').join('')
  const clockFace=(x,h,m)=>{
   const tip=(deg,r)=>[x+Math.sin(deg*Math.PI/180)*r,78-Math.cos(deg*Math.PI/180)*r]
   const path=(a,b,w)=>'<path stroke-width="'+w+'" d="M'+a.join(' ')+'L'+b.join(' ')+'"/>'
-  return '<circle cx="'+x+'" cy="78" r="74" fill="#fff"/>'+Array.from({length:60},(_,i)=>path(tip(i*6,70),tip(i*6,i%5?67:62),i%5?1:2.4)).join('')+Array.from({length:12},(_,i)=>{const [a,b]=tip(i*30,52);return words(a,b+5,i||12,14)}).join('')+path([x,78],tip(30*h+m/2,33),5)+path([x,78],tip(m*6,m%5?60:43),2.2)+(m%5?"":path(tip(m*6,60),tip(m*6,62),2.2))+'<circle cx="'+x+'" cy="78" r="3" fill="#213734"/>'
+  return '<circle cx="'+x+'" cy="78" r="75" fill="#fff" stroke="#167984" stroke-width="6"/>'+Array.from({length:60},(_,i)=>path(tip(i*6,70),tip(i*6,i%5?67:62),i%5?1:2.4)).join('')+Array.from({length:12},(_,i)=>{const [a,b]=tip(i*30,52);return words(a,b+5,i||12,14)}).join('')+'<g data-clock="" stroke="#173e66">'+path([x,78],tip(30*h+m/2,33),5)+'<g stroke="#cc401f">'+path([x,78],tip(m*6,m%5?64:42),3)+'</g></g>'+peg(x,78)
  }
  Object.assign(visuals,{
  fMissing:svg('354 128',squares(8,6,4,false)+squares(190,7,5,true)+'<path d="M344 30V118H212" stroke-dasharray="5 4" stroke-width="1.2"/>','diagram wide','Solda altı sütun ve dört sıra. Sağda yalnız üst satırdaki yedi ve sol sütundaki beş birim kare çizili.'),
- fFrame:svg('280 155','<rect x="75" y="17" width="64" height="120" fill="#e1f1ff"/>'+words(65,150,'A')+words(149,150,'B')+words(149,16,'C')+words(65,16,'D')+words(107,128,'8 cm',14)+words(159,80,'?'),'diagram','AB altta, 8 cm. BC sağda, uzunluğu bilinmiyor.'),
+ fFrame:svg('280 155',draftingPad(280,155)+'<rect x="75" y="17" width="64" height="120" fill="#c1edff" stroke="#185988" stroke-width="3"/><circle cx="118" cy="43" r="11" stroke="none" fill="#ffb530"/><path d="M77 92L95 56 115 85 125 72 137 91V109H77Z" fill="#3dbb95" stroke="none"/><path d="M77 97Q97 77 137 104V109H77Z" fill="#177965" stroke="none"/>'+words(65,150,'A')+words(149,150,'B')+words(149,16,'C')+words(65,16,'D')+words(107,128,'8 cm',14)+words(159,80,'?'),'diagram','AB altta, 8 cm. BC sağda, uzunluğu bilinmiyor.'),
  fClocks:svg('368 160',clockFace(91,9,40)+clockFace(277,11,32),'diagram wide','Solda saat dokuzu geçmiş, yelkovan 8’de. Sağda saat on biri geçmiş, yelkovan 6’dan iki dakika ileride.'),
  fGarden:grid(9,5)
  })
@@ -6807,19 +6865,6 @@ function photo(id,alt){
 }
 function strip(id,alts){
  return '<section class="pictureRow">'+alts.map((alt,i)=>'<figure>'+photo(id+'_'+i,alt)+'<figcaption>'+'ABCD'[i]+'</figcaption></figure>').join('')+'</section>'
-}
-function springPictures(){
- const depths=[4,6,8,10]
- const blocks=depths.map((cm,i)=>{
-  const bottom=31+cm*10
-  const coil=Array.from({length:13},(_,j)=>[(j===0||j===12)?40:j%2?32:48,31+j*cm*10/12].join(',')).join(' ')
-  return '<g transform="translate('+i*121+' 0)">'+words(60,20,['I','II','III','IV'][i],16)+
-   '<path d="M15 30H66" stroke-width="4"/><polyline points="'+coil+'" stroke-width="2.1"/><path d="M40 '+bottom+'H70" stroke="#a83a36" stroke-width="2" stroke-dasharray="3 3"/>'+
-   Array.from({length:11},(_,j)=>'<path d="M70 '+(31+j*10)+'h'+(j%2?5:10)+'" stroke-width="1.5"/>'+(j%2?'':words(92,35+j*10,j,12))).join('')+
-   '<path d="M70 31v100" stroke-width="1.5"/>'+words(91,157,'cm',12)+
-   (i?'<path d="M40 '+bottom+'v6"/><rect x="15" y="'+(bottom+6)+'" width="50" height="24" rx="4" fill="#d9eeed"/>'+words(40,bottom+23,['','3 N','6 N','?'][i],14):words(36,159,'Yüksüz',13))+'</g>'
- }).join('')
- return svg('484 169',blocks,'diagram teachFig','I yüksüz 4 cm, II 3 N ile 6 cm, III 6 N ile 8 cm, IV bilinmeyen yükle 10 cm.')
 }
 function routinePictures(){
  const drawings=[
@@ -6839,8 +6884,8 @@ Object.assign(visuals,{
  flags:strip('en1',['Union Jack','Blue, red and green stripes with a crescent and star','Black, red and gold horizontal stripes','Green, white and red vertical stripes']),
  bag:strip('en3',['A history book','An eraser','A pencil case','A pencil']),
  routine:routinePictures(),
- springTest:springPictures(),
- quarterPair:svg('330 118',[67,263].map((x,i)=>'<circle cx="'+x+'" cy="40" r="31" fill="#fff"/><path fill="#223343" d="M'+x+' 9a31 31 0 0 '+i+' 0 62Z"/>'+words(x,91,i?'R':'P')).join('')+words(165,113,'Kuzey yukarıda',14),'diagram teachFig','Kuzey yukarıda. P’de sağ, R’de sol yarı beyaz.'),
+ springTest:springSet([4,6,8,10],['','3 N','6 N','?']),
+ quarterPair:phaseStrip('PR',[1,-1]),
  georgia:svg('400 96','<rect x="8" y="6" width="126" height="84" fill="white" stroke-width="1"/><path d="M71 6v84M8 48H134" stroke="#cc1426" stroke-width="16"/>'+[35,107].map(x=>[23,73].map(y=>'<g transform="translate('+x+' '+y+')" stroke="none" fill="#cc1426"><path d="M-3-10Q0-9 3-10Q1 0 3 10Q0 9-3 10Q-1 0-3-10Z"/><path d="M-10-3Q0-1 10-3Q9 0 10 3Q0 1-10 3Q-9 0-10-3Z"/></g>').join('')).join('')+words(269,32,'Türkiye’nin kuzeydoğusunda,',15)+words(269,54,'Karadeniz kıyısında.',15)+words(269,76,'Sarp Sınır Kapısı’ndan geçilir.',15),'diagram teachFig','Beyaz zemin üzerinde bir büyük dört küçük kırmızı haç. Türkiye’nin kuzeydoğusunda, Karadeniz kıyısında. Sarp Sınır Kapısı’ndan geçilir.')
 })
 const supplemental={name:'Kur’an-ı Kerim’in iç düzeni',items:[],offset:{5:0}}
@@ -7208,7 +7253,7 @@ const extraMath={}
   const pts=Array.from({length:n},(_,j)=>[134+67*Math.sin(2*Math.PI*j/n),94-67*Math.cos(2*Math.PI*j/n)])
   const path='M'+pts.join('L')+(breakKind===1?'':breakKind===2?'Q65 4 134 27':'Z')
   const tags=pts.map(([x,y],j)=>words(134+(x-134)*1.24,99+(y-94)*1.24,labels[j],14)).join('')
-  return svg('268 190','<path d="'+path+'" fill="'+(breakKind?'none':'#e4f3ee')+'" stroke="#216456" stroke-width="3"/>'+tags,'diagram pins','Köşeler '+labels+' sırasındadır. '+['Kapalı şekil.','Son köşe ilkine bağlı değil.','Kapanış eğri bir çizgidir.'][breakKind])
+  return svg('268 190',draftingPad(268,190)+'<path d="'+path+'" fill="'+(breakKind?'none':'#abece2')+'" stroke="#116882" stroke-width="3"/>'+pts.map(([x,y])=>peg(x,y)).join('')+tags,'diagram pins','Köşeler '+labels+' sırasındadır. '+['Kapalı şekil.','Son köşe ilkine bağlı değil.','Kapanış eğri bir çizgidir.'][breakKind])
  }
  function make(code,f,s,j){
   const a=f-7,u=a*5+s,t=2*u+j
@@ -7934,6 +7979,121 @@ main.addEventListener('click',e=>inspectDiagram(e.target))
 main.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches('.stim svg.diagram,.stim img'))inspectDiagram(e.target)
 })
+// Angles are measured counterclockwise from the positive horizontal ray.
+// The angle marks, ticks and blades all use the same pivot and unit vector.
+function examAngle(protractor){
+ const xy=(a,r)=>[r*Math.cos(a*Math.PI/180),-r*Math.sin(a*Math.PI/180)]
+ const point=(a,r)=>xy(a,r).join(' ')
+ const sector=(a,b,r,fill)=>`<path d="M0 0L${point(a,r)}A${r} ${r} 0 0 0 ${point(b,r)}Z" fill="${fill}" stroke="none"/>`
+ const ray=(a,r,color)=>`<line data-ray="" x1="0" y1="0" x2="${xy(a,r)[0]}" y2="${xy(a,r)[1]}" stroke="${color}" stroke-width="3"/>`
+ if(protractor){
+  const ticks=drawSeries(181,a=>`<path data-degree="${a}" d="M${point(a,151)}L${point(a,a%10===0?135:a%5===0?139:145)}" stroke-width="${a%5?1:1.9}" stroke="#19496c"/>`)
+  const numbers=[0,30,65,90,120,150,180].map(a=>[126,99].map((r,i)=>{
+   const [x,y]=xy(a,r)
+   const tag=words(x,y+(a===0||a===180?-7:5),(i?a:180-a)+'°',14,'middle',i?'#006b69':'#963b12')
+   return a===65?`<rect x="${x-16}" y="${y-9}" width="32" height="18" rx="5" fill="white" stroke="none"/>`+tag:tag
+  }).join('')).join('')
+  const blades=[0,65].map(a=>`<g transform="rotate(${-a})"><path d="M0-6L58-6Q76-5 82 0L0 6Z" fill="#b5d8ea" stroke="#184c72" stroke-width="1.6"/><path d="M-2 0H-24" stroke="#15606e" stroke-width="8"/><ellipse cx="-36" rx="15" ry="9" stroke="#00897d" stroke-width="6"/></g>`+ray(a,152,'#1c4f99').replace('stroke-width="3"','stroke-width="2" stroke-dasharray="4 4"')).join('')
+  const arc='<path d="M-153 0A153 153 0 0 1 153 0Z" fill="#fefefe" stroke="#183f69"/><path d="M-85 0A85 85 0 0 1 85 0Z" fill="#dff2ff" stroke="#82b4d8"/>'
+  return svg('336 222',figPanel(336,222)+figGroup(168,165,arc+sector(0,65,72,'#ffdb70')+ticks+blades+numbers+peg(0,0)),'diagram wide','Makasın bir kolu sağdaki sıfırda. Diğer kol sağdan başlayan ölçekte 65°, soldan başlayanda 115° çizgisinde.')
+ }
+ const camera='<g transform="translate(110 0) rotate(37)"><rect x="-17" y="-12" width="34" height="24" rx="5" fill="#28c7b4" stroke="#143d61"/><path d="M-10-12v-5H0v5" fill="#ffbb36" stroke="#143d61"/><circle r="8" fill="#123659" stroke="white"/><circle cx="-2" cy="-2" r="2" fill="white" stroke="none"/></g>'
+ const arm=`<g transform="rotate(-37)"><path d="M0 0H110" stroke="#f2b52e" stroke-width="8"/>${camera}</g>`
+ return svg('318 186',draftingPad(318,186)+figGroup(85,149,sector(0,37,103,'#9ce9de')+sector(37,90,103,'#cbd9ff')+ray(0,160,'#163956')+ray(90,131,'#163956')+arm+ray(37,91,'#91520b')+'<path d="M0-14H14V0" stroke="#163956"/>'+peg(0,0)+words(69,-16,'37°',17)+words(32,-62,'?',24)+words(155,23,'Başlangıç',14)+words(-9,-118,'Bitiş',15,'end')),'diagram wide','Yatay başlangıç kolu ile dikey bitiş kolu dik açı oluşturuyor. İlk dönüş 37°, ikinci dönüş bilinmiyor.')
+}
+function planTree(x,y,r){
+ return `<g transform="translate(${x} ${y}) scale(${r/12})" stroke="none"><circle cx="2" cy="4" r="12" fill="#227856" opacity=".24"/><circle r="12" fill="#137450"/><circle cx="-1" cy="-2" r="10.5" fill="#3fb964"/><circle cx="-3" cy="-5" r="6" fill="#87de64"/><path d="M-7-5L-5-7" stroke="#dcff9a" stroke-width="3"/></g>`
+}
+function streetPlan(){
+ const streets=[53,145].map((y,i)=>figGroup(0,y,'<path d="M0 0H360" stroke="#fff" stroke-width="42"/><path d="M0 0H360" stroke="#476381" stroke-width="35"/><path d="M14 0H107M192 0H215" stroke="white" stroke-width="2" stroke-dasharray="10 9"/>'+words(282,5,(i?'Lale':'Çınar')+' Caddesi',15,'middle','#fff'))).join('')
+ const path='<path d="M145 0V198" stroke="white" stroke-width="30"/><path d="M145 0V198" stroke="#087875" stroke-width="25"/><path d="M145 0V198" stroke="white" stroke-dasharray="4 6" stroke-width="1.8"/><path data-angle="" d="M145 53H159V39H145Z M151 46h1" fill="#ffe275" stroke="#152c49" stroke-width="2"/>'
+ const bike='<g stroke="#184d62" stroke-width="2"><circle cx="24" cy="100" r="9"/><circle cx="57" cy="100" r="9"/><path d="M24 100L32 88H49L39 100H24M39 100L29 83H34M57 100L46 82H53"/></g>'
+ const trees=[[23,15,10],[50,21,7],[91,16,12],[255,17,10],[330,15,9],[97,102,13],[324,96,14],[30,182,12],[73,178,7],[283,180,9],[338,181,11]].map(t=>planTree(...t)).join('')
+ return svg('360 198',figPanel(360,198,'#d5f2c7')+trees+streets+path+bike+words(232,104,'Bisiklet yolu',15)+'<path d="M174 99H152" stroke="#143d60"/>','diagram wide','Çınar ve Lale caddeleri paralel. İkisini de kesen bisiklet yoluyla Çınar Caddesi arasında dik açı işareti var.')
+}
+function gardenPlan(pool){
+ const w=pool?240:162,h=pool?160:162,x=pool?64:87,y=32
+ const turf=drawSeries(50,j=>`<path d="M${7+47*j%(w-14)} ${8+71*j%(h-16)}l-2-4m2 4 2-5" stroke="#7cbd66" stroke-width="1.4"/>`)
+ const lawn=`<rect data-garden="" width="${w}" height="${h}" fill="#d0ee9e" stroke="#327453" stroke-width="2"/>`+turf
+ const trees=[[22,21,12],[w-20,28,13],[w-40,17,7],[w-18,h-24,10],[20,h-19,9]].map(t=>planTree(...t)).join('')
+ const water='<rect data-pool="" x="87" y="52" width="60" height="60" fill="#21b9ed" stroke="#075082" stroke-width="2.4"/><path d="M91 107V56H143" stroke="#85e6ff" stroke-width="3"/>'+drawSeries(3,i=>`<path d="M96 ${68+i*14}q5-5 10 0t10 0t10 0t10 0" stroke="#d7ffff" stroke-width="2.5"/>`)+words(117,44,'3 m')+words(117,132,'Havuz')
+ const fence='<path data-fence="" d="M63 162H0V0M162 0V162H99" stroke="#935121" stroke-width="5" stroke-linecap="butt"/>'+[0,162].map(u=>drawSeries(7,j=>`<rect x="${u-4}" y="${27*j-4}" width="8" height="8" fill="#ffce71" stroke="#763d1e" stroke-width="1.8"/>`)).join('')+
+ '<rect x="-4" y="-6" width="170" height="13" fill="#748ba3" stroke="#274566" stroke-width="1.6"/>'+drawSeries(9,j=>`<path d="M${9+j*18}-5V6" stroke="white" stroke-width="1.2"/>`)+words(81,27,'Duvar')+
+ '<path d="M63 155V169M99 155V169" stroke="#74311e" stroke-width="4"/><path d="M63 162H99" stroke="#546d7f" stroke-width="1.8" stroke-dasharray="3 4"/>'+words(81,187,'Kapı boşluğu 2 m',15)
+ const measure=`<path d="M-8 0H-20M-14 0V${h/2-14}M-14 ${h/2+14}V${h}M-8 ${h}H-20" stroke="#234860" stroke-width="1.8"/>`+words(-14,h/2+5,pool?'8 m':'9 m',15)
+ const header=pool?'<path d="M0-6V-20M0-14H94M146-14H240M240-6V-20" stroke="#234860" stroke-width="1.8"/>'+words(120,-9,'12 m'):words(81,-14,'Kare bahçe',15)
+ return svg('336 '+(pool?207:232),figPanel(336,pool?207:232,'#f2f9ff')+figGroup(x,y,lawn+trees+(pool?water:fence)+measure+header),'diagram wide',pool?'12 m × 8 m dikdörtgen çim alanın içinde bir kenarı 3 m olan kare havuz.':'9 m kenarlı kare bahçenin üst kenarı duvar. Diğer üç kenarda çit var. Altta 2 m kapı boşluğu bırakılmış.')
+}
+function workshopRuler(){
+ const ticks=drawSeries(39,i=>`<path data-cm="${i}" d="M${20+8*i} 50v${i%5?10:20}" stroke="#624419" stroke-width="1.5"/>`+(i%5?'':words(20+8*i,89,i,14)))
+ const wood='<rect data-strip="" x="84" y="10" width="216" height="29" rx="2" fill="#de9651" stroke="#854319"/><path d="M89 16H175Q197 25 218 16H282M95 32H183M224 30H293" stroke="#f8c17b" stroke-width="3"/><ellipse cx="196" cy="29" rx="11" ry="4" stroke="#ac6020" stroke-width="2"/>'
+ return svg('348 112',figPanel(348,112)+wood+'<rect x="6" y="50" width="336" height="53" rx="6" stroke="#875420" fill="#ffe5a2"/>'+ticks+words(321,89,'cm',13)+'<path d="M84 39V66M300 39V66" stroke="#c63221" stroke-width="2.7"/>'+words(84,76,8,13,'middle','#9c220f'),'diagram wide','Cetvel üzerinde çıtanın sol ucu 8, sağ ucu 35 santimetreye denk geliyor.')
+}
+
+
+function wireModels(){
+ const a=16*6,h=a*Math.sqrt(3)/2
+ return svg('340 172',draftingPad(340,172)+'<rect data-wire="" x="27" y="25" width="108" height="108" fill="#bcf5e6" stroke="#126c70" stroke-width="4"/>'+
+ `<polygon data-wire="" points="205,133 301,133 253,${133-h}" fill="#ffe3a1" stroke="#a75318" stroke-width="4"/>`+words(81,156,'18 cm')+words(253,156,'? cm'),'diagram wide','18 cm kenarlı kare ve kalan telden yapılmış eşkenar üçgen.')
+}
+function octagonalKite(){
+ const pts=octagon.map(([x,y])=>[x,y]).join(' ')
+ const ribbons=[[92,150],[111,175],[163,164],[203,172]].map(([x,y],i)=>figGroup(x,y,`<path transform="rotate(${i===0?32:-4})" d="M-8-7L8 7V-7L-8 7Z" fill="${i%2?'#ffb21f':'#00a195'}" stroke="none"/>`)).join('')
+ const cloud='<path d="M13 90h58q3-17-13-15q-10-30-31-4q-17-3-14 19ZM220 43h53q3-14-9-13q-12-22-27 0q-18-3-17 13Z" fill="white" stroke="none"/>'
+ return svg('290 195',figPanel(290,195,'#dff4ff')+cloud+'<path d="M123 130Q68 133 108 173C128 188 151 145 209 174" stroke="#315175" stroke-width="2"/>'+ribbons+
+ `<polygon points="${pts}" fill="#ffcf52" stroke="#904520" stroke-width="3"/>`+octagon.map(([x,y],i)=>peg(x,y)+(!i?`<circle r="8" cx="${x}" cy="${y}" fill="#df512b" stroke="#fff"/>`:'')).join(''),'diagram wide','Sekizgen uçurtmanın sol üstteki bir köşesi turuncu noktayla işaretli. İç ipler henüz gerilmemiş.')
+}
+function sunspotSeries(){
+ const cards=[-25,0,25].map((x,i)=>{
+  const grain=drawSeries(88,j=>{
+   const r=Math.sqrt(j/88)*40,a=j*2.4
+   return `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="${j%2+1}" fill="${j%3?'#ffb42d':'#ffec99'}"/>`
+  })
+  return figGroup(60+120*i,57,`<g stroke="none"><circle r="50" fill="#ff9948" opacity=".14"/><circle r="44" fill="#f48322"/><circle r="42" fill="#ffb528"/><circle r="39" fill="#ffd051"/>${grain}<circle data-spot="" cx="${x}" cy="-7" r="6.1" fill="#ac491c"/><circle cx="${x}" cy="-7" r="3.8" fill="#552619"/></g>`+words(0,70,['İlk kayıt','İkinci kayıt','Son kayıt'][i],15,'middle','#fff'))
+ }).join('')
+ return svg('360 140',figPanel(360,140,'#112445')+cards,'diagram wide','Gözlemevi kayıtlarının şeması. Aynı leke ilk kayıtta solda, ikinci kayıtta ortada, son kayıtta sağda.')
+}
+function lampExperiment(turn){
+ const torch='<rect x="11" y="-14" width="56" height="28" rx="6" fill="#00ae9d"/><path d="M57-14L80-24V24L57 14Z" fill="#faa72d"/><path d="M80-24V24" stroke="#ffef9c" stroke-width="7"/><path d="M21-7H41" stroke="#a5fff7" stroke-width="4"/>'
+ const lamp='<path d="M35 25V-2" stroke="#8ba9c5" stroke-width="6"/><path d="M21 26H48" stroke="#bcd2ea" stroke-width="7"/><circle cx="56" r="12" fill="#ffea85"/><path d="M55-21L26-11V11L55 21Z" fill="#21c8b5"/>'
+ const views=drawSeries(turn?2:1,i=>{
+  const model=turn?`<path d="M0-49V49" stroke="#5baeb2" stroke-width="2"/><path d="M-41 0H41" stroke="#5baeb2" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${i?25:-25}" cy="0" r="6" fill="#ff4e40" stroke="white" stroke-width="2"/>`:''
+  const globe=figGroup(turn?122:241,0,'<circle r="42" fill="#344b72"/><path d="M0-42A42 42 0 0 0 0 42Z" fill="#ffed9e"/><circle r="42" stroke="#cfe8ff" stroke-width="1.4"/>'+model)
+  const beam=turn?'M52-4L122-48V48L52 4Z':'M81-23L241-42V42L81 23Z'
+  return figGroup(185*i,64,`<g stroke="none"><path d="${beam}" fill="#ffdf70" opacity=".26"/>`+(turn?lamp:torch)+globe+'</g>'+(turn?words(95,67,i?'Sonra':'Önce',16,'middle','white'):'<path d="M169 43H318" stroke="#87a1c7" stroke-width="3"/>'))
+ })
+ return svg(turn?'370 170':'342 130',figPanel(turn?370:342,turn?170:130,'#112543')+views+(turn?'<circle cx="119" cy="154" r="5" fill="#ff4e40" stroke="white" stroke-width="1.6"/>'+words(199,159,'Okulun konumu',15,'middle','white'):''),'diagram wide',turn?'Lamba solda sabit duruyor. Küre çevrilince okul işareti aydınlık yarıdan karanlık yarıya geçti.':'Topun soldaki el fenerine bakan yüzü aydınlık, diğer yüzü karanlık. Şematik çizim.')
+}
+function paperDrop(){
+ const flat='<path d="M40 41L124 41L149 63H23Z" fill="#fff" stroke="#25658c"/><path d="M55 46H111M49 52H119M42 58H129" stroke="#96b7e3" stroke-width="2"/>'
+ const ball='<path d="M233 47L244 38L253 40L265 35L277 44L275 53L279 61L267 69L254 65L247 69L231 61Z" fill="#fff" stroke="#25658c"/><path d="M235 47L251 55L244 39M251 55L265 36L263 57L276 44M231 61L251 55L254 65M263 57L267 69" stroke="#86abd0" stroke-width="1.8"/>'
+ return svg('342 154',figPanel(342,154)+words(171,21,'Bırakılma anı',16)+'<path d="M9 52H333" stroke-dasharray="4 5" stroke="#6885a3" stroke-width="1.5"/>'+flat+ball+[86,255].map(x=>figGroup(x,80,'<path d="M0 0V24M-7 17L0 24L7 17" stroke="#007667" stroke-width="3"/>')).join('')+words(86,128,'Düz kâğıt',15)+words(255,128,'Buruşuk kâğıt',15)+'<path d="M18 142H324" stroke="#65859f" stroke-width="4"/>','diagram wide','Biri düz, diğeri buruşturulmuş özdeş iki kâğıt aynı yükseklikten bırakılıyor.')
+}
+function gaugeChoices(){
+ return svg('330 178',[10,20,30,50].map((max,i)=>figGroup(4+i%2*164,5+Math.floor(i/2)*88,figPanel(158,80)+words(79,24,'0 – '+max+' N',17)+
+ '<path d="M14 62H144" stroke="#194267"/>'+drawSeries(11,j=>`<path d="M${14+13*j} 38V62" stroke="#007977" stroke-width="2.3"/>`))).join(''),'diagram wide','0’dan sırasıyla 10, 20, 30 ve 50 N’a kadar ölçekler. Her birinde 10 eşit aralık var.')
+}
+function bagGauges(){
+ const rows=[2,5].map((step,i)=>figGroup(18,4+101*i,forceGauge(null,12,i?null:10)+words(152,89,'KL'[i]+' • Bir aralık '+step+' N',14))).join('')
+ return svg('340 202',rows,'diagram wide','K’de bir aralık 2 N, ibre 10. aralığın sonunda. L’de bir aralık 5 N, ibrenin yeri çizilmemiş.')
+}
+
+
+function cargoComparison(){
+ const crate='<rect x="-27" y="45" width="54" height="43" rx="4" fill="#ffa343" stroke="#6f391c"/><path d="M-23 49H23V84H-23ZM-23 49L23 84M23 49L-23 84" stroke="#894411" stroke-width="3.5"/><path d="M-23 47H23" stroke="#ffdc82"/>'
+ const views=['Dünya','Ay'].map((name,i)=>figGroup(88+i*180,0,
+  (i?'<path d="M-78 88L-56 80L-29 88H35L48 82L60 79L78 88V103H-78Z" fill="#c4cbdb" stroke="none"/><ellipse cx="42" cy="94" rx="13" ry="4" fill="#76869f" stroke="none"/>':
+  '<path d="M-78 88L-57 73L-24 88H24L57 62L78 88V103H-78Z" fill="#47ad7e" stroke="none"/><path d="M-78 93H78V103H-78Z" fill="#18755e" stroke="none"/>')+
+  crate+words(0,29,name,18,'middle','white')+words(0,126,'Kütle '+(i?'?':'12 kg'),16,'middle','white')+words(0,149,'Ağırlık '+(i?'?':'120 N'),16,'middle','white'))).join('')
+ return svg('356 163',figPanel(356,163,'#13294e')+drawSeries(44,i=>`<circle cx="${9+113*i%338}" cy="${7+37*i%55}" r="1" stroke="none" fill="#b2d6fc"/>`)+views+'<path d="M168 62H188L182 56M188 62L182 68" stroke="#ffda73"/>','diagram wide','Aynı sandık Dünya’dan Ay’a taşınıyor. Dünya’da kütle 12 kg, ağırlık 120 N. Ay’daki iki değer soruluyor.')
+}
+function pullExperiment(){
+ return svg('350 145',figPanel(350,145)+
+ '<rect x="11" y="97" width="328" height="29" rx="4" stroke="#834619" fill="#efb576"/><path d="M19 107H99M65 116H153M189 107H307M234 116H329" stroke="#c6814a"/><rect x="34" y="47" width="81" height="50" fill="#61c8d5" stroke="#16395f" rx="3"/><path d="M42 54H108" stroke="#a4f6fb" stroke-width="4"/>'+
+ '<path d="M115 72H161M264 72H324L315 64M324 72L315 80" stroke="#153e65" stroke-width="3"/><rect x="155" y="57" width="119" height="30" rx="9" fill="#ffd45e" stroke="#714327"/><rect x="165" y="63" width="89" height="18" rx="4" fill="#fff9df" stroke="none"/>'+
+ drawSeries(11,j=>`<path d="M${170+8*j} 65v${j%5?6:11}" stroke-width="1.6"/>`)+
+ '<path d="M210 71l-4 10h8Z" fill="#c43126" stroke="none"/>'+words(75,79,'Blok')+words(212,43,'Dinamometre',14)+words(176,141,'Tahta yüzey',14),'diagram wide','İlk deneyde blok, tahta üzerinde yatay tutulan dinamometreyle sağa doğru sabit hızla çekiliyor.')
+}
 // Standalone, deterministic illustrations. Every label stays legible when enlarged.
 function islandScene(night){
  const id=(night?'dusk':'mist')+sceneFor.serial++
@@ -7960,15 +8120,17 @@ function sceneFor(k,i){
  const art=(w,h,content,alt)=>svg(w+' '+h,content,'diagram wide',alt)
  const days=(title,v)=>bars(title,['Pazartesi','Salı','Çarşamba'].map((d,j)=>[d,v[j]]))
  switch(k+i){
- case 'mat19':return art(324,116,Array.from({length:48},(_,j)=>`<rect x="${7+j%12*26}" y="${7+Math.floor(j/12)*26}" width="24" height="24" rx="3" fill="${j%2?'#b7e8de':'#d4effa'}" stroke="#32716a" stroke-width="1.3"/>`).join(''),'İlk diziliş, dört satır ve on iki sütunda eş kare taşlar.')
- case 'mat20':return art(348,112,
-  '<rect x="12" y="49" width="324" height="56" rx="6" fill="#ffedbd" stroke="#a87628"/><rect x="84" y="10" width="216" height="28" rx="4" fill="#bd7547" stroke="#844227"/><path d="M84 38V70M300 38V70" stroke="#903827" stroke-dasharray="3 3"/>'+
-  Array.from({length:39},(_,j)=>`<path d="M${20+j*8} 49v${j%5&&j!==8?10:19}" stroke="#674514" stroke-width="1.4"/>`).join('')+
-  [0,5,8,15,20,25,30,35].map(n=>words(20+n*8,90,n,14)).join(''),
-  'Cetvel üzerinde çıtanın sol ucu 8, sağ ucu 35 santimetreye denk geliyor.')
- case 'mat22':return art(310,174,'<circle cx="155" cy="88" r="78" fill="#d7f0ef" stroke="#256a6a"/><path d="M77 88H233" stroke="#874327" stroke-width="3"/><circle cx="155" cy="88" r="5" fill="#173954"/>'+words(155,73,'14 m')+words(155,114,'Merkez',14),'Merkezden geçen 14 metrelik şerit çemberin iki noktasını birleştiriyor.')
- case 'mat28':return art(310,210,'<rect x="37" y="29" width="252" height="168" rx="2" fill="#dbefc7" stroke="#387154"/><rect x="94" y="82" width="63" height="63" fill="#9ed8f3" stroke="#216287"/>'+words(163,21,'12 m')+words(18,115,'8 m',14)+words(125,74,'3 m',14)+words(125,119,'Havuz',14),'12 metreye 8 metre dikdörtgenin içinde bir kenarı 3 metre olan kare havuz.')
- case 'mat29':return art(300,107,Array.from({length:4},(_,j)=>`<rect x="${14+68*j}" y="30" width="68" height="68" stroke="#2c6667" stroke-width="2" fill="${j%2?'#dcf4eb':'#bfdfed'}"/>`).join('')+words(48,21,'5 cm',15),'Tek sıra halinde kenarları bitişik dört eş kare. Bir kenar 5 cm.')
+ case 'mat19':return art(324,116,Array.from({length:48},(_,j)=>`<rect x="${7+j%12*26}" y="${7+Math.floor(j/12)*26}" width="24" height="24" rx="3" fill="${(j+Math.floor(j/12))%2?'#79ddcb':'#b4e4ff'}" stroke="#32716a" stroke-width="1.3"/>`).join(''),'İlk diziliş, dört satır ve on iki sütunda eş kare taşlar.')
+ case 'mat20':return workshopRuler()
+ case 'mat21':return examAngle(false)
+ case 'mat23':return octagonalKite()
+ case 'mat27':return wireModels()
+ case 'mat10':return examAngle(true)
+ case 'mat11':return streetPlan()
+ case 'mat18':return gardenPlan(false)
+ case 'mat22':return art(310,174,draftingPad(310,174)+'<circle cx="155" cy="88" r="78" fill="#b6e5ff" stroke="#1b557a" stroke-width="3"/><path d="M77 88H233" stroke="#ca5220" stroke-width="5"/>'+peg(77,88)+peg(233,88)+peg(155,88)+words(155,73,'14 m')+words(155,114,'Merkez',14),'Merkezden geçen 14 metrelik şerit çemberin iki noktasını birleştiriyor.')
+ case 'mat28':return gardenPlan(true)
+ case 'mat29':return art(300,107,Array.from({length:4},(_,j)=>`<rect x="${14+68*j}" y="30" width="68" height="68" stroke="#2c6667" stroke-width="2" fill="${j%2?'#94eada':'#a9d6ff'}"/>`).join('')+words(48,21,'5 cm',15),'Tek sıra halinde kenarları bitişik dört eş kare. Bir kenar 5 cm.')
  case 'fen25':return bars('Durana kadar alınan yol (cm)',[['K',80],['L',30],['M',55]])
  case 'sos13':return art(316,166,'<rect x="2" y="2" width="312" height="162" rx="12" fill="#e2f1eb" stroke="none"/><path d="M74 122V40H215" stroke="white" stroke-width="19" fill="none"/><path d="M74 122V40H215" stroke="#477669" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M280 79V33l-7 11m7-11 7 11" stroke="#26547a" stroke-width="3" fill="none"/>'+words(280,24,'K',14)+[[74,40,'Müze'],[215,40,'Meydan'],[74,122,'Postane']].map(([x,y,name])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ac4c2f" stroke="white"/>`+words(x,y===40?24:150,name,15)).join(''),'Kuzey yukarıdadır. Müze meydanın batısında, postane müzenin güneyindedir.')
  case 'art11':return art(280,78,['white','#d4d4d4','#e4f2fa','#111'].map((c,i)=>`<rect x="${6+69*i}" y="8" width="60" height="60" rx="6" fill="${c}" stroke="#535963" stroke-width="1.5"/>`).join('')+words(174,47,'?',24),'Beyaz, açık gri, soru işaretli boşluk ve siyah.')
@@ -7976,10 +8138,18 @@ function sceneFor(k,i){
  case 'tur0':return islandScene(false)
  case 'tur2':return days('Ödünç verilen kitap sayısı',[14,21,18])
  case 'proje8':return days('Toplanan atık pil sayısı',[8,12,9])
- case 'mat2':return circlePair(4,7,6,'onlyC','cm',16).replace(words(125,136,'6 cm'),words(113,138,'6 cm',14)).replace(/\b[ABC]\b/g,c=>({A:'K',B:'L',C:'M'})[c]).replace('AB uzunluğu','KL uzunluğu')
+ case 'mat2':return circlePair(4,7,6,'onlyC','cm',16,false,'KLM')
  case 'mat3':return art(340,78,'<rect x="2" y="2" width="336" height="74" rx="15" fill="#163748"/>'+['80','036','005'].map((s,j)=>`<rect stroke="none" x="${10+j*109}" y="10" width="101" height="58" rx="9" fill="#21485a"/>${words(61+109*j,51,s,34,'middle','#bbf8de')}`).join(''),'Sayaçta 80 036 005 okunuyor.')
  case 'mat7':return art(352,180,'<rect x="72" y="32" width="216" height="128" fill="#e6b470" stroke="#824b28"/><rect x="85" y="45" width="190" height="102" fill="#c9eaf3" stroke="#824b28"/><g stroke="none"><circle cx="228" cy="72" r="17" fill="#ffc75e"/><path d="M85 128L146 74 184 124 214 99 275 145H85Z" fill="#60a69f"/><path d="M85 145L190 113 275 145Z" fill="#207b67"/></g>'+words(180,22,'? cm')+words(36,101,'16 cm'),'Dikdörtgen çerçevenin kısa kenarı 16 cm. Uzun kenar bilinmiyor.')
- case 'fen2':return art(414,144,'<g stroke="none"><rect width="414" height="144" rx="14" fill="#102942"/><path d="M92 59L293 16V128L92 85Z" fill="#ffed99" opacity=".38"/><rect x="22" y="55" width="63" height="34" rx="8" fill="#349c90"/><path d="M70 55L94 45V99L70 89Z" fill="#edaa42"/><rect x="93" y="45" width="9" height="54" rx="3" fill="#fff6aa"/><circle cx="294" cy="72" r="49" fill="#38516e"/><path d="M294 23a49 49 0 0 0 0 98Z" fill="#fff2bc"/><path d="M38 62H60" stroke="#92e6d6" stroke-width="5"/></g>','Soldaki el fenerine bakan yüzü aydınlanan bir top.')
+ case 'fen2':return lampExperiment(false)
+ case 'fen6':return cargoComparison()
+ case 'fen7':return pullExperiment()
+ case 'fen5':return gaugeChoices()
+ case 'fen10':return sunspotSeries()
+ case 'fen15':return springSet([10,14],['','? N'])
+ case 'fen17':return paperDrop()
+ case 'fen20':return lampExperiment(true)
+ case 'fen24':return bagGauges()
  case 'fen8':return cellPair()
  case 'sos3':return art(354,204,`<g stroke="none"><rect width="354" height="204" rx="14" fill="#d9ede6"/><path d="M76 0V204M264 0V204M0 145H354M0 48H354" stroke="#fff" stroke-width="21"/><path d="M165 0L141 108 170 204" stroke="#88c9eb" stroke-width="18"/></g>
  <path d="M32 68V26L22 43M32 26L42 43" stroke="#1a6059"/>${words(35,88,'Kuzey',15)}
@@ -8067,8 +8237,11 @@ function choiceVisual(k,idx,prompt){
  let s=sceneFor(k,idx)
  if(k==='fen'&&idx===4&&prompt.includes('40 N')&&prompt.includes('6 aralık'))s=scaleDiagram(40,10,6)
  if(k==='mat'&&idx===1&&prompt.includes('düzgün altıgen')){
-  const pts=Array.from({length:6},(_,j)=>[140+77*Math.cos(j*Math.PI/3),103+77*Math.sin(j*Math.PI/3)])
-  s=svg('280 206','<polygon fill="#e2f4ef" stroke="#216456" points="'+pts.join(' ')+'"/>'+pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#187763"/>'+words(140+(x-140)*1.25,108+(y-103)*1.23,'ABCDEF'[j],15)).join(''),'diagram','Düzgün altıgenin köşeleri sırayla A, B, C, D, E ve F.')
+  const pts=Array.from({length:6},(_,j)=>{
+   const a=j*Math.PI/3
+   return [145+64*Math.cos(a),77+64*Math.sin(a),18*Math.cos(a),5+18*Math.sin(a)]
+  })
+  s=pins(pts,true,'Düzgün altıgenin köşeleri sırayla A, B, C, D, E ve F.')
  }
  if(k==='mat'&&idx===8&&prompt.includes('6 satır')&&prompt.includes('9 sütun')&&prompt.includes('8'))s=grid(9,6,'tiles').replaceAll('fill="white"','fill="#bedff9"').replace('koyu bloklar var.', 'yeşil taralı bloklar var. Diğer kareler mavi.')
  if(k==='eng'&&idx===4&&prompt.includes('art at 10.15'))s='<div class="mcSchedule">'+['09.00|Science','10.15|Art','11.30|Maths','12.45|Music'].map(v=>'<div>'+v.split('|').join('<br>')+'</div>').join('')+'</div>'
