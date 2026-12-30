@@ -29,29 +29,6 @@ const clubCatFace=`<path d="M161 81Q147 4 166 10Q187 12 216 41Q239 36 268 45Q300
 <path d="M236 121q-6 12-13 4m13-4q6 12 13 4m-78-2-25-6m27 14-23 6m148-14 26-5m-28 13 25 7"/>
 <g stroke="none" fill="#f67c58"><ellipse cx="190" cy="129" rx="10" ry="5"/><ellipse cx="281" cy="129" rx="10" ry="5"/></g>
 `
-const cat=svg('480 256',`
-<ellipse cx="248" cy="227" rx="207" ry="13" fill="#eeb449" opacity=".46" stroke="none"/>
-<path d="M68 108q35 33 44 2T47 86q-36 10-22-23" stroke-width="2" stroke-dasharray="5 7"/>
-<g transform="translate(18 38) rotate(-13)"><path d="M0 6L67 0 21 41 18 19Z" fill="white"/><path d="M18 19L67 0 25 26 21 41" fill="#9ed7fc"/><path d="M25 26L67 0 38 46Z" fill="#fff"/></g>
-${star(125,71,.8,'#fff')}${star(409,55,1.1,'#ffb024')}${star(448,100,.6)}${star(162,22,.62,'#ff9170')}
-<path d="M153 211q-27-11-16-56 5-23-14-17-21 9-12 49 5 27 42 31" fill="#ed933a"/>
-<path d="M110 158l25 5m-24 15 22 2" stroke-width="7" stroke="#bf6428"/>
-<path d="M149 222Q131 132 232 128T314 219Z" fill="#49b79b"/>
-<path d="M198 213q4-47 36-53 34 5 38 53" fill="#fff7de"/>
-${clubCatFace}
-<path d="M110 221l40-32 116 14 72-6 42 31-121 7Z" fill="#57bba1"/>
-<path d="M117 213l6 8 133 12 116-8v-9" fill="#fff"/>
-<path d="M256 225Q242 214 117 213l37-32q69-3 100 17 31-20 81-11l37 29q-70-8-116 9Z" fill="#fffef8"/>
-<path d="M254 198l2 27m14-23q24-10 54-8m-49 16q26-9 66-8m-186 1 37 2" stroke-width="2" stroke="#a7bdb6"/>
-<g transform="translate(221 208) rotate(-39)"><path d="M0 0l-9-21v-89H9v89Z" fill="#ffcf34"/><path d="M0 0l-9-21H9Z" fill="#ffe3b4"/><path d="M0 0l-3-8h6Z" fill="${ink}"/><rect x="-9" y="-122" width="18" height="20" rx="5" fill="#fa8276"/><path d="M-9-105H9v9H-9z" fill="#f4f4de"/><path d="M1-93v69" stroke="#dc8728" stroke-width="4"/></g>
-<path d="M150 178q12-15 33-14 30-2 30 21t-33 20q-28 0-30-13" fill="#ffb557"/>
-<path d="M193 204l1-8m-11 9 1-9"/>
-<path d="M277 195q2-25 28-24 28 1 28 21 0 13-29 13-27 0-27-10Z" fill="#ffb557"/>
-<path d="M293 204v-8m11 9v-8"/>
-<g transform="translate(331 142)"><path d="M121 55H17Q6 55 6 69t11 14h104Z" fill="#78abf9"/><path d="M121 62H22q-9 8 0 14h99" fill="#fff"/><path d="M13 28h87q13 0 13 14t-13 13H13Z" fill="#fa8368"/><path d="M13 34h82q9 7 0 14H13" fill="#fff"/><path d="M42 40h12v22l-6-5-6 5Z" fill="#ffce34"/><g transform="rotate(5 60 27)"><rect x="0" y="0" width="113" height="27" rx="10" fill="#69ccad"/><path d="M111 6H17q-7 7 0 14h94" fill="#fff"/></g>
-<path d="M58-4C28-37 69-60 81-44 99-57 115-31 101-9Q94 2 84-3T58-4Z" fill="#fa6850"/><path d="M81-40q-3-18 6-25M80-50Q58-48 60-68q21 0 20 18" fill="#58b088"/><path d="M61-35l-3 7" stroke="white" stroke-width="5"/></g>
-<path d="M22 229h433" stroke-width="3"/>
-<g transform="translate(42 185) rotate(-14)"><rect x="0" y="0" width="57" height="29" rx="6" fill="#fa978a"/><path d="M18 0h24v29H18z" fill="#fffefa"/></g>`,'heroArt')
 const art={
  mat:`<g transform="rotate(-12 47 47)"><rect x="17" y="10" width="56" height="73" rx="9" fill="#84b4ff"/><rect x="25" y="18" width="40" height="17" rx="3" fill="#edfff8"/><path d="M44 24h4v6m6-6h5l-5 6" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${26+i%3*14}" y="${42+Math.floor(i/3)*12}" width="9" height="8" rx="2" fill="${i===8?'#f9826e':'white'}" stroke-width="1.6"/>`).join('')}</g><path d="M55 85L83 39l7 46Z" fill="#ffd14e"/><path d="M70 76l9-15 2 15Z" fill="white"/><path d="M80 85v-4m-8 4v-3"/>${star(81,17,.61,'#ffbb30')}`,
  din:`<path d="M61 10C38 27 55 52 81 42 61 73 22 48 34 25Q42 9 61 10Z" fill="#ffcb45"/>${star(73,23,.8,'#fff')}${star(16,42,.55,'#ffc951')}<path d="M10 55q20-3 38 9 15-12 38-9v26q-23-2-38 6-15-8-38-6Z" fill="#9c87da"/><path d="M15 48q22 1 33 14 14-12 33-14v25q-19-1-33 11-12-11-33-11Z" fill="#fffaf1"/><path d="M48 63v21m-25-26 14 5m-14 2 14 5m21-6 15-6m-15 13 15-6" stroke-width="2"/>`,

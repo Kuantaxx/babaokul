@@ -64,43 +64,22 @@ function nav(){
  ${btn('appearance',svg('24 24','<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>','icon'),'viewSettings','aria-label="Görünüm ve karanlık mod" title="Görünüm ve karanlık mod"')}
  ${btn('profile','<span class="avatar">'+escapeHtml((ui.nick.trim()[0]||'Ö').toLocaleUpperCase('tr'))+'</span><span class="user">'+nick()+'</span>'+icon('down'),'profile','aria-label="Öğrenci profilini düzenle"')}</div></div>`
 }
-// Ev ekranındaki çizimler çevrimdışı da kullanılabilir.
-const exploreLabArt=svg('126 94',`
- <g stroke="none" fill="#fff" opacity=".67"><circle cx="55" cy="50" r="40"/><circle cx="88" cy="31" r="23"/></g>
- <ellipse cx="58" cy="85" rx="37" ry="4" fill="#7bc4ce" stroke="none" opacity=".5"/>
- <g transform="rotate(-16 53 49)">
- <circle cx="53" cy="49" r="33" fill="#5fbdf3"/>
- <path d="M23 36Q29 22 44 17L52 26L47 32L39 30L37 37L29 41V49L21 45Z M56 16Q76 19 83 35L73 39L68 36L61 38L63 31L54 29L58 24L52 16Z M60 45L75 41L85 50Q85 67 68 78L66 69L69 61L59 56L54 51Z M24 65L36 55L44 59L46 65L41 71L41 79Q31 75 24 65Z" fill="#6bde9a" stroke-width="1.8"/>
- <path d="M66 20Q88 48 62 80A33 33 0 0 0 66 20" stroke="none" fill="#084674" opacity=".17"/>
- <path d="M30 33Q35 26 42 24" stroke="#fff" stroke-width="4"/>
- </g>
- <path d="M20 40C-22 90 61 75 101 42" stroke-dasharray="3 5" stroke-width="2"/>
- <g class="orbitMoon">
- <circle cx="97" cy="29" r="19" fill="#fffdf2"/>
- <path d="M108 14Q114 40 87 45A19 19 0 0 0 108 14" fill="#c6cbd9" stroke="none"/>
- <g fill="#c5cbd7" stroke="none"><circle cx="88" cy="24" r="4.8"/><circle cx="100" cy="34" r="3.6"/><circle cx="101" cy="19" r="2.6"/></g>
- </g>
- ${star(18,18,.62,'#ffcb42')}${star(104,66,.91,'#ffcf4e')}${star(69,8,.43)}
-`,'exploreArt')
-const exploreGameArt=svg('126 94',`
- <circle cx="63" cy="46" r="42" fill="#fff" fill-opacity=".5" stroke="none"/>
- <ellipse cx="67" cy="85" rx="39" ry="4" fill="#b6a4ee" stroke="none" opacity=".45"/>
- <g class="playPad">
- <g transform="rotate(-11 65 48)">
- <path d="M64 27C60 12 76 15 79 7" stroke-width="4"/>
- <path d="M47 22H81Q106 22 110 66C112 83 96 85 88 72L80 62H49L40 73C30 86 15 82 18 64Q24 22 47 22Z" fill="#aa8cf2"/>
- <path d="M44 20H83Q103 20 107 59C109 75 98 76 89 66L81 56H48L38 67C29 77 18 73 21 56Q27 20 44 20Z" fill="#fffdf5"/>
- <path d="M38 30H46V37H53V45H46V52H38V45H31V37H38Z" fill="#a48bed" stroke-width="2"/>
- <circle cx="80" cy="45" r="5.8" fill="#ff8473"/><circle cx="91" cy="35" r="5.8" fill="#ffce57"/>
- <path d="M61 47H67" stroke-width="3.5"/>
- </g></g>
- ${star(15,39,.8)}${star(106,14,.76,'#fbc345')}${star(43,15,.5,'#fff')}
-`,'exploreArt')
-function exploreShortcuts(){
- return `<section class="exploreLinks" aria-label="Deneyler ve oyunlar">
- ${btn('lab',exploreLabArt+'<span><b>Fen laboratuvarı</b><small>Hücre, Ay ve kuvvet</small></span>'+icon('arrow'),'exploreLink exploreLab')}
- ${btn('learn',exploreGameArt+'<span><b>Oyunla öğren</b><small>İşlem yap, ipucu bul</small></span>'+icon('arrow'),'exploreLink exploreGame')}
- </section>`
+function homeActivities(){
+ const daily=todayPractice()
+ const status=daily?.status==='done'?sum(grade(daily))+' puan · Sonucu gör':daily?daily.answers.filter(Boolean).length+' / 5 yanıt · Devam et':'Kısa bir tur'
+ const actions=[
+  ['dailyFive','dailyStar','Günün 5 Sorusu',status],
+  ['testList','testBoard','Test çöz',sum(keys.map(k=>choiceBank[k].length))+' soru · 4 seçenek'],
+  ['lab','labFlask','Fen laboratuvarı','Deneyleri keşfet'],
+  ['learn:games','gamePad','Oyunla öğren','Bir oyun seç']
+ ]
+ return `<section class="homeActivities" aria-label="Bugün ne yapmak istersin?">
+ ${actions.map(([act,cls,title,note])=>btn(act,`<span class="activityArt" aria-hidden="true"></span><b>${title}</b><small>${note}</small>`,'homeActivity '+cls)).join('')}
+ </section>
+ <div class="homeTools">
+ ${coachBanner()}
+ ${btn('practice',icon('settings')+'<span><b>Kendi testini oluştur</b><small>Ders, süre ve soru sayısı seç</small></span>'+icon('arrow'),'buildTest')}
+ </div>`
 }
 const taleBook=svg('96 96',`
  <path d="M9 45L48 56L87 45L90 79Q68 77 48 89Q31 78 6 79Z" fill="#ba96ed"/>
@@ -133,19 +112,21 @@ function home(){
  const pick=upcoming[0]?.k||'mat'
  const plan=ui.plan.filter(t=>t.date===today())
  const done=plan.filter(t=>t.done).length
- const welcome=ui.nick.trim()?'Merhaba, '+nick()+'!':'Bugün ne çalışalım?'
- show('home',`<div class="dash"><div>
- <section class="hero"><div class="intro"><div class="eyebrow">5. SINIF <em>•</em> 1. DÖNEM</div>
- <h1>${welcome}</h1>
- <p>${active?recordName(active,shortName)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
- ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
+ const welcome=ui.nick.trim()?'Merhaba, '+nick()+'!':active?'Devam edelim mi?':'Hazır mısın?'
+ const next=active?recordName(active,shortName)+'<br>'+label(active):upcoming.length?
+  'Sıradaki sınavın <b>'+shortName(pick)+'</b><br>'+dateText(upcoming[0].date,{day:'numeric',month:'long',weekday:'long'}):
+  'Bugün hangi dersi keşfetmek istersin?'
+ const start=active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):
+  upcoming.length?btn('choose:'+pick,(tables[pick]?'Yazılıya hazırlan':'Derse git')+icon('arrow'),'primary'):btn('catalog','Derslerimi aç'+icon('arrow'),'primary')
+ show('home',`<div class="dash clubHome"><div class="homeDesk">
+ <section class="flight"><div class="flightCopy">
+ <h1>${welcome}</h1><p>${next}</p>${start}
+ </div></section>
  ${myAssignments()}
- ${practiceCard()}
- ${btn('testList',icon('book')+'<span class="mcTestShortcut"><b>Dört seçenekli testler</b><small>'+keys.length+' ders · '+sum(keys.map(k=>choiceBank[k].length))+' soru</small></span>'+icon('arrow'),'btn mcAll')}
- ${exploreShortcuts()}
  ${latestAssessment()}
- ${guardianLink()}
- ${coachBanner()}
+ ${homeActivities()}
+ </div>
+ <div class="homeSubjects">
  <div class="row spread heading"><h2>Derslerim</h2>${btn('filter:all','Tüm dersler'+icon('arrow'),'link')}</div>
  <div class="cards">${mine().sort((a,b)=>Number(!tables[a])-Number(!tables[b])||(examDay(a)||'z').localeCompare(examDay(b)||'z')).map(subjectCard).join('')}</div>
  <div class="actions">${btn('manage',icon('plus')+'Seçmeli ders ekle','btn')}</div></div>
@@ -154,6 +135,7 @@ function home(){
  ${plan.length?'<div class="planMeter"><div style="width:'+done/plan.length*100+'%"></div></div><small>'+done+' / '+plan.length+' tamamlandı</small>'+taskRows(plan,true):
  `<div class="suggestion"><div class="row">${tile(pick)}<div><b>${shortName(pick)}</b><small>Önerilen kısa tekrar</small></div></div>${btn('quick:'+pick,'Tekrara başla'+icon('arrow'),'softBtn')}</div>`}
  ${btn('plan','Planımı aç'+icon('arrow'),'link')}</section>
+ ${guardianLink()}
  <section class="panel"><div class="row spread"><h3>Sınav takvimim</h3>${btn('dates',icon('edit'),'round','aria-label="Sınav tarihlerini düzenle"')}</div>
  ${dateRows(upcoming.slice(0,6))}${btn('plan','Tüm takvim'+icon('arrow'),'link')}</section>
  <section class="panel"><h3>Tekrar defterim</h3><p>${weakItems().length?'Tekrar edilecek '+weakItems().length+' soru var.':'Zorlandığın sorular burada toplanır.'}</p>${btn('mistakes','Defteri aç'+icon('arrow'),'link')}</section></aside></div>

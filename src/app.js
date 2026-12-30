@@ -372,7 +372,15 @@ document.addEventListener('click',e=>{
  case 'coachQuick':{const [k,i]=arg.split('-');startQuiz(k,[Number(i)]);break}
  case 'coachLab':labView(discoveryLabs.findIndex(([id])=>id===arg),true);break
  case 'coachGame':gameView(arg.startsWith('MAT')?'mat':'tur',true);break
- case 'learn':learnView();break
+ case 'learn':
+  learnView()
+  if(arg==='games'){
+   const heading=$('#gamesHeading')
+   heading.tabIndex=-1
+   heading.focus({preventScroll:true})
+   heading.scrollIntoView({block:'start'})
+  }
+  break
  case 'listen':listenView(arg);break
  case 'week':weekView();break
  case 'family':familyView();break

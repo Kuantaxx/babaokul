@@ -1,0 +1,132 @@
+/* Home artwork is part of the offline bundle. The controls remain ordinary buttons. */
+@media screen{
+ .clubHome{grid-template-rows:auto 1fr;row-gap:0}
+ .homeDesk,.homeSubjects{container-type:inline-size}
+ .clubHome>.side{grid-column:2;grid-row:1 / 3}
+ .flight{
+  position:relative;isolation:isolate;display:flex;align-items:center;
+  overflow:hidden;border-radius:26px;background:#4ac7dd;color:#123956;
+  min-height:222px;min-height:max(218px,33.33cqi);
+  box-shadow:0 3px 0 #1355781f
+ }
+ .flight:before,.flight:after{content:"";position:absolute;inset:0;z-index:-1}
+ .flight:before{background:url(ucan-kitap.webp) 59% bottom / 100% auto no-repeat;mask-image:linear-gradient(0deg,black 32cqi,transparent 33.33cqi)}
+ .flight:after{background:linear-gradient(90deg,#c7f7ffb5,transparent 64%)}
+ .flightCopy{width:50%;padding:22px 0 24px 5%;overflow-wrap:anywhere}
+ .flight h1{font-size:34px;font-size:clamp(30px,5.5cqi,50px);letter-spacing:-.048em;font-weight:1000;line-height:1.08;text-wrap:balance}
+ .flight p{font-size:16px;font-size:clamp(16px,2.16cqi,19px);line-height:1.42;margin:12px 0 19px;font-weight:750;color:inherit;text-wrap:balance}
+ .flight b{font-weight:950}
+ .clubHome .flight .primary{min-height:48px;gap:15px;padding:10px 19px;color:white;background:#123b60;border:0;border-radius:15px;box-shadow:0 4px 0 #082840;font-size:16px}
+ .flight .primary:hover{filter:brightness(1.16)}
+ .clubHome .flight .primary:active{transform:translateY(3px);box-shadow:0 1px 0 #082840}
+ .clubHome .flight .primary:focus-visible{outline-color:#fff}
+ .homeActivities,.homeTools{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+ .homeActivity{
+  background:var(--paper);color:var(--pen);box-shadow:0 4px 0 var(--rim);border:1.5px solid var(--rim);
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+  padding:14px 5px 16px;border-radius:22px;gap:0;text-align:center;line-height:1.22;
+  transition:transform .18s,box-shadow .18s
+ }
+ .dailyStar{--paper:#fff1bb;--pen:#704006;--rim:#edcb65}
+ .testBoard{--paper:#ddecff;--pen:#204679;--rim:#aacaf0}
+ .labFlask{--paper:#ccf6ed;--pen:#085854;--rim:#83d5c6}
+ .gamePad{--paper:#ede3ff;--pen:#502b7f;--rim:#cfb2ef}
+ .activityArt{
+  display:block;width:80px;width:clamp(70px,11cqi,100px);aspect-ratio:1;
+  margin:0 auto 10px;background:url(kulup-simgeleri.webp) 0 0 / 200% 200% no-repeat;
+  transition:transform .18s ease-out;filter:drop-shadow(0 4px 2px #25205012)
+ }
+ .testBoard .activityArt{background-position:100% 0}
+ .labFlask .activityArt{background-position:0 100%}
+ .gamePad .activityArt{background-position:100% 100%}
+ .homeActivity b{font-size:17px;font-size:clamp(16px,2.4cqi,21px);font-weight:950;letter-spacing:-.035em}
+ .homeActivity small{color:inherit;font-size:14px;font-weight:710;margin-top:4px}
+ .homeActivity:is(:hover,:focus-visible) .activityArt{transform:translateY(-3px) rotate(-6deg) scale(1.06)}
+ .homeActivity:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rim)}
+ .homeTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .homeTools button{display:flex;text-align:left;justify-content:flex-start;gap:12px;margin:0;padding:13px 15px;background:white;border:1px solid var(--edge);border-radius:17px;box-shadow:var(--lift)}
+ .homeTools button:hover{border-color:var(--green)}
+ .homeTools button b{font-size:17px;font-weight:900;line-height:1.22;letter-spacing:-.03em}
+ .homeTools button small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+ .homeTools .coachArt{width:54px}
+ .buildTest>.icon:first-child{background:#e2f4ff;color:#215498;padding:10px;border-radius:15px;width:44px;height:44px;flex:none}
+ .homeTools .icon:last-child{margin-left:auto;color:var(--green);flex:none}
+ .clubHome .side{display:flex;flex-direction:column;gap:17px;min-width:0}
+ .clubHome .side>.panel,.clubHome .side>.familyEntry{width:100%;margin:0}
+ .clubHome .side .round{width:44px;height:44px}
+ .clubHome .side .link{min-height:44px}
+ .clubHome .side .suggestion{margin-top:9px}
+ .clubHome .side .familyEntry{font-size:16px;gap:11px;overflow-wrap:anywhere;padding:15px}
+ .clubHome .side .familyEntry small{font-size:13px}
+ .clubHome .heading{margin:24px 0 10px}
+ .clubHome .heading h2{font-size:25px}
+ .clubHome .card{border-radius:18px}
+ .clubHome .card:hover{border-color:var(--tone)}
+ [data-mode="dark"] .flight{background:#39a5b9;color:white}
+ [data-mode="dark"] .flight:before{filter:brightness(.84)}
+ [data-mode="dark"] .flight:after{background:linear-gradient(90deg,#0b294afc 0%,#0b3654e8 30%,#0c375291 48%,transparent 68%)}
+ [data-mode="dark"] .clubHome .flight .primary{color:#103147;background:#ffda75;box-shadow:0 4px 0 #bf8238}
+ [data-mode="dark"] .dailyStar{--paper:#45351f;--pen:#ffe7a4;--rim:#896834}
+ [data-mode="dark"] .testBoard{--paper:#1e3658;--pen:#d5e8ff;--rim:#45699a}
+ [data-mode="dark"] .labFlask{--paper:#163d40;--pen:#b5fff2;--rim:#387975}
+ [data-mode="dark"] .gamePad{--paper:#382951;--pen:#eddcff;--rim:#725598}
+ [data-mode="dark"] .homeTools button{background:#192c36}
+ [data-mode="dark"] .buildTest>.icon:first-child{color:#bee2ff;background:#224360}
+ [data-mode="dark"] .clubHome .softBtn{color:#12332b;background:#86e1bf}
+ @container (max-width:680px){
+  .homeActivities,.homeTools{gap:10px}
+  .homeActivity small{font-size:13px}
+  .homeTools button{gap:9px;padding:12px}
+  .homeTools .coachArt{width:47px}
+  .homeTools button b{font-size:16px}
+  .homeActivity{border-radius:18px}
+ }
+ @container (max-width:595px){
+  .homeActivities{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px;margin-top:15px}
+  .homeActivity{padding:9px 4px 12px}
+  .homeActivity small{margin-top:3px}
+  .activityArt{width:clamp(54px,16cqi,78px);margin-bottom:6px}
+  .homeTools{margin-top:17px}
+  .homeTools button{align-items:center;padding:12px 10px;line-height:1.2}
+  .homeTools button small,.homeTools .icon:last-child{display:none}
+  .homeTools .coachArt{width:41px}
+  .buildTest>.icon:first-child{width:34px;height:34px;padding:7px;border-radius:10px}
+  .homeTools button b{font-size:15px}
+  .flight{border-radius:21px;min-height:max(201px,42.66cqi)}
+  .flight:before{background-size:128% auto;background-position:46% bottom;mask-image:linear-gradient(0deg,black 40.7cqi,transparent 42.65cqi)}
+  .flight:after{background:linear-gradient(90deg,#c8f7ffed,transparent 63%)}
+  .flightCopy{width:55%;padding:18px 0 19px 4.5%}
+  .flight h1{font-size:clamp(24px,6.9cqi,34px)}
+  .flight p{font-size:14px;margin:10px 0 14px}
+  .clubHome .flight .primary{font-size:14px;padding:10px 12px;min-height:44px;gap:6px;border-radius:12px}
+  .clubHome .heading h2{font-size:22px}
+ }
+ @container (max-width:345px){
+  .homeActivity b,.homeTools button b{font-size:14px}
+  .homeTools button{padding:10px 7px;gap:5px}
+  .homeTools .coachArt,.buildTest>.icon:first-child{width:30px}
+  .homeActivity small{font-size:12px}
+  .clubHome .flight .primary .icon{display:none}
+  .clubHome .flight .primary{padding:10px}
+  .flightCopy{width:57%}
+ }
+ @media(max-width:940px){
+  .clubHome{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:14px}
+  .clubHome>.side:not(.panel){display:contents}
+  .clubHome .side>.panel{order:3}
+  .clubHome .side>.familyEntry{grid-column:1/-1;order:1;min-height:50px;padding:10px 15px}
+  .clubHome .side>.familyEntry span{display:flex;align-items:center;gap:12px}
+  .clubHome .side>.familyEntry small{margin:0}
+  .homeDesk,.homeSubjects{grid-column:1/-1}
+  .homeSubjects{order:2}
+  .clubHome .heading{margin:1px 0 10px}
+ }
+ @media(max-width:600px){
+  .clubHome{grid-template-columns:minmax(0,1fr);gap:12px}
+  .clubHome .side>.familyEntry span{display:block}
+  .clubHome .side>.familyEntry small{margin-top:2px}
+ }
+ @media(prefers-reduced-motion:reduce){
+  .homeActivity:is(:hover,:focus-visible) .activityArt,.homeActivity:active,.clubHome .flight .primary:active{transform:none}
+ }
+}

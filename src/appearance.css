@@ -35,10 +35,10 @@
  @media(max-width:365px){.rail .brand{font-size:17px;gap:4px}.rail .logo{width:30px}.mast .profile .icon{display:none}.viewGroup button{font-size:14px}}
  @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
  :root[data-mode="dark"]{color-scheme:dark;--ink:#eaf6f4;--bg:#0f1c25;--edge:#37515d;--muted:#b0c6ce;--green:#86e1bf;--soft:#24433e;--lift:0 5px 14px #06131c26}
- [data-mode="dark"] :is(.stim,.inkPaper,.artScroll,.cellFrame,.moonBox,.inkTop,.mcBadge,.bubble,.arr,.localNote,.hero,.exploreLink,.gmStage,.avatar,.inkChips,.qrBox,.familyQR){color-scheme:light;--ink:#193932;--green:#12634f;--muted:#50675f;--edge:#dce6e1;--soft:#e0f4ea;--bg:#eef5f4;color:var(--ink)}
+ [data-mode="dark"] :is(.stim,.inkPaper,.artScroll,.cellFrame,.moonBox,.inkTop,.mcBadge,.bubble,.arr,.localNote,.gmStage,.avatar,.inkChips,.qrBox,.familyQR){color-scheme:light;--ink:#193932;--green:#12634f;--muted:#50675f;--edge:#dce6e1;--soft:#e0f4ea;--bg:#eef5f4;color:var(--ink)}
  [data-mode="dark"] :is(.inkTop,.mcBadge){color:white}
- [data-mode="dark"] :is(.primary,.tab[aria-pressed=true],.step.this):not(.hero *){background:#86e1bf;color:#122920;border-color:#86e1bf}
- [data-mode="dark"] .primary:hover:not(.hero *){background:#a3f4d6}
+ [data-mode="dark"] :is(.primary,.tab[aria-pressed=true],.step.this):not(.flight *){background:#86e1bf;color:#122920;border-color:#86e1bf}
+ [data-mode="dark"] .primary:hover:not(.flight *){background:#a3f4d6}
  [data-mode="dark"] .mcOption[aria-pressed=true]{background:#24433e;color:#eaf6f4;border-color:#86e1bf}
  [data-mode="dark"] .mcOption[aria-pressed=true] b{background:#86e1bf;color:#122920}
  [data-mode="dark"] .mcOption b{background:#294450;color:#d1e9e4}
@@ -49,7 +49,6 @@
  [data-mode="dark"] .inkPaper{background:#fff}
  [data-mode="dark"] :focus-visible{outline-color:#71bcff}
  [data-mode="dark"] .qrBox{background:white}
- [data-mode="dark"] .hero .primary{color:white}
  [data-mode="dark"] .inkTools [data-ink=color]{background:#fff}
  [data-mode="dark"] .inkEdit{background-color:#0b1821}
 }
