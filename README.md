@@ -21,6 +21,16 @@ Ana sayfadan **Dört seçenekli testler** bölümünü açın. 33 derste toplam 
 
 Veli, sonucu inceleyebilir, her soruya yorum gönderebilir ve eksikleri ödev olarak atayabilir. Test puanı otomatik hesaplanır. Tam testler tam sınav ortalamasına ve bildirimlerine dahildir. Mini testler ayrı kaydedilir. Açık uçlu yazılılarda veli puanlaması sürer.
 
+## Günlük çalışma ve karma testler
+
+[Kendi testini oluştur](https://kuantaxx.github.io/babaokul/?sayfa=calisma) · [Test gelişim karnesi](https://kuantaxx.github.io/babaokul/?sayfa=karne)
+
+- Ana sayfadaki **Günün 5 Sorusu**, öğrencinin derslerinden önce yanlış veya boş bıraktığı soruları, sonra görmediği soruları getirir. Yaklaşan yazılılar da dikkate alınır. Aynı düğme yarım çalışmayı veya günün sonucunu açar.
+- **Kendi testini oluştur** bölümünde **Temizle** düğmesine dokunup istediğiniz dersleri seçin. Tümü, yeni, yanlış ve boş veya işaretli sorulardan bir havuz seçin. Soru sınırı 5, 10, 15 veya 20 olabilir. Süresiz çalışabilir ya da 5, 10 veya 20 dakika ayırabilirsiniz. Yarım kalan testlerdeki sorular ayrılır. Kalan havuz küçükse testteki gerçek soru sayısını başlamadan görürsünüz.
+- **Gelişimim** ve bağlı telefonun **Veli paneli**, her sorunun en son sonucunu ve son yedi gündeki çalışma sayısını gösterir. Öğrenci **Derslere göre incele** bölümünden eksik sorulara dönebilir. Veli, karma çalışmaya yorum yazabilir ve eksik sorulardan ödev gönderebilir.
+
+Bu alıştırmalar mevcut 330 soruyu kullanır. Tam sınav ortalamasına katılmaz ve tam sınav bildirimi oluşturmaz. Ödev teslimi bildirimleri devam eder.
+
 ## Görünüm ve büyütme
 
 Profilin yanındaki yarım daire simgesinden **Cihaz**, **Açık** veya **Karanlık** temasını ve soru yazısı boyutunu seçin. Çizimler ve el yazısı kâğıdı özgün renklerini korur. Soru çizimine dokunarak ayrı pencerede üç kata kadar büyütebilirsiniz.
@@ -98,6 +108,7 @@ npm install --no-save --no-package-lock playwright
 python3 build.py
 for suite in test.cjs *-test.cjs question-audit.cjs; do node "$suite" || exit 1; done
 node homework-test.cjs --choice
+node homework-test.cjs --mixed
 ```
 
 Hücre modelinin görünüşünü değiştirdiğinizde ilk derlemenin ardından `node cell-previews.cjs` çalıştırıp uygulamayı yeniden derleyin. Veli hizmetinin kodu `family-api/` dizinindedir. Ayrı bir Vercel projesi, özel Blob alanı, `BLOB_READ_WRITE_TOKEN` ile `TABLET_HASH` ve `PUSH_PRIVATE` ortam değişkenleri kullanılır. Kurulum bilgileri depoya eklenmez. Veli testi yerel örnek veri ve taklit sunucu kullanır. Three.js, qrcode-generator ve Nunito lisansları kaynak dizininde yer alır. Resmî materyallerin ve görsellerin kaynakları [kontrol belgesinde](Kontrol-ve-Kaynaklar.md) ve ilgili etkinliklerde verilmiştir.

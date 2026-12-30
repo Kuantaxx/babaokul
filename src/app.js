@@ -183,7 +183,7 @@ function review(){
  if(current.homework&&familyDevice?.writer)return submittedTask(current)
  const t=current,n=t.q.length
  show('review',`<div class="narrow"><h1>${t.left===0?'Süre doldu. ':''}Birlikte puanlayın</h1>
- <p>${name(t.k)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
+ <p>${recordName(t)} · ${label(t)}</p><p>Ekrandaki veya kâğıttaki yanıtı örnekle karşılaştırın. Doğru yaptığı her bölümün kutusunu işaretleyin. Aynı anlamı taşıyan farklı cevapları da kabul edin. Boş veya yanlış bölümleri işaretlemeyin.</p>
  ${familyDevice?.writer?'<p class="familyStatus" role="status">Velin telefonundan puanlayabilir. Sınavı aktarırken internet bağlantısını açık tut.</p>':''}
  <div class="bar row spread"><strong id="total">${sum(grade(t))} / 100</strong>${btn('complete','Puanlamayı bitir'+icon('check'),'primary')}</div>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
@@ -201,17 +201,17 @@ document.addEventListener('change',e=>{
 function weak(t){return t.q.filter((x,i)=>!t.marks[i].every(Boolean))}
 function result(){
  const t=current,scores=grade(t),lost=weak(t)
- show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${name(t.k)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
+ show('result',`<div class="narrow">${btn('stats',icon('back')+'Sonuçlarım','link')}<div class="panel"><div class="row spread title"><div><h2>${recordName(t)}</h2><p>${label(t)}</p></div><strong class="score">${sum(scores)}<small>100 üzerinden</small></strong></div>
  ${t.parentAt?'<p>'+(isChoice(t)?'Velin inceledi':'Velin puanladı')+' · '+familyTime(t.parentAt)+(t.selfMarks?' · Önceki puanın '+sum(grade({...t,marks:t.selfMarks}))+' / 100':'')+'</p>':''}
- ${isChoice(t)?choiceBreakdown(t):''}
+ ${practiceResults(t)}${isChoice(t)?choiceBreakdown(t):''}
  ${parentSummary(t)}
- <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>getQ(x).name))].join(' · '):isChoice(t)?'Tüm soruları doğru yanıtladın.':'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
+ <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>questionTitle(t,t.q.indexOf(x),getQ(x))))].join(' · '):isChoice(t)?'Tüm soruları doğru yanıtladın.':'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
  ${isChoice(t)?'':labFollowUp(lost)}
  ${coachResult(t)}
- <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${isChoice(t)?btn('testHub:'+t.k,'Testlere dön'):t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${isChoice(t)?'<b>Otomatik puan</b>':t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!isChoice(t)&&!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
+ <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${isPractice(t)?btn('practice','Yeni test oluştur'):isChoice(t)?btn('testHub:'+t.k,'Testlere dön'):t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${isChoice(t)?'<b>Otomatik puan</b>':t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!isChoice(t)&&!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra&&!isChoice(t)?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${q.name} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${questionTitle(t,i,q)} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
 }
@@ -219,8 +219,9 @@ function stats(){
  show('stats',`<div class="narrow"><div class="row spread jbHead"><h1>Gelişimim</h1>${btn('family','Haftalık veli özeti'+icon('arrow'))}</div><p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
  ${guardianLink()}
  ${coachBanner()}
+ ${practiceMetrics(historyList)}
  ${overview()}${discoveryStats()}
- ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${name(t.k)}</h3>${t.parentAt?'<small>'+(isChoice(t)?'Velin inceledi':'Veli puanı')+' · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
+ ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${recordName(t)}</h3>${t.parentAt?'<small>'+(isChoice(t)?'Velin inceledi':'Veli puanı')+' · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
 function guide(){
  show('guide',`<article class="narrow"><h1>Çalışma rehberi</h1><section class="panel"><h2>Nereden başlayalım?</h2>
@@ -247,6 +248,10 @@ function guide(){
  <h2>Veli telefondan nasıl takip eder?</h2>
  <p>Tablette aileye özel kurulum kodunu okutun. Doğru profili seçtiyseniz paylaşımı açın. Telefonla tabletin gösterdiği ikinci kodu okutun. Telefonda Bildirimleri aç ile izin verin. Yanıtlar ve çözümler bölümünde Puanla seçeneğini kullanın. Bağlantıyı gizli tutun. Paylaşım açıksa biten sınavlar, yanıtlar ve haftalık etkinlik sayıları şifrelenerek aktarılır. Sonuç ekranında Tüm çözümleri aç ile yanıtları inceleyebilirsiniz.</p>
  ${btn('parent','Veli paneli')}
+ <h2>Günün 5 Sorusu ve özel testler</h2>
+ <p>Günün 5 Sorusu seçtiğin derslerden önce yanlış ve boş bıraktıklarını, sonra yeni soruları getirir. Yaklaşan sınavların da dikkate alınır. Yarım kaldıysa aynı düğmeden devam et.</p>
+ <p>Kendi testini oluştururken birden çok ders, süre ve soru sayısı seçebilirsin. İşaretli havuzu her sorunun son tamamlanan denemesindeki bayrağı kullanır. Yarım kalan testlerdeki sorular ayrılır. Gelişimim ekranında son yanıtına göre hangi sorularını düzelttiğini görebilirsin.</p>
+ ${btn('practice','Kendi testini oluştur')}
  <h2>Dört seçenekli testler</h2><p>Derslerim içinden bir ders seçip Dört seçenekli test’i aç. A, B, C veya D düğmesine dokun. Kalemle işlem yapabilirsin. Puanı için seçeneğe dokunman gerekir. Tam test 10 sorudur. İki mini test aynı soruları beşerli gruplar hâlinde içerir.</p>
  ${btn('testList','Tüm testler')}
  <h2>Veli ödevini nasıl çözerim?</h2>
@@ -336,6 +341,9 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'appearance':appearanceMenu();break
  case 'inspection':inspectionView(keys.includes(arg)?arg:'');break
+ case 'dailyFive':startDaily();break
+ case 'practice':practiceBuilder(keys.includes(arg)?arg:'');break
+ case 'prRepeat':practiceBuilder(keys.includes(arg)?arg:'','missed');break
  case 'testList':choiceCatalog();break
  case 'testHub':duration=0;choiceHub(arg);break
  case 'testTime':duration=j;main.querySelectorAll('.mcTimes button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));break
@@ -440,7 +448,7 @@ document.addEventListener('click',e=>{
   break}
  case 'retry':course=current.k;scenario=current.s;form=current.f;begin(weak(current),true,!!current.extra);break
  case 'alternate':course=current.k;scenario=current.s;form=course==='mat'&&current.f>=6?(current.f===10?2:current.f+1):({0:1,1:5,2:3,3:0,4:0,5:6,6:2})[current.f];duration=40;detail();break
- case 'remove':ask('Bu kaydı silelim mi?',name(historyList[j].k)+' · '+label(historyList[j])+' yanıtlarıyla birlikte silinecek.','delete:'+j,'Sil');break
+ case 'remove':ask('Bu kaydı silelim mi?',recordName(historyList[j])+' · '+label(historyList[j])+' yanıtlarıyla birlikte silinecek.','delete:'+j,'Sil');break
  case 'delete':historyList.splice(j,1);save();stats();break
  default:portalAction(a,arg,j)
  }

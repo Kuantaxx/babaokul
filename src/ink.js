@@ -53,10 +53,10 @@ function inkStroke([kind,color,width,data]){
  return '<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="'+inkColors[color]+'" opacity="'+(kind==='marker'?.42:1)+'" stroke-width="'+width+'" d="'+(data?inkPath(inkUnpack(data)):'')+'"/>'
 }
 function inkSheet(t,i,editable=false){
- const q=getQ(t.q[i]),s=t.ink[i],pts=splitPts(t.q.length,i,q.parts?.length||2)
+ const k=questionCourse(t,i),q=getQ(t.q[i]),s=t.ink[i],pts=splitPts(t.q.length,i,q.parts?.length||2)
  const tasks=q.parts?q.parts.map((_,j)=>partMarkup(null,i,q,j,pts[j])).join(''):'<div class="prompt">'+q.text+'</div><div class="writing essay"></div>'
- return `<div class="inkWindow ${editable?'inkEdit':'inkRead'}"><div class="inkSize"><article class="inkPaper" data-paper="${s.paper}" lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}">
- <div class="inkCaption"><b>${short(t.k)} · Soru ${i+1}</b><span>${points(t.q.length,i)} puan</span></div>
+ return `<div class="inkWindow ${editable?'inkEdit':'inkRead'}"><div class="inkSize"><article class="inkPaper" data-paper="${s.paper}" lang="${k==='eng'?'en':k==='de'?'de':'tr'}">
+ <div class="inkCaption"><b>${shortName(k)} · Soru ${i+1}</b><span>${points(t.q.length,i)} puan</span></div>
  ${stimulus(q.fig)}${tasks}<div class="inkExtra writing" style="height:${s.extra*288}px" ${s.extra?'':'hidden'}></div>
  <svg class="inkLayer" aria-label="El yazısı" role="img">${s.lines.map(inkStroke).join('')}</svg>
  </article></div></div>`
@@ -94,7 +94,7 @@ function fitSheets(){
 const inkPrefs={tool:'pen',color:0,marker:5,size:1,stylus:ui.penOnly===true}
 function inkExam(t,i){
  const prefs=inkPrefs
- const s=(t.ink??={})[i]??={paper:t.k==='mat'?1:0,extra:0,lines:[]}
+ const s=(t.ink??={})[i]??={paper:questionCourse(t,i)==='mat'?1:0,extra:0,lines:[]}
  const tools=[['pen','Kalem'],['marker','Fosforlu'],['line','Cetvel'],['erase','Silgi'],['hand','Kaydır']]
  const control=(k,label,show=false)=>'<button type="button" data-ink="'+k+'" title="'+label+'" aria-label="'+label+'">'+inkIcon(k)+(show?'<span>'+label+'</span>':'')+'</button>'
  const last=i===t.q.length-1

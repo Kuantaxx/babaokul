@@ -103,7 +103,7 @@ function bindGrade(node,t){
  $('#submitGrade').onclick=()=>{
   const count=markDraft.comments.filter(x=>x.trim()).length
   const blank=isChoice(t)?0:markDraft.marks.filter(row=>!row.some(Boolean)).length
-  popup.innerHTML=`<h2>${name(t.k)} · ${sum(grade(markDraft))} / 100</h2>
+  popup.innerHTML=`<h2>${recordName(t)} · ${sum(grade(markDraft))} / 100</h2>
    <p>${blank?blank+' soruya sıfır puan verdiniz. ':''}${count?count+' soruya yorum yazdınız. ':''}Değerlendirmeyi gönderelim mi? Bildirim açıksa tablete haber verilecek.</p>
    <p id="gradeMessage" role="status"></p><div class="jbActions"><button id="backGrade" class="btn">Geri dön</button><button id="confirmGrade" class="primary">Kaydet</button></div>`
   popup.showModal()
@@ -156,7 +156,7 @@ function latestAssessment(){
  const last=historyList.filter(t=>t.parentAt&&t.status==='done').sort((a,b)=>b.parentAt-a.parentAt)[0]
  if(!last)return ''
  const count=last.parentComments?.filter(Boolean).length||0
- return btn('open:0',icon('book')+'<span><b>Velin değerlendirdi · '+short(last.k)+'</b><small>'+sum(grade(last))+' / 100'+(count?' · '+count+' yorum':'')+' · Sonucu gör</small></span>'+icon('arrow'),'familyEntry latestGrade','data-id="'+last.id+'"')
+ return btn('open:0',icon('book')+'<span><b>Velin değerlendirdi · '+recordName(last,short)+'</b><small>'+sum(grade(last))+' / 100'+(count?' · '+count+' yorum':'')+' · Sonucu gör</small></span>'+icon('arrow'),'familyEntry latestGrade','data-id="'+last.id+'"')
 }
 let requestedResult=''
 function requestResult(ticket){

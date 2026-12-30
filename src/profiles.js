@@ -37,7 +37,14 @@ function validateBackup(data){
   if(t.selfMarks!=null)requireValid(arr(t.selfMarks)&&t.selfMarks.length===t.q.length&&t.selfMarks.every((m,i)=>arr(m)&&m.length===t.marks[i].length&&m.every(x=>typeof x==='boolean')))
   requireValid(int(t.id)&&keys.includes(t.k)&&int(t.s)&&int(t.f)&&forms[t.f]&&['exam','review','done'].includes(t.status))
   requireValid(arr(t.q)&&t.q.length&&int(t.i)&&t.q[t.i]&&(!t.personal||Object.hasOwn(bank,t.personal)||t.personal===bonusCode))
-  if(isChoice(t))requireValid([0,1,2].includes(t.s)&&t.q.every((x,i)=>validChoiceRef(x,t.k)&&t.marks[i].length===1&&(!t.answers[i]||getQ(x).choices.includes(t.answers[i]))))
+  if(isChoice(t)){
+   requireValid([0,1,2,3,4].includes(t.s))
+   if(isPractice(t)){
+    requireValid((t.extra===true||t.retry===true)&&t.q.length<=20&&new Set(t.q.map(tagOf)).size===t.q.length)
+    if(t.s===3&&!t.retry)requireValid(t.q.length===5)
+   }
+   requireValid(t.q.every((x,i)=>validChoiceRef(x,isPractice(t)?questionCourse(t,i):t.k)&&t.marks[i].length===1&&(!t.answers[i]||getQ(x).choices.includes(t.answers[i]))))
+  }
   else requireValid(t.q.every(x=>!x.code.startsWith('TEST.')))
   requireValid(t.q.every((q,i)=>int(q.idx)&&getQ(q).text&&typeof t.answers[i]==='string'&&arr(t.marks[i])&&t.marks[i].length&&t.marks[i].every(x=>typeof x==='boolean')&&typeof t.flags[i]==='boolean'))
  }

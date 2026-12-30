@@ -2,7 +2,9 @@
 function openTestPage(){
  const query=new URLSearchParams(location.search)
  const view=query.get('sayfa'),k=query.get('ders')
- if(view==='inceleme')inspectionView(keys.includes(k)?k:'')
+ if(view==='calisma')practiceBuilder(keys.includes(k)?k:'')
+ else if(view==='karne'){if(familyDevice&&!familyDevice.writer)guardianView();else stats()}
+ else if(view==='inceleme')inspectionView(keys.includes(k)?k:'')
  else if(view==='testler'){
   if(keys.includes(k)){duration=0;choiceHub(k)}
   else choiceCatalog()

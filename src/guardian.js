@@ -218,9 +218,9 @@ let familySubject=''
 function drawFamily(node){
  stopInk()
  const {week:w,exams}=remoteReport
- const keys=[...new Set(exams.map(t=>t.k))]
+ const keys=[...new Set(exams.flatMap(recordCourses))]
  if(!keys.includes(familySubject))familySubject=''
- const list=exams.filter(t=>!familySubject||t.k===familySubject).sort((a,b)=>b.id-a.id)
+ const list=exams.filter(t=>!familySubject||recordCourses(t).includes(familySubject)).sort((a,b)=>b.id-a.id)
  const done=list.filter(t=>t.status==='done'),pending=list.length-done.length
  const tests=done.filter(t=>!t.extra&&!t.personal&&!t.retry)
  const scores=tests.map(t=>sum(grade(t)))
@@ -237,16 +237,17 @@ function drawFamily(node){
  node.innerHTML=`${taskInbox(exams)}<section class="familyWeek"><h2>Son 7 gün · tüm dersler</h2>
  <p>${lastWeek.length} tam sınav puanlandı. ${n(w.tasks)} etkinlik tamamlandı. ${w.tracked?n(w.tracked)+' değerlendirmeden '+n(w.solo)+' tanesi yardımsız yapıldı.':''} ${w.planned?'Planlanan '+n(w.planned)+' görevin '+n(w.done)+' tanesi bitti.':''}</p>
  <small>Tablet güncellemesiyle biten yedi gün</small></section>
- <label class="familyBar">Ders seç<select id="familyFilter"><option value="">Tüm dersler</option>${keys.map(k=>'<option value="'+k+'" '+(k===familySubject?'selected':'')+'>'+name(k)+'</option>').join('')}</select></label>
+ <label class="familyBar">Ders seç<select id="familyFilter"><option value="">Tüm dersler</option>${keys.map(k=>'<option value="'+k+'" '+(k===familySubject?'selected':'')+'>'+courseName(k)+'</option>').join('')}</select></label>
  <div class="familyCounts"><div><b>${tests.length}</b>Tam sınav</div><div><b>${tests.length?Math.round(sum(scores)/scores.length):'–'}</b>Ortalama</div><div><b>${pending}</b>Puan bekliyor</div></div>
  ${tests.length?`<section class="panel familyTrend"><h2>Son sınavlar</h2><small>Yalnızca puanlanan tam sınavlar · en yeni üstte</small>
  ${tests.slice(0,5).map((t,i)=>`<div><span>${short(t.k)} · ${familyTime(t.id)}</span><div class="familyTrack"><i style="width:${scores[i]}%"></i></div><b>${scores[i]}/100</b></div>`).join('')}
  ${familySubject&&scores.length>1?'<p>Önceki sınava göre '+(delta===0?'puan aynı kaldı.':Math.abs(delta)+' puan '+(delta>0?'artış.':'düşüş.'))+'</p>':''}
  <h3>Tekrar önerisi</h3><p>${top.length?top.map(([key,v])=>escapeHtml(key)+' ('+v+' soru)').join(' · '):'Bu sınavlarda tüm sorular tam puan aldı.'}</p></section>`:''}
+ ${practiceMetrics(exams,familySubject,true)}
  <h2>Sınavlar ve çalışmalar</h2>
  ${list.length?'':'<p>Bu profilde biten sınavlar burada görünecek.</p>'}
  ${list.map(t=>`<article class="panel familyItem">
- <small>${familyTime(t.id)} · ${escapeHtml(label(t))}</small><h3>${name(t.k)}</h3>
+ <small>${familyTime(t.id)} · ${escapeHtml(label(t))}</small><h3>${recordName(t)}</h3>${practiceResults(t)}
  <div class="familyBar"><strong>${t.status==='done'?sum(grade(t))+' / 100':'Puanlama bekliyor'}</strong>
  <button class="btn" data-report="${t.id}" aria-expanded="${t===detail}">${t===detail?'Yanıtları kapat':'Yanıtlar ve çözümler'}</button></div>
  ${t.parentAt?'<small>Veli puanı · '+familyTime(t.parentAt)+(Array.isArray(t.selfMarks)?' · Önceki puan '+sum(grade({...t,marks:t.selfMarks}))+'/100':'')+'</small>':''}
@@ -254,7 +255,7 @@ function drawFamily(node){
  ${t===detail?parentGradeHeader(t):''}
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
-  return `<section class="familyQuestion"><h4>${i+1}. ${q.name}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
+  return `<section class="familyQuestion"><h4>${i+1}. ${questionTitle(t,i,q)}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
    ${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${isChoice(t)?choiceSolution(q):workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){

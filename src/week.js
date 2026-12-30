@@ -140,7 +140,7 @@ function familyData(start,end){
   [tasks.filter(t=>t.done).length+' / '+tasks.length,'Biten çalışma','Planlanan tarihe göre']
  ]
  const examples=[
-  ...done.map(t=>({day:coachDay(t.gradedAt||t.id),title:shortName(t.k)+' · '+label(t),note:complete([t])+' / '+t.q.length+' soru tam puan',id:t.id})),
+  ...done.map(t=>({day:coachDay(t.gradedAt||t.id),title:recordName(t,shortName)+' · '+label(t),note:complete([t])+' / '+t.q.length+' soru tam puan',id:t.id})),
   ...events.map(e=>({day:e.day,title:e.title,note:e.solo===true?'Yardımsız tamamlandı':e.solo===false?'Destekle tamamlandı':'Etkinlik tamamlandı'})),
   ...tasks.filter(t=>t.done).map(t=>({day:t.date,title:shortName(t.k)+' · '+t.note,note:'Planda tamamlandı olarak işaretlendi'}))
  ].sort((a,b)=>b.day.localeCompare(a.day))

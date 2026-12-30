@@ -6,6 +6,14 @@
 
 Yeni veli QR koduyla bağlanan telefonlar tamamlanan tam sınavlar için bildirim alabilir. Veli, puanlama ölçütlerini işaretleyip puanı tablete gönderebilir. Aile eşleştirmesinden sonra **Veli paneli** puanlanan tam denemeleri, son beş denemedeki eksikleri ve son yedi günün çalışma sayılarını gösterir. Puanlama bekleyen sınavlar, tekrarlar ve kısa kontroller ortalamaya katılmaz. Ders filtresiyle aynı dersteki son iki sınavın puan farkı görülebilir. El yazısını büyütmek için **Yanıtlar ve çözümler** içindeki büyütme düğmesini kullanın. [Kurulum ve gizlilik](README.md#veli-paneli)
 
+## Dört seçenekli sorularla kişisel çalışma
+
+Günlük çalışma İstanbul tarihine göre açılır. Yarım kalan günlük çalışma varsa önce ona devam edilir. Seçili derslerin soruları son yanıta göre sıralanır. Önce yanlış veya boş, ardından yeni, son olarak daha önce doğru yanıtlanan sorular seçilir. Aynı grupta dersler dengelenir ve önümüzdeki yedi gün içindeki yazılılar öne alınır. Öğrenci aynı soruyu yeni seçenek sırasıyla görse de gelişim kaydı korunur.
+
+Özel testler tek dersli veya karma olabilir. İşaretli havuzu, sorunun son tamamlanan denemedeki bayrak durumunu kullanır. Öğrenci karma testte hangi soruyu çözerse kalem sayfası o derse göre açılır. Veli filtresi karma çalışmayı içerdiği her dersin altında bulabilir.
+
+Karne, her farklı sorunun son tamamlanan yanıtını sayar. Eskiden yanlış ya da boş olup şimdi doğru olan bir soru hem doğru hem düzelen sayısına girer. Yedi günlük grafikte ise biten her testteki tüm sorular sayılır. Tekrar ve boşlar dahildir. Bu yüzden grafikteki toplam, farklı soru sayısını aşabilir.
+
 ## Kişisel çalışma sistemi
 
 Ana sayfada **Kişisel çalışmam** kartını açın. Kayıt yoksa dokuz yazılı dersinden birinin kısa tekrarıyla başlayın. Daha önce tamamlanan denemeler kendiliğinden değerlendirmeye alınır. Eski kayıtta puanlama tarihi yoksa denemenin açılış tarihi kullanılır. Tarihsiz kısa tekrar yanlışları ilk kullanım gününden başlatılır.

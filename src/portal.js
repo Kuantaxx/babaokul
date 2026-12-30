@@ -137,9 +137,10 @@ function home(){
  show('home',`<div class="dash"><div>
  <section class="hero"><div class="intro"><div class="eyebrow">5. SINIF <em>•</em> 1. DÖNEM</div>
  <h1>${welcome}</h1>
- <p>${active?shortName(active.k)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
+ <p>${active?recordName(active,shortName)+' · '+label(active):upcoming.length?'Sıradaki sınavın <b>'+shortName(pick)+'</b>.<br>'+dateLabel(pick):'Bir ders seç ve kısa bir tekrarla başla.'}</p>
  ${active?btn('open:0',(active.status==='review'?'Puanlamaya devam':'Devam et')+icon('arrow'),'primary',`data-id="${active.id}"`):btn('choose:'+pick,(tables[pick]?'Denemeye hazırlan':'Derse git')+icon('arrow'),'primary')}</div>${cat}</section>
  ${myAssignments()}
+ ${practiceCard()}
  ${btn('testList',icon('book')+'<span class="mcTestShortcut"><b>Dört seçenekli testler</b><small>'+keys.length+' ders · Her derste 10 soru</small></span>'+icon('arrow'),'btn mcAll')}
  ${exploreShortcuts()}
  ${latestAssessment()}
@@ -168,8 +169,9 @@ function catalog(){
  <div id="listing"></div>`)
  $('#search').oninput=e=>{search=e.target.value;listing()};listing()
 }
+const courseSearchText=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i')
 function listing(){
- const clean=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i')
+ const clean=courseSearchText
  const chosen=filter==='core'?mine():filter==='exam'?Object.keys(tables):keys.filter(k=>filter!=='elect'||courses[k].group)
  $('#listing').innerHTML=groups.map((g,i)=>{
   const matches=chosen.filter(k=>courses[k].group===i&&clean(courseName(k)).includes(clean(search.trim())))
@@ -312,9 +314,9 @@ function workView(k){
 }
 function weakItems(){
  const items=new Map()
- for(const t of historyList)if(t.status==='done')t.q.forEach((x,i)=>{
+ for(const t of historyList.filter(t=>t.status==='done').sort((a,b)=>(b.gradedAt||b.id)-(a.gradedAt||a.id)||b.id-a.id))t.q.forEach((x,i)=>{
   const id=tagOf(x)
-  if(!items.has(id))items.set(id,t.marks[i].every(Boolean)?null:{x,k:t.k,s:t.s,f:t.f})
+  if(!items.has(id))items.set(id,t.marks[i].every(Boolean)?null:{x,k:questionCourse(t,i),s:t.s,f:t.f})
  })
  const result=[...items.values()].filter(Boolean)
  for(const k of keys)for(const [i,val] of Object.entries(ui.quiz[k]||{}))if(val!==0)result.push({k,quiz:Number(i)})

@@ -50,9 +50,9 @@ function chooseAssignment(t,node){
  const choices=assignmentOptions(t)
  if(!choices.length)return
  const d=familyDevice,previous=taskRevision,gradeRevision=parentRevision
- popup.innerHTML=`<h2>Ödev ver · ${short(t.k)}</h2>
+ popup.innerHTML=`<h2>Ödev ver · ${recordName(t,short)}</h2>
  <p>Eksik veya yanlış sorular seçili. Tekrar çözmesini istediğiniz soruları bırakın. İlk sınav puanı değişmez.</p>
- <div class="taskChoices">${choices.map(({i,x})=>`<label><input type="checkbox" data-task-choice="${i}" checked><span>${i+1}. ${getQ(x).name}</span><b>${grade(t)[i]} / ${points(t.q.length,i)}</b></label>`).join('')}</div>
+ <div class="taskChoices">${choices.map(({i,x})=>`<label><input type="checkbox" data-task-choice="${i}" checked><span>${i+1}. ${questionTitle(t,i,getQ(x))}</span><b>${grade(t)[i]} / ${points(t.q.length,i)}</b></label>`).join('')}</div>
  <p id="taskMessage" role="status"></p>
  <div class="jbActions"><button id="taskCancel" class="btn">Vazgeç</button><button id="taskSend" class="primary">Ödevi gönder</button></div>`
  popup.showModal()
@@ -103,7 +103,7 @@ function taskInbox(exams){
   if(!source)return ''
   const status=t?(t.parentAt?'Kontrol edildi · '+sum(grade(t))+'/100':'Kontrol bekliyor'):'Öğrencide'
   return `<button class="taskRow" data-task-open="${t?.id||source.id}">
-   <span><b>${short(source.k)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Soru ${task.indices.map(i=>i+1).join(', ')}</small></span>
+   <span><b>${recordName({...source,q:task.indices.map(i=>source.q[i])},short)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Soru ${task.indices.map(i=>i+1).join(', ')}</small></span>
    <strong class="${t&&!t.parentAt?'needsGrade':''}">${status} →</strong></button>`
  }).filter(Boolean)
  if(!rows.length)return ''
@@ -138,7 +138,7 @@ function myAssignments(){
   const source=taskSource(historyList,task),t=taskAttempt(historyList,task)
   if(!source||t?.status==='done')return ''
   const title=t?.status==='review'?(taskQueued(t)?'Aktarım bekliyor':'Kontrol bekliyor'):t?'Devam et':'Ödevi çöz'
-  return `<button data-act="homework:${task.ticket}" class="taskRow" id="task-${task.ticket}"><span><b>${short(source.k)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Süresiz</small></span><strong>${title} →</strong></button>`
+  return `<button data-act="homework:${task.ticket}" class="taskRow" id="task-${task.ticket}"><span><b>${recordName({...source,q:task.indices.map(i=>source.q[i])},short)} · ${task.indices.length} soru</b><small>${familyTime(task.at)} · Süresiz</small></span><strong>${title} →</strong></button>`
  }).join('')
  return cards?`<section id="myTasks" class="panel taskBox"><h2>Ödevlerim</h2>${cards}</section>`:''
 }
@@ -155,7 +155,7 @@ function solveTask(ticket){
 }
 function submittedTask(t){
  show('review',`<section class="narrow"><article class="panel"><h1>Ödevini tamamladın</h1>
- <h2>${short(t.k)} · ${t.q.length} soru</h2>
+ <h2>${recordName(t,short)} · ${t.q.length} soru</h2>
  <p class="familyStatus" role="status">${taskQueued(t)?'Yanıtların tablette kayıtlı. Aktarım için internet bağlantını açık tut.':'Velinin kontrolünü bekliyor.'}</p>
  <p>Velin kontrol ettikten sonra puanını ve yorumlarını Gelişimim bölümünde görebilirsin.</p>
  ${btn('home','Ana sayfa','primary')}</article></section>`)

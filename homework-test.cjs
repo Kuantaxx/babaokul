@@ -2,7 +2,8 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base='https://kuantaxx.github.io/babaokul/'
 const api='https://babaokul-veli.vercel.app/api/report'
-async function run({activation,live=false,push=false,choice=false}={}){
+async function run({activation,live=false,push=false,choice=false,mixed=false}={}){
+ if(mixed)choice=true
  const launch=()=>chromium.launchPersistentContext('',{channel:'chrome',permissions:push?['notifications']:[],ignoreDefaultArgs:push?['--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-sync']:[]})
  const [student,phone]=await Promise.all([launch(),launch()])
  const p=await student.newPage(),v=await phone.newPage()
@@ -44,9 +45,10 @@ async function run({activation,live=false,push=false,choice=false}={}){
    })
    await page.goto(base)
   }
-  d=await p.evaluate(async ({token,choice})=>{
+  d=await p.evaluate(async ({token,choice,mixed})=>{
    if(choice){
-    course='art';startChoice(0)
+    if(mixed)startPractice(orderedChoices(Array.from({length:10},(_,i)=>({k:i%2?'mat':'fen',idx:Math.floor(i/2)}))),4,0)
+    else{course='art';startChoice(0)}
     current.q.forEach((x,i)=>{
      const q=getQ(x)
      current.answers[i]=i===3?'':q.choices[(q.correct+(i===0?1:0))%4]
@@ -60,7 +62,7 @@ async function run({activation,live=false,push=false,choice=false}={}){
    current.marks[0][0]=false;current.marks[3].fill(false);gradeComplete()}
    const device={reader:familyRandom(),secret:familyRandom(),grader:familyRandom(),writer:token}
    familyRemember(device);await sendReport(true);guardianView();return device
-  },{token:activation||'b'.repeat(64),choice})
+  },{token:activation||'b'.repeat(64),choice,mixed})
   assert.ok(d.sent)
   const first=await p.evaluate(()=>current.answers[0])
   const original=await p.evaluate(()=>sum(grade(current)))
@@ -126,7 +128,11 @@ async function run({activation,live=false,push=false,choice=false}={}){
   assert.ok((await v.locator('.priorWork').innerText()).includes(first))
   await v.waitForSelector('.priorWork .inkLayer path')
   assert.ok((await v.locator('.currentWork').innerText()).includes(second))
-  assert.equal(await v.locator('.familyCounts b').nth(1).textContent(),String(original))
+  assert.equal(await v.locator('.familyCounts b').nth(1).textContent(),mixed?'–':String(original))
+  if(mixed){
+   assert.deepEqual(await v.locator('.prNumbers b').allTextContents(),['10','9','1','1'])
+   assert.equal(await v.locator('#familyFilter option').count(),3)
+  }
   await v.click('#startGrade')
   if(choice)assert.equal(await v.locator('[data-mark]').count(),0)
   else{
@@ -144,7 +150,7 @@ async function run({activation,live=false,push=false,choice=false}={}){
   assert.deepEqual(await p.evaluate(()=>historyList.map(t=>sum(grade(t)))),[100,original])
   await p.evaluate(()=>home())
   assert.equal(await p.locator('#myTasks').count(),0)
-  assert.equal(await v.locator('.familyCounts b').first().textContent(),'1')
+  assert.equal(await v.locator('.familyCounts b').first().textContent(),mixed?'0':'1')
   assert.ok((await v.locator('#taskInbox').innerText()).includes('Kontrol edildi'))
   assert.equal(errors.length,0)
   console.log('OK: partial and wrong, selected subset, deduplication, draft, submission, original ink, second grade, averages')
@@ -160,4 +166,4 @@ async function run({activation,live=false,push=false,choice=false}={}){
  }
 }
 module.exports=run
-if(require.main===module)run({choice:process.argv.includes("--choice")}).catch(e=>{console.error(e);process.exitCode=1})
+if(require.main===module)run({choice:process.argv.includes("--choice"),mixed:process.argv.includes("--mixed")}).catch(e=>{console.error(e);process.exitCode=1})

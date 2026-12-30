@@ -19,7 +19,7 @@ forms[choiceForm]='Dört seçenekli test'
  }
 }
 const isChoice=t=>t.f===choiceForm
-const choiceLabel=t=>(t.homework?'Veli ödevi · ':t.retry?'Tekrar · ':'')+(t.s===0?'Test':t.s===1?'Mini test 1':'Mini test 2')+' · '+t.q.length+' soru'
+const choiceLabel=t=>(t.homework?'Veli ödevi · ':t.retry?'Tekrar · ':'')+(t.s===0?'Test':t.s===1?'Mini test 1':t.s===2?'Mini test 2':t.s===3?'Günün 5 Sorusu':'Özel test')+' · '+t.q.length+' soru'
 function choiceMix(list){
  for(let j=list.length-1;j>0;j--){
   const k=Math.floor(Math.random()*(j+1))
@@ -30,9 +30,12 @@ function choiceMix(list){
 function choiceRefs(k,s){
  const ids=choiceBank[k].map((_,i)=>i)
  const selected=choiceMix(s===1?ids.slice(0,5):s===2?ids.slice(5):ids)
+ return orderedChoices(selected.map(idx=>({k,idx})))
+}
+function orderedChoices(selected){
  const offsets=choiceMix([0,1,2,3])
  const positions=choiceMix(selected.map((_,i)=>offsets[i%4]))
- return selected.map((idx,j)=>{
+ return selected.map(({k,idx},j)=>{
   const order=choiceMix([1,2,3])
   order.splice(positions[j],0,0)
   return {code:'TEST.'+k,idx,order:order.join('')}
@@ -69,15 +72,16 @@ function choiceVisual(k,idx,prompt){
 }
 function choiceEntry(k){
  if(!choiceBank[k]?.length)return ''
- const currentSet=historyList.find(t=>t.k===k&&isChoice(t)&&t.status==='exam'&&!t.retry)
+ const currentSet=historyList.find(t=>t.k===k&&isChoice(t)&&!isPractice(t)&&t.status==='exam'&&!t.retry)
  return btn('testHub:'+k,'<span class="mcBadge">AB<br>CD</span><span><b>Dört seçenekli test</b><small>'+ (currentSet?'Yarım kalan testine devam et':'10 soru · Otomatik puan ve çözümler')+'</small></span>'+icon('arrow'),'familyEntry mcEntry')
 }
 function choiceCatalog(){
  show('testHub',`<section class="narrow"><div class="row spread">${btn('catalog',icon('back')+'Derslerim','link')}<small>5. sınıf</small></div>
  <h1>Dört seçenekli testler</h1><p><b>${keys.length} ders · ${sum(keys.map(k=>choiceBank[k].length))} soru</b> · Her derste 10 soruluk tam test veya aynı sorulardan oluşan iki mini test var.</p>
  <div class="mcReportLink">${btn('inspection',icon('book')+'Soru inceleme raporu'+icon('arrow'))}</div>
+ ${practiceCard()}
  <div class="mcList">${keys.filter(k=>choiceBank[k]?.length).map(k=>{
-  const last=historyList.find(t=>isChoice(t)&&t.k===k&&!t.retry&&t.status==='done')
+  const last=historyList.find(t=>isChoice(t)&&!isPractice(t)&&t.k===k&&!t.retry&&t.status==='done')
   return btn('testHub:'+k,tile(k)+'<span><b>'+shortName(k)+'</b><small>'+(last?choiceLabel(last)+' · '+sum(grade(last))+'/100':'10 soru · 2 mini test')+'</small></span>'+icon('arrow'),'familyEntry')
  }).join('')}</div></section>`)
 }
@@ -97,7 +101,7 @@ function choiceHub(k){
   return btn('testStart:'+s,'<span><b>'+['Tam test','Mini test 1','Mini test 2'][s]+' · '+(s?5:items.length)+' soru</b><small>'+description+'</small></span><strong>'+(active?'Devam et':last?'Tekrar çöz':'Başla')+' →</strong>','taskRow mcStart')
  }).join('')}
  <p class="small">Ev çalışması · Açık uçlu yazılılardan ayrı bir alıştırmadır.</p></section>
- <div class="mcReportLink">${btn('testList','Tüm testler'+icon('arrow'),'link')}${btn('inspection:'+k,'Soruları önizle','link')}</div></section>`)
+ <div class="mcReportLink">${btn('testList','Tüm testler'+icon('arrow'),'link')}${btn('practice:'+k,'Kendi testini oluştur','link')}${btn('inspection:'+k,'Soruları önizle','link')}</div></section>`)
 }
 function startChoice(s){
  const active=historyList.find(t=>t.k===course&&isChoice(t)&&!t.retry&&t.s===s&&t.status==='exam')
@@ -126,13 +130,13 @@ function pickChoice(j){
  }
 }
 function choiceExam(t,i,q){
- const n=t.q.length
+ const n=t.q.length,k=questionCourse(t,i)
  show('exam',`<div class="narrow mcExam">
- <div class="row spread topbar"><div><h2>${shortName(t.k)}</h2><small>${label(t)}</small></div><div class="row timer">${icon('clock')}<b id="timer">${stamp(t.left)}</b></div></div>
+ <div class="row spread topbar"><div><h2>${shortName(k)}</h2><small>${label(t)}</small></div><div class="row timer">${icon('clock')}<b id="timer">${stamp(t.left)}</b></div></div>
  <div class="mcTrack" aria-hidden="true"><i style="width:${100*(i+1)/n}%"></i></div>
  <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j]?'filled':''),'aria-label="Soru '+(j+1)+'"')).join('')}</div>
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n}</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
- <div lang="${t.k==='eng'?'en':t.k==='de'?'de':'tr'}"><p class="mcPrompt">${q.prompt}</p>${stimulus(q.fig)}${choiceButtons(t,i,q)}</div>
+ <div lang="${k==='eng'?'en':k==='de'?'de':'tr'}"><p class="mcPrompt">${q.prompt}</p>${stimulus(q.fig)}${choiceButtons(t,i,q)}</div>
  <div class="row spread mcLine">${btn('handMode',inkIcon('pen')+'Kalemle çöz','btn inkStart')}<small id="mcProgress" aria-live="polite">${t.answers.filter(Boolean).length} / ${n} yanıt</small></div>
  <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish',(t.homework?'Ödevi teslim et':'Testi bitir')+icon('check'),'primary')}</div></section>
  <div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish',t.homework?'Ödevi teslim et':'Testi bitir','link'):''}</div></div>`)
