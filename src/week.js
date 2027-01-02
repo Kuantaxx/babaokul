@@ -39,6 +39,12 @@ function weekDraft(day=today(),limits=weekBudget()){
   if(last>day&&!practice)practice=propose(k,kind,exam?'Bağlam temelli deneme çöz':'Uygulama etkinliğini yap',exam?40:20,last,coachPlus(date,-3))
   if(last<=days[6].date)propose(k,'quick','Kısa tekrar yap',10,date,last,practice||'')
  }
+ for(const t of learningPath().topics.filter(t=>t.due&&t.due<=days[6].date&&mine().includes(t.k))){
+  const exam=exams.find(x=>x.k===t.k&&x.date>day)
+  const until=exam?.date||coachPlus(day,7)
+  const due=t.due<day?day:t.due
+  if(due<until)propose(t.k,'path',t.title+' · Test tekrarı',5,until,due,coachPlus(due,-1))
+ }
  for(const {k,title} of weekFocus(day)){
   const exam=exams.find(t=>t.k===k&&t.date>day)
   const until=exam?.date||coachPlus(day,7)

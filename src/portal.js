@@ -55,9 +55,9 @@ const shortName=k=>({bil:'Bilişim Teknolojileri',spor:'Beden Eğitimi',reh:'Reh
 const menu=[['home','Ana sayfa','home'],['catalog','Derslerim','book'],['learn','Keşfet','explore'],['plan','Çalışma planım','calendar'],['stats','Gelişimim','stats'],['mistakes','Tekrar defteri','repeat'],['guide','Rehber','help']]
 let filter='core',search='',quizIndex=0,quizSet=[],quizChoice=null,quizPicks=[],origin='home'
 function nav(){
- const parent=({testHub:'catalog',parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
+ const parent=({path:'learn',tutor:'learn',year:'learn',adventure:'learn',mathDesk:'learn',testHub:'catalog',parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
  const title=menu.find(([k])=>k===parent)?.[1]||'Derslerim'
- $('header').innerHTML=`<div class="rail"><div class="brandbox">${btn('home',logo+'Yazılı Kulübü','brand')}<small>5. sınıf &nbsp; · &nbsp; 1. dönem</small></div>
+ $('header').innerHTML=`<div class="rail"><div class="brandbox">${btn('home',logo+'Yazılı Kulübü','brand')}<small>${page==='year'?'Yıl boyunca':'5. sınıf &nbsp; · &nbsp; 1. dönem'}</small></div>
  <nav>${menu.map(([id,t,i])=>btn(id,icon(i)+'<span class="fullNav">'+t+'</span><span class="smallNav">'+({catalog:'Dersler',plan:'Plan',stats:'Gelişim',mistakes:'Tekrar'}[id]||t)+'</span>','nav '+(parent===id?'active':''),'aria-label="'+t+'" '+(parent===id?'aria-current="page"':''))).join('')}</nav>
  <div class="railbottom">${btn('manage',icon('settings')+'Dersleri düzenle','nav')}<small>2026–2027 eğitim yılı</small></div></div>
  <div class="mast row spread"><div class="stateTitle">${title}</div><div class="row headright"><span class="today row">${icon('calendar')}${dateText(today(),{day:'numeric',month:'long',weekday:'long'})}</span>
@@ -142,7 +142,7 @@ function home(){
  ${latestAssessment()}
  ${homeActivities()}
  </div>
- <div class="homeSubjects">
+ <div class="homeSubjects">${pathDoor()}
  <div class="row spread heading"><h2>Derslerim</h2>${btn('filter:all','Tüm dersler'+icon('arrow'),'link')}</div>
  <div class="cards">${mine().sort((a,b)=>Number(!tables[a])-Number(!tables[b])||(examDay(a)||'z').localeCompare(examDay(b)||'z')).map(subjectCard).join('')}</div>
  <div class="actions">${btn('manage',icon('plus')+'Seçmeli ders ekle','btn')}</div></div>
@@ -218,7 +218,7 @@ function addPlan(k,id){
 }
 function taskRows(arr,compact=false){
  return arr.map(t=>`<div class="taskRow ${t.done?'checked':''}">${btn('toggle:'+t.id,t.done?icon('check'):'','checkBtn',`aria-label="${escapeHtml(t.note)} tamamlandı" aria-pressed="${t.done}"`)}
- <div>${btn((t.kind==='quick'?'quick:':t.kind==='work'?'work:':'choose:')+t.k,shortName(t.k),'taskName')}<small>${escapeHtml(t.note)} · ${t.minutes} dk</small></div>
+ <div>${btn(t.kind==='holiday'?'year:'+t.k+':'+Number(t.level):(t.kind==='path'?'path:':t.kind==='quick'?'quick:':t.kind==='work'?'work:':'choose:')+t.k,shortName(t.k),'taskName')}<small>${escapeHtml(t.note)} · ${t.minutes} dk</small></div>
  ${compact?'':btn('modify:'+t.id,icon('edit'),'round','aria-label="Düzenle"')+btn('drop:'+t.id,icon('close'),'round','aria-label="Planımdan kaldır"')}</div>`).join('')
 }
 function suggest(){

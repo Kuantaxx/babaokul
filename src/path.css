@@ -1,0 +1,40 @@
+@media screen{
+ .pathDoor,.pathLink{display:flex;align-items:center;text-align:left;padding:8px 16px;border:0;background:var(--sky);color:var(--ocean);border-radius:20px;gap:12px;box-shadow:var(--press);width:100%;font:inherit;font-weight:900;cursor:pointer}
+ .pathDoor{margin:16px 0;background:linear-gradient(112deg,var(--foam),var(--sky))}
+ .pathDoor small,.pathTopic small,.pathTrail small{display:block;margin-top:3px;color:inherit;font-weight:650;font-size:.92rem}
+ .pathLink:nth-child(2),.pathLink:nth-child(5){background:var(--honey);color:var(--sunInk)}
+ .pathLink:nth-child(3){background:var(--lilac);color:var(--violet)}
+ .pathLink:nth-child(4){background:var(--foam);color:var(--lagoon)}
+ :is(.pathDoor,.pathLink) .clubPortrait{position:static;display:block;width:68px;height:68px;flex:none;transform:none}
+ :is(.pathDoor,.pathLink) svg{margin-left:auto;flex:none}
+ .pathExplore{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,284px),1fr));gap:14px}
+ .pathHub select,.pathReflection select,.pathForm select,.pathForm input{max-width:100%;min-width:0;width:auto;color:inherit;background:var(--surface);min-height:46px;border:1px solid #85a4bd;border-radius:12px;padding:8px;font:inherit}
+ .pathHub details,.pathTopic,.pathForm{padding:12px 0}
+ .pathHub summary,.pathData summary{cursor:pointer;font-weight:850;padding:7px 0}
+ .pathTrail{list-style:none;padding:0;margin:16px 0 0}
+ .pathTrail li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 14px 38px}
+ .pathTrail li:not(:last-child):before{content:"";position:absolute;top:50%;height:100%;left:13px;border-left:3px dashed #9dbbd1}
+ .pathTrail li:after{content:"";width:20px;height:20px;position:absolute;top:calc(50% - 12px);left:2px;border-radius:50%;background:var(--surface);border:3px solid #8faabc}
+ .pathTrail .repeat:after{background:#ffce54;border-color:#bf7820}
+ .pathTrail .practised:after{background:#69e2ba;border-color:#087568}
+ .pathTrail progress{display:block;width:100%;height:11px;margin-top:6px;accent-color:#008c72}
+ .pathReflection,.pathNote{background:var(--foam);color:var(--lagoon);padding:14px;border-radius:16px;margin:12px 0}
+ .pathReflection label,.pathForm label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800;margin:12px 0}
+ .pathForm audio,.pathData audio{width:100%;max-width:315px}
+ .pathForm{overflow-wrap:anywhere}
+ .pathForm label>*{max-width:100%}
+ @media(max-width:450px){.pathDoor,.pathLink{padding:8px;gap:7px}.pathDoor .clubPortrait{width:50px;height:50px}.pathDoor small{font-size:.82rem}}
+}
+
+
+.pathSummary progress{width:100%;accent-color:#16736c}
+#taskSelect small{display:block;font-weight:500}
+#taskSelect{max-height:34vh;overflow:auto}
+.pathExplore{margin-block:16px}
+@media print{.pathSummary .pathTopic{display:grid;grid-template-columns:2fr 1fr 1fr;margin:5pt 0;break-inside:avoid}.pathSummary h3{break-after:avoid}}
+
+.pathHub input,.pathHub textarea,.pathHub .row,.pathData progress{max-width:100%}
+.pathHub .row{flex-wrap:wrap}
+.pathHub .pathTopic textarea,#yearCard textarea{display:block;width:100%;margin:10px 0}
+.pathHub summary,.tutorHints summary{overflow-wrap:anywhere;cursor:pointer}
+.pathHub #yearPlay:not([hidden]){display:block;margin:10px 0}

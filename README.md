@@ -11,6 +11,31 @@
 
 [Özellikler ve kullanım](Gelisim-Plani.md) · [Sınav kapsamı ve kaynaklar](Kontrol-ve-Kaynaklar.md) · [İlk yazılı incelemesi](Ilk-Yazili-Analizi.md)
 
+## Öğrenme haritam
+
+[Öğrenme haritam](https://kuantaxx.github.io/babaokul/?sayfa=harita) üzerinden ders seçin. **Bana bir tur hazırla** yeni sorulara, yaklaşan yazılılara, geçmişteki hatalara ve tahmini zorluğa göre kısa çalışma oluşturur. Tam testler ve yazılılarda ipucu gösterilmez. Süresiz kişisel testte bir sonraki ipucunu sırayla açabilirsiniz.
+
+Öğrenci yanlıştan sonra nerede zorlandığını seçebilir. Program bunu öğrenci beyanı olarak gösterir. Kademeli tekrar 1, 3 ve 7 günlük aralıklarla ilerler. Aynı soruyu hemen tekrar etmek aşama ilerletmez. Yazılılar kazanım kodlarıyla, testler konu veya ders düzeyinde izlenir. Soru seviyeleri yaklaşık değerlerdir. Haftalık planda önerileri onaylayarak takvime ekleyin.
+
+- [Deney istasyonları](https://kuantaxx.github.io/babaokul/?sayfa=deneyler) bölümünde önce tahmin yazın, iki ölçüm kaydedin ve sonucu karşılaştırın. Gözlem defteri yazdırılabilir. Ay ve hücre için önceki üç boyutlu modeller hâlâ Keşfet bölümündedir. Dirsekte WebGL destekli 3B model, diğer düzeneklerde şemalar ve izdüşümler kullanılır.
+- [Matematik masası](https://kuantaxx.github.io/babaokul/?sayfa=matematik) kesir, açı, alan, çevre, basamak, market, işlem kontrolü ve defter içerir. Kontrol etmek istediğiniz eşitliği klavyeyle girin. Kalem modunda araç menüsüyle cetvel, pergel, şekil veya müsvedde seçebilirsiniz. Yeniden oynatma kalan çizgileri sırayla gösterir. Yalnızca kalem modu, parmağın çizim yapmasını önler.
+- [Oyun dünyası](https://kuantaxx.github.io/babaokul/?sayfa=oyunlar) içinde yıldızlarla odanızı düzenleyebilir, kedinin adını değiştirebilirsiniz. Oyun sırasında dinlenme hatırlatması görünür. Oyun başarısı sınav ortalamasını etkilemez.
+- [Çalışma arkadaşı](https://kuantaxx.github.io/babaokul/?sayfa=arkadas) ders ve konuya göre mevcut açıklamaları bulur. Matematik ve fende sınırlı konu grubunda yerel bir sözcük sınıflandırıcısı, tüm derslerde TF-IDF benzerliği kullanılır. Açık uçlu üretken sohbet ve otomatik el yazısı okuma yoktur. Bazı sayısal örnekler farklı değerlerle üretilebilir.
+- [Yıl boyunca](https://kuantaxx.github.io/babaokul/?sayfa=yil) sayfasında 5. sınıfta dokuz ders için iki döneme ait kısa çalışmalar yer alır. Birinci dönem test havuzundan, ikinci dönem ek alıştırmalardan yararlanır. 6–8. sınıfta örnek matematik etkinlikleri vardır. Bu alan resmî senaryo seti veya eksiksiz yıllık müfredat değildir. Öz değerlendirme, kayıtlı kartlar ve tatil planı aynı profilin yedeğine girer. Konuşma provası cihazda geçici tutulur. PDF ve fotoğraftan Türkçe yazı okuma için [yerel okuyucu](reader/README.md) site üzerinden yüklenir. Çıktıyı düzeltip seçtiğiniz sözcükten kart hazırlayabilirsiniz.
+
+### Bağlı veli telefonu
+
+**Haftaları ve konuları karşılaştır** ile tekrar eden hatalara ve öğretmen için yazdırılabilir özete ulaşın. Yanıt altında görünen yaklaşık süre yalnızca soru açıkken sayılır. Arka plana geçtiğinde ve 90 saniye etkileşim olmadığında durur. Önceki kayıtlara süre tahmini eklenmez.
+
+**Özel test gönder** ile farklı derslerden soru seçin. Bu testler ve yanlışlardan verilen ödevler için önerilen teslim tarihi, metin ve isteğe bağlı kısa sesli not eklenebilir. Tarih geçtiğinde öğrenci yine teslim edebilir. Ses kaydı mikrofon izni gerektirir. Aile servisinin veri sınırı nedeniyle yeni ödev gönderildiğinde daha önce kontrol edilmiş ödevlerin sesleri ödev listesinden kaldırılır. Cihazlar arasında ses biçimi desteği değişebilir. Yedek ve geri yükleme için profil menüsünü kullanın.
+
+### İçerik kaynakları ve kontrol
+
+Konu örneklerini seçerken [MEB matematik programı](https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi), [Sosyal Bilgiler](https://tymm.meb.gov.tr/ogretim-programlari/sosyal-bilgiler-dersi/6), [Türkçe](https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/78), [Din Kültürü](https://tymm.meb.gov.tr/ogretim-programlari/din-kulturu-ve-ahlak-bilgisi-dersi/6) ve [Fen Bilimleri](https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/407) kullanıldı. İstasyonlarda ilgili ünite bağlantıları bulunur. Yörünge ve gezegen verileri için [NASA Ay yörüngesi](https://eclipse.gsfc.nasa.gov/help/moonorbit.html) ve [gezegen verileri](https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html), dirsek için [OpenStax kasların birlikte çalışması](https://openstax.org/books/anatomy-and-physiology/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems) referans alındı.
+
+`python3 build.py` sonrasında `node path-test.cjs`, `node reader-test.cjs`, `node lab-plus-test.cjs`, `node math-desk-test.cjs` ve `node adventure-test.cjs` ile yeni akışları sınayabilirsiniz. Aile aktarımı testleri örnek hesaplarla ve yerel servis benzetimiyle çalışır.
+
+
 ## Dört seçenekli testler
 
 [33 dersin testlerini açın](https://kuantaxx.github.io/babaokul/?sayfa=testler) · [İnceleme raporu ve tüm soruların önizlemesi](https://kuantaxx.github.io/babaokul/?sayfa=inceleme)

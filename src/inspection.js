@@ -2,7 +2,13 @@
 function openTestPage(){
  const query=new URLSearchParams(location.search)
  const view=query.get('sayfa'),k=query.get('ders')
- if(view==='calisma')practiceBuilder(keys.includes(k)?k:'')
+ if(view==='harita')pathHub(k)
+ else if(view==='deneyler')labPlus(query.get('deney')||'')
+ else if(view==='matematik')mathDesk(query.get('konu')||'kesir')
+ else if(view==='oyunlar')adventure()
+ else if(view==='arkadas')tutorView(null,keys.includes(k)?k:'mat')
+ else if(view==='yil')yearStudy(k,Number(query.get('sinif')))
+ else if(view==='calisma')practiceBuilder(keys.includes(k)?k:'')
  else if(view==='karne'){if(familyDevice&&!familyDevice.writer)guardianView();else stats()}
  else if(view==='inceleme')inspectionView(keys.includes(k)?k:'')
  else if(view==='testler'){

@@ -111,3 +111,36 @@
  .inkDesk .inkFoot button{min-height:44px;min-width:44px}
  @media(max-width:400px){.inkDesk .inkFoot button{padding:4px;font-size:13px}}
 }
+@media screen{
+ .inkWorkspace{display:flex;min-height:0;flex:1}
+ .inkWorkspace .inkScratch[hidden],.inkRuler[hidden]{display:none}
+ .inkSplit .inkScratch{min-height:0}
+ .inkNotePage path{pointer-events:none}
+ .inkWorkspace .inkEdit{flex:1;min-width:0}
+ .inkWorkspace .inkScratch{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:10px;background:var(--bg);border-left:1px solid var(--edge)}
+ .inkRuler{width:380px;position:absolute;z-index:3;opacity:.82;touch-action:none;cursor:grab}
+ .inkRuler svg{display:block;width:100%}
+ .inkRuler:active{cursor:grabbing}
+ .inkDesk .inkOptions{max-height:29dvh;overflow:auto}
+ .inkDesk .inkOptions label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .inkDesk .inkOptions input[type=range]{width:130px}
+ .inkDesk .inkOptions output{min-width:46px}
+ .inkPlay[aria-pressed=false] span:last-child,.inkPlay[aria-pressed=true] span:first-child{display:none}
+ .inkNotebook{display:grid;gap:10px;min-width:0}
+ .inkNotebook select,.inkNotebook input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--edge);padding:7px;min-height:44px;border-radius:10px;max-width:100%}
+ .inkNotebook select{width:auto}
+ .inkNoteTools{display:flex;gap:5px;flex-wrap:wrap}
+ .inkNoteTools button{padding:6px;min-height:44px;min-width:44px}
+ .inkNoteTools [data-note-color]{border:2px solid transparent;background:transparent;display:flex;align-items:center;justify-content:center}
+ .inkNoteTools [data-note-color]:before{content:"";width:22px;height:22px;background:var(--c);border-radius:50%;box-shadow:0 0 0 2px white}
+ .inkNoteTools button[aria-pressed=true]{border-color:#208d91;background:#cff3ff}
+ .inkNoteFrame{border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:white}
+ .inkNotePage{display:block;width:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+ .inkNotePage[data-paper="0"]{background:linear-gradient(transparent calc(100% - 1px),#bad5e8 1px);background-size:100% 5%}
+ .inkNotePage[data-paper="1"]{background:linear-gradient(#c7dae9 1px,transparent 1px),linear-gradient(90deg,#c7dae9 1px,transparent 1px);background-size:4% 3.333333%}
+ [data-mode=dark] .inkDesk .inkOptions{background:#162d42;color:var(--ink)}
+ @media(max-width:1050px){.inkTools button span{display:none}.inkTools [data-ink=kit] span{display:inline}}
+ @media(max-width:650px){.inkTools [data-ink=kit] span{display:none}.inkSplit .inkWorkspace{flex-direction:column}.inkWorkspace .inkScratch{border-top:3px solid #208d91}.inkSplit .inkEdit{flex:.8}}
+ @media(max-width:400px){.inkTools button:nth-last-child(4){grid-column:span 2}}
+}
+@media print{.inkPlay{display:none}}

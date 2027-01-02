@@ -329,7 +329,7 @@ function coachView(){
  const rows=arr=>arr.map(v=>coachRow(v,p.day)).join('')
  const later=p.later.map(v=>v.due).filter((d,i,a)=>a.indexOf(d)===i)
  const body=`<div class="coachPage" data-coach-day="${p.day}">
- <div class="coachTitle"><h1>Kişisel çalışmam</h1>${btn('coachGoal',icon('settings')+'Günlük hedef · '+goal,'btn')}</div>
+ ${pathDoor()}<div class="coachTitle"><h1>Kişisel çalışmam</h1>${btn('coachGoal',icon('settings')+'Günlük hedef · '+goal,'btn')}</div>
  <section class="coachHero"><div><h2>${count?'Bugün '+count+' konu çalıştın.':'Merhaba, '+nick()+'!'}</h2><p>${intro}</p>
  <div class="coachMeter" role="progressbar" aria-label="Bugünkü konu hedefi" aria-valuenow="${Math.min(goal,count)}" aria-valuemax="${goal}"><span style="width:${Math.min(100,count/goal*100)}%"></span></div>
  <small>${count} / ${goal} konu · ${p.done.length} konu pekişti</small></div>${clubPortrait('compass')}</section>

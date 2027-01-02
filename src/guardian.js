@@ -38,8 +38,8 @@ async function familyUnseal(box,secret,grades=false){
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections}=t
+  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
@@ -111,7 +111,7 @@ function familyFrame(body){
 function guardianView(){
  if(familyPending){
   familyFrame(`<div class="panel"><h2>Bu tableti bağla</h2><p>Seçili profil · <b>${nick()}</b></p>
-   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, puanlar, veli yorumları ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan ve yorum verebilir, ödev gönderebilir, sınav bildirimlerini açabilir.</p>
+   <p>Bu profildeki bitmiş sınavlar, el yazısı, yanıtlar, soru süreleri, öğrencinin zorlanma nedenleri, puanlar, veli yorumları ve son yedi günün etkinlik sayıları şifrelenerek özel Vercel depolama alanına gönderilir. Yeni veli bağlantısına sahip kişiler yanıtları okuyabilir, puan ve yorum verebilir, ödev gönderebilir, sınav bildirimlerini açabilir.</p>
    <p>Devam eden sınavlar ve çalışma planındaki kişisel notlar paylaşılmaz. Paylaşımı kapatınca uzaktaki rapor silinir. Daha önce görüntülenen veya kopyalanan bilgiler geri alınamaz.</p>
    <button class="primary" id="familyEnable">Bu profil için paylaşımı aç</button>
    <button class="btn" id="familyCancel">Vazgeç</button><p class="familyStatus" role="status"></p></div>`)
@@ -243,7 +243,7 @@ function drawFamily(node){
  ${tests.slice(0,5).map((t,i)=>`<div><span>${short(t.k)} · ${familyTime(t.id)}</span><div class="familyTrack"><i style="width:${scores[i]}%"></i></div><b>${scores[i]}/100</b></div>`).join('')}
  ${familySubject&&scores.length>1?'<p>Önceki sınava göre '+(delta===0?'puan aynı kaldı.':Math.abs(delta)+' puan '+(delta>0?'artış.':'düşüş.'))+'</p>':''}
  <h3>Tekrar önerisi</h3><p>${top.length?top.map(([key,v])=>escapeHtml(key)+' ('+v+' soru)').join(' · '):'Bu sınavlarda tüm sorular tam puan aldı.'}</p></section>`:''}
- ${practiceMetrics(exams,familySubject,true)}
+ ${familyProgress(exams,familySubject,w.day)}${practiceMetrics(exams,familySubject,true)}
  <h2>Sınavlar ve çalışmalar</h2>
  ${list.length?'':'<p>Bu profilde biten sınavlar burada görünecek.</p>'}
  ${list.map(t=>`<article class="panel familyItem">
@@ -256,7 +256,7 @@ function drawFamily(node){
  ${t===detail?t.q.map((x,i)=>{
   const q=getQ(x)
   return `<section class="familyQuestion"><h4>${i+1}. ${questionTitle(t,i,q)}</h4>${t.status==='done'?'<small>'+grade(t)[i]+' / '+points(t.q.length,i)+' puan</small>':''}
-   ${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${isChoice(t)?choiceSolution(q):workedSolution(q)}${parentRubric(t,q,i)}</section>`
+   ${familyEvidence(t,i)}${originalResponse(t,i)}<div class="currentWork">${writtenAnswer(t,i,q,'Ekrana yanıt girilmedi.')}</div>${isChoice(t)?choiceSolution(q):workedSolution(q)}${parentRubric(t,q,i)}</section>`
  }).join(''):''}</article>`).join('')}`
  if(detail){
   bindGrade(node,detail)
@@ -286,6 +286,7 @@ function drawFamily(node){
   drawFamily(node)
   node.querySelector('[data-report="'+id+'"]').closest('article').scrollIntoView({block:'start'})
  }
+ familyPlusBind(node)
  bindAssignments(node)
 }
 function familyAccept(hash){

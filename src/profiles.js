@@ -30,6 +30,8 @@ function validateBackup(data){
  for(const [k,v] of Object.entries(p.quiz))requireValid(keys.includes(k)&&Object.entries(v).every(([j,a])=>courses[k].quiz[j]&&[0,1,2].includes(a)))
  for(const t of exams){
   requireValid(checkInk(t))
+  for(const [i,v] of Object.entries(t.activeMs||{}))requireValid(/^\d+$/.test(i)&&t.q[i]&&int(v)&&v>=0)
+  for(const [i,v] of Object.entries(t.reflections||{}))requireValid(/^\d+$/.test(i)&&t.q[i]&&int(v)&&v>=0&&v<5)
   if(t.homework!=null)requireValid(validTask(t.homework)&&t.retry===true&&t.q.length===t.homework.indices.length)
   if(t.parentComments!=null)requireValid(validComments(t.parentComments,t.q.length))
   if(t.parentTicket!=null)requireValid(familyValid(t.parentTicket))
@@ -47,6 +49,12 @@ function validateBackup(data){
   }
   else requireValid(t.q.every(x=>!x.code.startsWith('TEST.')))
   requireValid(t.q.every((q,i)=>int(q.idx)&&getQ(q).text&&typeof t.answers[i]==='string'&&arr(t.marks[i])&&t.marks[i].length&&t.marks[i].every(x=>typeof x==='boolean')&&typeof t.flags[i]==='boolean'))
+ }
+ if(p.fileDeck)requireValid(arr(p.fileDeck)&&p.fileDeck.every(v=>[5,6,7,8].includes(v.g)&&keys.includes(v.k)&&typeof v.title==='string'&&typeof v.text==='string'))
+ for(const [id,l] of Object.entries(p.yearLog||{})){
+  requireValid(/^[5-8]-[a-z]+-[12]-[12]$/.test(id)&&keys.includes(id.split('-')[1])&&int(l.turn)&&l.turn>=0&&arr(l.answers)&&l.answers.every(v=>v===null||typeof v==='string'))
+  if(l.finished)requireValid(day(l.finished)&&arr(l.self)&&l.self.every(v=>typeof v==='boolean'))
+  if(l.orders)requireValid(arr(l.orders)&&l.orders.length===3&&l.orders.every(order=>arr(order)&&order.slice().sort().join('')==='0123'))
  }
  if(p.week?.limits)requireValid(arr(p.week.limits)&&p.week.limits.length===7&&p.week.limits.every(v=>int(v)&&v>=0&&v<=1440))
  for(const [start,review] of Object.entries(p.week?.reviews||{})){

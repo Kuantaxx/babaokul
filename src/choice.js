@@ -168,7 +168,7 @@ function choiceExam(t,i,q){
  <div class="mcTrack" aria-hidden="true"><i style="width:${100*(i+1)/n}%"></i></div>
  <div class="row steps">${t.q.map((x,j)=>btn('go:'+j,(j+1)+(t.flags[j]?' ⚑':''),'step '+(j===i?'this':t.answers[j]?'filled':''),'aria-label="Soru '+(j+1)+'"')).join('')}</div>
  <section class="panel"><div class="row spread"><b>Soru ${i+1} / ${n}</b>${btn('flag',icon('flag')+(t.flags[i]?'İşaretli':'İşaretle'),'link '+(t.flags[i]?'marked':''))}</div>
- <div lang="${k==='eng'?'en':k==='de'?'de':'tr'}"><p class="mcPrompt">${q.prompt}</p>${stimulus(q.fig)}${choiceButtons(t,i,q)}</div>
+ <div lang="${k==='eng'?'en':k==='de'?'de':'tr'}"><p class="mcPrompt">${q.prompt}</p>${stimulus(q.fig)}${choiceButtons(t,i,q)}</div>${isPractice(t)&&!t.homework&&t.left===null?tutorHelp(t,i):''}
  <div class="row spread mcLine">${btn('handMode',inkIcon('pen')+'Kalemle çöz','btn inkStart')}<small id="mcProgress" aria-live="polite">${t.answers.filter(Boolean).length} / ${n} yanıt</small></div>
  <div class="row spread actions">${btn('go:'+(i-1),icon('back')+'Önceki','btn',i===0?'disabled':'')}${i<n-1?btn('go:'+(i+1),'Sonraki'+icon('arrow'),'primary'):btn('finish',(t.homework?'Ödevi teslim et':'Testi bitir')+icon('check'),'primary')}</div></section>
  <div class="row spread actions">${btn('home',icon('pause')+'Kaydet ve çık','link')}${i<n-1?btn('finish',t.homework?'Ödevi teslim et':'Testi bitir','link'):''}</div></div>`)

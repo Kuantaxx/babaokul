@@ -12,7 +12,7 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(historyList));if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
+const save=()=>{pathTick();try{localStorage.setItem(key,JSON.stringify(historyList));if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
 const name=k=>courses[k].title
@@ -21,6 +21,8 @@ const short=k=>k==='din'?'Din Kültürü':name(k)
 const label=t=>isChoice(t)?choiceLabel(t):t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
+ if(yearCleanup){yearCleanup();yearCleanup=null}
+ pathWatch(p)
  stopInk()
  if(page==='parent')closeGuardianView()
  if(page==='lab')stopScience()
@@ -174,7 +176,7 @@ function ask(title,html,action,yes){
  popup.innerHTML=`<h2>${title}</h2><p>${html}</p>${action==='review'?examLinks(current):''}<div class="row actions">${btn('close','Geri dön')}${btn(action,yes,'primary')}</div>`
  popup.showModal()
 }
-function finish(){stopInk();if(isChoice(current))return finishChoice();current.status='review';save();examEnded(current);review()}
+function finish(){pathWatch('');stopInk();if(isChoice(current))return finishChoice();current.status='review';save();examEnded(current);review()}
 function solution(q,n,i,interactive=false){
  const pts=splitPts(n,i,q.keys?.length||2)
  return (interactive&&q.listening?'<p lang="de">'+q.listening+'</p>':'')+(q.keys||[q.a,q.b]).map((a,j)=>`<label class="criterion">${interactive?`<input type="checkbox" data-i="${i}" data-j="${j}" ${current.marks[i][j]?'checked':''}>`:''}<span>${q.keys?letter(j)+" ":""}${a}</span><b>+${pts[j]} p</b></label>`).join('')
@@ -207,11 +209,11 @@ function result(){
  ${parentSummary(t)}
  <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>questionTitle(t,t.q.indexOf(x),getQ(x))))].join(' · '):isChoice(t)?'Tüm soruları doğru yanıtladın.':'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
  ${isChoice(t)?'':labFollowUp(lost)}
- ${coachResult(t)}
+ ${coachResult(t)}${btn('path:'+t.k,'Öğrenme haritam','link')}
  <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${isPractice(t)?btn('practice','Yeni test oluştur'):isChoice(t)?btn('testHub:'+t.k,'Testlere dön'):t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${isChoice(t)?'<b>Otomatik puan</b>':t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!isChoice(t)&&!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra&&!isChoice(t)?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${questionTitle(t,i,q)} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${questionTitle(t,i,q)} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}${pathReflection(t,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
 }
@@ -219,7 +221,7 @@ function stats(){
  show('stats',`<div class="narrow">${pageHeading('plant','Gelişimim','Neleri öğrendin, hangi konuları tekrar etmek istersin?',btn('family','Haftalık veli özeti'+icon('arrow')))}<p>Denemelerin bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtlar da silinir.</p>
  ${guardianLink()}
  ${coachBanner()}
- ${practiceMetrics(historyList)}
+ ${pathDoor()}${practiceMetrics(historyList)}
  ${overview()}${discoveryStats()}
  ${!historyList.length?`<div class="panel"><h2>Henüz deneme yok</h2><p>Başladığın denemeleri ve puanlarını burada göreceksin.</p>${btn('home','Derslere git'+icon('arrow'),'primary')}</div>`:historyList.map((t,i)=>`<div class="panel record row spread"><div><small>${new Date(t.id).toLocaleDateString('tr-TR')} · ${label(t)}</small><h3>${recordName(t)}</h3>${t.parentAt?'<small>'+(isChoice(t)?'Velin inceledi':'Veli puanı')+' · '+(t.parentComments?.filter(Boolean).length||0)+' yorum</small>':''}</div><div class="row">${btn('open:'+i,(t.status==='done'?sum(grade(t))+' / 100':t.status==='exam'?'Devam et':t.homework?'Kontrol bekliyor':'Puanla')+icon('arrow'))}${btn('remove:'+i,icon('close'),'link','aria-label="Kaydı sil"')}</div></div>`).join('')}</div>`)
 }
@@ -343,6 +345,11 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'year':yearStudy(arg,Number(b.dataset.act.split(':')[2]));break
+ case 'tutor':tutorView(j);break
+ case 'path':pathHub(arg);break
+ case 'pathStart':startPath(arg);break
+ case 'pathTry':{const x=current.q[j];startPath(pathGroup(questionCourse(current,j),x.idx).id,tagOf(x));break}
  case 'appearance':appearanceMenu();break
  case 'inspection':inspectionView(keys.includes(arg)?arg:'');break
  case 'dailyFive':startDaily();break
@@ -395,6 +402,9 @@ document.addEventListener('click',e=>{
  case 'profiles':profileManager();break
  case 'method':methodView(arg);break
  case 'game':gameView(arg);break
+ case 'labPlus':labPlus(arg);break
+ case 'mathDesk':mathDesk(arg);break
+ case 'adventure':adventure();break
  case 'lab':labView(arg===undefined?0:j);break
  case 'stats':stats();break
  case 'guide':guide();break

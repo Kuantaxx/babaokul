@@ -1,0 +1,64 @@
+@media screen{
+ .mathDesk{max-width:1050px;margin:auto;color:var(--ocean);container-type:inline-size}
+ .mathDesk .row{flex-wrap:wrap}
+ .mdIntro{display:flex;align-items:center;gap:15px;margin:16px 0;padding:8px 24px;background:var(--lilac);color:var(--violet);border-radius:24px;box-shadow:var(--press)}
+ .mdIntro .clubPortrait{width:clamp(78px,15cqi,126px)}
+ .mdIntro h1,.mdIntro p{margin:0;color:inherit;text-wrap:balance}
+ .mdIntro h1{font-weight:1000;font-size:clamp(24px,4.2cqi,37px);letter-spacing:-.03em}
+ .mdIntro p{font-weight:720;margin-top:5px}
+ .mathDesk nav{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:16px 0}
+ .mathDesk [data-math]{color:var(--ocean);background:var(--surface);border:1px solid var(--edge);border-radius:13px;padding:9px 13px;min-height:45px;font-size:16px;line-height:1.2;box-shadow:var(--press);flex:auto}
+ .mathDesk [data-math][aria-pressed=true]{background:#146962;border-color:#146962;color:white;box-shadow:inset 0 -3px 0 #084c46}
+ .mdPage{display:grid;gap:clamp(15px,3cqi,34px);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center}
+ .mdPage>*{min-width:0}
+ .mdPage form{padding:8px 0}
+ .mdPage h2{font-size:clamp(22px,3.8cqi,30px);margin:0;letter-spacing:-.025em;font-weight:950;color:var(--ocean)}
+ .mdPage p{margin:.5em 0 1em;line-height:1.47}
+ .mdPage label{display:grid;gap:4px;font-weight:850;margin:8px 0}
+ .mdPage input[type=range]{width:100%;height:40px;margin:0;padding:0;cursor:pointer;accent-color:#138474;background:transparent;border:none;touch-action:pan-y}
+ [data-mode=dark] .mdPage input[type=range]{accent-color:#61dbbf}
+ .mdPage :is(input:not([type=range]),textarea,select){min-height:46px;width:100%;min-width:0;background:var(--surface);color:var(--ocean);border-radius:12px;border:1px solid #7198b4;padding:10px;font:750 17px/1.5 Nunito,sans-serif}
+ .mdPage textarea{resize:vertical;font-variant-numeric:tabular-nums}
+ .mdStage{display:grid;align-content:center;justify-items:center;min-height:310px;text-align:center;gap:8px;padding:20px 15px;border-radius:22px;background-color:var(--sky);background-image:radial-gradient(#6ca7c949 .9px, transparent 1px);background-size:16px 16px;color:var(--ocean)}
+ .mdStage label{width:100%}
+ .mdStage small{font:720 15px/1.45 Nunito,sans-serif;color:inherit}
+ .mdArt{display:block;width:100%;max-width:420px;max-height:310px;touch-action:manipulation}
+ .mdArt :is([data-slice],circle),.mdArt:has([data-ray]){cursor:pointer}
+ .mdValue{font-size:clamp(20px,3.3cqi,28px);line-height:1.2;font-weight:970;color:var(--ocean);background:var(--surface);padding:7px 16px;border-radius:14px;box-shadow:var(--press)}
+ .mdDigits{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;margin-bottom:14px}
+ .mdDigits button{color:var(--ocean);font-size:clamp(22px,4cqi,39px);font-weight:950;background:var(--surface);min-height:58px;border:2px solid transparent;border-radius:11px;box-shadow:var(--press)}
+ .mdDigits button[aria-pressed=true]{background:#ffdc70;color:#4d3507;border-color:#ba7f0b;transform:translateY(-5px)}
+ .mdSteps{font-weight:880;font-size:20px;text-align:left;line-height:1.8;font-variant-numeric:tabular-nums}
+ .mdPage .mdSubmit{margin:12px 0 0}
+ .mdPage form button{min-height:46px}
+ .mdPage details{margin-top:12px;padding:0 14px;color:var(--violet);background:var(--lilac);border-radius:14px}
+ .mdPage summary{padding:12px 0;cursor:pointer;font-weight:850}
+ .mdPage details p{margin:0;padding-bottom:12px}
+ .mdFeedback:empty{display:none}
+ .mdPage .mdFeedback:not(:empty){margin:12px 0 0;background:var(--honey);color:var(--sunInk);border-radius:13px;padding:10px 14px;font-weight:780}
+ .mdPage .mdFeedback.mdOk:not(:empty){background:var(--foam);color:var(--lagoon)}
+ .mdPage:has(>.mdNotes){grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:start}
+ .mdPage .mdReference{margin:0;grid-column:1;grid-row:2;padding:0 12px}
+ .mdReference .mdNotes{padding-bottom:10px;color:var(--ocean)}
+ .mdPage:has(.mdReference) form{grid-column:2;grid-row:1/3;align-self:start}
+ .mdPage:has(.mdReference[open]) .mdStage{display:none}
+ .mdPage:has(.mdReference[open]) .mdReference{grid-row:1/3}
+ @container(max-width:670px){
+  .mdPage:has(.mdReference) form,.mdPage .mdReference,.mdPage:has(.mdReference[open]) .mdReference{grid-column:auto;grid-row:auto}
+  .mdPage,.mdPage:has(>.mdNotes){grid-template-columns:minmax(0,1fr);gap:12px}
+  .mdPage form{padding:0}
+  .mdStage{min-height:150px;padding:13px 9px}
+  .mdArt{max-height:220px}
+  .mdPage h2{font-size:22px}
+  .mdIntro{padding:10px;gap:8px}
+  .mdIntro p{font-size:15px}
+  .mathDesk [data-math]{font-size:15px;padding:7px}
+  .mathDesk nav{gap:6px}
+ }
+ @container(max-width:365px){
+  .mdIntro .clubPortrait{width:62px}
+  .mdDigits{gap:2px}
+  .mdDigits button{border-radius:7px}
+  .mdPage form button{padding:9px;font-size:14px}
+ }
+}
