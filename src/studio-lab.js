@@ -64,7 +64,7 @@ function orbitStudio(host){
 function studioLab(mode=0){
  const modes=['Güneş sistemi','Moleküller','Fasulye günlüğü','Dönüşüm şehri','Devreyi onar','Vücudun katmanları']
  const questions=['Bir Dünya yılı geçince hangi gezegen Güneş çevresinde en fazla tur atmış olur?','Suyu buzdan buhara dönüştürünce taneciklerin sayısı değişir mi?','Aynı iki fide farklı ışık ve su koşullarında nasıl gelişir?','Atık miktarını azaltmak ve ayırmak çöp miktarını nasıl etkiler?','Hangi bağlantı eksik olduğunda ampul söner?','Kolunu bükerken kaslar, kemikler ve eklem nasıl birlikte çalışır?']
- studioShell('Deney bahçesi','Tahmin et, değiştir, gözle ve kendi sözlerinle açıkla.',`<div class="studioTiles">${modes.map((name,i)=>`<button aria-pressed="${mode===i}" data-bench="${i}">${name}</button>`).join('')}</div>
+ studioShell('Deney bahçesi','Tahmin et, değiştir, gözle ve kendi sözlerinle açıkla.',`${btn('scienceBase',clubPortrait('flask')+'Bilim üssü · Yazılı oyunları','pathLink')}<div class="studioTiles">${modes.map((name,i)=>`<button aria-pressed="${mode===i}" data-bench="${i}">${name}</button>`).join('')}</div>
  <section class="panel"><h2>${modes[mode]}</h2><p>${questions[mode]}</p>
  <label>Tahminim<input maxlength="230" id="labBefore"></label>
  <div id="newStage"></div><div id="newControls"></div><p class="studyHint" id="newObservation" role="status"></p>

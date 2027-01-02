@@ -42,7 +42,7 @@ const labPlus=(()=>{
    const pending=ui.benchDraft?.[id],done=notes.some(t=>t.id===id)
    return `<button data-act="labPlus:${id}"><svg viewBox="0 0 80 80" aria-hidden="true" style="background:${theme[u-1]}" stroke-linecap="round" stroke-linejoin="round">${badges[id]}</svg><span><b>${title}</b><small>${u}. ünite${pending?' · Devam et':done?' · Deftere eklendi':''}</small>${q}</span>${icon('arrow')}</button>`
   }).join('')
-  show('lab',`<section class="benches">${btn("studioLab","Deney bahçesi")}${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('flask','Deney istasyonları','Bir soru seç. Tahminini yaz, düzeneği değiştir ve gözlemlerini karşılaştır.',btn('labPlus:notes','Gözlem defterim')+btn('lab','Deney görevleri'))}<div class="benchList">${list}</div></section>`)
+  show('lab',`<section class="benches">${btn("scienceBase","Fen yazılı oyunları","primary")}${btn("studioLab","Deney bahçesi")}${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('flask','Deney istasyonları','Bir soru seç. Tahminini yaz, düzeneği değiştir ve gözlemlerini karşılaştır.',btn('labPlus:notes','Gözlem defterim')+btn('lab','Deney görevleri'))}<div class="benchList">${list}</div></section>`)
  }
  function notebook(){
   const notes=(ui.benchNotes||[]).filter(t=>Object.hasOwn(benches,t.id))

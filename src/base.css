@@ -1,0 +1,122 @@
+@media screen{
+ .port:is(.station,.seaQuest) .portHero{aspect-ratio:3;background:#0b0c27;min-height:0;color:white}
+ .port:is(.station,.seaQuest) .portHero:before{display:none}
+ .port:is(.station,.seaQuest) .portHero>div{width:44%;padding:16px 0 16px 4%}
+ .port:is(.station,.seaQuest) .portHero b{background:#203052;color:#a4f3ff}
+ .port:is(.station,.seaQuest) .portHero p{color:#f0e4ff}
+ .port:is(.station,.seaQuest) .portHero h1{color:white}
+ .station .portSeal{background:linear-gradient(150deg,#adecfb,#bfb1ff)}
+ .station .portSeal svg{height:auto;width:85%}
+ .station .lit,.station .portGem{background:radial-gradient(circle at 40% 30%,#fff8b9,#fab834 60%,#fc743b)}
+ .station .portGem{border:0;clip-path:polygon(50% 0,64% 32%,100% 36%,74% 61%,80% 100%,50% 82%,20% 100%,26% 61%,0 36%,36% 32%)}
+ .station .portTrail{gap:2px}
+ .station .portTask{background:var(--surface)}
+ .station .portLine .here{background:#71d8ed;border-color:#4179a8}
+ .baseScene,.baseTower,.baseTask2 .baseOrder{
+  max-width:540px;width:100%;margin:auto;padding:10px 9px;border-radius:24px;
+  background:radial-gradient(ellipse at right top,#43368c88,transparent 65%),radial-gradient(ellipse at bottom left,#0c6e8388,transparent 63%),radial-gradient(#bbeaff88 .7px,transparent 1px) 0 0 / 39px 39px,#090f2a;
+  color:#fff;box-shadow:inset 0 0 0 2px #74dafa47;text-align:center
+ }
+ .baseScene small{display:block;color:#dbe9ff;font-weight:720;font-size:.86rem}
+ .baseGraph{width:100%;display:block;margin:auto}
+ .baseTask3 .baseGraph{max-width:440px}
+ .baseTask1 .baseLens canvas{width:140px;margin:6px auto;box-shadow:0 0 0 1px #98b4dd,0 0 34px #65afff55}
+ .baseGroup{display:grid;gap:8px;text-align:center}
+ .basePhotos,.baseOrder,.baseData{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+ .basePhotos{flex-wrap:nowrap}
+ .basePhotos button,.baseOrder button{background:#131c40;border-radius:18px;border:3px solid transparent;color:white;padding:8px;flex:1;max-width:110px;min-width:0}
+ .basePhotos button[aria-pressed=true],.baseOrder button[aria-pressed=true]{border-color:#ffcd56;background:#294c68;color:#fff}
+ .station canvas,.baseSun{display:block;max-width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 1px #6986ae}
+ .basePhotos canvas{width:69px}
+ .baseOrder button{flex-direction:column;position:relative;gap:7px}
+ .baseOrder b{display:grid;place-items:center;height:24px;min-width:24px;border-radius:100%;font-size:.9rem;background:#ffe7a4;color:#553805}
+ .baseOrder canvas,.baseSun{width:61px;aspect-ratio:1}
+ .baseSun{background:radial-gradient(circle at 40% 35%,#fffed9,#ffb419 62%,#f66827);box-shadow:0 0 20px #ff924c90}
+ .baseTask2 .baseOrder button{background:transparent}
+ .station .baseTask2 .baseOrder button[aria-pressed=true]{background:#1e3655}
+ .baseQueue,.baseData,.station fieldset>strong{text-align:center;font-weight:900}
+ .baseData span{padding:8px 13px;border-radius:12px;color:var(--lagoon);background:var(--foam)}
+ .baseData:empty,.baseQueue:empty{display:none}
+ .baseUndo,#baseRun{justify-self:center}
+ .baseTask5 .baseOrder button{flex-direction:row}
+ .baseCell{position:relative;max-width:410px;margin:auto}
+ .baseCell img{width:100%;display:block}
+ .baseCell svg{position:absolute;inset:0;width:100%;height:100%}
+ .baseCell button{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#1b3560;border:2px solid white;color:white}
+ .station .baseCell button[aria-pressed=true]{background:#ffdc68;color:#252d47;border-color:white}
+ .baseTower{display:grid;gap:4px;padding:18px}
+ .baseTower div{display:flex;gap:6px;padding:7px 12px;justify-content:space-between;border-radius:11px;background:#ffffff18;align-items:center;text-align:right}
+ .baseTower b{color:#a4fbf9;text-align:left}
+ .baseTower .ready{background:linear-gradient(90deg,#125472,#474291)}
+ .baseTask7 .baseOrder button{flex:0 1 auto;max-width:100%;flex-direction:row;padding:7px 10px}
+ .baseTask7 .baseOrder i{display:none}
+ .baseTask7 .baseOrder button[aria-pressed=true]{background:#375272}
+ .station fieldset button:disabled{opacity:1}
+ @media(prefers-reduced-motion:no-preference){
+  .basePackage{animation:floatCrate 3.2s ease-in-out alternate infinite}
+  @keyframes floatCrate{from{transform:translate(-26px,-6px)}to{transform:translate(26px,5px)}}
+  .baseTower .ready{animation:portPop .35s ease-out}
+ }
+ @media(max-width:690px){
+  .port:is(.station,.seaQuest) .portHero{aspect-ratio:auto;min-height:196px}
+  .port:is(.station,.seaQuest) .portSky{height:100%;object-fit:cover;object-position:50% center}
+  .port:is(.station,.seaQuest) .portHero h1{font-size:1.6rem}
+  .port:is(.station,.seaQuest) .portHero>div{width:47%;padding:18px 0 18px 4%}
+ }
+ @media(max-width:500px){
+  .port:is(.station,.seaQuest) .portHero:before{display:block;background:linear-gradient(90deg,#0c102cee 6%,#0c102c91 42%,transparent 62%)}
+  .port:is(.station,.seaQuest) .portHero h1{font-size:1.36rem;margin:9px 0}
+  .baseOrder,.basePhotos{gap:5px}
+  .basePhotos button{padding:5px}
+  .baseTask2 .baseOrder button{padding:5px 2px}
+  .baseScene{padding:6px 5px}
+  .baseTower{font-size:.91rem;padding:9px}
+ }
+}
+@media screen{
+ .seaArt{display:block;background-image:var(--treasures);background-size:400% 400%;width:100%;height:100%;border-radius:inherit}
+ .seaQuest .portSeal,.seaQuest .portCards button:nth-child(n) .portSeal{transform:none;overflow:hidden;width:78px;height:78px;border-radius:18px;background:#092841}
+ .seaQuest .portTrail span{background:#043355;overflow:hidden}
+ .seaQuest .portTrail .lit{box-shadow:0 0 0 3px #ffce55}
+ .seaStage{display:flex;align-items:center;gap:17px;padding-right:12px;max-width:440px;background:linear-gradient(115deg,#072948,#174979);border-radius:19px;margin:0 auto 14px;color:#fff;font-weight:900;overflow:hidden}
+ .seaStage i{height:109px;width:109px;flex:none;border-radius:0}
+ .seaStage small{display:block;color:#b2f6ff;font-weight:700}
+ .seaDiagram .baseGraph{max-width:490px;margin:0 auto 16px;border-radius:23px;background:radial-gradient(ellipse at 70% 0%,#153e6c,transparent),#061f3c}
+ .seaDiagram .portPlot{box-shadow:inset 0 0 0 2px #a5e2fa}
+ .seaTabs,.tidePairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .seaTabs button{font-size:1.03rem}
+ .tidePairs{width:min(100%,490px);margin:auto}
+ .tidePairs button{flex-direction:column;border:2px solid var(--edge);border-radius:19px;padding:9px}
+ .tidePairs svg{width:100%;max-width:156px}
+ .tideSlots{grid-template-columns:repeat(7,1fr);gap:4px}
+ .tideSlots span:nth-child(1),.tideSlots span:nth-child(4){margin-right:6px}
+ .seaQuest .portShapes button:not([aria-pressed=true]){background:linear-gradient(150deg,#082752,#226899);color:#dcfaff}
+ .seaQuest .portShapes button[aria-pressed=true]{background:#fff1b9;color:#864501;border-color:#ec971c}
+ .seaQuest .portShapes button[aria-pressed=true] span:after{color:#864501}
+ .seaQuest .portShapes path{filter:drop-shadow(0 0 3px #7cefff85)}
+ .seaQuest .portChips button[aria-pressed=true],.seaQuest .tidePairs button[aria-pressed=true]{background:#fff1b9;color:#864501;border-color:#ec971c}
+ @media(max-width:500px){
+  .seaQuest .portSeal,.seaQuest .portCards button:nth-child(n) .portSeal{height:63px;width:63px}
+  .seaStage i{width:81px;height:81px}
+  .seaStage{font-size:.9rem;gap:11px}
+  .seaTabs button{padding-inline:8px;font-size:.92rem}
+ }
+}
+@media screen{
+ .pearlBox{display:flex;align-items:center;background:var(--lilac);color:var(--violet);padding:15px;gap:15px;border-radius:20px}
+ .pearlBox .seaArt{width:78px;height:78px;flex:none;border-radius:18px}
+ .pearlBox.complete{background:var(--foam);color:var(--lagoon)}
+ .pearlBox p{color:inherit;margin:5px 0}
+ .pearlBox button{color:var(--ink)}
+ .pearlBox button:disabled{opacity:1}
+ @media(max-width:470px){.pearlBox .seaArt{width:52px;height:52px}.pearlBox{align-items:flex-start;gap:9px;padding:11px}}
+}
+
+@media screen{
+ .station .seaArt{background-size:400% 200%}
+ .station .portSeal,.station .portCards button:nth-child(n) .portSeal{width:76px;height:76px;transform:none}
+ .station .portTrail .lit{box-shadow:0 0 0 2px #ffca56}
+ .portTrail span{overflow:hidden}
+ .portTrail .seaArt{aspect-ratio:1}
+ @media(max-width:490px){.station .portSeal,.station .portCards button:nth-child(n) .portSeal{width:62px;height:62px}}
+}

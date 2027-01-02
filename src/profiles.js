@@ -22,6 +22,8 @@ function validateBackup(data){
   }
  }
  inspect(data)
+ if(p.baseTrips!=null)requireValid(portValid(p.baseTrips,baseRoutes))
+ if(p.tide!=null)requireValid(portValid(p.tide))
  if(p.port!=null)requireValid(portValid(p.port))
  requireValid(format==='yk-profile-1'&&typeof p.nick==='string'&&p.nick.length<=16&&arr(p.chosen)&&p.chosen.every(k=>keys.includes(k))&&arr(p.plan)&&p.quiz&&p.work&&p.dates)
  requireValid(arr(exams)&&arr(games)&&games.length===2&&games.every(x=>x===null||typeof x==='object'))

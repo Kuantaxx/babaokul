@@ -109,6 +109,15 @@ function lunarBackdrop(orbit){
  }else shine(240,176,218,'#5779ad')
  return c
 }
+async function loadLunarTexture(name){
+  if(lunarImageCache[name])return
+  const img=new Image()
+  img.src=labTextures[name]
+  await img.decode()
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight
+  const g=c.getContext('2d');g.drawImage(img,0,0)
+  lunarImageCache[name]=g.getImageData(0,0,c.width,c.height)
+ }
 function mountMoon(host){
  const TAU=2*Math.PI,number=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:1})
  host.innerHTML=`<section class="moonLab">
@@ -143,16 +152,7 @@ function mountMoon(host){
  'Yeni aya yaklaştıkça sol taraftaki hilal incelir. Ay’ın şekli değişmez. Güneş’in aydınlattığı yüzün daha azını görürüz.'
  ]
  let phase=.375,playing=false,animation,closed=false,base,night,near,satellite,drag=false,last,previous=-1
- const load=async name=>{
-  if(lunarImageCache[name])return
-  const img=new Image()
-  img.src=labTextures[name]
-  await img.decode()
-  if(closed)return
-  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight
-  const g=c.getContext('2d');g.drawImage(img,0,0)
-  lunarImageCache[name]=g.getImageData(0,0,c.width,c.height)
- }
+ const load=loadLunarTexture
  function prepare(){
   if(closed)return
   base=lunarBackdrop(true);night=lunarBackdrop(false)

@@ -22,6 +22,23 @@
 - Bağlı **Veli paneli** üzerinden haftalık plan ve ödül belirleyin. Puanlarken el yazısı üzerine ayrı bir katmanda düzeltme yapabilir ve mikrofon izniyle sesli yorum kaydedebilirsiniz. Telefonda **Bildirimleri aç** düğmesini kullanıp **Pazar günleri haftalık raporu hatırlat** seçeneğini işaretleyin. Hatırlatma puan ve yanıt içermez.
 - Tablette [Çevrimdışı ve yedekler](https://kuantaxx.github.io/babaokul/?sayfa=cevrimdisi) ekranında **İndir veya güncelle** düğmesini kullanın. El yazısı ve belge okuma paketi isteğe bağlıdır. **Otomatik yerel yedekle** son yedi çalışma gününü aynı tarayıcıda saklar. Tarayıcı verilerini silmeden veya cihazı değiştirmeden önce ayrıca dosya indirin. Veliyle veri aktarımı internet gerektirir.
 
+## Bilim üssü
+
+[Fen oyunlarını açın](https://kuantaxx.github.io/babaokul/?sayfa=us). **Tümü** sekiz oyunun her birinden bir görev verir. Senaryo numarası seçerseniz 5. sınıf 1. dönem 2. yazılı için uygulamadaki konu sırası ve tekrar sayıları kullanılır. Tek oyun seçerseniz üç görev oynarsınız.
+
+| Oyun | Görev | Senaryolar |
+| --- | --- | --- |
+| Ay pilotu | Dönüşü ayarlayıp aynı yüzü Dünya’ya çevir | 4, 5 |
+| Evre kamerası | Ay’ın görünümünü inceleyip sonraki evreyi seç | 2, 3, 4 |
+| Yörünge ustası | Gök cisimlerini sırala ve hareketi eşleştir | 1, 3 |
+| Yay laboratuvarı | İki dinamometreyi oku ve ölçüm aracı seç | 1, 4, 5 |
+| Uzay kargosu | Dünya ile Ay arasında kütleyi ve ağırlığı karşılaştır | 1–5 |
+| Deney parkuru | Kızak, paraşüt ve sıvıda çekme deneylerini yorumla | 1–5 |
+| Hücre avı | Yapıya dokun ve örneğin kaynağını belirle | 1, 3, 4 |
+| Yaşam kulesi | Hücreden organizmaya sıralama yap | 1, 2, 3 |
+
+Simgeler ve başlık resimleri dekoratiftir. Ay evreleri kuzey yukarı bakacak şekilde gösterilir. Kütle ve ağırlık için görevde verilen yaklaşık değerleri kullanın. Deney hareketleri temsilidir. Ölçüm tablosundaki değerler sınıf içi alıştırma için oluşturulur.
+
 ## Matematik limanı
 
 [Oyunları açın](https://kuantaxx.github.io/babaokul/?sayfa=liman) veya matematik yazılısında senaryonuzu seçip **Yazılı oyunları** düğmesine dokunun. Rotalar [uygulamadaki dağılım tablosunun](src/tables.js) konu sırasını ve tekrar sayılarını izler. Okulunuzun duyurduğu senaryoyu kontrol edin.
@@ -35,6 +52,8 @@
 | Kargo iskelesi | İki adımlı doğal sayı problemleri | 1–5 |
 | Çit ustası | Çevre ve kenar uzunlukları | 1, 2, 3 |
 | Mozaik atölyesi | Dikdörtgenin alanı ve eksik birim kareler | 1 |
+
+İlk rotada doğru cevabın ardından isteğe bağlı **Bonus inci** sorusu gelir. [Hazine rotası](https://kuantaxx.github.io/babaokul/?sayfa=hazine) aynı yedi konuya farklı görevler ekler. Bayrak atölyesinde köşegen çizin, Flama tamircisinde açıları düzeltin, Dürbün adasında çemberlerin buluştuğu noktaları araştırın. Altın kasasında rakamları sıralayın, Vapur kaptanında seferleri planlayın, İskele mimarında eşit çevreli planları seçin ve Seramik ustasında maliyet hesaplayın.
 
 **Tümü** her konudan bir görev sunar. Tek bir oyuna dokunarak aynı konuda üç görev oynayabilirsiniz. Yarım kalan tura aynı profille dönün. İpucu veya çözüm sonrasında tekrar deneyebilirsiniz. Oyunlar yazılı puanını etkilemez. Bağlı veli paneli son yedi günde tamamlanan görevlerin kaçının ilk denemede ipucusuz çözüldüğünü gösterir.
 

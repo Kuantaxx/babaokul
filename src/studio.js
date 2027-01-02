@@ -57,7 +57,7 @@ function studyPlan(){
   [e.missed.length?'Zorlandığım soruya dön':'Kısa bir ısınma',5,e.missed.length?'studyWeak':'quick:'+focus],
   [shortName(focus)+' · '+(reason===2&&focus==='mat'?'İşlem çalışması':'Özel ders'),10,reason===2&&focus==='mat'?'studioMath':'studyTutor:'+focus],
   ['Tahmin et ve dene',8,lab?(lab==='moon'?'lab:4':'labPlus:'+lab):'studioLab'],
-  [focus==='mat'?'Matematik limanı':'Oyun molası',5,focus==='mat'?'mathPort':'studioPlay'],
+  [focus==='mat'?'Matematik limanı':focus==='fen'?'Bilim üssü':'Oyun molası',5,focus==='mat'?'mathPort':focus==='fen'?'scienceBase':'studioPlay'],
   ['Bugün ne öğrendim?',5,'studioQuiz:'+focus]
  ]
  return {day,focus,tasks,next,reason}

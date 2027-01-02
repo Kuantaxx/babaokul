@@ -8,7 +8,10 @@ const portGames=[
  ['MAT.5.4.1','Çit ustası','Dikdörtgenin çevresi'],
  ['MAT.5.4.2','Mozaik atölyesi','Birim karelerle alan']
 ]
-const portRoutes=[portGames.map((_,i)=>i),...tables.mat.map(t=>t.map(c=>portGames.findIndex(([code])=>code===c))),...portGames.map((_,i)=>[i,i,i])]
+function gameRoutes(course,games){
+ return [games.map((_,i)=>i),...tables[course].map(t=>t.map(c=>games.findIndex(([code])=>code===c))),...games.map((_,i)=>[i,i,i])]
+}
+const portRoutes=gameRoutes('mat',portGames)
 function portRound(id,seed){
  let state=(seed+11)*17389+id*997
  const rnd=n=>{
@@ -78,14 +81,49 @@ function portRound(id,seed){
  const w=6+seed%6,h=4+rnd(4),lostW=2+rnd(w-2),lostH=1+rnd(h-1)
  return result([w*h,lostW*lostH],'Üst sıradaki kare sayısıyla sol sütundaki kare sayısını çarp. Sonra eksik parçayı ayrı bir dikdörtgen gibi düşün.',`Tüm pano ${w} × ${h} = ${w*h} dm². Boş kısım ${lostW} × ${lostH} = ${lostW*lostH} dm². ${lostW*lostH} taş gerekir.`,{w,h,lostW,lostH})
 }
-function portWeek(log,day){
+function portWeek(log,day,games=portGames,label="Matematik limanı"){
  const start=coachPlus(day,-6)
- return portGames.map(([,name])=>{
-  const rows=(log||[]).filter(x=>x.day>=start&&x.day<=day&&x.title==='Matematik limanı · '+name)
+ return games.map(([,name])=>{
+  const rows=(log||[]).filter(x=>x.day>=start&&x.day<=day&&x.title===label+' · '+name)
   return [rows.length,rows.filter(x=>x.solo===true).length]
  })
 }
-function portReport(rows){
- if(!Array.isArray(rows)||rows.length!==portGames.length||rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(n=>!Number.isSafeInteger(n)||n<0)||r[1]>r[0])||!rows.some(r=>r[0]))return ''
- return `<details class="portReport"><summary>Matematik limanı · Son 7 gün</summary><p>İlk denemede ipucusuz çözülen görevler / tamamlanan görevler</p>${rows.map(([n,solo],i)=>n?`<p>${portGames[i][2]} <b>${solo} / ${n}</b></p>`:'').join('')}</details>`
+function portReport(rows,games=portGames,label='Matematik limanı'){
+ if(!Array.isArray(rows)||rows.length!==games.length||rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(n=>!Number.isSafeInteger(n)||n<0)||r[1]>r[0])||!rows.some(r=>r[0]))return ''
+ return `<details class="portReport"><summary>${label} · Son 7 gün</summary><p>İlk denemede ipucusuz çözülen görevler / tamamlanan görevler</p>${rows.map(([n,solo],i)=>n?`<p>${games[i][2]} <b>${solo} / ${n}</b></p>`:'').join('')}</details>`
+}
+
+// Optional reasoning round. Does not affect the written score or first-attempt counts.
+function pearlQuestion(q){
+ const [u,v]=q.answer
+ switch(q.id){
+ case 0:{
+  const k=q.shapes.indexOf(0)>=0?0:q.shapes.find(n=>n<5)
+  const n=[3,4,5,6,5][k]
+  return ['Şimdi '+String.fromCharCode(65+q.shapes.indexOf(k))+' şeklinin köşelerine birer bayrak dik. Kaç bayrak gerekir?',n,'Çokgende kenar sayısı ile köşe sayısı aynıdır.']
+ }
+ case 1:return ['Yelkenin tepe açısı '+u+'°. Diğer iki açısının toplamı kaç derece?',180-u,'Üçgenin iç açıları toplamından tepe açısını çıkar.']
+ case 2:return ['AB ile seçtiğin noktayı birleştiren üçgenin çevresi kaç cm?',q.r+q.s+q.d,'İki yarıçapı ve merkezler arası uzaklığı topla.']
+ case 3:{
+  const digit=+q.answer[1][0]||+q.answer[0].slice(-1),place=+q.answer[1][0]?100000000:1000000000
+  return [place===100000000?'Yüz milyonlar basamağındaki rakamın basamak değeri kaç milyon?':'Milyarlar basamağındaki rakam kaçtır?',place===100000000?digit*100:digit,'Sağdan üçerli bölüklere ayır. Milyonlar bölüğü sağdan üçüncü, milyarlar dördüncüdür.']
+ }
+ case 4:return ['İlk işlemin ara sonucu kaçtı?',u==='×'?q.l*q.h:u==='+'?q.l+q.h:q.l/q.h,'Sadece ilk iki sayıyı seçtiğin ilk işlemle birleştir.']
+ case 5:return ['Aynı bahçenin tamamına çim serilirse kaç m² çim gerekir?',+u*v,'Alanı bulmak için iki farklı kenar uzunluğunu çarp.']
+ case 6:return ['Onarımdan önce yerinde duran kaç taş vardı?',u-v,'Tüm taş sayısından eksik taşların sayısını çıkar.']
+ }
+}
+function extraPearl(q){
+ const [question,answer,why]=pearlQuestion(q)
+ const area=document.createElement('section')
+ area.className='pearlBox'
+ area.innerHTML=`${seaBadge(15)}<div><strong>Bonus inci</strong><p>${question}</p><div class="row"><input inputmode="numeric" maxlength="6" aria-label="Bonus yanıtı"><button type="button" class="btn">Dene</button></div><p role="status"></p></div>`
+ $('#portNote').after(area)
+ const field=area.querySelector('input'),button=area.querySelector('button')
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();button.click()}}
+ button.onclick=()=>{
+  const good=/^\d+$/.test(field.value.trim())&&Number(field.value)===answer
+  area.querySelector('[role=status]').textContent=good?'Doğru! '+why:'Yeniden dene. '+why
+  if(good){field.disabled=button.disabled=true;button.textContent='İncini aldın ✓';area.classList.add('complete')}
+ }
 }
