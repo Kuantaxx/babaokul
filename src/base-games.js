@@ -33,7 +33,7 @@ function baseRound(id,seed){
   const start=rand(4),turn=1+seed%3
   return make(`Kuzeyden bakıyorsun. Ay, Dünya çevresinde saat yönünün tersine ${turn} çeyrek tur ilerledi. Turuncu işaret yine Dünya’ya baksın. Ay’ı kendi ekseninde aynı yönde çevir.`,
    [turn,'Eşit'], 'Her çeyrek dolanma için aynı yönde çeyrek dönüş dene.',
-   `${turn} çeyrek tur dönünce işaret yine Dünya’ya bakar. Ay’ın kendi ekseninde dönme ve Dünya çevresinde dolanma süreleri eşittir. Bu yüzden yaklaşık aynı yüzünü görürüz.`,{start,turn})
+   `${turn} çeyrek tur dönünce işaret yine Dünya’ya bakar. Ay’ın bir kez dönmesi ve Dünya çevresinde bir tur atması yaklaşık 27,3 gün sürer. Bu yüzden hemen hemen aynı yüzünü görürüz. Dünya da Güneş çevresinde ilerlediği için aynı evrenin tekrarı yaklaşık 29,5 gün sürer.`,{start,turn})
  }
  if(id===1){
   const from=(seed*3+2)%8,delay=1+Math.floor(seed/8)%3,to=(from+2*delay)%8
@@ -61,7 +61,7 @@ function baseRound(id,seed){
  }
  if(id===4){
   const mass=(1+seed%15)*6,dest=seed%2,weight=[10*mass,10*mass/6]
-  return make(`Kapalı kasa ${dest?'Dünya’dan Ay’a':'Ay’dan Dünya’ya'} gidiyor. Varış kartına kütleyi ve ağırlığı gir. Dünya’da 1 kg için 10 N, Ay’da bunun altıda birini kullan.`,
+  return make(`Kapalı kasa ${dest?'Dünya’dan Ay’a':'Ay’dan Dünya’ya'} gidiyor. Varış kartına kütleyi ve ağırlığı gir. Yaklaşık hesap için 1 kg kütlenin ağırlığını Dünya’da 10 N, Ay’da bunun altıda biri olarak al.`,
    [mass,weight[dest]],'Kasa değişmiyor. Kilogramla ölçülen değer sabit kalır. Newtonla ölçülen değer çekime bağlıdır.',
    `Kütle iki yerde de ${mass} kg. Dünya’da ${mass} × 10 = ${weight[0]} N, Ay’da ${weight[0]} ÷ 6 = ${weight[1]} N.`,{mass,dest,weight})
  }
@@ -69,7 +69,7 @@ function baseRound(id,seed){
   const kind=seed%3,labels=['A','B','C'],values=mix([2+rand(2),5+rand(2),8+rand(2)])
   const definitions=[
    ['Aynı kızağı üç yatay piste eşit ilk hızla bırak. Hava direncini yok say. Durma yollarına göre sürtünmeyi en azdan en çoğa sırala.','Pist kaplaması','Sürtünme büyüdükçe aynı ilk hızla başlayan kızak daha kısa yolda durur.'],
-   ['Aynı kütleli yükleri eşit yükseklikten açık paraşütlerle bırak. Yalnız paraşüt alanları farklı. İniş süresine göre hava direncinin etkisini en azdan en çoğa sırala.','Paraşüt alanı','Daha geniş paraşüt aynı hızda daha çok hava direnciyle karşılaşır. Bu deneyde iniş daha uzun sürer.'],
+   ['Aynı kütleli yükleri 15 m yükseklikten açık paraşütlerle bırak. Yalnız paraşüt alanları farklı. Çizim temsilî ve hareket hızlandırılmıştır. Süreleri tablodan oku. İniş süresine göre hava direncinin etkisini en azdan en çoğa sırala.','Paraşüt alanı','Daha geniş paraşüt aynı hızda daha çok hava direnciyle karşılaşır. Bu deneyde iniş daha uzun sürer.'],
    ['Aynı cismi üç sıvıda aynı sabit hızla yatay çek. Cisim tabana değmiyor. Ölçülen çekme kuvvetlerine göre sıvı direncini en azdan en çoğa sırala.','Sıvının türü','Sabit hızda yatay çekme kuvveti sıvı direncini dengeler. Büyük kuvvet daha büyük direnç gösterir.']
   ]
   const [ask,variable,hint]=definitions[kind]

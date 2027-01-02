@@ -53,6 +53,7 @@ const doneCount=k=>new Set(completed(k).filter(t=>!isChoice(t)).map(t=>t.s)).siz
 const courseName=k=>courses[k].group&&['smuz','dil'].includes(k)?'Seçmeli '+name(k):name(k)
 const shortName=k=>({bil:'Bilişim Teknolojileri',spor:'Beden Eğitimi',reh:'Rehberlik',din:'Din Kültürü',pey:'Siyer'})[k]||courseName(k)
 const menu=[['home','Ana sayfa','home'],['catalog','Derslerim','book'],['learn','Keşfet','explore'],['plan','Çalışma planım','calendar'],['stats','Gelişimim','stats'],['mistakes','Tekrar defteri','repeat'],['guide','Rehber','help']]
+let quizOrders=[]
 let filter='core',search='',quizIndex=0,quizSet=[],quizChoice=null,quizPicks=[],origin='home'
 function nav(){
  const parent=({path:'learn',tutor:'learn',year:'learn',adventure:'learn',mathDesk:'learn',testHub:'catalog',parent:'stats',week:'plan',family:'stats',journal:'learn',listen:'learn',workshop:'learn',story:'learn',coach:'plan',coachInfo:'plan',lab:'learn',game:'learn',exam:'catalog',review:'stats',result:'stats',detail:'catalog',study:'catalog',quiz:'catalog',work:'catalog',summary:'catalog'})[page]||page
@@ -276,11 +277,11 @@ function study(k){
  <p class="small">Bu ders için kısa ev çalışmaları hazırladık. Okulundaki etkinlik ve değerlendirme biçimi farklı olabilir.</p>`)
 }
 function startQuiz(k,ids=null){
- course=k;quizIndex=0;quizSet=ids||courses[k].quiz.map((_,i)=>i);quizChoice=null;quizPicks=[];quizView()
+ course=k;quizIndex=0;quizSet=ids||courses[k].quiz.map((_,i)=>i);quizChoice=null;quizPicks=[];quizOrders=quizSet.map(()=>choiceMix([0,1,2]));quizView()
 }
 function quizView(){
  const k=course,i=quizSet[quizIndex],q=courses[k].quiz[i],done=quizChoice!==null
- const order=[[1,0,2],[1,2,0],[0,2,1]][(keys.indexOf(k)+i*2)%3]
+ const order=quizOrders[quizIndex]??=choiceMix([0,1,2])
  show('quiz',`<div class="narrow">${btn('choose:'+k,icon('back')+shortName(k),'link')}<div class="row spread title"><h2>Kısa tekrar</h2><b>${quizIndex+1} / ${quizSet.length}</b></div>
  <section class="panel"><small>${q.title}</small><p class="question">${q.prompt}</p>
  ${order.map((x,j)=>btn('answer:'+x,'<b>'+String.fromCharCode(65+j)+'</b><span>'+q.choices[x]+'</span>'+(done&&x===0?icon('check'):done&&quizChoice===x?icon('close'):''),'option '+(done?(x===0?'right':quizChoice===x?'wrong':''):''),done?'disabled':'')).join('')}

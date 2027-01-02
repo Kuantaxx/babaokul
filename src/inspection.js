@@ -70,7 +70,7 @@ function inspectionView(selected=''){
    const box=el.querySelector('.sample')
    if(!el.open||box.childElementCount)return
    const questions=choiceBank[k].map((_,idx)=>{
-    const q=choiceQuestion({code:'TEST.'+k,idx,order:['2013','3120','0321','1302'][idx%4]})
+    const q=choiceQuestion({code:'TEST.'+k,idx,edition:2,order:['2013','3120','0321','1302'][idx%4]})
     return `<article class="sampleQuestion"><h3>${idx+1}. ${q.name}</h3><div lang="${k==='eng'?'en':k==='de'?'de':'tr'}">${q.text}${stimulus(q.fig)}</div><details><summary>Cevap ve açıklama</summary>${choiceSolution(q)}</details></article>`
    })
    box.innerHTML=btn('testHub:'+k,'Testi aç'+icon('arrow'),'btn')+questions.join('')

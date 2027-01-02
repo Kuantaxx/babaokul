@@ -12,18 +12,33 @@ function boardExercise(mode,round){
  if(mode===2){
   const w=5+round%4,h=3+round%2,area=round%2
   const scene=Array.from({length:w*h},(_,i)=>`<rect x="${170-w*16+i%w*32}" y="${102-h*16+Math.floor(i/w)*32}" width="32" height="32" rx="3" fill="${i%2?'#9ce3a4':'#60c894'}" stroke="#164e43"/>`).join('')
-  return {scene,ask:'Bahçenin her karesi 1 m². '+(area?'Tamamına kaç metrekare çim gerekir?':'Çevresine kaç metre çit gerekir?'),value:area?w*h:2*(w+h),steps:[w+' sütun ve '+h+' sıra var.',area?'Bir sırada '+w+' kare var. '+h+' sırayı çarparak bul.':'İki uzun, iki kısa kenarı say.',area?w+' × '+h+' = '+w*h+' m²':'2 × ('+w+' + '+h+') = '+2*(w+h)+' m'],other:area?Array(h).fill(w).join(' + ')+' = '+w*h:[w,h,w,h].join(' + ')+' = '+2*(w+h)}
+  return {scene,unit:area?'m²':'m',ask:'Bahçenin her karesi 1 m². '+(area?'Tamamına kaç metrekare çim gerekir?':'Çevresine kaç metre çit gerekir?'),value:area?w*h:2*(w+h),steps:[w+' sütun ve '+h+' sıra var.',area?'Bir sırada '+w+' kare var. Bu sayıyı sıra sayısı olan '+h+' ile çarp.':'İki uzun, iki kısa kenarı say.',area?w+' × '+h+' = '+w*h+' m²':'2 × ('+w+' + '+h+') = '+2*(w+h)+' m'],other:area?Array(h).fill(w).join(' + ')+' = '+w*h:[w,h,w,h].join(' + ')+' = '+2*(w+h)}
  }
  if(mode===3){
-  return {ask:'Bir defter '+a+' TL. '+b+' defter alıp 200 TL verdin. Kaç TL para üstü almalısın?',value:200-a*b,steps:['Önce toplam ücreti bul.',a+' × '+b+' = '+a*b+' TL','200 − '+a*b+' = '+(200-a*b)+' TL'],other:'Kontrol için para üstüne ücreti ekle. '+(200-a*b)+' + '+a*b+' = 200.'}
+  return {unit:'TL',ask:'Bir defter '+a+' TL. '+b+' defter alıp 200 TL verdin. Kaç TL para üstü almalısın?',value:200-a*b,steps:['Önce toplam ücreti bul.',a+' × '+b+' = '+a*b+' TL','200 − '+a*b+' = '+(200-a*b)+' TL'],other:'Kontrol için para üstüne ücreti ekle. '+(200-a*b)+' + '+a*b+' = 200.'}
  }
  if(mode===4){
   const fault=round%3,total=a*b+(fault===0?1:0),left=total-c+(fault===1?1:0)
   const work=['1. '+a+' × '+b+' = '+total,'2. '+total+' − '+c+' = '+left,'3. '+left+' + 2 = '+(left+2+(fault===2?1:0))]
-  return {ask:'Her birinde '+b+' kalem olan '+a+' kutu var. '+c+' kalem verildi, sonra 2 kalem eklendi. İlk hatalı satır hangisi?',work,value:fault+1,steps:['Her eşitliği tek tek incele.','Doğru çarpım '+a*b+'. Bu sayıdan '+c+' çıkar.', 'İlk yanlış '+(fault+1)+'. satırda. Sonuç '+(a*b-c+2)+' kalem olmalı.'],other:'İşlemi tersinden kontrol et. '+(a*b-c+2)+' − 2 + '+c+' = '+a*b+'.'}
+  return {unit:'satır',ask:'Her birinde '+b+' kalem olan '+a+' kutu var. '+c+' kalem verildi, sonra 2 kalem eklendi. İlk hatalı satır hangisi?',work,value:fault+1,steps:['Her eşitliği tek tek incele.','Doğru çarpım '+a*b+'. Bu sayıdan '+c+' çıkar.', 'İlk yanlış '+(fault+1)+'. satırda. Sonuç '+(a*b-c+2)+' kalem olmalı.'],other:'İşlemi tersinden kontrol et. '+(a*b-c+2)+' − 2 + '+c+' = '+a*b+'.'}
  }
  const left=a*b-c
- return {ask:'Kütüphanede '+a+' rafın her birinde '+b+' kitap var. '+c+' kitap ödünç verildi. Masada 3 kalem de var. Raflarda kaç kitap kaldı?',value:left,steps:['Aranan kalan kitap sayısı. Kalem bilgisine ihtiyacımız yok.',a+' × '+b+' = '+a*b+' kitap',a*b+' − '+c+' = '+left+' kitap'],other:'Bir rafı ayır. '+(a-1)+' × '+b+' = '+((a-1)*b)+'. Ayrılan raftaki '+b+' kitabı ekle, '+c+' kitabı çıkar. Sonuç '+left+'.'}
+ return {unit:'kitap',ask:'Kütüphanede '+a+' rafın her birinde '+b+' kitap var. '+c+' kitap ödünç verildi. Masada 3 kalem de var. Raflarda kaç kitap kaldı?',value:left,steps:['Aranan kalan kitap sayısı. Kalem bilgisine ihtiyacımız yok.',a+' × '+b+' = '+a*b+' kitap',a*b+' − '+c+' = '+left+' kitap'],other:'Bir rafı ayır. '+(a-1)+' × '+b+' = '+((a-1)*b)+'. Ayrılan raftaki '+b+' kitabı ekle, '+c+' kitabı çıkar. Sonuç '+left+'.'}
+}
+function boardFeedback(q,answer,step){
+ const input=answer.trim().toLocaleLowerCase('tr').replace(/\s+/g,' ').replace(/m(?:\^?2|etre ?kare)$/,'m²').replace(/metre$/,'m')
+ const fraction=input.match(/^(\d+)\s*\/\s*(\d+)$/)
+ const [a,b]=String(q.value).split('/').map(Number)
+ if(b&&fraction&&+fraction[2]>0){
+  if(+fraction[1]===a&&+fraction[2]===b)return 'Doğru! Yeni soruya geçebilirsin.'
+  if(+fraction[1]*b===+fraction[2]*a)return 'Kesrin aynı miktarı gösteriyor. Bu kez paydaya pizzanın başlangıçtaki dilim sayısını yaz.'
+ }
+ const n=input.match(/^(\d+)\s*([a-zış²]*)$/)
+ if(!b&&n&&+n[1]===a){
+  if(n[2]&&n[2]!==q.unit.toLocaleLowerCase('tr'))return 'Sayısal sonuç doğru. Birimi kontrol et. Bu soruda '+q.unit+' kullanıyoruz.'
+  return 'Doğru! Sonuç '+a+' '+q.unit+'.'
+ }
+ return 'Bir kez daha düşün. '+q.steps[Math.min(step,q.steps.length-1)]
 }
 function studioMath(){
  studioShell('Matematik tahtam','Kendi yolunu dene. Takıldığında tahtayı bir adım ilerlet.',`${btn('mathPort',clubPortrait('star')+'Matematik limanı · Yazılı oyunları','pathLink')}<section class="panel"><div class="studioTiles">${['Problem çöz','Kesir mutfağı','Bahçe tasarla','Sanal market','İşlem dedektifi'].map((x,i)=>`<button data-board="${i}">${x}</button>`).join('')}</div><div id="boardTask"></div></section><div class="row">${btn('mathDesk:islem','Defterimdeki adımları kontrol et')}${btn('mathDesk:bahce','Ölçüleri kendim seçeyim')}${btn('mathDesk:kesir','Kesirleri karşılaştır')}</div>`,'studioMath')
@@ -50,9 +65,7 @@ function studioMath(){
   $('#boardNew').onclick=()=>{ui.boardRound=++round;persist();render()}
   $('#boardTask form').onsubmit=e=>{
    e.preventDefault()
-   const value=e.target.querySelector('input').value.replace(/\s/g,'')
-   const ok=value===String(q.value)
-   $('#boardTask [role=status]').textContent=ok?'Doğru! Yeni soruya geçebilirsin.':'Bir kez daha düşün. '+q.steps[Math.min(step,q.steps.length-1)]
+   $('#boardTask [role=status]').textContent=boardFeedback(q,e.target.querySelector('input').value,step)
   }
  }
  main.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.board);render()})
@@ -61,7 +74,7 @@ function studioMath(){
 function teachBack(card,q){
  const rule=card?.[3]||q?.why
  if(!rule)return
- const words=[...new Set(courseSearchText(rule).match(/\p{L}{5,}/gu)||[])].filter(w=>!['olarak','sonra','içinde','oldugu','zaman'].includes(w))
+ const words=new Set(courseSearchText(rule).match(/\p{L}{5,}/gu)||[])
  const block=document.createElement('form')
  block.innerHTML='<label>Şimdi öğretmen sensin. Kendi cümlelerinle anlat.<textarea required rows="3" maxlength="500"></textarea></label><button class="btn">Ders notuyla karşılaştır</button><p role="status"></p>'
  $('#mentorLog').append(block)
@@ -69,7 +82,7 @@ function teachBack(card,q){
  block.onsubmit=e=>{
   e.preventDefault()
   const text=courseSearchText(block.querySelector('textarea').value)
-  const matches=words.filter(w=>text.includes(w.slice(0,5)))
-  block.querySelector('p').textContent=(matches.length?'Ortak sözcükler buldum. ':'Aynı sözcükler geçmeyebilir. ' )+'Anlamı kendin karşılaştır. Ders notu şöyle diyor. '+rule+' Bir de kendi örneğini ekle.'
+  const matches=(text.match(/\p{L}{5,}/gu)||[]).some(w=>words.has(w))
+  block.querySelector('p').textContent=(matches?'Bazı sözcükler ortak. ':'Aynı fikri farklı sözlerle anlatabilirsin. ')+'Ders notunu oku. '+rule+' Anlattıkların bu bilgiyle uyumlu mu? Kendi örneğinle kontrol et.'
  }
 }

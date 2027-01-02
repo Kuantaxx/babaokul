@@ -365,7 +365,7 @@ document.addEventListener('click',e=>{
  case 'studioQuiz':studioQuiz(arg);break
  case 'studyTutor':tutorView(null,arg);break
  case 'studyReview':studioReview(Number(b.dataset.exam),j);break
- case 'studyWeak':{const v=studyEvidence(historyList).missed[0];if(v)studioReview(v.t.id,v.i);else studyDay();break}
+ case 'studyWeak':{const v=studyEvidence(historyList,arg||'').missed[0];if(v)studioReview(v.t.id,v.i);else studyDay();break}
  case 'year':yearStudy(arg,Number(b.dataset.act.split(':')[2]));break
  case 'tutor':tutorView(j);break
  case 'path':pathHub(arg);break

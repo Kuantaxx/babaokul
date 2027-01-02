@@ -2,7 +2,7 @@
 const yearUnits={
  mat:[
  ['Kesirler ve ölçme','Aynı büyüklükteki bütünleri karşılaştırırken paydaları eşitle. Birim kesir, eş parçalardan yalnız biridir.',
- ['Aynı boyda iki şeridin birinin 3/4’ü, diğerinin 5/8’i boyalı. Hangisinde daha çok boya var? Açıkla.','3/4 = 6/8. İlk şeritte 1/8 daha fazla alan boyalı.'],
+ ['Eş uzunlukta iki şeritten birinin 3/4’ü, diğerinin 5/8’i boyalı. Hangi şeritte boyalı kısım daha uzun? Açıkla.','3/4 = 6/8. İlk şeritte boyalı kısım, bir şeridin uzunluğunun 1/8’i kadar daha uzundur.'],
  ['Bir yürüyüş yolunun 2/5’i ağaçlık. Yol 30 eş parçaya ayrılırsa kaç parça ağaçlıktır?','30 ÷ 5 = 6, 6 × 2 = 12 parça.'],
  ['Sena 1/2 litre, Can 0,45 litre su içti. Kim daha çok içti?','1/2 litre = 0,50 litre. Sena 0,05 litre fazla içti.']],
  ['Veri ve olasılık','Bir olayın olabilirliğini değerlendirirken eş olasılıklı sonuçları belirle. Veriden çıkarabildiğin sonuçla tahmini ayır.',
@@ -10,14 +10,14 @@ const yearUnits={
  ['Bir ankette tiyatroyu 12, müziği 9, sporu 15 kişi seçti. Her öğrenci tek seçim yaptı. Kaç kişi katıldı?','12 + 9 + 15 = 36 kişi.'],
  ['Yalnız bu sınıfa bakarak okulun en sevdiği etkinliği kesin söyleyebilir miyiz? Gerekçeni yaz.','Hayır. Bir sınıfın seçimleri diğer sınıfların tercihlerini temsil etmeyebilir.']]],
  fen:[
- ['Işığın yayılması ve madde','Işık aynı saydam ortamda doğrusal yayılır. Opak cisim ışığın geçişini engeller. Isı, sıcaklık farkı nedeniyle aktarılır.',
- ['Bir kukla gösterisinde perde sabit. Kukla noktasal ışığa yaklaşırsa gölgesi nasıl değişir?','Kuklanın gölgesi büyür. Kenarlarından geçen ışınlar perdede daha geniş yer kaplar.'],
+ ['Işığın yayılması ve madde','Işık, her yerinde aynı özellikleri taşıyan saydam bir ortamda doğrusal yayılır. Opak cisim ışığın geçişini engeller. Isı, sıcaklık farkı nedeniyle aktarılır.',
+ ['Noktasal ışık kaynağı ve perde sabit. Aralarındaki kuklayı ışık kaynağına yaklaştırırsan perdedeki gölgenin büyüklüğü nasıl değişir?','Kuklanın gölgesi büyür. Kenarlarından geçen ışınlar perdede daha geniş yer kaplar.'],
  ['Eşit miktarda 20 °C ve 40 °C su karıştırılıyor. Çevreye ısı kaybı yok. Isı hangi yönde aktarılır?','Sıcak sudan soğuk suya. Sıcaklıklar eşitlenene kadar aktarım sürer.'],
  ['Pencere için buzlu cam seçildi. Gün ışığı girse de içerisi neden net görünmez?','Buzlu cam yarı saydamdır. Işığı geçirirken dağıtır.']],
  ['Devreler ve kaynaklar','Ampul için uygun pil ve kesintisiz iletken yol gerekir. Bir deneyde bir değişkeni değiştirip diğerlerini sabit tut.',
  ['Pil ve ampul sağlam. Anahtar açıkken ampul neden yanmaz?','İletken yol kesiktir. Devreden akım geçmez.'],
  ['Pil sayısının etkisini araştıran grup hem ampul hem pil sayısını artırıyor. Deneyi nasıl düzeltirsin?','Yalnız aynı tür pil sayısını değiştiririm. Ampullerin türünü, sayısını ve bağlantı biçimini aynı tutarım.'],
- ['Sınıf aydınlıkken lambaların açık kalmasını önleyecek bir öneri ve etkisini yaz.','Çıkışta ışık kontrolü yapılabilir. Gereksiz elektrik tüketimi azalır.']]],
+ ['Sınıf aydınlıkken lambaların açık kalmasını önleyecek bir öneri ve etkisini yaz.','Gün ışığı yeterliyken gereksiz lambaları kapatabiliriz. Böylece elektrik tüketimi azalır.']]],
  tur:[
  ['İletişim ve anlam','Bir metinde açıkça söyleneni, ipuçlarından çıkardığın düşünceden ayır. Sonucunu metinden kanıtla.',
  ['“Kütüphanenin kapısında durdu. Elindeki kitabı göğsüne bastırıp derin bir nefes aldı.” Kahramanın duygusu hakkında bir tahmin yap, kanıt göster.','Heyecanlı olabilir. Kitabını sıkıca tutması ve derin nefes alması bunu düşündürüyor.'],
@@ -29,7 +29,7 @@ const yearUnits={
  ['“Düzenli okuma sözcük bilgimizi artırır.” düşüncesini bir örnekle destekle.','Bir öyküde karşılaştığım “patika” sözcüğünü öğrendim ve kendi yazımda kullandım.']]],
  sos:[
  ['Demokratik yaşam','Ortak kararlarda farklı görüşleri dinlemek ve herkesin söz hakkını korumak önemlidir.',
- ['Sınıf kulüp temsilcisi seçiyor. Her adayın eşit konuşması neden önemli?','Adaylara eşit fırsat tanır ve sınıfın bilinçli seçim yapmasını sağlar.'],
+ ['Sınıfınız bir kulüp temsilcisi seçecek. Her adaya konuşmak için eşit süre verilmesi neden önemlidir?','Adaylara eşit fırsat tanır ve sınıfın bilinçli seçim yapmasını sağlar.'],
  ['Bir öğrenci teneffüste kitaplık kurmayı önerdi. Karara katılmak için ne yapabilirsin?','Görüşümü paylaşır, arkadaşlarımı dinler, ortak oylamaya katılırım.'],
  ['Söz alan arkadaşını sürekli bölen bir öğrenci hangi hakkı zedeler?','Arkadaşının düşüncesini ifade etme hakkını.']],
  ['Ekonomi ve teknoloji','Sınırlı kaynakları kullanırken ihtiyaç ve istekleri ayır. Üretimden tüketime uzanan adımları izle.',
@@ -46,7 +46,7 @@ const yearUnits={
  ['There is a shop next to my house. Where is the shop?','It is next to my house.'],
  ['Write a question to ask for the location of a museum.','Where is the museum?']]],
  de:[
- ['Meine Familie','Aile üyelerini tanıtırken mein ve meine sözcüklerini isimle birlikte düşün.',
+ ['Meine Familie','Aile üyelerini tanıtırken isme uygun sözcüğü seç. Örneğin “mein Bruder” ve “meine Mutter” deriz.',
  ['Ich bin Ada. Tom ist mein Bruder. Wer ist Tom für Ada?','Tom ist ihr Bruder.'],
  ['“Bu benim annem.” cümlesini Almanca yaz.','Das ist meine Mutter.'],
  ['Wie heißt du? Kendi adınla yanıtla.','Ich heiße Ada.']],
@@ -93,7 +93,7 @@ function yearMath(g,term,n,turn){
    ['Yüzdeler','Yüzde, bir bütünü yüz eş parçaya göre ifade eder.',[a*100+' TL tutarındaki kitaba %20 indirim var. Fiyatı kaç TL olur?',a*80+' TL.'],['40 kişilik grubun dörtte biri yüzde kaçtır?','%25.']]],
   8:[
    ['Üslü ifadeler','Bir sayı kendisiyle çarpıldığında ikinci kuvvetini bulursun.',['Bir kare bahçenin bir kenarı '+b+' m. Alanını üslü biçimde ve sayı olarak yaz.',b+'² = '+b*b+' m².'],['Her saatte ikiye katlanan bir sayı 1’den başlarsa 5 saatte ne olur?','2⁵ = 32.']],
-   ['Doğrusal ilişkiler','Sabit bir ücret ile birim başına değişen ücreti ayır.',['Bir bisikletin açılışı '+b+' TL, saat ücreti '+a+' TL. 4 saatin ücretini hesapla.',b+' + 4 × '+a+' = '+(b+4*a)+' TL.'],['y = 2x + 3 ilişkisinde x değeri 1 artınca y ne kadar artar?','2 artar.']]]
+   ['Doğrusal ilişkiler','Sabit bir ücret ile birim başına değişen ücreti ayır.',['Bisiklet kiralamanın başlangıç ücreti '+b+' TL, saat ücreti '+a+' TL. 4 saatin ücretini hesapla.',b+' + 4 × '+a+' = '+(b+4*a)+' TL.'],['y = 2x + 3 ilişkisinde x değeri 1 artınca y ne kadar artar?','2 artar.']]]
  }
  const [title,note,...problems]=lessons[g][term-1]
  return [title,note,...(n===2?problems.reverse():problems)]

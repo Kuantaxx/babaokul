@@ -27,10 +27,9 @@ function studioVoice(input){
   reader?.()
   if(!file)return
   reader=localDocument(preview,file,'Soruma aktar',value=>{
-   const match=value.match(/\b\d{1,4}\s*[×xX*÷/:+\-−]\s*\d{1,4}\s*(?:=\s*\d{1,8})?/)
-   input.value=(match&&$('#tutorCourse').value==='mat'?match[0]:value).slice(0,input.maxLength)
+   input.value=value.slice(0,input.maxLength)
    input.focus();input.scrollIntoView({block:'center'})
-   status.textContent='Soru metnini kontrol et. Göndermek için Sor düğmesine dokun.'
+   status.textContent=value.length>input.maxLength?'Metin uzun olduğu için son kısmı aktarılmadı. Soruyu kısaltıp verilenleri ve isteneni kontrol et.':'Soru metnini kontrol et. Göndermek için Sor düğmesine dokun.'
   })
  }
  function speak(){

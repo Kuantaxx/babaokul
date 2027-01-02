@@ -62,8 +62,8 @@ function orbitStudio(host){
  }
 }
 function studioLab(mode=0){
- const modes=['Güneş sistemi','Moleküller','Fasulye günlüğü','Dönüşüm şehri','Devreyi onar','Vücudun katmanları']
- const questions=['Bir Dünya yılı geçince hangi gezegen Güneş çevresinde en fazla tur atmış olur?','Suyu buzdan buhara dönüştürünce taneciklerin sayısı değişir mi?','Aynı iki fide farklı ışık ve su koşullarında nasıl gelişir?','Atık miktarını azaltmak ve ayırmak çöp miktarını nasıl etkiler?','Hangi bağlantı eksik olduğunda ampul söner?','Kolunu bükerken kaslar, kemikler ve eklem nasıl birlikte çalışır?']
+ const modes=['Güneş sistemi','Suyun hâlleri','Fasulye günlüğü','Dönüşüm şehri','Devreyi onar','Vücudun katmanları']
+ const questions=['Bir Dünya yılı geçince hangi gezegen Güneş çevresinde en fazla tur atmış olur?','Madde kaybı olmadan buz eriyip su buharına dönüştüğünde su moleküllerinin sayısı değişir mi?','Başlangıçta benzer iki fidenin yalnızca birinde ışık süresini veya su miktarını değiştirirsen ne gözlemlersin?','Atık miktarını azaltmak ve ayırmak çöp miktarını nasıl etkiler?','Hangi bağlantı eksik olduğunda ampul söner?','Kolunu bükerken kaslar, kemikler ve eklem nasıl birlikte çalışır?']
  studioShell('Deney bahçesi','Tahmin et, değiştir, gözle ve kendi sözlerinle açıkla.',`${btn('scienceBase',clubPortrait('flask')+'Bilim üssü · Yazılı oyunları','pathLink')}<div class="studioTiles">${modes.map((name,i)=>`<button aria-pressed="${mode===i}" data-bench="${i}">${name}</button>`).join('')}</div>
  <section class="panel"><h2>${modes[mode]}</h2><p>${questions[mode]}</p>
  <label>Tahminim<input maxlength="230" id="labBefore"></label>
@@ -118,17 +118,19 @@ function studioLab(mode=0){
   }
   controls.querySelectorAll('[data-planet]').forEach((b,i)=>b.onclick=()=>{planet=i;update()})
  }else if(mode===1){
-  controls.innerHTML=range('tempWater','Su sıcaklığı (°C)',-15,120,-8)+'<p>Normal atmosfer basıncı. Kaptaki su miktarı sabit. Tanecik aralıkları şematiktir.</p>'
+  controls.innerHTML=range('tempWater','Su sıcaklığı (°C)',-15,120,-8)+'<p>Saf suyu normal atmosfer basıncında karşılaştırıyoruz. İki hâlin birlikte gösterildiği çizimlerde miktarlar örnektir. Her çizimde aynı sayıda molekül var. Çerçeve bir gözlem alanı. Hacimler ve tanecik aralıkları ölçekli çizilmedi.</p>'
   update=()=>{
    const t=number('tempWater'),ice=t<0,gas=t>100
    const molecules=Array.from({length:40},(_,i)=>{
-    const x=gas?46+(i*107%425):ice?85+i%10*39:89+(i%10)*37+(i*7%14)
-    const y=gas?28+(i*47%210):ice?130+Math.floor(i/10)*32:153+Math.floor(i/10)*24+(i*13%11)
-    const shift=gas?13:ice?1:4
-    return `<g transform="translate(${x} ${y})"><g>${matchMedia('(prefers-reduced-motion:reduce)').matches?'':`<animateTransform attributeName="transform" type="translate" values="0 0;${i%2?shift:-shift} ${shift};0 0" dur="${.6+i%8/12}s" repeatCount="indefinite"/>`}<circle r="8" fill="#6ae0fc"/><circle cx="-6" cy="-6" r="3" fill="white"/></g></g>`
+    const solid=ice||(t===0&&i<20),vapor=gas||(t===100&&i<20)
+    const row=Math.floor(i/10),col=i%10
+    const x=vapor?46+col*47+(i*13%17)-8:solid?85+col*39:89+col*37+(i*7%14)
+    const y=vapor?42+row*56+(i*7%13):solid?130+row*32:153+row*24+(i*13%11)
+    const shift=vapor?12:solid?1:3
+    return `<g data-phase="${solid?'ice':vapor?'gas':'water'}" transform="translate(${x} ${y})"><g>${matchMedia('(prefers-reduced-motion:reduce)').matches?'':`<animateTransform attributeName="transform" type="translate" values="0 0;${i%2?shift:-shift} ${shift};0 0" dur="${.6+i%8/12}s" repeatCount="indefinite"/>`}<circle r="8" fill="#6ae0fc"/><circle cx="-6" cy="-6" r="3" fill="white"/></g></g>`
    }).join('')
    draw('<rect x="12" y="12" width="496" height="244" rx="22" fill="#153b64" stroke="#6dc8e4" stroke-width="3"/>'+molecules)
-   note.textContent=t===0||t===100?'Hâl değişimi sıcaklığı. İki hâl bir arada bulunabilir. Görsel sıvı hâli gösteriyor.':(ice?'Buzda moleküller yerlerinde titreşir.':gas?'Su buharında moleküller kabın her tarafına dağılır.':'Sıvı suda moleküller birbirlerinin yanından geçebilir.')+' Aynı 40 molekülü gösteriyoruz.'
+   note.textContent=(t===0?'Erime veya donma sırasında buz ile sıvı su bir arada bulunabilir. Üstte buz, altta sıvı su var.':t===100?'Kaynama veya yoğuşma sırasında sıvı su ile su buharı bir arada bulunabilir. Üstte su buharı, altta sıvı su var.':ice?'Buzda moleküller yerlerinde titreşir.':gas?'Su buharında moleküller kabın her tarafına dağılır.':'Sıvı suda moleküller birbirlerinin yanından geçebilir.')+' Aynı 40 molekülü gösteriyoruz.'
   }
  }else if(mode===2){
   controls.innerHTML=range('beanTime','Gün',0,14,7)+range('beanSun','B fidesinin ışığı (saat/gün)',0,8,4)+range('beanWater','B fidesine su (birim/gün)',0,4,2)
@@ -136,10 +138,10 @@ function studioLab(mode=0){
    const day=number('beanTime'),s=number('beanSun'),w=number('beanWater'),health=s/8*(1-Math.abs(w-2)/2)
    function plant(x,f,label){
     const h=21+day*8*f
-    return `<g transform="translate(${x} 195)"><path stroke="#74e4ab" stroke-width="7" d="M0 4Q-8 ${-h*.5} 0 ${-h}"/><g transform="translate(0 ${-h})" fill="${f<.3?'#f2c34f':'#6fdd68'}"><path d="M0 4Q-65 8 -57 -32Q-2 -35 0 4"/><path d="M0 4Q68 12 58 -37Q4 -31 0 4"/></g><path d="M-51 0h102l-12 42h-78Z" fill="#de8562"/><rect x="-56" y="-4" width="112" height="11" rx="5" fill="#ffbd83"/><text y="62" text-anchor="middle" fill="white">${label}</text></g>`
+    return `<g transform="translate(${x} 195)"><path stroke="#74e4ab" stroke-width="7" d="M0 4Q-8 ${-h*.5} 0 ${-h}"/><g transform="translate(0 ${-h})" fill="${day>=3&&f<.3?'#f2c34f':'#6fdd68'}"><path d="M0 4Q-65 8 -57 -32Q-2 -35 0 4"/><path d="M0 4Q68 12 58 -37Q4 -31 0 4"/></g><path d="M-51 0h102l-12 42h-78Z" fill="#de8562"/><rect x="-56" y="-4" width="112" height="11" rx="5" fill="#ffbd83"/><text y="62" text-anchor="middle" fill="white">${label}</text></g>`
    }
    draw('<circle cx="255" cy="42" r="27" fill="#ffe082"/>'+plant(126,1,'A · Kontrol')+plant(392,health,'B · Deney'))
-   note.textContent='A fidesi 8 saat ışık ve 2 birim su alıyor. '+(s!==8&&w!==2?'Adil karşılaştırma için tek koşulu değiştir.':'Zamanı ilerlet ve gelişimleri karşılaştır.')+' Bu bir sınıf modeli. Gerçek büyüme miktarını tahmin etmez.'
+   note.textContent='A fidesi 8 saat ışık ve 2 birim su alıyor. '+(s!==8&&w!==2?'İki koşulu birden değiştirdin. Hangisinin etkili olduğunu anlamak için birini A ile aynı tut.':s===8&&w===2?'İki fide de aynı koşullarda. B için suyu veya ışığı değiştir.':day===0?'Başlangıçta fideler benzer. Günü ilerlet ve gözlemle.':'Yalnızca '+(s!==8?'ışık süresini':'su miktarını')+' değiştirdin. Yaprak rengini ve gelişimi karşılaştır.')+' Bu bir sınıf modeli. Gerçek büyüme miktarını tahmin etmez.'
   }
  }else if(mode===3){
   controls.innerHTML=range('ecoAvoid','Önlenen atık (kg)',0,100,20)+range('ecoSort','Kalan atığın ayrılan yüzdesi',0,100,50)
@@ -162,13 +164,13 @@ function studioLab(mode=0){
    ${muscle?pair('<g fill="#f97467" stroke="#ffb195" stroke-width="2"><path d="M34 61Q56 75 48 96Q29 85 34 61M52 104Q67 111 66 139Q50 125 52 104M15 137Q38 153 20 187Q2 165 15 137M20 198Q39 210 24 239Q11 210 20 198"/><path d="M5 61Q28 52 30 70Q16 84 5 77Z"/></g>'):''}
    ${joint?pair([[33,58],[49,98],[67,143],[17,132],[20,192],[23,245]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#4de5de" stroke="#175970" stroke-width="2"/>`).join('')):''}</g>
    <g fill="white" font-size="15">${bones?'<text x="36" y="39">Kemik</text><path d="M96 34H224L247 24" stroke="#fff1d5" fill="none"/>':''}${joint?'<text x="383" y="103">Dirsek eklemi</text><path d="M318 98H375" stroke="#4de5de"/>':''}${muscle?'<text x="60" y="164">Kas</text><path d="M95 159H226" stroke="#ffb195"/>':''}</g>`)
-   note.textContent='Basitleştirilmiş ön görünüm. Seçili kemikler açık renkte, kaslar kırmızı, hareketli eklemler turkuaz gösterilir. Kaslar kasıldığında bağlı oldukları kemikleri çeker.'
+   note.textContent='Basitleştirilmiş ön görünüm. Seçili kemikler açık renkte, kaslar kırmızı, hareketli eklemler turkuaz gösterilir. İskelet kasları kasıldığında bağlı oldukları kemikleri çeker.'
   }
  }else{
   controls.innerHTML=['Pil bağlı','Anahtar kapalı','Kablo sağlam','Ampul sağlam'].map((v,i)=>`<label><input type="checkbox" ${i!==2?'checked':''}> ${v}</label>`).join(' ')
   update=()=>{
    const [p,s,w,l]=[...controls.querySelectorAll('input')].map(e=>e.checked),on=p&&s&&w&&l
-   draw(`<path d="M82 112V56H212 M268 56H435V201H324 M279 201H82V157" stroke="#dfecfe" stroke-width="6" fill="none"/><path d="M212 56 L268 ${s?56:20}" stroke="#ffd56c" stroke-width="6"/>${w?'<path d="M279 201H324" stroke="#75efdf" stroke-width="6"/>':''}${p?'<path d="M82 112V126 M52 126H112 M64 141H100 M82 141V157" stroke="white" stroke-width="5"/><text x="120" y="122" fill="white">+</text>':''}<circle cx="435" cy="124" r="45" fill="${on?'#ffda54':'#465875'}" stroke="white" stroke-width="4"/><path d="M403 92L467 156 M403 156L${l?'467 92':'428 131'}" stroke="#112c48" stroke-width="5"/>`)
+   draw(`<path d="M82 112V56H212 M268 56H435V79 M435 169V201H324 M279 201H82V157" stroke="#dfecfe" stroke-width="6" fill="none"/><path d="M212 56 L268 ${s?56:20}" stroke="#ffd56c" stroke-width="6"/>${w?'<path d="M279 201H324" stroke="#75efdf" stroke-width="6"/>':''}${p?'<path d="M82 112V126 M52 126H112 M64 141H100 M82 141V157" stroke="white" stroke-width="5"/><text x="120" y="122" fill="white">+</text>':''}<circle cx="435" cy="124" r="45" fill="${on?'#ffda54':'#465875'}" stroke="white" stroke-width="4"/><path d="M403 92L467 156 M403 156L${l?'467 92':'428 131'}" stroke="#112c48" stroke-width="5"/>`)
    note.textContent=on?'Kapalı yol tamamlandı. Ampul ışık veriyor.':'Ampul sönük. Pil, anahtar, kablo ve ampulü sırayla kontrol et.'
   }
  }

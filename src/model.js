@@ -44,8 +44,8 @@ function questions(k,s,f){
   return {code,idx}
  })
 }
-function getQ({code,idx,legacy,previous,order}){
- if(code.startsWith('TEST.'))return choiceQuestion({code,idx,order})
+function getQ({code,idx,legacy,previous,order,edition}){
+ if(code.startsWith('TEST.'))return choiceQuestion({code,idx,order,edition})
  const g=code===bonusCode?supplemental:bank[code]
  const item=previous?previousItems.get(tagOf({code,idx})):legacy?oldItems.get(tagOf({code,idx})):g.items[idx]
  return {...item,name:g.name,code,idx}

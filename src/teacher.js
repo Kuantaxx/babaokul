@@ -114,7 +114,7 @@ function mountTeacher(select,examRecord,index){
   if(!example&&!card){
    const missed=weak.find(v=>v.topic.k===k)
    if(missed)action('Zorlandığım soruyu çalış',()=>teach(choiceBank[k][missed.t.q[missed.i].idx].name,missed.t.q[missed.i].idx))
-   const ideas=k==='mat'?['Kesirler','Çevre nasıl bulunur?']:k==='fen'?['Ayın evreleri','Hücre zarı']:choiceBank[k].slice(0,2).map(x=>x.name)
+   const ideas=k==='mat'?['Kesirler','Çevre nasıl bulunur?']:k==='fen'?['Ay’ın evreleri','Hücre zarı']:choiceBank[k].slice(0,2).map(x=>x.name)
    for(const idea of ideas)action(idea,()=>teach(idea))
   }
  }
@@ -172,7 +172,7 @@ function mountTeacher(select,examRecord,index){
    topic='';example=card=null;history=[];suggest();return
   }
   const simple=courseSearchText(text)
-  if(k==='fen'&&simple==='ay')text='Ayın evreleri'
+  if(k==='fen'&&simple==='ay')text='Ay’ın evreleri'
   if((example||card)&&!ready){
    const request=/^(bana )?(bir )?(soru|test|alistirma)/.test(simple)?'Bana soru sor':/^(bir )?ipucu/.test(simple)?'Bir ipucu':/^(sekil|gorsel|ciz)/.test(simple)?'Şekille göster':null
    const shortcut=[...actions.children].find(el=>el.textContent===request)
@@ -258,8 +258,16 @@ function arithmeticLesson(text,say){
  const tens=b-b%10
  const check=m[4]==null?'':+m[4]===v&&!remainder?'Doğru! ':'Birlikte kontrol edelim. '
  if(sub&&a<b){say('Doğal sayılarla çıkarma yaparken ilk sayı en az ikinci sayı kadar olmalı. Sayıların sırasını kontrol et.');return true}
- const step=mul?'İkinci çarpanı iki parçaya ayır. '+a+' × '+tens+' = '+a*tens+' ve '+a+' × '+(b-tens)+' = '+a*(b-tens)+'. Bu iki sonucu topla.':
- add||sub?'Önce '+tens+' '+(add?'ekle':'çıkar')+', sonra '+(b-tens)+' '+(add?'ekle':'çıkar')+'. Ara sonucun '+(add?a+tens:a-tens)+'.':
+ const split=tens>0&&b!==tens?tens:Math.floor(b/2)
+ const step=mul?(
+  a===0||b===0?'Çarpanlardan biri sıfırsa çarpım sıfırdır.':
+  a===1||b===1?'Bir sayıyı 1 ile çarptığında sayının kendisini bulursun.':
+  b<=4?b+' tane '+a+' sayısını topla. '+Array(b).fill(a).join(' + ')+' = '+v+'.':
+  'İkinci çarpanı iki parçaya ayır. '+a+' × '+split+' = '+a*split+' ve '+a+' × '+(b-split)+' = '+a*(b-split)+'. Bu iki sonucu topla.'):
+ add||sub?(
+  !b?'Bir sayıya sıfır eklemek veya sayıdan sıfır çıkarmak sonucu değiştirmez.':
+  !tens||tens===b?'Ters işlemle kontrol et. '+v+(add?' − ':' + ')+b+' = '+a+'.':
+  'Önce '+tens+' '+(add?'ekle':'çıkar')+', sonra '+(b-tens)+' '+(add?'ekle':'çıkar')+'. Ara sonucun '+(add?a+tens:a-tens)+'.'):
  'Kontrol edelim. '+b+' × '+v+' + '+remainder+' = '+a+'.'
  say(check+step+'\n'+(remainder?'Bölüm '+v+', kalan '+remainder+'.':a+' '+op+' '+b+' = '+v))
  return true

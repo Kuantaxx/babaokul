@@ -1,3 +1,16 @@
+// Same 15 m drop and g = 10 m/s² for all three loads. Infer terminal speed
+// from the card's arrival time under quadratic drag, starting from rest.
+function baseDrop(seconds){
+ const height=15,g=10
+ const distance=(t,v)=>v*v/g*Math.log(Math.cosh(g*t/v))
+ let lo=1,hi=40
+ for(let i=0;i<36;i++){
+  const v=(lo+hi)/2
+  if(distance(seconds,v)<height)lo=v
+  else hi=v
+ }
+ return f=>distance(seconds*f,hi)/height
+}
 function baseFields(q){
  const choices=(j,caption,items)=>`<div class="baseGroup"><strong>${caption}</strong><div class="portChips">${items.map(x=>`<button type="button" data-slot="${j}" data-item="${x}" aria-pressed="false">${x}</button>`).join('')}</div></div>`
  const numeric=(j,title)=>`<label>${title}<input type="text" maxlength="4" inputmode="numeric" autocomplete="off" data-val="${j}"></label>`
@@ -89,10 +102,11 @@ function basePlay({t,id,menu,stage,next,step,route,title,hub}){
    const x=+g.dataset.run,length=[32*x,105,264][q.kind]
    const move=n=>q.kind===1?`translateY(${n}px)`:`translateX(${n}px)`
    if(replay||matchMedia('(prefers-reduced-motion:reduce)').matches){g.style.transform=move(length);continue}
+   const drop=q.kind===1?baseDrop(x):null
    const frames=Array.from({length:41},(_,j)=>{
     const f=j/40
     // Constant deceleration on the track, accelerating then approaching terminal speed in air.
-    const factor=q.kind===0?2*f-f*f:q.kind===1?Math.log(Math.cosh(f*4))/Math.log(Math.cosh(4)):f
+    const factor=q.kind===0?2*f-f*f:q.kind===1?drop(f):f
     return {transform:move(length*factor)}
    })
    const anim=g.animate(frames,{duration:q.kind===2?1700:260*x,fill:'forwards'})

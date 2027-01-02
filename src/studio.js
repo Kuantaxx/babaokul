@@ -29,11 +29,21 @@ function studyEvidence(exams,filter='',since=''){
 function studySummary(exams,k='',parent=false){
  const {items,missed,flagged,reasons,focus,recovered,topics}=studyEvidence(exams,k)
  const correct=items.length-missed.length
- return `<div class="studySummary"><h3>${parent?'Çalışma özeti':'Neleri öğrendim?'}</h3>${!items.length?'<p>Puanlanan ilk çalışmadan sonra konu sonuçları burada görünecek.</p>':`<p>Her sorunun son sonucuna göre ${items.length} sorudan ${correct} tanesi tam doğru. ${recovered} soru tekrar çözülerek düzeltilmiş.</p>
+ const partial=missed.filter(({t,i})=>t.marks[i].some(Boolean)).length
+ const blank=missed.filter(({t,i})=>isChoice(t)&&!t.answers[i]).length
+ const detail=[
+  partial&&partial+(parent?' soruda kısmi puan aldı.':' soruda bazı bölümleri doğru yaptın.'),
+  blank&&blank+(parent?' test sorusunu boş bıraktı.':' test sorusunu boş bıraktın.'),
+  recovered&&recovered+(parent?' soruyu yeniden deneyip düzeltti.':' soruyu yeniden deneyip düzelttin.')
+ ].filter(Boolean).join(' ')
+ const guidance=items.length<5?'Farklı sorular çözüldükçe bu özet daha çok yol gösterebilir.':
+  missed.length?(parent?topics[0].title+' konusundan birlikte bir örnek çözebilirsiniz.':'Önce '+topics[0].title+' konusundan bir örnek dene.'):
+  parent?'Son yanıtların tümü tam puan aldı.':'Son yanıtların tam puan aldı. Yeni bir soruyla kendini dene.'
+ return `<div class="studySummary"><h3>${parent?'Çalışma özeti':'Neleri öğrendim?'}</h3>${!items.length?'<p>Puanlanan ilk çalışmadan sonra konu sonuçları burada görünecek.</p>':`<p>Her sorunun son sonucuna göre ${items.length} sorudan ${correct} tanesi tam doğru. ${detail}</p>
  <div class="studyBars">${topics.map(t=>`<div><b>${shortName(t.k)} · ${t.title}</b><progress max="${t.n}" value="${t.good}" aria-label="${escapeHtml(t.title)}"></progress> ${t.good}/${t.n}</div>`).join('')}</div>
  <h3>${parent?'Öğrencinin işaretlediği nedenler':'Nerede zorlandım?'}</h3>
- ${reasons[focus]?reasons.map((v,i)=>v?'<p>'+pathReasons[i]+' · '+v+'</p>':'').join('')+'<b>'+pathAdvice(focus)+'</b>':'<p>Sonuç ekranında zorlandığın sorunun nedenini seçebilirsin.</p>'}
- <p><b>Hazırlık durumu</b> · ${items.length<5?'Karar vermek için birkaç soru daha çöz.':missed.length?'Önce '+topics[0].title+' konusundan bir örnek dene.':'Çözdüğün sorular tamam. Yeni bir soruyla kendini dene.'} Bu özet çözülen sorulara dayanır.</p>
+ ${reasons[focus]?reasons.map((v,i)=>v?'<p>'+pathReasons[i]+' · '+v+'</p>':'').join('')+'<b>'+(parent?'Öğrenciye öneri · ':'')+pathAdvice(focus)+'</b>':parent?'<p>Öğrenci bu sorular için henüz bir neden seçmedi.</p>':'<p>Sonuç ekranında zorlandığın sorunun nedenini seçebilirsin.</p>'}
+ <p><b>Hazırlık durumu</b> · ${guidance} Bu özet çözülen sorulara dayanır.</p>
  <p>${flagged.length} işaretli soru var. Bunlardan ${flagged.filter(v=>v.correct).length} tanesi doğru.</p>
  ${parent?'':missed.concat(flagged.filter(v=>v.correct)).slice(0,5).map(v=>btn('studyReview:'+v.i,shortName(v.k)+' · '+getQ(v.t.q[v.i]).name+' ↗','link','data-exam="'+v.t.id+'"')).join('')}`}</div>`
 }
@@ -49,12 +59,13 @@ function studioShell(title,description,html,id='studio'){
 function studyPlan(){
  const day=today(),next=schedule().filter(x=>x.date>=day&&x.date<=coachPlus(day,7))
  const e=studyEvidence(historyList)
- const focus=next[0]?.k||e.missed[0]?.k||mine()[new Date(day).getUTCDate()%mine().length]||'mat'
- const reason=e.reasons[e.focus]?e.focus:-1
+ const focus=next[0]?.k||e.missed.find(v=>mine().includes(v.k))?.k||mine()[new Date(day).getUTCDate()%mine().length]||'mat'
+ const local=studyEvidence(historyList,focus)
+ const reason=local.reasons[local.focus]?local.focus:-1
  const f=e.missed.find(v=>v.k==='fen')
  const lab=f&&isChoice(f.t)?pathGroup('fen',f.t.q[f.i].idx).lab:null
  const tasks=[
-  [e.missed.length?'Zorlandığım soruya dön':'Kısa bir ısınma',5,e.missed.length?'studyWeak':'quick:'+focus],
+  [local.missed.length?'Zorlandığım soruya dön':'Kısa bir ısınma',5,local.missed.length?'studyWeak:'+focus:'quick:'+focus],
   [shortName(focus)+' · '+(reason===2&&focus==='mat'?'İşlem çalışması':'Özel ders'),10,reason===2&&focus==='mat'?'studioMath':'studyTutor:'+focus],
   ['Tahmin et ve dene',8,lab?(lab==='moon'?'lab:4':'labPlus:'+lab):'studioLab'],
   [focus==='mat'?'Matematik limanı':focus==='fen'?'Bilim üssü':'Oyun molası',5,focus==='mat'?'mathPort':focus==='fen'?'scienceBase':'studioPlay'],
@@ -99,7 +110,7 @@ function adaptiveNext(t){
 }
 function studioQuiz(k='mat'){
  if(!keys.includes(k))k='mat'
- studioShell('Seviyeme göre test','İlk sorudan sonra doğru yanıtta bir üst, yanlışta bir alt düzeye geçeriz. Uygun soru yoksa en yakın düzeyi seçeriz.',`<section class="panel">
+ studioShell('Seviyeme göre test','Soruları sırayla yanıtladığında bir sonraki soru için zorluğu ayarlarız. Doğru yanıttan sonra biraz daha zor, yanlış yanıttan sonra daha kolay bir soru ararız.',`<section class="panel">
  <div class="pathForm"><label>Ders <select id="studyCourse">${keys.map(c=>`<option value="${c}" ${k===c?'selected':''}>${shortName(c)}</option>`).join('')}</select></label>
  <label>İlk seviye <select id="studyLevel"><option value="0">Önerilen</option><option value="1">Kolay</option><option value="2">Orta</option><option value="3">Zor</option></select></label>
  <label>Süre <select id="studyMinutes"><option value="0">Süresiz</option><option value="10">10 dakika</option><option value="20">20 dakika</option></select></label></div>
@@ -131,18 +142,18 @@ const optionNotes={
  mat:[
   ['Eğri parça çokgen kenarı olamaz.','Altı kenar altıgen oluşturur.','Açık uçlar kapalı bir şekil oluşturmaz.'],
   ['C köşesi arada kaldığı için BD bir köşegendir.','B ve E komşu köşeler değildir.','A arada kalır. BF bir köşegendir.'],
-  ['14, iki büyük yarıçapın toplamı. Üç kenarın hepsini kullan.','6 + 7 + 4 toplamını bir kez daha hesapla.','İki yarıçapı da birer kez toplamalısın.'],
+  ['14 cm, 7 cm’lik yarıçapın iki katıdır. Diğer yarıçap 4 cm, merkezler arası uzaklık 6 cm. Üç uzunluğu topla.','6 + 7 + 4 toplamını bir kez daha hesapla.','İki yarıçapı da birer kez toplamalısın.'],
   ['Ortadaki bölük 036. Bu, 36 bin demektir.','En soldaki 80 bölüğü seksen milyonu gösterir.','Son bölük 005, yani beştir.'],
-  ['Bu değer binler basamağında beş birimlik fark olurdu.','Bu değer on binler basamağındaki beş birimlik farktır.','Bu değer milyonlar basamağındaki beş birimlik farktır.'],
-  ['45, ayrılan kalemleri çıkarmadan yapılan paylaşımın sonucudur.','Ayrılan 48 kalemi toplamdan çıkar.','312 tüm sınıflara dağıtılacak miktar. Sekize bölmek gerekiyor.'],
-  ['6 grup en fazla 108 kişi alır.','7 grupta 126 kişi olur, bir kişi dışarıda kalır.','9 gruba herkes sığar ama 8 grup da yeter. En azı soruluyor.'],
-  ['43 cm bir uzun ve bir kısa kenarın toplamıdır.','İki uzun kenarın toplamını buldun. İkiye böl.','Çevreden bir kısa kenarı çıkarmak üç kenar bırakır.'],
+  ['5 000, binler basamağında 5 birimlik artıştır. Değişen rakamın sağında kaç basamak var?','Bu değer on binler basamağındaki beş birimlik farktır.','Bu değer milyonlar basamağındaki beş birimlik farktır.'],
+  ['45, ayrılan kalemleri çıkarmadan yapılan paylaşımın sonucudur.','51, 48 kalemi toplam sayıya eklersen çıkar. Bu kalemleri dağıtmadan önce ayırmalısın.','312 tüm sınıflara dağıtılacak miktar. Sekize bölmek gerekiyor.'],
+  ['6 grup en fazla 108 kişi alır.','7 grup en fazla 126 kişi alır. Bir kişi için daha yer gerekir.','9 gruba herkes sığar ama 8 grup da yeter. En azı soruluyor.'],
+  ['43 cm bir uzun ve bir kısa kenarın toplamıdır.','54 cm iki uzun kenarın toplamıdır. Bir kenar için ikiye böl.','Çevreden bir kısa kenarı çıkarmak üç kenar bırakır.'],
   ['Satırlarla sütunları çarparak başla.','54 bütün panonun alanıdır.','Yeşil kareler zaten 54 karenin içindedir.'],
   ['3 × 9 = 27 m², 35 m² değerinden küçük.','4 × 8 = 32 m², 35 m² değerinden küçük.','2 × 10 = 20 m², 35 m² değerinden küçük.']
  ],
  fen:[
   ['Ters yönde dönerse yıldız hep Dünya’ya bakmaz.','İki turda, Dünya’ya bakan yüz değişir.','Hiç dönmezse modelin yıldızlı yüzü uzayda aynı yöne bakar.'],
-  ['İlk dördün dolunaydan önce gelir.','Dolunaydan yeni aya yaklaşık iki hafta vardır.','Bir dolunaydan diğerine yaklaşık 29,5 gün geçer.'],
+  ['İlk dördün, dolunaydan yaklaşık bir hafta önce görülür. Burada bir hafta sonrası soruluyor.','Dolunaydan yeni aya yaklaşık iki hafta vardır.','Bir dolunaydan diğerine yaklaşık 29,5 gün geçer.'],
   ['Topun ışığa dönük yüzü aydınlanır.','Feneri kapatırsan top ışık üretmez.','Modelde ışık fenerden topa gider.'],
   ['En büyük küre Güneş olmalı.','Ay için Dünya’dan daha küçük küre gerekiyor.','Güneş en büyük, Ay en küçük küre olmalı.'],
   ['4 N yalnızca bir aralığın değeri.','16 N dört aralığın değeri.','Altı aralık için her biri 4 N olan altı adımı say.'],

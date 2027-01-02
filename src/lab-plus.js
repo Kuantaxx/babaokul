@@ -3,10 +3,10 @@ const labPlus=(()=>{
  const units=['Gökyüzündeki Komşularımız ve Biz','Kuvveti Tanıyalım','Canlıların Yapısına Yolculuk','Işığın Dünyası','Maddenin Doğası','Yaşamımızdaki Elektrik']
  const refs=[367,368,388,399,404,407]
  const benches={
-  orbit:[1,'Güneş, Dünya ve Ay','Bir ayda Dünya mı, Ay mı kendi yörüngesinde bir turu tamamlar?','Kuzeyden bak. Dünya Güneş’in, Ay Dünya’nın çevresinde dolanır. Dairesel modelde boyutlar ve mesafeler ölçekli değildir. Yörünge eğimleri, tutulmalar ve eksen hareketleri gösterilmez.',4],
+  orbit:[1,'Güneş, Dünya ve Ay','28 günde hangisi bir tam turu tamamlar, Dünya mı yoksa Ay mı?','Kuzeyden bak. Dünya Güneş’in, Ay Dünya’nın çevresinde dolanır. Dairesel modelde boyutlar ve mesafeler ölçekli değildir. Yörünge eğimleri, tutulmalar ve eksen hareketleri gösterilmez.',4],
   gravity:[2,'Gezegenlerde ağırlık','Aynı çantayı Mars’a götürürsen kütlesi ve ağırlığı nasıl değişir?','Ağırlık çekim kuvvetidir. Bu modelde her kilogram için yaklaşık değerler kullanılır. Yazılı sorularında verilen yuvarlamaları kullan.',1],
   spring:[2,'Yaylı ölçer','Aynı yükü daha sert bir yaya asarsan uzama nasıl değişir?','Yayın başlangıç boyu 5 cm. Ölçüm sınırı içinde her bölme 1 cm uzamayı gösterir.',0],
-  track:[2,'Kızak parkuru','Aynı hızla başlayan kızaklar hangi zeminde daha uzağa gider?','Yatay pistlerde yalnızca sürtünme etkili. Yavaşlamalar bu deney için seçilen örnek değerlerdir.',2],
+  track:[2,'Kızak parkuru','Aynı hızla başlayan kızaklar hangi zeminde daha uzağa gider?','Yatay pistlerde kızağı yavaşlatan kuvvet sürtünmedir. Modelde hava direncini hesaba katmıyoruz. Yavaşlamalar bu deney için seçilen örnek değerlerdir.',2],
   scope:[3,'Sanal mikroskop','Büyütmeyi artırınca aynı anda daha çok hücre görebilir misin?','Boyalı örneklerin temsili çizimleri. Bu renkler ve hücre sayıları örneğe göre değişir. Kuru soğanın iç zarında kloroplast görülmez.',3],
   build:[3,'Hücre kur','Yaprak ve yanak hücresinde hangi yapılar ortaktır?','Görevi oku ve yapıyı seç. Renkler temsilidir. Burada hücrenin yalnızca bazı bölümleri gösterilir.',3],
   arm:[3,'Dirseğin içinde','Dirseğini bükerken üst kolunun önündeki kas nasıl değişir?','Ön kas turuncu, arka kas mavi gösterilir. Bükülürken ön kas kısalır. Dirseği etkin biçimde açarken arka kas kısalır. Bu şema kemikleri ve iki kas grubunu sadeleştirir.'],
