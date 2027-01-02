@@ -67,11 +67,12 @@ function tutorView(index,selected='mat'){
  const k=t?questionCourse(t,index):selected
  const q=t?getQ(t.q[index]):null
  show('tutor',`<div class="narrow pathHub">${t?btn('open:0',icon('back')+'Sonuca dön','link','data-id="'+t.id+'"'):btn('path',icon('back')+'Öğrenme haritam','link')}
- ${pageHeading('ideas',escapeHtml(catName())+' ile çalış','Bir konu sor. Sana örnek ve ipucu bulayım.')}
+ ${pageHeading('ideas','Özel öğretmenim','Bir konu seç, sorunu yaz ya da kalemle anlat.')}
  ${t?`<section class="panel"><h2>${q.name}</h2>${writtenAnswer(t,index,q,'Yanıt boş bırakıldı.')}
  ${tutorHelp(t,index)}
  <details><summary>Nerede takıldım?</summary><p>${pathAdvice(t.reflections?.[index])}</p>${isChoice(t)?choiceSolution(q):solution(q,t.q.length,index)}</details></section>`:''}
- <section class="panel"><form class="pathForm" id="tutorQuery"><label>Ders <select id="tutorCourse">${keys.map(c=>`<option value="${c}" ${c===k?'selected':''}>${shortName(c)}</option>`).join('')}</select></label><label>Ne öğrenmek istiyorsun?<input type="search" id="tutorWords" maxlength="160" placeholder="Örneğin çevre nasıl bulunur?"></label><button class="primary">Örnek bul</button></form>
+ <section class="panel"><div class="teacherHead"><label>Ders <select id="tutorCourse">${keys.map(c=>`<option value="${c}" ${c===k?'selected':''}>${shortName(c)}</option>`).join('')}</select></label><button type="button" id="teacherClear" class="link">Sohbeti temizle</button></div><div id="teacher"></div></section>
+ <section class="panel"><h2>Örnek soru ara</h2><form class="pathForm" id="tutorQuery"><label>Ne öğrenmek istiyorsun?<input type="search" id="tutorWords" maxlength="160" placeholder="Örneğin çevre nasıl bulunur?"></label><button class="primary">Örnek bul</button></form>
  <small>Yazdıkların bu cihazda kalır. Konuna yakın soruları sözcük benzerliğine göre seçiyorum. Eşleşme yanlışsa daha belirgin bir sözcük dene.</small>
  <div id="tutorPanel" aria-live="polite"></div></section></div>`)
  fitSheets()
@@ -106,7 +107,8 @@ function tutorView(index,selected='mat'){
  }
  if(q)field.value=q.name
  $('#tutorQuery').onsubmit=e=>{e.preventDefault();lookup()}
- select.onchange=()=>{field.value='';lookup()}
+ const resetTeacher=mountTeacher(select,t,index)
+ select.onchange=()=>{field.value='';lookup();resetTeacher()}
  lookup()
 }
 

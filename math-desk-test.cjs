@@ -58,7 +58,7 @@ const url=require('node:url').pathToFileURL(__dirname+'/index.html').href
   await p.locator('[data-note-mode="undo"]').tap()
   assert.equal(await p.locator('.inkNotePage path').count(),0)
   await p.locator('[data-note-mode="redo"]').tap()
-  await p.locator('.inkNotebook select').selectOption('1')
+  await p.locator('.inkNotebook select[aria-label="Defter sayfası"]').selectOption('1')
   assert.equal(await p.locator('.inkNotePage path').count(),0)
   await p.reload()
   await p.evaluate(()=>mathDesk('defter'))

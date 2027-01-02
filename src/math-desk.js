@@ -133,7 +133,7 @@ function mathDesk(topic='kesir'){
    })
  }
  function operations(){
-  pageBox.innerHTML=`<div class="mdStage"></div><form novalidate><h2>Nerede hata yaptım?</h2><p>Defterindeki işlemleri klavyeyle yaz. Her satırda bir eşitlik olsun. İlk hatalı adımı birlikte bulalım.</p>
+  pageBox.innerHTML=`<div class="mdStage"></div><form novalidate><h2>Nerede hata yaptım?</h2><p>İşlemini yaz veya defterinden aktar. Her satırda bir eşitlik olsun. İlk hatalı adımı birlikte bulalım.</p>
   <label>İşlem adımların<textarea rows="5" maxlength="500" autocomplete="off" spellcheck="false" placeholder="24 × 5 = 120&#10;120 − 8 = 112"></textarea></label>
   <div class="row"><button class="primary" type="submit">Adımlarımı kontrol et</button><button type="button" class="btn mdNext">Örnek yükle</button></div>
   <p class="mdFeedback" role="status"></p><small>Her satırın hesabı ayrı kontrol edilir. 0 ile 9.999 arasındaki doğal sayılarla çalış. Bölmede sonuç tam sayı olmalı.</small></form>`
@@ -144,13 +144,12 @@ function mathDesk(topic='kesir'){
    return parts
   }
   load()
-  // Reuse the student's maths notebook as a reference. Only the typed steps
-  // enter the calculator, so the check never guesses a handwritten symbol.
-  get('.mdStage').insertAdjacentHTML('afterend','<details class="mdReference"><summary>Matematik defterimi aç</summary><p>Defterindeki adımları aşağıdaki işlem kutusuna yaz. Yalnızca yazdığın eşitlikler kontrol edilir.</p><div class="mdNotes"></div></details>')
+  // Only confirmed text is checked.
+  get('.mdStage').insertAdjacentHTML('afterend','<details class="mdReference"><summary>Matematik defterimi aç</summary><p>Rakamları ve işaretleri aralıklı yaz. Okunan metni kontrol edip işleme ekle.</p><div class="mdNotes"></div></details>')
   get('.mdReference').ontoggle=e=>{
    if(!e.target.open||get('.mdNotes').childElementCount)return
    const books=ui.studyPads??={}
-   inkNotebook(get('.mdNotes'),books.mat??=[],persist)
+   inkNotebook(get('.mdNotes'),books.mat??=[],persist,false,input)
   }
   const input=get('textarea')
   input.oninput=()=>get('.mdFeedback').textContent=''

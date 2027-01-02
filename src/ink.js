@@ -161,6 +161,7 @@ function inkExam(t,i){
    <button data-ink="rectangle" aria-pressed="${prefs.tool==='rectangle'}">Dikdörtgen</button>
    <button data-ink="measure" aria-pressed="${!ruler.hidden}">Hareketli cetvel</button>
    <button data-ink="pad" aria-pressed="${desk.classList.contains('inkSplit')}">Müsvedde</button>
+   ${isChoice(t)?'':'<button data-ink="read">El yazımı oku</button>'}
    ${s.lines.length?inkPlayButton:''}
    ${ruler.hidden?'':`<label>Cetvel açısı <input type="range" min="-90" max="90" step="1" value="${turn}"><output>${turn}°</output></label><small>Ölçü birimi kareli kâğıttaki bir karedir. Cetveli sürükle.</small>`}`
  }
@@ -182,7 +183,9 @@ function inkExam(t,i){
   find('kit').setAttribute('aria-pressed',extras.includes(prefs.tool))
   for(const k of ['color','settings','kit'])find(k).setAttribute('aria-expanded',option===k)
  }
+ let readAgain
  function commit(){
+  readAgain?.()
   status.textContent=save()?'Kaydedildi':'Kayıt alanı dolu'
   pager.options[i].textContent='Soru '+(i+1)+' / '+t.q.length+(t.flags[i]?' ⚑':'')+((!isChoice(t)&&hasWrittenInk(t,i))||t.answers[i].trim()?' ✓':'')
   states()
@@ -195,6 +198,7 @@ function inkExam(t,i){
  }
  function redraw(){layer.innerHTML=s.lines.map(inkStroke).join('')}
  function options(k){
+  readAgain=null
   option=k
   opts.hidden=!k
   opts.innerHTML=k==='kit'?extraTools():k==='color'?`<div class="inkChips">${inkColors.map((c,j)=>'<button data-swatch="'+j+'" style="--c:'+c+'" aria-pressed="'+(color()===j)+'" aria-label="'+['Mavi','Siyah','Kırmızı','Yeşil','Mor','Sarı'][j]+'"></button>').join('')}</div>
@@ -208,6 +212,11 @@ function inkExam(t,i){
  }
  function command(k){
   if(active!=null)return
+  if(k==='read'&&!isChoice(t)){
+   options(option==='read'?'':'read')
+   if(option)readAgain=bindHandReader(opts,s,questionCourse(t,i)==='mat'?'math':'letters',null,{t,i})
+   return
+  }
   if(k==='measure'){
    ruler.hidden=!ruler.hidden
    const box=layer.getBoundingClientRect(),area=win.getBoundingClientRect()
@@ -262,7 +271,7 @@ function inkExam(t,i){
   }
  }
  function key(e){
-  if(popup.open||e.target.closest?.('.inkNotebook'))return
+  if(popup.open||e.target.closest?.('.inkNotebook,.handReader'))return
   if(e.key==='Escape'){if(desk.classList.contains('inkFocus'))command('focus');else if(option)options('');else desk.querySelector('.inkKeys').click()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();command(e.shiftKey?'redo':'undo')}
  }
@@ -473,8 +482,9 @@ document.addEventListener('click',e=>{
 })
 // A private notebook uses the same compact path format. Its pages do not count
 // as answers and do not travel in the parent report.
-function inkNotebook(host,book,store,scratch=false){
- const title=scratch?'Müsveddem':'Konu defterim'
+function inkNotebook(host,book,store,scratch=false,target=null){
+ const asking=target?.closest('#mentorAsk')
+ const title=scratch?'Müsveddem':asking?'Sorumu yazıyorum':'Konu defterim'
  let at=0,color=0,active=null,points,stroke
  const find=k=>host.querySelector(k)
  const lines=()=>book[at].lines
@@ -483,14 +493,15 @@ function inkNotebook(host,book,store,scratch=false){
   if(!valid())book[at]={lines:[],paper:1,extra:0,title:''}
   const sheet=book[at]
   host.innerHTML=`<section class="inkNotebook"><div class="row spread"><b>${title}</b><select aria-label="Defter sayfası">${Array.from({length:4},(_,i)=>'<option value="'+i+'" '+(i===at?'selected':'')+'>Sayfa '+(i+1)+'</option>').join('')}</select>${scratch?'<button data-ink="pad" class="btn">Kapat</button>':''}</div>
-  ${scratch?'':`<label>Konu adı <input maxlength="60" value="${escapeHtml(sheet.title||'')}" placeholder="Örneğin kesirler"></label>`}
+  ${scratch||asking?'':`<label>Konu adı <input maxlength="60" value="${escapeHtml(sheet.title||'')}" placeholder="Örneğin kesirler"></label>`}
   <div class="inkNoteTools">${['Mavi','Siyah','Kırmızı','Yeşil'].map((n,i)=>`<button type="button" style="--c:${inkColors[i]}" aria-label="${n}" data-note-color="${i}" aria-pressed="${color===i}"></button>`).join('')}
   <button class="btn" data-note-mode="undo">Geri al</button>
   <button class="btn" data-note-mode="redo">Yinele</button>
   <button class="btn" data-note-mode="rule">${['Çizgili','Kareli','Düz'][sheet.paper]}</button>
-  </div><div class="inkNoteFrame"><svg class="inkNotePage" data-paper="${sheet.paper}" viewBox="0 0 600 720" role="img" aria-label="${title}, sayfa ${at+1}">${sheet.lines.map(inkStroke).join('')}</svg></div>
-  <div class="row">${inkPlayButton}<small role="status">${scratch?'Yalnızca bu soruda açılır. Cevaba eklenmez.':'Notların bu profilde saklanır.'}</small></div></section>`
+  </div><div class="inkNoteFrame"><svg class="inkNotePage" data-paper="${sheet.paper}" viewBox="0 0 600 ${asking?210:720}" role="img" aria-label="${title}, sayfa ${at+1}">${sheet.lines.map(inkStroke).join('')}</svg></div>
+  <div class="row">${inkPlayButton}<small role="status">${asking?'Bu alandaki yazı sohbetten çıkınca silinir.':scratch?'Yalnızca bu soruda açılır. Cevaba eklenmez.':'Notların bu profilde saklanır.'}</small></div></section>`
   const layer=find('svg'),play=find('.inkPlay')
+  const readAgain=scratch?null:bindHandReader(find('.inkNotebook'),sheet,asking||(!target&&main.querySelector('.mdStage select')?.value!=='mat')?'letters':'math',target)
   if(!inkHistories.has(sheet))inkHistories.set(sheet,{redo:[]})
   const {redo}=inkHistories.get(sheet)
   const refresh=()=>{
@@ -500,11 +511,12 @@ function inkNotebook(host,book,store,scratch=false){
   }
   function commit(){
    refresh()
+   readAgain?.()
    store()
   }
   refresh()
   find('select').onchange=e=>{if(active==null){at=+e.target.value;render()}else e.target.value=at}
-  if(!scratch)find('input').oninput=e=>{sheet.title=e.target.value;store()}
+  if(!scratch&&!asking)find('input').oninput=e=>{sheet.title=e.target.value;store()}
   find('.inkNoteTools').onclick=e=>{
    const b=e.target.closest('button')
    if(!b||active!=null)return
@@ -528,7 +540,7 @@ function inkNotebook(host,book,store,scratch=false){
   function draw(e){
    if(active!==e.pointerId)return
    const box=layer.getBoundingClientRect()
-   const x=Math.max(0,Math.min(600,600*(e.clientX-box.x)/box.width)),y=Math.max(0,Math.min(720,720*(e.clientY-box.y)/box.height))
+   const x=Math.max(0,Math.min(600,600*(e.clientX-box.x)/box.width)),y=Math.max(0,Math.min(asking?210:720,(asking?210:720)*(e.clientY-box.y)/box.height))
    if(points.length&&Math.hypot(x-points.at(-1)[0],y-points.at(-1)[1])<1)return
    points.push([x,y])
    stroke.setAttribute('d',inkPath(points))

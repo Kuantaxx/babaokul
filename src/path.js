@@ -152,7 +152,7 @@ function pathHub(subject='mat'){
   const o=outcomes.get(x.code);o.n++;if(t.marks[i].every(Boolean))o.right++
  })
  const due=topics.filter(t=>t.due&&t.due<=today()&&mine().includes(t.k))
- const nav=[['labPlus','Fen deneyleri','flask'],['mathDesk','Matematik masası','write'],['adventure','Oyun dünyası','star'],['tutor','Çalışma arkadaşım','ideas'],['year','Yıl boyunca','calendar']]
+ const nav=[['labPlus','Fen deneyleri','flask'],['mathDesk','Matematik masası','write'],['adventure','Oyun dünyası','star'],['tutor','Özel öğretmenim','ideas'],['year','Yıl boyunca','calendar']]
  const items=active.map(t=>{
   const status=!t.n?'İlk adım':t.due&&t.due<=today()?'Tekrar zamanı':t.due?'Sonraki tekrar · '+dateText(t.due):t.correct===t.n?'Doğru ilerliyorsun':'Çalışmaya devam'
   return `<li class="${t.due?'repeat':t.n?'practised':''}"><div><b>${t.title}</b><small>${status}${t.n?' · '+t.n+' farklı soruda '+t.correct+' doğru':''}</small>

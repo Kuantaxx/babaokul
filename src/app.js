@@ -21,6 +21,7 @@ const short=k=>k==='din'?'Din Kültürü':name(k)
 const label=t=>isChoice(t)?choiceLabel(t):t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
+ if(teacherCleanup){teacherCleanup();teacherCleanup=null}
  if(yearCleanup){yearCleanup();yearCleanup=null}
  pathWatch(p)
  stopInk()
