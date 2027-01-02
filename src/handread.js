@@ -10,6 +10,17 @@ const handSamples={
   '9':'999240021435659391|4010042685929079|9990000595|9030034684929839',
   '+':'0595 5059','−':'0595','×':'0099 9009','=':'0292 0797','÷':'0595 51 59','/':'9009'
  },
+ lower:{
+  a:'9335051739799399|12306384990717795705',b:'0009073484973907',c:'91401005294998',
+  ç:'91401005284787 474958',d:'90794807144584',e:'0594835011062998',
+  f:'900409 0575|911309 0575',g:'703012245676719719',ğ:'733414265677729719 204170',
+  h:'000906438599',ı:'5059|505869',i:'5359 50|535869 50',j:'73774928 70',
+  k:'0009 832699',l:'5059|4815600949',m:'000903418497 849919|090007204849458399',
+  n:'000905419299|09000821619399',o:'4071939779491906032140',ö:'52839588792907144252 20 70',
+  p:'0009024082726505',q:'7130110375767199',r:'0009054192',s:'913001135587794909',
+  ş:'9232011355864807 485949',t:'404869 0484',u:'00072979979099',ü:'02072979979299 20 70',
+  v:'005990',w:'0029547990',x:'0099 9009',y:'00265590973919|00559009',z:'00900999'
+ },
  letters:{
   A:'095099 2575',B:'0009 0050925585975909',C:'912004173998',D:'09006094977909',
   E:'90000999 0575',F:'090090 0575',G:'9111030729999555',H:'0009 9099 0595',
@@ -45,11 +56,15 @@ function handShape(box){
 }
 const handModels={}
 function handMatch(box,mode){
+ if(mode==='lower'&&box.h>box.w*3&&box.paths.length===2){
+  const dot=box.paths.map(path=>handBounds([path])).find(s=>s.h<box.h*.18&&s.y<box.y)
+  if(dot)return 'i'
+ }
  const models=handModels[mode]??=Object.entries(handSamples[mode]).flatMap(([c,s])=>s.split('|').map(v=>{
   const strokes=v.split(' ').map(path=>path.match(/../g).map(pair=>[+pair[0],+pair[1]]))
   return [c,handShape(handBounds(strokes))]
  }))
- if(box.h>box.w*5&&box.paths.length===1)return mode==='math'?'1':'I'
+ if(box.h>box.w*5&&box.paths.length===1)return mode==='math'?'1':mode==='lower'?'ı':'I'
  if(mode==='math'&&box.paths.length===1&&box.w>4*box.h)return '−'
  const shape=handShape(box)
  function distance(a,b){
@@ -107,15 +122,58 @@ function bindHandReader(host,sheet,mode,target,record){
  const examMode=!!record,asking=target?.closest('#mentorAsk')
  const box=document.createElement('div')
  box.className='handReader'
- box.innerHTML=`<div class="row"><label>El yazımı oku <select class="handMode"><option value="math">İşlem</option><option value="letters">Büyük harf</option></select></label>
+ box.innerHTML=`<div class="row"><label>El yazımı oku <select class="handMode"><option value="math">İşlem</option><option value="letters">Büyük harf</option><option value="lower">Küçük harf</option><option value="script">Bitişik yazı</option></select></label>
  <button type="button" class="btn handRefresh">Yeniden oku</button>
  ${examMode?'<button type="button" class="btn" data-ink="read">Kapat</button>':''}</div>
  <textarea aria-label="Okunan yazıyı düzelt" rows="2" placeholder="Harfler ve rakamlar arasında boşluk bırak." spellcheck="false"></textarea>
+ <div class="handChoices" hidden></div>
+ <div class="handChars" hidden>${[...'çğıiöşü'].map(c=>'<button type="button">'+c+'</button>').join('')}</div>
  <div class="row"><small role="status"></small><button type="button" class="btn handApply">${examMode?'Cevaba ekle':asking?'Soruma ekle':target?'İşleme ekle':'Metni kaydet'}</button></div>`
  host.append(box)
  const pick=box.querySelector('select'),out=box.querySelector('textarea'),hint=box.querySelector('small'),apply=box.querySelector('.handApply')
- let dirty=false,timer,dest
+ const chars=box.querySelector('.handChars'),choices=box.querySelector('.handChoices')
+ const isText=()=>pick.value==='script'||pick.value==='lower'
+ let dirty=false,timer,dest,revision=0
+ function modeUI(){
+  chars.hidden=!isText()
+  out.placeholder=isText()?'Kelimeler ve satırlar arasında boşluk bırak.':'Harfler ve rakamlar arasında boşluk bırak.'
+ }
+ chars.onpointerdown=e=>e.preventDefault()
+ chars.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  out.setRangeText(b.textContent,out.selectionStart,out.selectionEnd,'end')
+  out.dispatchEvent(new Event('input'))
+  out.focus()
+ }
+ function alternatives(rows){
+  choices.replaceChildren()
+  rows.forEach((row,i)=>{
+   if(row.length<2)return
+   const line=document.createElement('div')
+   line.append(rows.length>1?(i+1)+'. satır':'Diğer okumalar')
+   for(const text of row){
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=text
+    b.setAttribute('aria-pressed',text===row[0])
+    b.onclick=()=>{
+     const values=out.value.split('\n')
+     values[i]=text
+     out.value=values.join('\n')
+     dirty=true
+     apply.disabled=false
+     for(const el of line.querySelectorAll('button'))el.setAttribute('aria-pressed',el===b)
+     hint.textContent='Seçimin korunuyor. Otomatik okumaya dönmek için “Yeniden oku”ya dokun.'
+    }
+    line.append(b)
+   }
+   choices.append(line)
+  })
+  choices.hidden=!choices.childElementCount
+ }
  pick.value=mode
+ modeUI()
  if(examMode){
   const {t,i}=record
   const copy=document.createElement('template')
@@ -128,14 +186,44 @@ function bindHandReader(host,sheet,mode,target,record){
   }
   if(dest.options.length>1)apply.before(dest)
  }
- function read(){
+ async function read(){
   clearTimeout(timer)
   if(!box.isConnected)return
-  const value=readDigitalInk(sheet.lines,pick.value)
-  out.value=value||''
+  const request=++revision
+  const stale=()=>request!==revision||!box.isConnected
+  const text=isText()
+  modeUI()
+  choices.hidden=true
+  choices.replaceChildren()
+  out.value=''
   dirty=false
-  apply.disabled=!out.value
-  hint.textContent=value===null?'Bu sayfa çok dolu. Daha kısa bir bölüm dene.':value?'Tahminimi kontrol et. Hatalı yerleri düzeltebilirsin.':'Kalemle yazınca burada göreceksin.'
+  apply.disabled=true
+  let value
+  if(text){
+   hint.textContent='Yazını bu cihazda okuyorum… İlk açılışta model yüklenir.'
+   const lower=pick.value==='lower'
+   try{
+    const rows=await readScript(sheet.lines,lower)
+    if(stale())return
+    if(rows===null)value=null
+    else{
+     value=rows.map(row=>row[0]||'?').join('\n')
+     alternatives(rows)
+    }
+   }catch{
+    if(stale())return
+    const fallback=lower?readDigitalInk(sheet.lines,'lower'):null
+    out.value=fallback||''
+    apply.disabled=!out.value.trim()
+    hint.textContent=(location.protocol==='file:'?'Bitişik yazı için uygulamayı site bağlantısından aç.':'Okuma modeli yüklenemedi. Bağlantını kontrol edip yeniden dene.')+(fallback?' Ayrı harfleri tahmin ettim.':' Yazını elle de girebilirsin.')
+    return
+   }
+  }else value=readDigitalInk(sheet.lines,pick.value)
+  out.value=value||''
+  apply.disabled=!out.value.trim()
+  hint.textContent=value===null?'Sayfa çok dolu veya satır çok uzun. Daha kısa yazmayı dene.':
+   value?value.includes('?')?'Okuyamadığım yerleri kontrol et. Metni düzeltebilirsin.':'Tahminimi kontrol et. Hatalı yerleri düzeltebilirsin.':
+   text?'Kelimeler arasında boşluk bırak. Yazın cihazında okunur. İlk kullanımda yaklaşık 30 MB indirilir.':'Küçük harf veya bitişik yazı için üstteki menüden seçim yap.'
  }
  function confirmRead(){
   if(dirty&&!confirm('Düzelttiğin metnin yerine yeni okuma gelsin mi?')){pick.value=mode;return}
@@ -145,6 +233,8 @@ function bindHandReader(host,sheet,mode,target,record){
  pick.onchange=box.querySelector('.handRefresh').onclick=confirmRead
  out.oninput=()=>{
   clearTimeout(timer)
+  revision++
+  choices.hidden=true
   dirty=true
   apply.disabled=!out.value.trim()
   hint.textContent='Otomatik okuma durdu. Devam etmek için “Yeniden oku”ya dokun.'
@@ -183,6 +273,7 @@ function bindHandReader(host,sheet,mode,target,record){
  if(sheet.transcript&&!target&&!examMode){
   out.value=sheet.transcript
   pick.value=mode=sheet.transcriptMode||mode
+  modeUI()
   dirty=true
   hint.textContent='Kayıtlı metin. Yeni çizimler için “Yeniden oku”ya dokun.'
  }else read()
@@ -190,6 +281,8 @@ function bindHandReader(host,sheet,mode,target,record){
   clearTimeout(timer)
   if(dirty){hint.textContent='Metnin korunuyor. Yeni çizimler için “Yeniden oku”ya dokun.';return}
   apply.disabled=true
-  timer=setTimeout(read,450)
+  revision++
+  choices.hidden=true
+  timer=setTimeout(read,isText()?700:450)
  }
 }

@@ -69,6 +69,7 @@ function writtenAnswer(t,i,q,absent){
 }
 let inkDispose
 function stopInk(){
+ closeScriptWorker()
  inkDispose?.()
  inkDispose=null
  document.body.classList.remove('usingInk')

@@ -31,3 +31,12 @@
   .handReader .btn{font-size:14px;padding:8px}
  }
 }
+@media screen{
+ .handChars:not([hidden]),.handChoices>div{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px;align-items:center}
+ .handChars button,.handChoices button{background:var(--surface);color:var(--ink);font:inherit;min-width:42px;min-height:42px;padding:6px 9px;border:1px solid var(--edge);border-radius:12px;cursor:pointer}
+ .handChars button{flex:1;min-width:28px;font-size:18px;font-weight:800}
+ .handChoices button[aria-pressed=true]{background:var(--honey);color:var(--sunInk);border-color:currentColor}
+ .inkDesk .handChoices button,.handChoices button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .inkDesk .handChars button{min-width:28px}
+ .inkDesk .handReader:has(.handChars:not([hidden])){user-select:text;-webkit-user-select:text}
+}
