@@ -44,18 +44,21 @@ function orderedChoices(selected){
  return selected.map(({k,idx},j)=>{
   const order=choiceMix([1,2,3])
   order.splice(positions[j],0,0)
-  return {code:'TEST.'+k,idx,order:order.join(''),...(priorOptions[k+'_'+idx]?{edition:2}:{})}
+  return {code:'TEST.'+k,idx,order:order.join(''),...(reviewedChoices.has(k+'_'+idx)?{edition:3}:priorOptions[k+'_'+idx]?{edition:2}:{})}
  })
 }
 function validChoiceRef(x,k){
  return x.code==='TEST.'+k&&Number.isInteger(x.idx)&&!!choiceBank[k]?.[x.idx]&&
-  (x.edition==null||x.edition===2)&&typeof x.order==='string'&&x.order.split('').sort().join('')==='0123'
+  (x.edition==null||x.edition===2||x.edition===3)&&typeof x.order==='string'&&x.order.split('').sort().join('')==='0123'
 }
 function choiceQuestion(ref){
  const {code,idx,order}=ref,k=code.slice(5)
  if(!validChoiceRef(ref,k))throw Error('Geçersiz test kaydı')
- const {name,prompt,options:currentOptions,why}=choiceBank[k][idx]
- const options=ref.edition===2?currentOptions:(priorOptions[k+'_'+idx]||currentOptions)
+ const id=k+'_'+idx,current=choiceBank[k][idx]
+ const saved=ref.edition===3?current:reviewedChoices.get(id)||current
+ const {name,prompt}=saved
+ const options=ref.edition==null&&priorOptions[id]||saved.options
+ const why=options===current.options?current.why:saved.why
  const choices=order.split('').map((v,j)=>choiceLetters[j]+') '+options[Number(v)])
  const correct=order.indexOf('0')
  const promptHtml=escapeHtml(prompt).replace(/[\u0600-\u06ff]+/gu,v=>'<bdi lang="ar" dir="rtl">'+v+'</bdi>')

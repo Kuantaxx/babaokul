@@ -150,10 +150,10 @@ const adventure=(()=>{
    'Bu kartta '+phases[a].toLocaleLowerCase('tr')+' var. Sıradaki ana evre '+phases[b].toLocaleLowerCase('tr')+'.','',phaseStrip('A',[[2,1,0,-1][a]]).replace(' style="--sheet-ratio:undefined"',''))
  }
  const cellData=[
-  ['Besin üretmek için ışık enerjisini kullanan yapıyı bul.','Kloroplast','Yaprağa yeşil rengini veren yapıya bak.','Yeşil, taralı ovaller kloroplasttır.'],
+  ['Besin üretmek için ışık enerjisini kullanan yapıyı bul.','Kloroplast','Yeşil renk maddesi taşıyan organelleri incele.','Yeşil, taralı ovaller kloroplasttır.'],
   ['Hücreyi yöneten yapıyı bul.','Çekirdek','Mor, yuvarlak yapıyı incele.','Çekirdek hücrenin yönetim merkezidir.'],
   ['Su ve bazı maddeleri depolayan büyük bölmeyi bul.','Koful','Yaprak hücresinin ortasındaki geniş bölmeye bak.','Büyük açık mavi bölge kofuldur.'],
-  ['Enerji üretiminde görev alan, kıvrımlı iç zarlı yapıyı bul.','Mitokondri','Turuncu renkli yapıların içine bak.','Turuncu renkte gösterilen kıvrımlı yapılar mitokondridir.']
+  ['Besinlerden kullanılabilir enerji elde edilmesini sağlayan, iç zarı kıvrımlı yapıyı bul.','Mitokondri','Turuncu renkli yapıların içine bak.','Turuncu renkte gösterilen kıvrımlı yapılar mitokondridir.']
  ]
  function cells(i){
   const [prompt,answer,hint,why]=cellData[i%4]

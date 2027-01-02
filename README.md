@@ -112,7 +112,7 @@ Bu alıştırmalar 750 soruluk ortak havuzu kullanır. Tam sınav ortalamasına 
 
 Profilin yanındaki yarım daire simgesinden **Cihaz**, **Açık** veya **Karanlık** temasını ve soru yazısı boyutunu seçin. Çizimler ve el yazısı kâğıdı özgün renklerini korur. Soru çizimine dokunarak ayrı pencerede üç kata kadar büyütebilirsiniz.
 
-[Eğitim ve dil incelemesi](Egitim-Incelemesi.md) · [Soru incelemesi](Soru-Inceleme.md) · [Karanlık temada örnek soru](Test-Ekrani.png)
+[Eğitim ve dil incelemesi](Egitim-Incelemesi.md) · [Soru bazında denetim](Soru-Denetimi.tsv) · [Soru incelemesi](Soru-Inceleme.md) · [Karanlık temada örnek soru](Test-Ekrani.png)
 
 ![Keşfet ekranı](Kesfet.png)
 

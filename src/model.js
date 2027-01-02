@@ -44,10 +44,18 @@ function questions(k,s,f){
   return {code,idx}
  })
 }
-function getQ({code,idx,legacy,previous,order,edition}){
+// Never change the serialized references. The family grading signature includes them.
+const originalWritten=new Map(),archivedRefs=new WeakSet()
+function identifyArchivedSheets(exams){
+ for(const t of exams)if((t.revision||0)<5)for(const ref of t.q){
+  if(originalWritten.has(tagOf(ref)))archivedRefs.add(ref)
+ }
+}
+function getQ(ref){
+ const {code,idx,legacy,previous,order,edition}=ref
  if(code.startsWith('TEST.'))return choiceQuestion({code,idx,order,edition})
  const g=code===bonusCode?supplemental:bank[code]
- const item=previous?previousItems.get(tagOf({code,idx})):legacy?oldItems.get(tagOf({code,idx})):g.items[idx]
+ const item=previous?previousItems.get(tagOf({code,idx})):legacy?oldItems.get(tagOf({code,idx})):archivedRefs.has(ref)?originalWritten.get(tagOf(ref)):g.items[idx]
  return {...item,name:g.name,code,idx}
 }
 function points(n,i){return Math.floor(100/n)+(i<100%n?1:0)}

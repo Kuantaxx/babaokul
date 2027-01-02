@@ -34,6 +34,7 @@ async function familyUnseal(box,secret,grades=false){
  if(grades)return doc
  if(!doc.week||!validateDate(doc.week.day)||doc.format!==1||!Number.isSafeInteger(doc.at)||!Array.isArray(doc.exams))throw Error()
  validateBackup({format:'yk-profile-1',panel:{nick:'',chosen:[],dates:{},plan:[],quiz:{},work:{}},games:[null,null],exams:doc.exams})
+ identifyArchivedSheets(doc.exams)
  return doc
 }
 function familyReport(){

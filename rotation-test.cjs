@@ -27,7 +27,7 @@ for(const name of ['alan','dil','olcme']){
     check([20,30].includes(size),k,size)
     sets.push(size)
     const first=old[k].map((fields,idx)=>{
-     const {prompt,options,name,why}=choiceBank[k][idx]
+     const {prompt,options,name,why}=reviewedChoices.get(k+'_'+idx)||choiceBank[k][idx]
      check(JSON.stringify([name,prompt,...options,why])===JSON.stringify(fields),k,idx,'legacy')
      return {code:'TEST.'+k,idx,order:'2301'}
     })

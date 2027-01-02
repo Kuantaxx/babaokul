@@ -39,6 +39,25 @@ function testInventory(){
   return {k,n:items.length,ok,options:sum(items.map(q=>q.options.length))}
  })
 }
+function reviewDetails(k){
+ const entries=Object.entries(itemReviews).filter(([,row])=>row[0]===k)
+ const notes=entries.map(([id,[,kind,status,note]])=>{
+  const cut=id.lastIndexOf('_'),code=id.slice(0,cut),idx=Number(id.slice(cut+1))
+  let title
+  if(code.startsWith('TEST.'))title=`Test · ${idx+1}. ${choiceBank[k][idx].name}`
+  else if(code.startsWith('QUIZ.'))title=`Kısa tekrar · ${idx+1}. ${courses[k].quiz[idx].title}`
+  else{
+   const q=getQ({code,idx})
+   title=`${kind} · ${q.caption||q.name}`
+  }
+  return `<article data-review-id="${escapeHtml(id)}" data-edited="${status!=='Korundu'}">
+   <strong>${escapeHtml(title)}</strong><br><small>${escapeHtml(id)} · ${status==='Korundu'?'Korundu':'Düzenlenen alanlar · '+escapeHtml(status)}</small>
+   <p>${escapeHtml(note)}</p></article>`
+ }).join('')
+ return `<details class="reviewNotes"><summary>Soru bazında inceleme notları</summary>
+ <label><input type="checkbox"> Yalnızca düzenlenenleri göster</label>
+ <div tabindex="0" role="region" aria-label="İnceleme notları">${notes}</div><p hidden>Bu derste değişiklik yapılmadı.</p></details>`
+}
 function inspectionView(selected=''){
  const rows=testInventory(),valid=rows.every(row=>row.n>0&&row.ok===row.n)
  const changes=[
@@ -54,7 +73,7 @@ function inspectionView(selected=''){
  <p id="formatStatus" role="status" class="${valid?'':'checkNeeded'}">${valid?'Biçim kontrolünde eksik bulunmadı.':'Kontrol gereken dersler aşağıda işaretlendi.'}</p>
  <details class="panel"><summary>Hangi kontroller yapıldı?</summary>
  <p>Otomatik kontrol, soru metninin tekrarlanıp tekrarlanmadığına, seçeneklerin farklı olmasına, cevap anahtarına ve açıklamaya bakar. Bu kontrol tek başına bilimsel doğruluğu göstermez.</p>
- <p>Yapay zekâ desteğiyle seçilen örneklerde dil, görsel etiketler ve soru ile cevap uyumu incelendi. Bu çalışma insan uzman veya MEB onayı içermez.</p></details>
+ <p>Yapay zekâ ajanları yazılı, test ve kısa tekrar sorularını tek tek konu doğruluğu, dil ve yaş düzeyi açısından inceledi. Her dersin altında inceleme notlarını bulabilirsiniz. Notlarda yanıtlar da yer alabilir. Bu çalışma insan uzman veya MEB onayı içermez.</p></details>
  <details class="panel examples"><summary>Düzeltme örnekleri</summary>
  ${changes.map(([role,title,old,now])=>`<article><small>${role}</small><h3>${title}</h3><p><b>Önce</b> ${old}</p><p><b>Sonra</b> ${now}</p></article>`).join('')}</details>
  <h2>Derslere göre kontrol</h2>
@@ -70,10 +89,17 @@ function inspectionView(selected=''){
    const box=el.querySelector('.sample')
    if(!el.open||box.childElementCount)return
    const questions=choiceBank[k].map((_,idx)=>{
-    const q=choiceQuestion({code:'TEST.'+k,idx,edition:2,order:['2013','3120','0321','1302'][idx%4]})
+    const q=choiceQuestion({code:'TEST.'+k,idx,edition:3,order:['2013','3120','0321','1302'][idx%4]})
     return `<article class="sampleQuestion"><h3>${idx+1}. ${q.name}</h3><div lang="${k==='eng'?'en':k==='de'?'de':'tr'}">${q.text}${stimulus(q.fig)}</div><details><summary>Cevap ve açıklama</summary>${choiceSolution(q)}</details></article>`
    })
-   box.innerHTML=btn('testHub:'+k,'Testi aç'+icon('arrow'),'btn')+questions.join('')
+   box.innerHTML=btn('testHub:'+k,'Testi aç'+icon('arrow'),'btn')+reviewDetails(k)+questions.join('')
+   const notes=box.querySelector('.reviewNotes')
+   notes.querySelector('input').onchange=event=>{
+    const changedOnly=event.target.checked
+    notes.querySelectorAll('[data-edited=false]').forEach(row=>row.hidden=changedOnly)
+    notes.querySelector('div').scrollTop=0
+    notes.querySelector('div + p').hidden=!!notes.querySelector('article:not([hidden])')
+   }
    box.querySelectorAll('.stim svg.diagram,.stim img').forEach(node=>node.setAttribute('tabindex','0'))
   }
   if(k===selected){el.open=true;el.scrollIntoView({block:'start'})}

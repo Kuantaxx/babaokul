@@ -13,6 +13,7 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
+identifyArchivedSheets(historyList)
 const save=()=>{pathTick();try{localStorage.setItem(key,JSON.stringify(historyList));queueArchive();if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
@@ -128,7 +129,9 @@ function detail(top=true){
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
 function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null,topicPractice=false){
- current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&(!extra||form===choiceForm)?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(form===choiceForm?1:getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
+ // A retry uses the current wording even when it came from an archived sheet.
+ q=q.map(ref=>archivedRefs.has(ref)?{...ref}:ref)
+ current={revision:5,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&(!extra||form===choiceForm)?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(form===choiceForm?1:getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
  if(homework)current.homework=homework
  if(topicPractice){current.topicPractice=true;current.left=duration?duration*60:null}
  historyList.unshift(current);mix=null;save();openCurrent()

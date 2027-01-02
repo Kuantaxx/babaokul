@@ -8,15 +8,15 @@ const yearUnits={
  ['Veri ve olasılık','Bir olayın olabilirliğini değerlendirirken eş olasılıklı sonuçları belirle. Veriden çıkarabildiğin sonuçla tahmini ayır.',
  ['Bir torbada aynı boyda 6 mavi ve 2 sarı bilye var. Bakmadan bir bilye çekilecek. Hangi renk daha olası? Neden?','Mavi. 8 eş olasılıklı seçimin 6’sı mavi, 2’si sarı.'],
  ['Bir ankette tiyatroyu 12, müziği 9, sporu 15 kişi seçti. Her öğrenci tek seçim yaptı. Kaç kişi katıldı?','12 + 9 + 15 = 36 kişi.'],
- ['Yalnız bu sınıfa bakarak okulun en sevdiği etkinliği kesin söyleyebilir miyiz? Gerekçeni yaz.','Hayır. Bir sınıfın seçimleri diğer sınıfların tercihlerini temsil etmeyebilir.']]],
+ ['Okulda beş şube var. Yalnız bir şubeye en sevdikleri etkinlik sorulmuş. Sonuçtan tüm okulun en sevdiği etkinliği kesin olarak çıkarabilir miyiz? Gerekçeni yaz.','Hayır. Bir sınıfın seçimleri diğer sınıfların tercihlerini temsil etmeyebilir.']]],
  fen:[
  ['Işığın yayılması ve madde','Işık, her yerinde aynı özellikleri taşıyan saydam bir ortamda doğrusal yayılır. Opak cisim ışığın geçişini engeller. Isı, sıcaklık farkı nedeniyle aktarılır.',
  ['Noktasal ışık kaynağı ve perde sabit. Aralarındaki kuklayı ışık kaynağına yaklaştırırsan perdedeki gölgenin büyüklüğü nasıl değişir?','Kuklanın gölgesi büyür. Kenarlarından geçen ışınlar perdede daha geniş yer kaplar.'],
  ['Eşit miktarda 20 °C ve 40 °C su karıştırılıyor. Çevreye ısı kaybı yok. Isı hangi yönde aktarılır?','Sıcak sudan soğuk suya. Sıcaklıklar eşitlenene kadar aktarım sürer.'],
  ['Pencere için buzlu cam seçildi. Gün ışığı girse de içerisi neden net görünmez?','Buzlu cam yarı saydamdır. Işığı geçirirken dağıtır.']],
  ['Devreler ve kaynaklar','Ampul için uygun pil ve kesintisiz iletken yol gerekir. Bir deneyde bir değişkeni değiştirip diğerlerini sabit tut.',
- ['Pil ve ampul sağlam. Anahtar açıkken ampul neden yanmaz?','İletken yol kesiktir. Devreden akım geçmez.'],
- ['Pil sayısının etkisini araştıran grup hem ampul hem pil sayısını artırıyor. Deneyi nasıl düzeltirsin?','Yalnız aynı tür pil sayısını değiştiririm. Ampullerin türünü, sayısını ve bağlantı biçimini aynı tutarım.'],
+ ['Basit bir devrede pil, bağlantı kabloları ve ampul sağlam. Devrede yalnızca bir anahtar var. Anahtar açıkken ampul neden yanmaz?','İletken yol kesiktir. Devreden akım geçmez.'],
+ ['Pil sayısının etkisini araştıran grup hem ampul hem pil sayısını artırıyor. Deneyi nasıl düzeltirsin?','Aynı tür pilleri aynı yönde art arda bağlar, yalnızca pil sayısını değiştiririm. Ampullerin türünü, sayısını ve bağlantı biçimini aynı tutarım.'],
  ['Sınıf aydınlıkken lambaların açık kalmasını önleyecek bir öneri ve etkisini yaz.','Gün ışığı yeterliyken gereksiz lambaları kapatabiliriz. Böylece elektrik tüketimi azalır.']]],
  tur:[
  ['İletişim ve anlam','Bir metinde açıkça söyleneni, ipuçlarından çıkardığın düşünceden ayır. Sonucunu metinden kanıtla.',
@@ -57,7 +57,7 @@ const yearUnits={
  din:[
  ['Peygamber kıssaları','Kıssaları okurken olay, davranış ve çıkarılabilecek ders arasındaki ilişkiyi düşün.',
  ['Hz. Yusuf’un kardeşlerini affetmesinden hangi değeri çıkarırsın?','Bağışlayıcı olma.'],
- ['Uzun bir çalışmada zorluk yaşayan biri sabrını nasıl gösterebilir?','Vazgeçmeden planlı çalışmayı sürdürebilir.'],
+ ['Uzun bir çalışmada zorluk yaşayan biri sabrını nasıl gösterebilir?','Çalışmasını küçük adımlara ayırıp zaman tanıyabilir. Zorlandığı yerde yardım isteyebilir.'],
  ['Bir kıssadan öğrendiğin değeri sınıfta nasıl uygulayabileceğini yaz.','Özür dileyen arkadaşımı bağışlayabilirim.']],
  ['Mimarimizde dinî motifler','Cami bölümlerini görevleriyle, bezeme sanatlarını kullandıkları malzemelerle ilişkilendir.',
  ['Cami gezisinde kıble yönünü gösteren bölüm soruluyor. Adını ve görevini yaz.','Mihrap, kıble yönünü gösterir.'],
@@ -70,11 +70,11 @@ const yearUnits={
  ['Emanet edilen eşya zarar gördüğünde dürüst biri ne yapar?','Durumu açıkça söyler ve zararı gidermeye çalışır.']],
  ['Birlikte karar verme','İstişare, karar verirken başkalarının görüşünü almaktır.',
  ['Bir sınıf gezisi için herkese fikrini sormak hangi davranışa örnektir?','İstişareye.'],
- ['Görüşü kabul edilmeyen arkadaşınla nasıl konuşursun?','Fikrine teşekkür eder ve kararın gerekçesini açıklarım.'],
+ ['Görüşü kabul edilmeyen arkadaşınla nasıl konuşursun?','Fikrini paylaştığı için ona teşekkür eder ve kararın gerekçesini açıklarım.'],
  ['Farklı görüşler ortak karara nasıl yardım edebilir?','Daha önce düşünülmeyen çözüm yolları ortaya çıkabilir.']]],
  masal:[
  ['Masal dünyası','Olağanüstü varlıklar ve olaylar masal dünyasını kurabilir.',
- ['Bir ağacın çocuğa yol göstermesi hangi olağanüstü özelliğe örnektir?','Ağaca konuşma ya da insana özgü rehberlik etme özelliği verilmiştir.'],
+ ['“Yaşlı ağaç çocuğa dönüp ‘Dereyi izle, eve varırsın.’ demiş.” Burada ağaca hangi insana özgü özellik verilmiş?','Ağaç, bir insan gibi konuşup çocuğa yol gösteriyor.'],
  ['Bir masala uygun başlangıç yaz.','Bir varmış bir yokmuş, uzak bir köyde bir değirmenci yaşarmış.'],
  ['Kahramanın iyiliğini gösteren bir olay uydur.','Kahraman son ekmeğini aç bir kuşla paylaşmış.']],
  ['Destan ve ortak bellek','Destanlarda bir toplumu etkileyen olaylar kahramanlık ve olağanüstü unsurlarla anlatılabilir.',
@@ -86,13 +86,13 @@ function yearMath(g,term,n,turn){
  const a=turn%8+3,b=a+2
  const lessons={
   6:[
-   ['Çarpanlar','Bir sayıyı kalansız bölen pozitif tam sayıları çarpan çiftleriyle bulabilirsin.',['Bir sınıfta '+a*b+' öğrenci var. '+a+' kişilik eş gruplar kurulursa kaç grup oluşur?',a*b+' ÷ '+a+' = '+b],['24 kartı eşit sayıda kart içeren kutulara ayır. Olası kutu sayılarını yaz.','1, 2, 3, 4, 6, 8, 12, 24.']],
+   ['Çarpanlar','Bir sayıyı kalansız bölen pozitif tam sayıları çarpan çiftleriyle bulabilirsin.',['Bir etkinliğe '+a*b+' öğrenci katılıyor. '+a+' kişilik eş gruplar kurulursa kaç grup oluşur?',a*b+' ÷ '+a+' = '+b],['24 kartı eşit sayıda kart içeren kutulara ayır. Olası kutu sayılarını yaz.','1, 2, 3, 4, 6, 8, 12, 24.']],
    ['Kesirler','Bir çokluğun kesrini bulmak için önce eş parçayı bul.',[a*8+' sayfalık kitabın 3/8’i okundu. Kaç sayfa kaldı?',5*a+' sayfa.'],['Bir ipin yarısı mı yoksa 3/5’i mi daha uzundur?','3/5 daha uzun çünkü 6/10 > 5/10.']]],
   7:[
    ['Tam sayılar','Sıcaklığı sayı doğrusu üzerinde düşün. Artış sağa, azalış sola doğru bir harekettir.',['Sıcaklık −'+a+' °C iken '+b+' °C artıyor. Son sıcaklık nedir?','2 °C.'],['Deniz yüzeyinin 8 m altındaki dalgıç 3 m yükseliyor. Konumunu tam sayıyla göster.','−5 m.']],
    ['Yüzdeler','Yüzde, bir bütünü yüz eş parçaya göre ifade eder.',[a*100+' TL tutarındaki kitaba %20 indirim var. Fiyatı kaç TL olur?',a*80+' TL.'],['40 kişilik grubun dörtte biri yüzde kaçtır?','%25.']]],
   8:[
-   ['Üslü ifadeler','Bir sayı kendisiyle çarpıldığında ikinci kuvvetini bulursun.',['Bir kare bahçenin bir kenarı '+b+' m. Alanını üslü biçimde ve sayı olarak yaz.',b+'² = '+b*b+' m².'],['Her saatte ikiye katlanan bir sayı 1’den başlarsa 5 saatte ne olur?','2⁵ = 32.']],
+   ['Üslü ifadeler','Bir sayı kendisiyle çarpıldığında ikinci kuvvetini bulursun.',['Bir kare bahçenin bir kenarı '+b+' m. Alanını üslü biçimde ve sayı olarak yaz.',b+'² = '+b*b+' m².'],['Her saat ikiye katlanan bir sayı 1’den başlarsa 5 saatte ne olur?','2⁵ = 32.']],
    ['Doğrusal ilişkiler','Sabit bir ücret ile birim başına değişen ücreti ayır.',['Bisiklet kiralamanın başlangıç ücreti '+b+' TL, saat ücreti '+a+' TL. 4 saatin ücretini hesapla.',b+' + 4 × '+a+' = '+(b+4*a)+' TL.'],['y = 2x + 3 ilişkisinde x değeri 1 artınca y ne kadar artar?','2 artar.']]]
  }
  const [title,note,...problems]=lessons[g][term-1]

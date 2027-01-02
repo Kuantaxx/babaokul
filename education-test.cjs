@@ -14,6 +14,12 @@ const base=live?'https://kuantaxx.github.io/babaokul/':require('node:url').pathT
    const check=(ok,label)=>{if(!ok)throw Error(label)}
    const orders=s=>s?[...s].flatMap(c=>orders(s.replace(c,'')).map(v=>c+v)):['']
    const variants=orders('0123')
+   const covered=new Set()
+   function verifyNote(id,k){
+    const row=itemReviews[id]
+    check(row&&row[0]===k&&row.every(v=>v.trim()),id+' review')
+    covered.add(id)
+   }
    let subjects=0,topics=0,items=0,archived=0,exams=0
    for(const k of keys){
     const groups=pathGroups[k],current=choiceBank[k]
@@ -21,9 +27,11 @@ const base=live?'https://kuantaxx.github.io/babaokul/':require('node:url').pathT
     check(groups.flatMap(g=>g[1]).sort((a,b)=>a-b).join()==current.map((_,i)=>i).join(),k+' mapping')
     topics+=groups.length
     subjects++
+    courses[k].quiz.forEach((_,i)=>verifyNote('QUIZ.'+k+'_'+i,k))
     const refs=orderedChoices(current.map((_,idx)=>({k,idx})))
     for(const ref of refs){
      items++
+     verifyNote(tagOf(ref),k)
      const idx=ref.idx,id=k+'_'+idx,q=current[idx]
      check(!/İlk (ifade|soru),? /u.test(q.why),id+' position')
      const first=priorOptions[id]
@@ -32,17 +40,33 @@ const base=live?'https://kuantaxx.github.io/babaokul/':require('node:url').pathT
       const entry=getQ({...ref,order})
       const match=(x,options)=>x.choices.every((answer,i)=>answer==='ABCD'[i]+') '+options[+order[i]])&&x.correct===order.indexOf('0')&&x.keys[0]===escapeHtml(x.choices[x.correct])
       check(match(entry,q.options),id+' current '+order)
+      const old=reviewedChoices.get(id)
+      if(old){
+       check(ref.edition===3&&match(getQ({code:ref.code,idx,order,edition:2}),old.options),id+' earlier '+order)
+       if(!first)check(match(getQ({code:ref.code,idx,order}),old.options),id+' original '+order)
+      }
       if(first)check(match(getQ({code:ref.code,idx,order}),first),id+' legacy '+order)
      }
     }
    }
-   const score=refs=>{
+   const score=(refs,k)=>{
+    refs.forEach(ref=>verifyNote(tagOf(ref),k))
     const marks=refs.map(x=>{const q=getQ(x);return (q.keys||[q.a,q.b]).map(()=>true)})
     check(grade({q:refs,marks}).reduce((a,b)=>a+b,0)===100,tagOf(refs[0])+' points')
     exams++
    }
-   for(const k in tables)for(const f of editions(k))for(const s of tables[k].keys())score(questions(k,s,f))
-   score(bonusList)
+   for(const k in tables)for(const f of editions(k))for(const s of tables[k].keys())score(questions(k,s,f),k)
+   score(bonusList,'din')
+   check(covered.size===1622&&covered.size===Object.keys(itemReviews).length,'review coverage')
+   for(const [id,original] of originalWritten){
+    const i=id.lastIndexOf('_'),entry={code:id.slice(0,i),idx:Number(id.slice(i+1))}
+    const old={revision:4,q:[entry]},latest={revision:5,q:[{...entry}]}
+    const signature=JSON.stringify(old)
+    identifyArchivedSheets([old,latest])
+    const past=getQ(old.q[0])
+    check(JSON.stringify(old)===signature&&past.text===original.text&&past.fig===original.fig&&past.a===original.a&&past.b===original.b,id+' written archive')
+    check(!archivedRefs.has(latest.q[0]),id+' current sheet')
+   }
    const ref=orderedChoices([{k:'tur',idx:9}])[0]
    const blank={status:'done',id:1,f:choiceForm,k:'tur',q:[ref],marks:[[false]],answers:['']}
    const partial={status:'done',id:2,k:'mat',q:questions('mat',0,0).slice(0,1),marks:[[true,false]]}

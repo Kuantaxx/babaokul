@@ -52,6 +52,13 @@
 .inspect summary small{display:block;margin:4px 0 0 18px}
 .inspectLabel{display:block;font-weight:850}
 .inspectLabel input{display:block;width:100%;border:1px solid var(--edge);border-radius:14px;min-height:48px;padding:10px 15px;margin:8px 0 16px;background:white}
+.reviewNotes{margin:14px 0;overflow-wrap:anywhere}
+.reviewNotes summary,.reviewNotes label{display:block;padding:12px 0;cursor:pointer;font-weight:800}
+.reviewNotes summary{display:list-item;color:var(--green)}
+.reviewNotes input{width:20px;height:20px;vertical-align:middle}
+.reviewNotes>div{max-height:52vh;overflow:auto}
+.reviewNotes article[hidden]{display:none}
+.reviewNotes article p{margin:6px 0 12px}
 .inspect .reviewCourse[hidden]{display:none}
 .mcReportLink{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .mcReportLink button{min-height:44px}
