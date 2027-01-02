@@ -81,7 +81,7 @@ const adventure=(()=>{
    <div class="advRoom" style="--room-sky:${['#a6dff9','#ffb584','#233771'][Number.isInteger(a.decor[0])?a.decor[0]:0]||'#a6dff9'}">${room()}</div><div class="advSpeech">
    <h1>${edit?'Çalışma odam':'Oyun dünyası'}</h1>
    ${edit?`<form><label for="advName">Kedimin adı</label><div><input type="text" required maxlength="22" id="advName" value="${nameHTML}"><button type="submit">Kaydet</button></div></form>`:`<p>Ben ${nameHTML}! Hangi maceraya çıkalım? İstersen oyun sırasında benden ipucu alabilirsin.</p>`}
-   <div class="advActions">${keyButton(edit?'home':'edit',edit?'Oyunlara dön':'Odamı düzenle')}<span>${starBadge()} ${score} yıldız</span></div>
+   <div class="advActions">${btn("studioPlay","Bilgi adaları")}${keyButton(edit?'home':'edit',edit?'Oyunlara dön':'Odamı düzenle')}<span>${starBadge()} ${score} yıldız</span></div>
    <p class="advNotice" role="status">${notice|| (unlock?'Bir sonraki ödülün '+unlock[0].toLocaleLowerCase('tr')+'. '+(unlock[1]-score)+' yıldız kaldı.':'Odanın tüm eşyalarını açtın!')}</p>
    </div></div>`
   const gallery=shelves.map(([title,sub,k],i)=>keyButton('game-'+i,`${gameArt(i,k)}<span><b>${title}</b><small>${sub}</small></span>${wins(i)?'<span class="advWon" aria-label="Tamamlandı">'+starBadge()+'</span>':''}`)).join('')

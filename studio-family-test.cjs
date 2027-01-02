@@ -1,0 +1,80 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const base='https://kuantaxx.github.io/babaokul/'
+const api='https://babaokul-veli.vercel.app/api/report'
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
+ try{
+  const tablet=await b.newPage({viewport:{width:768,height:1024},hasTouch:true})
+  const phone=await b.newPage({viewport:{width:375,height:850},hasTouch:true})
+  const state={},errors=[]
+  for(const p of [tablet,phone]){
+   p.setDefaultTimeout(9000)
+   p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
+   await p.route(base+'**',r=>r.request().isNavigationRequest()?r.fulfill({path:__dirname+'/index.html',contentType:'text/html'}):r.abort())
+   await p.route(api,async r=>{
+    const {op,box,version}=r.request().postDataJSON()
+    if(op==='save')Object.assign(state,{box,version})
+    if(op==='grade')Object.assign(state,{grades:box,revision:version})
+    await r.fulfill({json:['read','feedback'].includes(op)?state:{saved:true},headers:{'Access-Control-Allow-Origin':new URL(base).origin}})
+   })
+   await p.goto(base)
+  }
+  await tablet.evaluate(async()=>{
+   course='mat';form=5;scenario=0;detail();begin()
+   current.ink={0:{paper:1,extra:0,lines:[['pen',0,2,inkPack([[38,45],[120,106]])]]}}
+   finish();home()
+   familyRemember({reader:familyRandom(),writer:familyRandom(),grader:familyRandom(),secret:familyRandom()})
+   await sendReport()
+  })
+  const hash=await tablet.evaluate(()=>graderURL(familyDevice).split('#')[1])
+  await phone.evaluate(h=>{location.hash=h},hash)
+  await phone.click('#familyAgenda')
+  await phone.selectOption('[data-plan-day="0"]','fen')
+  await phone.fill('#weekPrize','Piknik')
+  await phone.click('#duelForm > button')
+  const play=async(p,host)=>{
+   for(let i=0;i<3;i++){
+    await p.locator(host+' [data-island-answer]').first().click()
+    await p.locator(host+' .primary').last().click()
+   }
+  }
+  await play(phone,'#duelForm')
+  await phone.click('#sendWeek')
+  await phone.waitForSelector('#sendWeek',{state:'hidden'})
+  await tablet.evaluate(()=>pullParentGrades())
+  assert.match(await tablet.innerText('main'),/Piknik/)
+  await tablet.check('[data-agenda="0"]')
+  await tablet.click('[data-act="familyGame"]')
+  await play(tablet,'#islandPlay')
+  await tablet.evaluate(()=>sendReport())
+  await phone.click('#familyReload')
+  await phone.getByText(/1 tamamlandı/).first().waitFor()
+  await phone.click('[data-report]')
+  await phone.click('#startGrade')
+  await phone.getByText('Kırmızı kalem',{exact:true}).first().click()
+  const overlay=phone.locator('.gradeOverlay.grading')
+  const box=await overlay.boundingBox()
+  await phone.mouse.move(box.x+20,box.y+50)
+  await phone.mouse.down()
+  await phone.mouse.move(box.x+90,box.y+70,{steps:5})
+  await phone.mouse.up()
+  assert.equal(await overlay.locator('path').count(),1)
+  await phone.getByText('Sesli yorum',{exact:true}).first().click()
+  await phone.click('#taskRecord')
+  await phone.waitForTimeout(680)
+  await phone.click('#taskRecord')
+  await phone.waitForSelector('#taskListen:visible')
+  await phone.click('#keepAudio')
+  await phone.click('#submitGrade')
+  await phone.click('#confirmGrade')
+  await phone.waitForSelector('#startGrade')
+  await tablet.evaluate(async()=>{await pullParentGrades();current=historyList[0];result()})
+  await tablet.click('[data-result-question="0"] summary')
+  await tablet.waitForSelector('.gradeOverlay path')
+  assert.equal(await tablet.locator('main audio').count(),1)
+  assert.ok(await tablet.evaluate(()=>current.ink[0].lines.length===1&&current.parentMedia[0].lines.length===1&&familyDevice.agenda.reward==='Piknik'))
+  assert.deepEqual(errors,[])
+  console.log('PASS · weekly plan, family challenge, progress, pen overlay and per-question voice')
+ }finally{await b.close()}
+})()

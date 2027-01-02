@@ -5,7 +5,9 @@ async function unpackGrades(data,d){
  if(!data.grades)return []
  const doc=await familyUnseal(data.grades,d.secret,true)
  if(doc.type!=='grades'||!Array.isArray(doc.list)||!familyValid(data.revision))throw Error('format')
- return doc.list.filter(r=>Number.isSafeInteger(r.id)&&Number.isSafeInteger(r.at)&&r.at>0&&r.at<8640000000000000&&familyValid(r.stamp)&&Array.isArray(r.marks))
+ const rows=doc.list.filter(r=>Number.isSafeInteger(r.id)&&Number.isSafeInteger(r.at)&&r.at>0&&r.at<8640000000000000&&familyValid(r.stamp)&&Array.isArray(r.marks))
+ if(validAgenda(doc.agenda))rows.agenda=doc.agenda
+ return rows
 }
 // Authenticate the question set and submitted answers before applying an assessment.
 async function gradeMatches(exams,rows){
@@ -14,7 +16,8 @@ async function gradeMatches(exams,rows){
  for(const t of exams){
   const r=byId.get(t.id)
   if(!r||t.status==='exam'||r.marks.length!==t.q.length)continue
-  if(r.at===t.parentAt&&(!r.comments||t.parentComments)&&(!r.ticket||t.parentTicket))continue
+  if(!validFeedbackMedia(r.media,t.q.length))continue
+  if((!r.media||t.parentMedia)&&r.at===t.parentAt&&(!r.comments||t.parentComments)&&(!r.ticket||t.parentTicket))continue
   if(isChoice(t)&&r.marks.some((m,i)=>m?.[0]!==t.marks[i][0]))continue
   if(r.comments!=null&&!validComments(r.comments,t.q.length))continue
   if(!r.marks.every((m,i)=>Array.isArray(m)&&m.length===t.marks[i].length&&m.every(v=>typeof v==='boolean')))continue
@@ -27,6 +30,7 @@ function installGrade(t,r){
  t.marks=r.marks.map(m=>m.slice())
  t.status='done'
  t.parentAt=r.at
+ t.parentMedia=r.media||null
  t.parentComments=r.comments?.slice()||t.q.map(()=>'')
  if(familyValid(r.ticket))t.parentTicket=r.ticket
  t.gradedAt??=r.at
@@ -38,7 +42,15 @@ async function pullParentGrades(){
  try{
   const data=await familyCall('feedback',d)
   const newTasks=await syncAssignments(data,d)
-  const changes=await gradeMatches(historyList,await unpackGrades(data,d))
+  const grades=await unpackGrades(data,d)
+  if(d!==familyDevice)return
+  if(grades.agenda&&grades.agenda.id!==d.agenda?.id){
+   d.agenda=grades.agenda
+   familyRemember(d)
+   if(page==='home')home()
+   else if($('#studio'))studyDay()
+  }
+  const changes=await gradeMatches(historyList,grades)
   if(d===familyDevice&&newTasks&&page==='home')home()
   if(d!==familyDevice||!changes.length)return
   // A different tablet tab may have saved a more recent attempt.
@@ -81,11 +93,12 @@ function bindGrade(node,t){
  }
  if(!markDraft){
   $('#startGrade').onclick=()=>{
-   markDraft={id:t.id,q:t.q,marks:t.marks.map(m=>m.slice()),comments:t.q.map((_,i)=>t.parentComments?.[i]||'')}
+   markDraft={id:t.id,q:t.q,media:t.q.map((_,i)=>JSON.parse(JSON.stringify(t.parentMedia?.[i]||{lines:[],voice:''}))),marks:t.marks.map(m=>m.slice()),comments:t.q.map((_,i)=>t.parentComments?.[i]||'')}
    draw()
   }
   return
  }
+ parentPencil(node,t)
  $('#familyFilter').disabled=true
  node.querySelectorAll('[data-report]').forEach(b=>b.disabled=true)
  $('#cancelGrade').onclick=()=>{if(!gradeSending){markDraft=null;draw();$('#familyReload')?.click()}}
@@ -115,10 +128,12 @@ function bindGrade(node,t){
    b.disabled=true;$('#backGrade').disabled=true
    msg.textContent='Değerlendirme kaydediliyor…'
    try{
-    const record={id:t.id,at:Date.now(),ticket:t.parentTicket||familyRandom(),comments:markDraft.comments.map(x=>x.trim()),marks:markDraft.marks.map(m=>m.slice()),stamp:await examStamp(t)}
+    const record={id:t.id,media:markDraft.media,at:Date.now(),ticket:t.parentTicket||familyRandom(),comments:markDraft.comments.map(x=>x.trim()),marks:markDraft.marks.map(m=>m.slice()),stamp:await examStamp(t)}
     const active=new Set(remoteReport.exams.map(x=>x.id))
     const list=[record,...parentScores.filter(r=>r.id!==t.id&&active.has(r.id))]
-    const version=familyRandom(),box=await familySeal(familyEncoder.encode(JSON.stringify({type:'grades',list})),d.secret)
+    const version=familyRandom(),box=await familySeal(familyEncoder.encode(JSON.stringify({type:'grades',list,agenda:parentScores.agenda})),d.secret)
+    if(box.length>1990000){msg.textContent='Alan doldu. Birkaç ses kaydını kaldırıp tekrar deneyin.';b.disabled=false;$('#backGrade').disabled=false;return}
+    list.agenda=parentScores.agenda
     const reply=await familyCall('grade',d,{box,previous:parentRevision,version,ticket:record.ticket})
     if(d!==familyDevice)return
     parentScores=list;parentRevision=version
@@ -144,12 +159,12 @@ function validComments(items,n){
 }
 function parentNote(t,i,title='Velinin yorumu'){
  const comment=t.parentComments?.[i]
- if(!comment)return ''
- return `<div class="parentNote"><b>${title}</b><p>${escapeHtml(comment)}</p></div>`
+ if(!comment)return feedbackNote(t,i)
+ return feedbackNote(t,i)+`<div class="parentNote"><b>${title}</b><p>${escapeHtml(comment)}</p></div>`
 }
 function parentSummary(t){
  const scores=grade(t)
- const rows=t.q.map((x,i)=>t.parentComments?.[i]?`<button class="commentJump" data-act="seeNote:${i}"><b>${i+1}. soru · ${scores[i]} / ${points(t.q.length,i)} puan</b><span>${escapeHtml(t.parentComments[i])}</span><small>Soruyu incele →</small></button>`:'').join('')
+ const rows=t.q.map((x,i)=>(t.parentComments?.[i]||t.parentMedia?.[i]?.lines.length||t.parentMedia?.[i]?.voice)?`<button class="commentJump" data-act="seeNote:${i}"><b>${i+1}. soru · ${scores[i]} / ${points(t.q.length,i)} puan</b><span>${escapeHtml(t.parentComments?.[i]||'Çizim veya sesli not')}</span><small>Soruyu incele →</small></button>`:'').join('')
  return rows?`<section class="feedbackList"><h2>Velinin yorumları</h2>${rows}</section>`:''
 }
 function latestAssessment(){

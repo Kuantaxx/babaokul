@@ -13,7 +13,7 @@ function parentNotifications(){
  const d=familyDevice
  if(!d.grader)return '<div class="notifyBox"><b>Telefonu güncelleyin</b><p>Puanlama ve bildirimler için tablette Veli paneli → Veli telefonunu bağla bölümündeki yeni QR kodunu okutun. Eski bağlantı yalnızca okuma yetkisi verir.</p><button class="btn" id="upgradePhone">Yeni bağlantıyı yapıştır</button></div>'
  return `<section class="notifyBox">
- <h2>Sınav bildirimleri</h2>
+ <h2>Sınav bildirimleri</h2><label id="weeklyRow" hidden><input type="checkbox" id="weeklyPush"> Pazar günleri haftalık raporu hatırlat</label>
  <p>Yeni bir tam sınav bittiğinde veya ödev teslim edildiğinde haber alın. Bildirimde isim, puan ve yanıt gösterilmez.</p>
  <p id="notifyStatus" role="status">Bildirim desteği kontrol ediliyor…</p>
  <div class="jbActions"><button id="notifyToggle" class="primary" disabled>Bildirimleri aç</button><button class="btn" id="notifyTest" hidden>Deneme bildirimi gönder</button></div>
@@ -69,6 +69,7 @@ async function bindNotifications(d){
   toggle.disabled=false
   toggle.textContent=value?'Bildirimleri kapat':'Bildirimleri aç'
   test.hidden=!value
+  if(!student&&$('#weeklyRow'))$('#weeklyRow').hidden=!value
   const device=student?'Bu tablette':'Bu telefonda'
   status.textContent=value?device+' bildirimler açık.':Notification.permission==='denied'?'Bildirim izni kapalı. Site ayarlarından izin verin.':device+' bildirimler kapalı.'
  }
@@ -77,7 +78,21 @@ async function bindNotifications(d){
   registration=await navigator.serviceWorker.ready
   sub=await registration.pushManager.getSubscription()
   if(!status.isConnected)return
-  const active=!!sub&&(await call('prefs',{sub})).active
+  const prefs=sub?await call('prefs',{sub}):{}
+  const active=!!prefs.active
+  const weekly=$('#weeklyPush')
+  if(weekly&&!student){
+   weekly.checked=!!prefs.weekly
+   weekly.onchange=async()=>{
+    weekly.disabled=true
+    try{
+     const response=await call('weekly',{sub,weekly:weekly.checked})
+     weekly.checked=!!response.weekly
+     status.textContent=weekly.checked?'Pazar bildirimi açık.':'Pazar bildirimi kapalı.'
+    }catch{weekly.checked=!weekly.checked;status.textContent='Ayar kaydedilemedi.'}
+    finally{weekly.disabled=false}
+   }
+  }
   update(active&&Notification.permission==='granted')
  }catch{
   status.textContent='Bildirim hizmetine bağlanılamadı. Sayfayı yenileyin.'

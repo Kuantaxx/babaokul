@@ -1,3 +1,4 @@
+let studioCleanup=null
 const key='yazili-kulubu-v1'+profileSuffix
 let historyList=[], current, page='home', course='mat', scenario=0, form=5, duration=40
 function warn(){ $('#warning').textContent='Tarayıcı kayıt alanına erişilemiyor. Sayfa kapanırsa son değişiklikler kaybolabilir.' }
@@ -12,15 +13,17 @@ for(const t of historyList){
  if(t.f===5)for(const x of t.q)if(previousItems.has(tagOf(x)))x.previous=true
  if(t.q.some(x=>x.previous)||(t.k==='pey'&&[1,2,3].includes(t.s)&&!t.extra&&!t.retry))t.legacy=true
 }
-const save=()=>{pathTick();try{localStorage.setItem(key,JSON.stringify(historyList));if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
+const save=()=>{pathTick();try{localStorage.setItem(key,JSON.stringify(historyList));queueArchive();if(page!=='exam'||current?.status!=='exam')queueReport();return true}catch{warn();return false}}
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(action,title,cls='btn',args='')=>`<button class="${cls}" data-act="${action}" ${args}>${title}</button>`
 const name=k=>courses[k].title
 const theme=k=>`--pastel:${tint(k)[0]};--tone:${tint(k)[1]}`
 const short=k=>k==='din'?'Din Kültürü':name(k)
-const label=t=>isChoice(t)?choiceLabel(t):t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
+const label=t=>t.topicPractice?'Konu dağılımı provası':isChoice(t)?choiceLabel(t):t.homework?'Veli ödevi · '+t.q.length+' soru':t.personal?'Kişisel kontrol · '+coachTitle(t.personal):`${t.legacy?'Önceki sürüm · ':''}${t.q[0]?.code===bonusCode?'Kur’an’ın iç düzeni · ':''}${t.retry?'Tekrar · ':''}${t.extra?'Ek çalışma · '+t.q.length+' soru':'Senaryo '+(t.s+1)+' · '+forms[t.f]}`
 const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 function show(p,html,top=true){
+ $('#studyWord')?.remove()
+ studioCleanup?.();studioCleanup=null
  if(teacherCleanup){teacherCleanup();teacherCleanup=null}
  if(yearCleanup){yearCleanup();yearCleanup=null}
  pathWatch(p)
@@ -122,9 +125,10 @@ function detail(top=true){
  ${[...new Set(ss[scenario])].map(code=>`<div class="topic row spread"><div>${bank[code].name}<small>${code}</small></div><b>${q.filter(j=>j.code===code).length} soru</b></div>`).join('')}
  <div class="row actions">${btn('print',icon('print')+'Sınavı yazdır')}${btn('key',icon('book')+'Cevap anahtarı','link')}</div>${isContext(k,form)&&form!==4?extraPanel(k,form):''}${k==='din'&&form===5?supplementPanel():''}</section></div></div>`,top)
 }
-function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null){
+function begin(q=selectedQuestions(course,scenario,form),retry=false,extra=false,personal=null,handMode=false,homework=null,topicPractice=false){
  current={revision:4,handMode,personal,legacy:q.some(x=>x.legacy||x.previous),k:course,s:scenario,f:form,q,retry,extra,id:Date.now(),left:duration&&!retry&&(!extra||form===choiceForm)?duration*60:null,i:0,answers:q.map(()=>''),marks:q.map(x=>Array(form===choiceForm?1:getQ(x).parts?.length||2).fill(false)),flags:q.map(()=>false),status:'exam'}
  if(homework)current.homework=homework
+ if(topicPractice){current.topicPractice=true;current.left=duration?duration*60:null}
  historyList.unshift(current);mix=null;save();openCurrent()
 }
 let deadline
@@ -138,6 +142,7 @@ function openCurrent(){
 }
 function stamp(n){return n===null?'Süresiz':String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function exam(){
+ adaptiveNext(current)
  let t=current,i=t.i,q=getQ(t.q[i]),n=t.q.length
  if(t.handMode)return inkExam(t,i)
  if(isChoice(t))return choiceExam(t,i,q)
@@ -210,11 +215,11 @@ function result(){
  ${parentSummary(t)}
  <h2>${lost.length?'Tekrar edilecek konular':'Tüm ölçütleri karşıladın!'}</h2><p>${lost.length?[...new Set(lost.map(x=>questionTitle(t,t.q.indexOf(x),getQ(x))))].join(' · '):isChoice(t)?'Tüm soruları doğru yanıtladın.':'Yeni bir deneme için diğer kitapçığa geçebilirsin.'}</p>
  ${isChoice(t)?'':labFollowUp(lost)}
- ${coachResult(t)}${btn('path:'+t.k,'Öğrenme haritam','link')}
+ ${btn("studio","Bugünkü dersime dön","link")}${coachResult(t)}${btn('path:'+t.k,'Öğrenme haritam','link')}
  <div class="row actions">${lost.length?btn('retry',icon('repeat')+'Eksikleri çalış','primary'):''}${isPractice(t)?btn('practice','Yeni test oluştur'):isChoice(t)?btn('testHub:'+t.k,'Testlere dön'):t.extra?btn('choose:'+t.k,'Senaryolara dön'):btn('alternate','Diğer kitapçığı seç')}${isChoice(t)?'<b>Otomatik puan</b>':t.parentAt?'<b>Veli puanı</b>':btn('edit','Puanı düzenle','link')}</div>${!isChoice(t)&&!t.personal&&isContext(t.k,t.f)&&t.f!==4?extraPanel(t.k,t.f):''}</div>
  <p>${t.extra&&!isChoice(t)?'Bu puan yalnızca ek çalışmandaki soruları kapsar. ':''}Yanıtları ve örnek çözümleri görmek için sorulara dokun.</p>
  <div class="jbActions">${btn('solutions','Tüm çözümleri aç','btn')}</div>
- ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${questionTitle(t,i,q)} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}${pathReflection(t,i)}</details>`}).join('')}</div>`)
+ ${t.q.map((x,i)=>{let q=getQ(x);return `<details class="panel" data-result-question="${i}"><summary>${i+1}. ${questionTitle(t,i,q)} <b>${scores[i]} / ${points(t.q.length,i)}</b></summary><small>${isChoice(t)?(t.marks[i][0]?'Doğru':t.answers[i]?'Yanlış':'Boş'):x.code}</small>${parentNote(t,i)}${writtenAnswer(t,i,q,'Ekranda yanıt yok.')}${isChoice(t)?choiceSolution(q):workedSolution(q)+solution(q,t.q.length,i)}${optionComparison(t,i,q)}${pathReflection(t,i)}</details>`}).join('')}</div>`)
  main.querySelectorAll('details.panel').forEach((node,i)=>drawSegments(node,t.edges?.[i]||[]))
  fitSheets()
 }
@@ -346,6 +351,16 @@ document.addEventListener('click',e=>{
  if(a==='restoreDates'){for(const k of Object.keys(lessons))$('#editor').elements.namedItem(k).value='2027-01-'+String(lessons[k][1]).padStart(2,'0');return}
  if(popup.open)popup.close()
  switch(a){
+ case 'familyGame':familyGame();break
+ case 'studio':studyDay();break
+ case 'studioMath':studioMath();break
+ case 'studioLab':studioLab();break
+ case 'studioPlay':studioPlay();break
+ case 'studioSafe':studioSafe();break
+ case 'studioQuiz':studioQuiz(arg);break
+ case 'studyTutor':tutorView(null,arg);break
+ case 'studyReview':studioReview(Number(b.dataset.exam),j);break
+ case 'studyWeak':{const v=studyEvidence(historyList).missed[0];if(v)studioReview(v.t.id,v.i);else studyDay();break}
  case 'year':yearStudy(arg,Number(b.dataset.act.split(':')[2]));break
  case 'tutor':tutorView(j);break
  case 'path':pathHub(arg);break

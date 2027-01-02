@@ -6,10 +6,21 @@
 
 1. [Yazılı Kulübü’nü açın](https://kuantaxx.github.io/babaokul/). Çevrimdışı çalışmak için [index.html](index.html) dosyasını indirip tarayıcınızda açabilirsiniz. Veli bağlantısı çevrimiçi sürümde çalışır.
 2. **Derslerim** bölümünde ders ve senaryo seçin. Öğretmeninizin bildirdiği sınav tarihlerini kontrol edin.
-3. **Keşfet** bölümünde beş fen deneyini, altı atölyeyi, iki oyunu ve çözüm ipuçlarını deneyin.
+3. **Keşfet** bölümünde fen deneylerini, atölyeleri, oyunları ve çözüm ipuçlarını deneyin.
 4. **Çalışma planım** bölümünde haftanın uygun günlerini ve sürelerini seçin. **Gelişimim** bölümünden haftalık veli özetini açın.
 
 [Özellikler ve kullanım](Gelisim-Plani.md) · [Sınav kapsamı ve kaynaklar](Kontrol-ve-Kaynaklar.md) · [İlk yazılı incelemesi](Ilk-Yazili-Analizi.md)
+
+## Bugünkü dersim
+
+[Bugünkü dersim](https://kuantaxx.github.io/babaokul/?sayfa=bugun) ekranında süre seçin. Günün görevlerini tamamladıkça işaretleyin. Konu özeti her sorunun son puanını, tekrar çözülerek düzeltilen soruları ve öğrencinin kendi işaretlediği zorlanma nedenlerini gösterir.
+
+- [Seviyeme göre test](https://kuantaxx.github.io/babaokul/?sayfa=seviye) sonraki soruyu yanıta göre seçer. Konu dağılımı için ders seçin, PDF veya fotoğraftan bir sayfayı okuyun ya da metni yapıştırın. Tanınan öğrenme çıktısı kodları için açık uçlu soru sayılarını ayarlayın. Test önerilerini konu başlıklarına göre kontrol edin.
+- [Matematik tahtam](https://kuantaxx.github.io/babaokul/?sayfa=tahta) üzerinde önce kendi çözümünüzü deneyin. Ardından işlem adımlarını ve diğer yolu karşılaştırın. El yazısı okuma alanında yanlış okunan tek harfi veya kısa sözcüğü düzeltip **Yazımı öğret** düğmesine dokunun. Sınav sırasında kişisel öneriler tek karakterle sınırlıdır.
+- [Özel öğretmenim](https://kuantaxx.github.io/babaokul/?sayfa=arkadas) içinde **Fotoğraftan sor · Sesli çalış** bölümünü açın. Cihazda okunan metni kontrol edin, şekilleri kendiniz tarif edin. Sesle soru sorma ve dinleme cihazın yerel Türkçe dil desteğine bağlıdır.
+- [Deney bahçesi](https://kuantaxx.github.io/babaokul/?sayfa=bahce) içinde önce tahmininizi yazıp deneyi değiştirin ve sonucu kaydedin. Modeller öğretim amaçlıdır. [Bilgi adaları](https://kuantaxx.github.io/babaokul/?sayfa=adalar) üzerinden kısa turlar oynayın. Veli ve öğrenci aile oyununu farklı zamanlarda tamamlayabilir.
+- Bağlı **Veli paneli** üzerinden haftalık plan ve ödül belirleyin. Puanlarken el yazısı üzerine ayrı bir katmanda düzeltme yapabilir ve mikrofon izniyle sesli yorum kaydedebilirsiniz. Telefonda **Bildirimleri aç** düğmesini kullanıp **Pazar günleri haftalık raporu hatırlat** seçeneğini işaretleyin. Hatırlatma puan ve yanıt içermez.
+- Tablette [Çevrimdışı ve yedekler](https://kuantaxx.github.io/babaokul/?sayfa=cevrimdisi) ekranında **İndir veya güncelle** düğmesini kullanın. El yazısı ve belge okuma paketi isteğe bağlıdır. **Otomatik yerel yedekle** son yedi çalışma gününü aynı tarayıcıda saklar. Tarayıcı verilerini silmeden veya cihazı değiştirmeden önce ayrıca dosya indirin. Veliyle veri aktarımı internet gerektirir.
 
 ## Öğrenme haritam
 

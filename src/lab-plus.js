@@ -42,7 +42,7 @@ const labPlus=(()=>{
    const pending=ui.benchDraft?.[id],done=notes.some(t=>t.id===id)
    return `<button data-act="labPlus:${id}"><svg viewBox="0 0 80 80" aria-hidden="true" style="background:${theme[u-1]}" stroke-linecap="round" stroke-linejoin="round">${badges[id]}</svg><span><b>${title}</b><small>${u}. ünite${pending?' · Devam et':done?' · Deftere eklendi':''}</small>${q}</span>${icon('arrow')}</button>`
   }).join('')
-  show('lab',`<section class="benches">${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('flask','Deney istasyonları','Bir soru seç. Tahminini yaz, düzeneği değiştir ve gözlemlerini karşılaştır.',btn('labPlus:notes','Gözlem defterim')+btn('lab','Deney görevleri'))}<div class="benchList">${list}</div></section>`)
+  show('lab',`<section class="benches">${btn("studioLab","Deney bahçesi")}${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('flask','Deney istasyonları','Bir soru seç. Tahminini yaz, düzeneği değiştir ve gözlemlerini karşılaştır.',btn('labPlus:notes','Gözlem defterim')+btn('lab','Deney görevleri'))}<div class="benchList">${list}</div></section>`)
  }
  function notebook(){
   const notes=(ui.benchNotes||[]).filter(t=>Object.hasOwn(benches,t.id))
@@ -71,7 +71,7 @@ const labPlus=(()=>{
   const [u,title,question,reason,other]=benches[id]
   const drafts=ui.benchDraft??={},draft=drafts[id]||{guess:'',pair:[],note:''}
   const reference=link('https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/'+refs[u-1],'MEB · '+units[u-1])+(id==='gravity'?' · '+link('https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html','NASA · Çekim değerleri'):id==='orbit'?' · '+link('https://eclipse.gsfc.nasa.gov/help/moonorbit.html','NASA · Ay’ın yörüngesi'):id==='arm'?' · '+link('https://openstax.org/books/anatomy-and-physiology/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems','OpenStax · Kaslar'):'')
-  show('lab',`<section class="benches">${btn('labPlus',icon('back')+'İstasyonlar','link')}
+  show('lab',`<section class="benches">${btn("studioLab","Deney bahçesi")}${btn('labPlus',icon('back')+'İstasyonlar','link')}
    <div class="benchTitle">${clubPortrait('flask')}<div><small>${u}. ünite · ${units[u-1]}</small><h1>${title}</h1></div></div>
    <label class="benchQuestion">${question}<input maxlength="320" placeholder="Tahminim…" aria-label="Tahminim" value="${escapeHtml(draft.guess)}"></label>
    <div class="benchDesk"><div><div class="benchScene"></div><p class="benchReading" role="status"></p></div>

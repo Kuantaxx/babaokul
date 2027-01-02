@@ -1,0 +1,62 @@
+@media screen{
+ .studio section.panel,.studio .panel{margin-top:16px}
+ .studyStep{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:8px;margin:10px 0}
+ .studyStep label{display:grid;place-items:center;cursor:pointer;min-height:50px}
+ .studyStep input{width:28px;height:28px;accent-color:var(--lagoon)}
+ .studyStep:nth-child(odd) .pathLink{background:var(--lilac);color:var(--violet)}
+ .studyStep:has(:checked) .pathLink{background:var(--foam);color:var(--lagoon)}
+ .studio progress,.studyBars progress{width:100%;accent-color:var(--lagoon);height:16px}
+ .studyBars{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr))}
+ .studyBars>div{background:var(--foam);color:var(--lagoon);padding:12px;border-radius:17px}
+ .studyBars progress{width:73%}
+ .studyBars b{display:block}
+ .studio textarea,.studio input:not([type=checkbox],[type=radio],[type=range]),.studioField{max-width:100%;width:100%;min-width:0;border:1px solid var(--edge);font:inherit;border-radius:12px;background:var(--surface);color:var(--ink);padding:10px}
+ .studio .row,.studio .pathForm{gap:10px;flex-wrap:wrap}
+ .studio :is(.btn,.primary,.link),.studySummary .link{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+ .studio :is(label,select),.studio details,.studio canvas{max-width:100%;min-width:0}
+ .studio :is(.panel,.studyStep,.row>*,.pathForm>*){min-width:0;overflow-wrap:anywhere}
+ .studio .studyBoard{background:#113b3d;color:#fff;padding:18px;border-radius:20px;box-shadow:inset 0 0 0 5px #cca371;margin:14px 0;font-size:1.12rem}
+ .studyBoard strong{color:#ffdf76}
+ .studio .studioTiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+ .studioTiles button{padding:12px;border-radius:16px;background:var(--sky);color:var(--ocean);text-align:left;white-space:normal;min-height:56px}
+ .studioTiles button[aria-pressed=true]{background:var(--honey);color:var(--sunInk);box-shadow:inset 0 0 0 2px currentColor}
+ .studio svg:not(.icon,.diagram){max-width:100%}
+ .studio .studioScene{width:100%;border-radius:22px;display:block;background:#102d51;margin:12px 0}
+ .studio .studioScene text{font-family:Nunito,sans-serif;font-weight:800}
+ .studySummary .link{display:block;text-align:left}
+ .studio .row .btn,.studio .pathLink{cursor:pointer}
+ .studio input[type=range]{width:100%;max-width:300px}
+ .studio .studyHint{background:var(--honey);color:var(--sunInk);padding:12px;border-radius:13px}
+ .studio :focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+}
+@media screen{
+ .gradePad,.gradeOverlay{pointer-events:none;display:block;width:100%}
+ .gradePad{aspect-ratio:720/210;background:white;border:1px dashed #8aa6bd;border-radius:12px}
+ .gradeOverlay{position:absolute;inset:0;height:100%;z-index:4}
+ :is(.gradePad,.gradeOverlay).grading{pointer-events:auto;touch-action:none;cursor:crosshair;outline:3px solid #ce495d}
+ .gradeParts .row{flex-wrap:wrap;margin:10px 0}
+ .gradeParts button[aria-pressed=true]{background:#a22843;color:white}
+ .gradeParts audio,.parentNote audio{max-width:100%}
+ .gradeParts span{min-width:0}
+ #weeklyRow:not([hidden]){display:flex;align-items:center;gap:9px}
+}
+
+@media screen{
+ #studyWord{position:fixed;z-index:30;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90vw;box-shadow:0 6px 24px #08234444}
+ .studio .studyStep .pathLink{justify-content:flex-start}
+ .studio .studyStep .clubPortrait{width:58px;height:58px}
+ .studio .studyStep .pathLink small{margin:0}
+ .studio .pathForm :is(input,select){min-width:0;max-width:100%}
+ .studio .studyStep:has(input:checked) .pathLink:after{content:'✓';margin-left:auto}
+ #mentorLog form{padding:12px}
+ #mentorLog form textarea{display:block;width:100%;min-height:78px}
+ #newControls label{display:block;margin-block:10px}
+ #newControls input[type=checkbox]{width:22px;height:22px;vertical-align:middle}
+ #newControls .studioTiles button{min-height:44px}
+ #duelForm{margin-block:12px}
+}
+@media screen{
+ #newStage{position:relative}
+ #newStage canvas.studioScene{background:radial-gradient(ellipse at center,#254e73,#07132f 75%)}
+ .planetLabel{position:absolute;pointer-events:none;color:white;background:#072446e8;border:1px solid #96d0ef;font-weight:850;border-radius:10px;padding:3px 7px;font-size:clamp(12px,2vw,16px)}
+}

@@ -60,7 +60,7 @@ function inkSheet(t,i,editable=false){
  <div class="inkCaption"><b>${shortName(k)} · Soru ${i+1}</b><span>${points(t.q.length,i)} puan</span></div>
  ${stimulus(q.fig)}${tasks}<div class="inkExtra writing" style="height:${s.extra*288}px" ${s.extra?'':'hidden'}></div>
  <svg class="inkLayer" aria-label="El yazısı" role="img">${s.lines.map(inkStroke).join('')}</svg>
- </article></div></div>${editable?"":inkPlayButton}`
+ ${editable?"":feedbackLayer(t,i)}</article></div></div>${editable?"":inkPlayButton}`
 }
 function writtenAnswer(t,i,q,absent){
  const handwriting=hasInk(t,i)
@@ -162,6 +162,7 @@ function inkExam(t,i){
    <button data-ink="rectangle" aria-pressed="${prefs.tool==='rectangle'}">Dikdörtgen</button>
    <button data-ink="measure" aria-pressed="${!ruler.hidden}">Hareketli cetvel</button>
    <button data-ink="pad" aria-pressed="${desk.classList.contains('inkSplit')}">Müsvedde</button>
+   <button data-ink="tidy">Son çizgiyi düzelt</button>
    ${isChoice(t)?'':'<button data-ink="read">El yazımı oku</button>'}
    ${s.lines.length?inkPlayButton:''}
    ${ruler.hidden?'':`<label>Cetvel açısı <input type="range" min="-90" max="90" step="1" value="${turn}"><output>${turn}°</output></label><small>Ölçü birimi kareli kâğıttaki bir karedir. Cetveli sürükle.</small>`}`
@@ -213,6 +214,15 @@ function inkExam(t,i){
  }
  function command(k){
   if(active!=null)return
+  if(k==='tidy'){
+   const last=s.lines.at(-1),path=last&&cleanShape(last)
+   if(path){
+    const old=s.lines
+    s.lines=[...old.slice(0,-1),['line',last[1],last[2],inkPack(path)]]
+    redraw();history(old)
+   }
+   return
+  }
   if(k==='read'&&!isChoice(t)){
    options(option==='read'?'':'read')
    if(option)readAgain=bindHandReader(opts,s,questionCourse(t,i)==='mat'?'math':'letters',null,{t,i})
@@ -493,7 +503,7 @@ function inkNotebook(host,book,store,scratch=false,target=null){
  function render(){
   if(!valid())book[at]={lines:[],paper:1,extra:0,title:''}
   const sheet=book[at]
-  host.innerHTML=`<section class="inkNotebook"><div class="row spread"><b>${title}</b><select aria-label="Defter sayfası">${Array.from({length:4},(_,i)=>'<option value="'+i+'" '+(i===at?'selected':'')+'>Sayfa '+(i+1)+'</option>').join('')}</select>${scratch?'<button data-ink="pad" class="btn">Kapat</button>':''}</div>
+  host.innerHTML=`<section class="inkNotebook"><div class="row spread"><b>${title}</b><select aria-label="Defter sayfası">${Array.from({length:Math.max(4,book.length)},(_,i)=>'<option value="'+i+'" '+(i===at?'selected':'')+'>Sayfa '+(i+1)+'</option>').join('')}</select><button type="button" class="btn" data-more-paper>+ Sayfa</button>${scratch?'<button data-ink="pad" class="btn">Kapat</button>':''}</div>
   ${scratch||asking?'':`<label>Konu adı <input maxlength="60" value="${escapeHtml(sheet.title||'')}" placeholder="Örneğin kesirler"></label>`}
   <div class="inkNoteTools">${['Mavi','Siyah','Kırmızı','Yeşil'].map((n,i)=>`<button type="button" style="--c:${inkColors[i]}" aria-label="${n}" data-note-color="${i}" aria-pressed="${color===i}"></button>`).join('')}
   <button class="btn" data-note-mode="undo">Geri al</button>
@@ -516,6 +526,7 @@ function inkNotebook(host,book,store,scratch=false,target=null){
    store()
   }
   refresh()
+  find('[data-more-paper]').onclick=()=>{if(active==null){at=Math.max(4,book.length);render();store()}}
   find('select').onchange=e=>{if(active==null){at=+e.target.value;render()}else e.target.value=at}
   if(!scratch&&!asking)find('input').oninput=e=>{sheet.title=e.target.value;store()}
   find('.inkNoteTools').onclick=e=>{

@@ -12,7 +12,7 @@ const familyValid=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s)
 async function familyCall(op,d,more={}){
  const id=await familyDigest(d.reader)
  const result=await fetch(familyAPI,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['assign','grade','subscribe','unsubscribe','test','prefs'].includes(op)?d.grader:d.writer)},
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+(op==='read'?d.reader:['assign','grade','subscribe','unsubscribe','test','prefs','weekly'].includes(op)?d.grader:d.writer)},
   body:JSON.stringify({op,id,...more}),signal:AbortSignal.timeout(25000)})
  if(!result.ok)throw Error(String(result.status))
  return result.json()
@@ -38,13 +38,13 @@ async function familyUnseal(box,secret,grades=false){
 }
 function familyReport(){
  const exams=historyList.filter(t=>t.status==='review'||t.status==='done').map(t=>{
-  const {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections}=t
-  return {id,k,s,f,q,status,personal,extra,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
+  const {id,k,s,f,q,status,personal,extra,topicPractice,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections}=t
+  return {id,k,s,f,q,status,personal,extra,topicPractice,retry,answers,flags,ink,edges,gradedAt,parentAt,parentComments,parentTicket,selfMarks,homework,legacy,activeMs,reflections,marks:status==='done'?t.marks:t.marks.map(m=>m.map(()=>false)),i:0}
  })
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
  const plan=ui.plan.filter(x=>x.date>=cutoff&&x.date<=today())
- return {format:1,exams,week:{day:today(),tasks:work.length,solo:work.filter(x=>x.solo===true).length,tracked:work.filter(x=>x.solo!=null).length,planned:plan.length,done:plan.filter(x=>x.done).length}}
+ return {format:1,exams,week:{agenda:ui.agendaChecks,day:today(),tasks:work.length,solo:work.filter(x=>x.solo===true).length,tracked:work.filter(x=>x.solo!=null).length,planned:plan.length,done:plan.filter(x=>x.done).length}}
 }
 const familyTime=ts=>new Date(ts).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})
 function familyNotice(text){
@@ -243,7 +243,7 @@ function drawFamily(node){
  ${tests.slice(0,5).map((t,i)=>`<div><span>${short(t.k)} · ${familyTime(t.id)}</span><div class="familyTrack"><i style="width:${scores[i]}%"></i></div><b>${scores[i]}/100</b></div>`).join('')}
  ${familySubject&&scores.length>1?'<p>Önceki sınava göre '+(delta===0?'puan aynı kaldı.':Math.abs(delta)+' puan '+(delta>0?'artış.':'düşüş.'))+'</p>':''}
  <h3>Tekrar önerisi</h3><p>${top.length?top.map(([key,v])=>escapeHtml(key)+' ('+v+' soru)').join(' · '):'Bu sınavlarda tüm sorular tam puan aldı.'}</p></section>`:''}
- ${familyProgress(exams,familySubject,w.day)}${practiceMetrics(exams,familySubject,true)}
+ ${familyStudio(exams)}${familyProgress(exams,familySubject,w.day)}${practiceMetrics(exams,familySubject,true)}
  <h2>Sınavlar ve çalışmalar</h2>
  ${list.length?'':'<p>Bu profilde biten sınavlar burada görünecek.</p>'}
  ${list.map(t=>`<article class="panel familyItem">
@@ -286,6 +286,7 @@ function drawFamily(node){
   drawFamily(node)
   node.querySelector('[data-report="'+id+'"]').closest('article').scrollIntoView({block:'start'})
  }
+ if($('#familyAgenda'))$('#familyAgenda').onclick=()=>editFamilyWeek(node)
  familyPlusBind(node)
  bindAssignments(node)
 }

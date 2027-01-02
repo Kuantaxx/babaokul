@@ -1,5 +1,5 @@
 // The only network requests needed by the reader fetch static, same-origin code and weights.
-function bindStudyReader(host,file){
+function bindStudyReader(host,file,action){
  if(location.protocol==='file:'){
   host.insertAdjacentHTML('beforeend','<p>Otomatik metin okuma çevrimiçi sürümde açılır. Burada elle kart ekleyebilirsin.</p>')
   return
@@ -12,6 +12,10 @@ function bindStudyReader(host,file){
  <div hidden><label>Metni kontrol et<textarea rows="6"></textarea></label>
  <button type="button" class="btn">Boşluk doldurma kartı hazırla</button><small>Bir kelime seç veya öneriyi kullan. Kaydetmeden önce yanıtı kontrol et.</small></div></div>`
  const [read,make]=el.querySelectorAll('button'),note=el.querySelector('[role=status]'),text=el.querySelector('textarea')
+ if(action){
+  make.textContent=action.caption
+  el.querySelector('small').textContent='Aktarmadan önce okunan metni düzelt.'
+ }
  const root=new URL('./reader/',location.href)
  let worker,job,cancelled=false
  const cleanup=()=>{worker?.terminate();worker=null;job?.destroy();job=null}
@@ -64,12 +68,13 @@ function bindStudyReader(host,file){
    const value=await extract()
    text.value=value.trim().slice(0,18000)
    text.parentElement.parentElement.hidden=!text.value
-   note.textContent=text.value?'Hatalı okunan kelimeler olabilir. Kart yapacağın cümleyi bırak, diğerlerini sil.':'Metin bulunamadı. Kartını elle oluşturabilirsin.'
+   note.textContent=action?(text.value?'Okunan metni kontrol et.':'Metin bulunamadı. Elle yazabilirsin.'):text.value?'Hatalı okunan kelimeler olabilir. Kart yapacağın cümleyi bırak, diğerlerini sil.':'Metin bulunamadı. Kartını elle oluşturabilirsin.'
   }catch(e){
    note.textContent=/^(Sayfa sayısı|Bu dosya)/.test(e.message)?e.message:'Sayfa okunamadı. Bağlantıyı kontrol et veya kartı elle oluştur.'
   }finally{cleanup();read.disabled=false}
  }
  make.onclick=()=>{
+  if(action){if(text.value.trim())action.accept(text.value.trim());return}
   const value=text.value,chosen=value.slice(text.selectionStart,text.selectionEnd).trim()
   const token=chosen||value.match(/[\p{L}]{5,}/u)?.[0]
   if(!token||token.length>160){note.textContent='Cevap için kısa bir sözcük veya ifade seç.';return}

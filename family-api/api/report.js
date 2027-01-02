@@ -1,5 +1,5 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
-import {put,get,head,del,BlobPreconditionFailedError} from '@vercel/blob'
+import {put,get,head,del,list,BlobPreconditionFailedError} from '@vercel/blob'
 import {sendNotification} from 'web-push'
 const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const equal=(s,t)=>valid(s)&&valid(t)&&timingSafeEqual(Buffer.from(s),Buffer.from(t))
@@ -41,7 +41,31 @@ async function notify(sub,test=false,ticket,kind){
   return 'sent'
  }catch(e){return [404,410].includes(e.statusCode)?'expired':'failed'}
 }
+// Opt-in weekly push. No answers, grade data or names appear in the message.
+async function weekly(req,res){
+ res.setHeader('Cache-Control','no-store')
+ if(!process.env.CRON_SECRET||req.headers.authorization!=='Bearer '+process.env.CRON_SECRET)return res.status(401).end()
+ const date=new Date().toISOString().slice(0,10)
+ let cursor,sent=0
+ do{
+  const page=await list({prefix:'feedback/',cursor,limit:100})
+  for(const item of page.blobs){
+   const file=await load(item.pathname)
+   if(!file||file.value.weeklySent===date)continue
+   const targets=file.value.phones.filter(p=>p.weekly===true).map(subscription).filter(Boolean)
+   if(!targets.length)continue
+   try{
+    await saveSettings(item.pathname,{...file.value,weeklySent:date},file)
+   }catch(e){if(e instanceof BlobPreconditionFailedError)continue;throw e}
+   const results=await Promise.all(targets.map(p=>notify(p,false,undefined,'weekly')))
+   sent+=results.filter(r=>r==='sent').length
+  }
+  cursor=page.hasMore?page.cursor:null
+ }while(cursor)
+ return res.status(200).json({sent})
+}
 export default async function report(req,res){
+ if(req.method==='GET')return weekly(req,res)
  const origin='https://kuantaxx.github.io'
  res.setHeader('Cache-Control','private, no-store, max-age=0')
  res.setHeader('Vary','Origin')
@@ -69,7 +93,7 @@ export default async function report(req,res){
    const {grades=null,revision='',tasks=null,taskRevision=''}=meta?.value||{}
    return ok({...(version===data.version?{same:true}:data),grades,revision,tasks,taskRevision})
   }
-  const parent=['assign','grade','subscribe','unsubscribe','test','prefs'].includes(op)
+  const parent=['assign','grade','subscribe','unsubscribe','test','prefs','weekly'].includes(op)
   if(!parent&&!equal(digest(token),process.env.TABLET_HASH))return deny()
   if(op==='check')return ok({ready:true})
   if(op==='remove'){
@@ -108,7 +132,14 @@ export default async function report(req,res){
    const action=tablet?op.slice(7):op
    const others=state.phones.filter(p=>p.endpoint!==target.endpoint)
    const active=tablet?state.tablet?.endpoint===target.endpoint:others.length!==state.phones.length
-   if(action==='prefs')return ok({active})
+   const phone=state.phones.find(p=>p.endpoint===target.endpoint)
+   if(action==='prefs')return ok({active,weekly:phone?.weekly===true})
+   if(action==='weekly'){
+    if(!phone||typeof req.body.weekly!=='boolean')return bad()
+    phone.weekly=req.body.weekly
+    await store()
+    return ok({weekly:phone.weekly})
+   }
    if(action==='test'){
     if(!active)return deny()
     const now=Date.now()

@@ -38,7 +38,7 @@ if(!ui.masalAdded){
  if(!ui.chosen.includes('masal'))ui.chosen.push('masal')
  ui.masalAdded=true
 }
-function persist(){try{localStorage.setItem(portalKey,JSON.stringify(ui));window.queueFamily?.()}catch{warn();return false}}
+function persist(){try{localStorage.setItem(portalKey,JSON.stringify(ui));window.queueFamily?.();window.queueArchive?.()}catch{warn();return false}}
 const keys=Object.keys(courses)
 const mine=()=>keys.filter(k=>!courses[k].group||ui.chosen.includes(k))
 const schedule=()=>mine().map(k=>({k,date:ui.dates[k]??(lessons[k]?'2027-01-'+String(lessons[k][1]).padStart(2,'0'):'')})).filter(m=>m.date).sort((a,b)=>a.date.localeCompare(b.date))
@@ -138,8 +138,9 @@ function home(){
  <section class="flight"><div class="flightCopy">
  <h1>${welcome}</h1><p>${next}</p>${start}
  </div></section>
- ${myAssignments()}
+ ${myAssignments()}${familyAgendaCard()}
  ${latestAssessment()}
+ ${studyDoor()}
  ${homeActivities()}
  </div>
  <div class="homeSubjects">${pathDoor()}

@@ -5,6 +5,7 @@ function mathDesk(topic='kesir'){
  show('workshop',`<section class="mathDesk">
  <div class="row spread">${btn('learn',icon('back')+'Keşfet','link')}${btn('atolye:geo','Çemberle üçgen kur','btn')}</div>
  <div class="mdIntro">${clubPortrait('ideas')}<div><h1>Matematik masam</h1><p>Parçaları değiştir, sonucunu tahmin et ve kontrol et.</p></div></div>
+ ${btn('studioMath','Adım adım matematik tahtası')}
  <nav aria-label="Matematik araçları">${Object.entries(tabs).map(([k,name])=>`<button data-math="${k}" aria-pressed="false">${name}</button>`).join('')}</nav>
  <section class="mdPage panel"></section></section>`)
  const root=main.querySelector('.mathDesk'),pageBox=root.querySelector('.mdPage')

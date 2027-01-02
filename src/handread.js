@@ -126,7 +126,8 @@ function bindHandReader(host,sheet,mode,target,record){
  <button type="button" class="btn handRefresh">Yeniden oku</button>
  ${examMode?'<button type="button" class="btn" data-ink="read">Kapat</button>':''}</div>
  <textarea aria-label="Okunan yazıyı düzelt" rows="2" placeholder="Harfler ve rakamlar arasında boşluk bırak." spellcheck="false"></textarea>
- <div class="handChoices" hidden></div>
+ <div class="row handPersonal"><button class="link" type="button" data-learn-ink>Yazımı öğret</button><button type="button" class="btn" data-personal-ink hidden></button><button class="link" type="button" data-align-ink>Hizala</button></div>
+ <div class="handChoices"  hidden></div>
  <div class="handChars" hidden>${[...'çğıiöşü'].map(c=>'<button type="button">'+c+'</button>').join('')}</div>
  <div class="row"><small role="status"></small><button type="button" class="btn handApply">${examMode?'Cevaba ekle':asking?'Soruma ekle':target?'İşleme ekle':'Metni kaydet'}</button></div>`
  host.append(box)
@@ -134,8 +135,22 @@ function bindHandReader(host,sheet,mode,target,record){
  const chars=box.querySelector('.handChars'),choices=box.querySelector('.handChoices')
  const isText=()=>pick.value==='script'||pick.value==='lower'
  let dirty=false,timer,dest,revision=0
+ const suggestion=box.querySelector('[data-personal-ink]')
+ box.querySelector('[data-learn-ink]').onclick=()=>trainInk(sheet,pick,out,hint,examMode)
+ box.querySelector('[data-align-ink]').onclick=()=>{
+  const value=alignInk(out.value)
+  if(!value){hint.textContent='Her satıra 24 × 5 = 120 gibi bir işlem yaz.';return}
+  out.value=value
+  out.style.fontFamily='monospace'
+  out.dispatchEvent(new Event('input'))
+ }
  function modeUI(){
   chars.hidden=!isText()
+  box.querySelector('[data-align-ink]').hidden=pick.value!=='math'
+  const value=inkPersonal(sheet.lines,pick.value,examMode)
+  suggestion.hidden=!value
+  suggestion.textContent='Kendi yazım · '+value
+  suggestion.onclick=()=>{out.value=value;out.dispatchEvent(new Event('input'))}
   out.placeholder=isText()?'Kelimeler ve satırlar arasında boşluk bırak.':'Harfler ve rakamlar arasında boşluk bırak.'
  }
  chars.onpointerdown=e=>e.preventDefault()
@@ -282,6 +297,7 @@ function bindHandReader(host,sheet,mode,target,record){
   if(dirty){hint.textContent='Metnin korunuyor. Yeni çizimler için “Yeniden oku”ya dokun.';return}
   apply.disabled=true
   revision++
+  suggestion.hidden=true
   choices.hidden=true
   timer=setTimeout(read,isText()?700:450)
  }

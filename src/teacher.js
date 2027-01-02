@@ -97,6 +97,7 @@ function mountTeacher(select,examRecord,index){
  function suggest(){
   actions.replaceChildren()
   if(example||card){
+   action('Sana anlatayım',()=>teachBack(card,example&&choiceBank[k][example.idx]))
    action('Bir ipucu',()=>bubble(teacherChecks[card?.[2]]||card?.[3]||pathGroup(k,example.idx).hint||'Sorunun son cümlesine bak. Hangi bilgiye ihtiyacın var?'))
    if(card?.[5])action('Şekille göster',()=>{
     const item=bubble('Şekli inceleyelim.')
@@ -109,6 +110,7 @@ function mountTeacher(select,examRecord,index){
    })
   }
   action('Bana soru sor',practice)
+  if(k==='mat')action('Tahtada çalış',studioMath)
   if(!example&&!card){
    const missed=weak.find(v=>v.topic.k===k)
    if(missed)action('Zorlandığım soruyu çalış',()=>teach(choiceBank[k][missed.t.q[missed.i].idx].name,missed.t.q[missed.i].idx))
@@ -213,7 +215,9 @@ function mountTeacher(select,examRecord,index){
   pad.hidden=!pad.hidden
   if(!pad.hidden&&!pad.childElementCount)inkNotebook(pad,[],()=>{},false,input)
  }
+ const resetVoice=studioVoice(input)
  function reset(){
+  resetVoice()
   if(busy)stop()
   history=[]
   used=new Set()

@@ -14,7 +14,7 @@ function validateBackup(data){
  const arr=Array.isArray,int=Number.isSafeInteger
  const inspect=(v,depth=0,field='')=>{
   requireValid(depth<22)
-  if(typeof v==='string'&&/[<>"&]/.test(v))requireValid(['nick','note','notes','fields','cells','answers','parentComments','text','parts','why','title','guess','pair','work','value'].includes(field))
+  if(typeof v==='string'&&/[<>"&]/.test(v))requireValid(['nick','note','notes','fields','cells','answers','parentComments','text','parts','why','title','guess','pair','work','value','transcript'].includes(field))
   if(!v||typeof v!=='object')return
   for(const [k,x] of Object.entries(v)){
    requireValid(!Object.hasOwn(Object.prototype,k)&&k!=='prototype'&&!/[<>"'&]/.test(k))
@@ -33,6 +33,7 @@ function validateBackup(data){
   for(const [i,v] of Object.entries(t.activeMs||{}))requireValid(/^\d+$/.test(i)&&t.q[i]&&int(v)&&v>=0)
   for(const [i,v] of Object.entries(t.reflections||{}))requireValid(/^\d+$/.test(i)&&t.q[i]&&int(v)&&v>=0&&v<5)
   if(t.homework!=null)requireValid(validTask(t.homework)&&t.retry===true&&t.q.length===t.homework.indices.length)
+  requireValid(validFeedbackMedia(t.parentMedia,t.q.length))
   if(t.parentComments!=null)requireValid(validComments(t.parentComments,t.q.length))
   if(t.parentTicket!=null)requireValid(familyValid(t.parentTicket))
   if(t.parentAt!=null)requireValid(int(t.parentAt)&&t.parentAt>0&&t.parentAt<8640000000000000)
@@ -80,7 +81,7 @@ function profileManager(){
  popup.innerHTML=`<div class="row spread"><h2>Profiller ve yedekler</h2>${btn('close','Kapat')}</div>
  <p>Aynı tarayıcıda her öğrencinin kendi çalışma planı ve kayıtları vardır. Profil seçimi parola koruması sağlamaz.</p>
  <div class="profileList"></div><form id="createPerson"><label>Yeni profil için takma ad<input required maxlength="16" autocomplete="off"></label><button class="btn">Boş profil aç</button></form>
- <h3>Bu profili yedekle</h3><p>Dosyada yanıtların ve notların bulunur. Yedeği güvenli bir yerde sakla.</p>
+ ${btn("studioSafe","Otomatik yedek ve çevrimdışı paket")}<h3>Bu profili yedekle</h3><p>Dosyada yanıtların ve notların bulunur. Yedeği güvenli bir yerde sakla.</p>
  <button id="savePerson" class="primary">Yedeği indir</button>
  <label>Yedekten yeni bir profil oluştur<input type="file" id="readPerson" accept=".json,application/json"></label>
  <div role="status" id="personHint"></div><button id="importPerson" class="primary" hidden>Yeni profil olarak aç</button>`
