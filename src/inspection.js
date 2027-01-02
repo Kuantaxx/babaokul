@@ -3,6 +3,7 @@ function openTestPage(){
  const query=new URLSearchParams(location.search)
  const view=query.get('sayfa'),k=query.get('ders')
  if(view==='bugun')studyDay()
+ else if(view==='liman')mathPort(Number(query.get('senaryo')))
  else if(view==='tahta')studioMath()
  else if(view==='bahce')studioLab()
  else if(view==='adalar')studioPlay()

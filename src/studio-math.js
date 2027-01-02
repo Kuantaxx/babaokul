@@ -26,7 +26,7 @@ function boardExercise(mode,round){
  return {ask:'Kütüphanede '+a+' rafın her birinde '+b+' kitap var. '+c+' kitap ödünç verildi. Masada 3 kalem de var. Raflarda kaç kitap kaldı?',value:left,steps:['Aranan kalan kitap sayısı. Kalem bilgisine ihtiyacımız yok.',a+' × '+b+' = '+a*b+' kitap',a*b+' − '+c+' = '+left+' kitap'],other:'Bir rafı ayır. '+(a-1)+' × '+b+' = '+((a-1)*b)+'. Ayrılan raftaki '+b+' kitabı ekle, '+c+' kitabı çıkar. Sonuç '+left+'.'}
 }
 function studioMath(){
- studioShell('Matematik tahtam','Kendi yolunu dene. Takıldığında tahtayı bir adım ilerlet.',`<section class="panel"><div class="studioTiles">${['Problem çöz','Kesir mutfağı','Bahçe tasarla','Sanal market','İşlem dedektifi'].map((x,i)=>`<button data-board="${i}">${x}</button>`).join('')}</div><div id="boardTask"></div></section><div class="row">${btn('mathDesk:islem','Defterimdeki adımları kontrol et')}${btn('mathDesk:bahce','Ölçüleri kendim seçeyim')}${btn('mathDesk:kesir','Kesirleri karşılaştır')}</div>`,'studioMath')
+ studioShell('Matematik tahtam','Kendi yolunu dene. Takıldığında tahtayı bir adım ilerlet.',`${btn('mathPort',clubPortrait('star')+'Matematik limanı · Yazılı oyunları','pathLink')}<section class="panel"><div class="studioTiles">${['Problem çöz','Kesir mutfağı','Bahçe tasarla','Sanal market','İşlem dedektifi'].map((x,i)=>`<button data-board="${i}">${x}</button>`).join('')}</div><div id="boardTask"></div></section><div class="row">${btn('mathDesk:islem','Defterimdeki adımları kontrol et')}${btn('mathDesk:bahce','Ölçüleri kendim seçeyim')}${btn('mathDesk:kesir','Kesirleri karşılaştır')}</div>`,'studioMath')
  let mode=0,round=ui.boardRound||0
  function render(){
   const q=boardExercise(mode,round)

@@ -1,16 +1,17 @@
+function mathReading(n){
+ const ones=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz']
+ const tens=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan']
+ const group=v=>[v>=200?ones[Math.floor(v/100)]:'',v>=100?'yüz':'',tens[Math.floor(v/10)%10],ones[v%10]].filter(Boolean).join(' ')
+ return ['','bin','milyon','milyar'].map((u,i)=>{
+  const v=Math.floor(n/1000**i)%1000
+  return v?((i===1&&v===1?'':group(v)+' ')+u).trim():''
+ }).reverse().filter(Boolean).join(' ')
+}
+
 // Append-only IDs preserve the questions in earlier attempts.
 const extraMath={}
 {
  const fmt=n=>n.toLocaleString('tr-TR').replaceAll('.',' ')
- const ones=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz']
- const tens=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan']
- function say(n){
-  const group=v=>[v>=200?ones[Math.floor(v/100)]:'',v>=100?'yüz':'',tens[Math.floor(v/10)%10],ones[v%10]].filter(Boolean).join(' ')
-  return ['','bin','milyon','milyar'].map((u,i)=>{
-   const v=Math.floor(n/1000**i)%1000
-   return v?((i===1&&v===1?'':group(v)+' ')+u).trim():''
-  }).reverse().filter(Boolean).join(' ')
- }
  function shape(n,labels,breakKind){
   const pts=Array.from({length:n},(_,j)=>[134+67*Math.sin(2*Math.PI*j/n),94-67*Math.cos(2*Math.PI*j/n)])
   const path='M'+pts.join('L')+(breakKind===1?'':breakKind===2?'Q65 4 134 27':'Z')
@@ -65,21 +66,21 @@ const extraMath={}
     const million=104+u*13,thousand=12+u*3,n=million*1000000+thousand*1000+36+u
     if(!j&&a===1){
      const wrong=n+9*thousand*1000
-     return [site+' · Kayıt denetimi',`Gözlem uygulamasında kayıt kodu “${say(n)}” diye okundu. Deniz, kodu ${fmt(wrong)} olarak yazdı.`,'',
+     return [site+' · Kayıt denetimi',`Gözlem uygulamasında kayıt kodu “${mathReading(n)}” diye okundu. Deniz, kodu ${fmt(wrong)} olarak yazdı.`,'',
       `Deniz’in ${fmt(wrong)} kaydında hangi bölük yanlış? Doğru numarayı yaz.`,`Binler bölüğü hatalı. Doğru numara ${fmt(n)}.`,
       'Yazılan sayı doğru sayıdan ne kadar fazla? İşlemini göster.',`${fmt(wrong)} − ${fmt(n)} = ${fmt(wrong-n)}.`,
       [`Okunan binler bölüğü ${thousand} olduğundan üç haneli kutuya 0${thousand} yaz.`,`Deniz bunun yerine ${thousand*10} yazmış. Diğer iki bölük aynı.`,`${thousand*10} − ${thousand} = ${thousand*9}. Birim bin olduğu için 1 000 ile çarp.`]]
     }
     if(!j&&a===3)return [site+' · Silinen sayaç',`Kitap kampanyası sayacında milyonlar bölüğü ${million}, binler bölüğü ${thousand}, birler bölüğü ${36+u} olarak bildirildi. Ekranda iki sıfır silinmiş.`,'',
      `Milyonlar bölüğü ${million} olan değeri sıfırları yerleştirerek rakamla yaz.`,fmt(n)+'.',
-     'Sayının okunuşunu yaz. Eklediğin sıfırların basamak adlarını belirt.',say(n)+'. Yüz binler ve yüzler basamakları sıfırdır.',
+     'Sayının okunuşunu yaz. Eklediğin sıfırların basamak adlarını belirt.',mathReading(n)+'. Yüz binler ve yüzler basamakları sıfırdır.',
      ['En soldaki bölük dışında her bölüğü üç rakamla göster.',`${million} | 0${thousand} | 0${36+u} biçiminde yerleştir.`,'Okurken sıfırları seslendirme. Milyon ve bin sözcüklerini ait oldukları bölüklerden sonra söyle.']]
     if(!j)return [site+' · Dijital arşiv',`${place} arşivindeki bir görselin kayıt numarası ${fmt(n)}. Sunucu bu numarayı okuyup binler bölüğünü denetleyecek.`,'',
-     `${fmt(n)} numarasını yazıyla yaz.`,say(n)+'.',
+     `${fmt(n)} numarasını yazıyla yaz.`,mathReading(n)+'.',
      'Binler bölüğünü üç rakamla göster. Bu bölüğün sayıya katkısını bul.',`${String(thousand).padStart(3,'0')} bölüğü ${fmt(thousand*1000)} değerindedir.`,
      [`Sağdan üçerli ayır → ${fmt(n)}.`,`Soldan sağa ${million} milyon, ${thousand} bin ve ${36+u} olarak oku.`,`Binler bölüğündeki ${thousand} sayısını 1 000 ile çarp. Baştaki sıfır, bölüğün yerini korur.`]]
     const m=(a+2)*1e9+(s+4)*1e6+(u+2)*1000+8
-    return [site+' · Veri sayacı',`Sistemdeki toplam veri sayısı “${say(m)}” olarak okundu.`,'',
+    return [site+' · Veri sayacı',`Sistemdeki toplam veri sayısı “${mathReading(m)}” olarak okundu.`,'',
      `${place} veri merkezinin sayacındaki sayıyı rakamla yaz. Bölükleri boşlukla ayır.`,fmt(m)+'.',
      'Sayaca bir milyon daha eklenirse hangi bölük değişir? Yeni sayıyı yaz.',`Milyonlar bölüğü ${s+4} yerine ${s+5} olur. Yeni sayı ${fmt(m+1e6)}.`,
      [`Milyarlar, milyonlar, binler ve birler için dört kutu aç.`,`İlk kutudan sonra her kutuya üç rakam yaz → ${fmt(m)}.`,`1 000 000 ekle. Son iki bölüğün değişmediğini doğrula.`]]

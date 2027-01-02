@@ -22,6 +22,24 @@
 - Bağlı **Veli paneli** üzerinden haftalık plan ve ödül belirleyin. Puanlarken el yazısı üzerine ayrı bir katmanda düzeltme yapabilir ve mikrofon izniyle sesli yorum kaydedebilirsiniz. Telefonda **Bildirimleri aç** düğmesini kullanıp **Pazar günleri haftalık raporu hatırlat** seçeneğini işaretleyin. Hatırlatma puan ve yanıt içermez.
 - Tablette [Çevrimdışı ve yedekler](https://kuantaxx.github.io/babaokul/?sayfa=cevrimdisi) ekranında **İndir veya güncelle** düğmesini kullanın. El yazısı ve belge okuma paketi isteğe bağlıdır. **Otomatik yerel yedekle** son yedi çalışma gününü aynı tarayıcıda saklar. Tarayıcı verilerini silmeden veya cihazı değiştirmeden önce ayrıca dosya indirin. Veliyle veri aktarımı internet gerektirir.
 
+## Matematik limanı
+
+[Oyunları açın](https://kuantaxx.github.io/babaokul/?sayfa=liman) veya matematik yazılısında senaryonuzu seçip **Yazılı oyunları** düğmesine dokunun. Rotalar [uygulamadaki dağılım tablosunun](src/tables.js) konu sırasını ve tekrar sayılarını izler. Okulunuzun duyurduğu senaryoyu kontrol edin.
+
+| Oyun | Çalışılan konu | Senaryolar |
+| --- | --- | --- |
+| Fener avı | Çokgenleri tanıma | 3, 5 |
+| Yelken yarışı | Eksik açı ve açılarına göre üçgenler | 2, 4, 5 |
+| Pusula koyu | Çemberlerin kesişimi ve üçgen kenarları | 1–5 |
+| Şifreli sandık | Büyük sayıları okuma ve bölükler | 1–5 |
+| Kargo iskelesi | İki adımlı doğal sayı problemleri | 1–5 |
+| Çit ustası | Çevre ve kenar uzunlukları | 1, 2, 3 |
+| Mozaik atölyesi | Dikdörtgenin alanı ve eksik birim kareler | 1 |
+
+**Tümü** her konudan bir görev sunar. Tek bir oyuna dokunarak aynı konuda üç görev oynayabilirsiniz. Yarım kalan tura aynı profille dönün. İpucu veya çözüm sonrasında tekrar deneyebilirsiniz. Oyunlar yazılı puanını etkilemez. Bağlı veli paneli son yedi günde tamamlanan görevlerin kaçının ilk denemede ipucusuz çözüldüğünü gösterir.
+
+Tablette [Cihazımı hazırla](https://kuantaxx.github.io/babaokul/?sayfa=cevrimdisi) bölümünden **Paketi indir ve yedeklemeyi aç** düğmesini kullanın. Güncellemeden önce el yazısı ve belge okumayı da seçebilirsiniz. Mikrofon testi sesi yalnızca beş saniye boyunca cihazda ölçer. Veli bildirimlerini bağlı telefonda ayrıca açın.
+
 ## Öğrenme haritam
 
 [Öğrenme haritam](https://kuantaxx.github.io/babaokul/?sayfa=harita) üzerinden ders seçin. **Bana bir tur hazırla** yeni sorulara, yaklaşan yazılılara, geçmişteki hatalara ve tahmini zorluğa göre kısa çalışma oluşturur. Tam testler ve yazılılarda ipucu gösterilmez. Süresiz kişisel testte bir sonraki ipucunu sırayla açabilirsiniz.

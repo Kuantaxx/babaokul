@@ -1,0 +1,103 @@
+@media screen{
+ .port{max-width:884px;margin:auto}
+ .port .row{flex-wrap:wrap;gap:10px}
+ .port h1,.port h2,.port p{margin:0}
+ .port h1{font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.12}
+ .port h2{font-size:1.28rem}
+ .port .panel{margin:14px 0;padding:clamp(14px,3vw,25px)}
+ .port button{transition:none;-webkit-tap-highlight-color:transparent;min-height:46px;touch-action:manipulation}
+ .portHero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;min-height:195px;margin:12px 0;display:flex;align-items:center;color:#073a58;background:#93edee}
+ .portHero>div{width:56%;padding:25px 0 25px 4%;text-wrap:balance}
+ .portHero h1{font-size:clamp(1.7rem,3.8vw,2.6rem);letter-spacing:-.04em;margin:10px 0}
+ .portHero b{color:#124b71;background:#f0ffffb8;border-radius:12px;font-size:.87rem;padding:5px 11px;display:inline-block}
+ .portHero p{color:inherit;font-size:1rem;font-weight:800}
+ .portHero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#a2f4eb 0%,#a2f4ebee 34%,transparent 61%);z-index:-1}
+ .portSky{position:absolute;bottom:0;right:0;height:100%;width:100%;z-index:-2}
+ @media(prefers-reduced-motion:no-preference){
+  .portBoat{transform-origin:515px 158px;animation:portSail 4.8s ease-in-out infinite}
+  @keyframes portSail{0%,100%{transform:translateY(-2px) rotate(1.6deg)}50%{transform:translateY(3px) rotate(-2deg)}}
+  .portWon{animation:portPop .35s ease-out}
+  @keyframes portPop{from{opacity:.1;transform:translateY(9px)}}
+ }
+ .portTabs,.portTrail,.portLine{display:flex;gap:8px;align-items:center;margin:14px 0}
+ .portTabs button,.portChips button,.portShapes button,.portStep button{border:2px solid var(--edge);border-radius:15px;background:var(--surface);font-weight:900;padding:7px 12px}
+ .portTabs button{flex:1;min-width:0;padding:6px 0}
+ .port [aria-pressed=true]{background:#164669;color:#fff;border-color:#164669;box-shadow:0 3px #0d99aa}
+ [data-mode=dark] .port [aria-pressed=true]{background:#a2f4eb;color:#073a58;border-color:#80dccd}
+ .portTrail{margin:16px 0 0;justify-content:space-between;position:relative;isolation:isolate}
+ .portTrail:before{content:"";position:absolute;inset:50% 3% auto;z-index:-1;border-top:3px dashed #71b8c9}
+ .portTrail span{width:clamp(28px,10%,56px);aspect-ratio:1;border:2px solid #99d7e3;border-radius:50%;background:#e1f9ff;display:grid;place-items:center}
+ .portTrail svg{width:81%;height:auto}
+ .port .lit{background:radial-gradient(circle at 35% 33%,#fffbd5,#ffce4b 62%,#fa9a42);border-color:#dd8a24}
+ .portCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,253px),1fr));gap:12px;margin:12px 0}
+ .portCards button{border-radius:22px;border:1px solid var(--edge);border-bottom-width:4px;padding:15px 10px;justify-content:flex-start;text-align:left;font-size:1.08rem;background:var(--surface);gap:12px}
+ .portCards button:hover,.port .btn:hover{border-color:var(--lagoon)}
+ .portCards small{display:block;font-weight:720;color:var(--muted);font-size:.87rem;margin-top:3px}
+ .portCards small:last-child{color:var(--lagoon);font-weight:900}
+ .portSeal{display:grid;place-items:center;flex:none;background:#c9f2fb;width:65px;height:65px;border-radius:21px;transform:rotate(-4deg)}
+ .portSeal svg{width:84%;height:auto}
+ .portCards button:nth-child(3n+2) .portSeal{background:#e7dfff;transform:rotate(5deg)}
+ .portCards button:nth-child(3n) .portSeal{background:#ffedbf}
+ .portLine span{border:2px solid var(--edge);border-radius:40px;height:14px;flex:1}
+ .portLine .here{border-color:var(--lagoon);background:var(--foam)}
+ .portTitle{display:flex;gap:14px;align-items:center}
+ .portTitle small{display:block;margin-top:4px}
+ .portAsk{font-size:var(--reading,1.16rem);font-weight:800;line-height:1.5;padding:14px 0}
+ .portPlot{max-width:460px;width:100%;display:block;margin:0 auto 15px;border-radius:18px;background:#edfcff}
+ .port fieldset{min-width:0;margin:0;padding:0;border:0;display:grid;gap:12px}
+ .port fieldset button:disabled{opacity:.7}
+ .port fieldset:disabled button[aria-pressed=true]{opacity:1}
+ .port fieldset label{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900}
+ .port input{width:100px;min-height:49px;border:2px solid var(--edge);background:var(--surface);border-radius:14px;text-align:center;font-size:1.22rem;font-weight:900;color:var(--ink)}
+ .portChips,.portStep,.portPair,.portOperation{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+ .portStep b{min-width:96px}
+ .portStep output{min-width:54px;text-align:center;font-weight:900}
+ .portStep button,.portChips button{min-width:49px;font-size:1.07rem}
+ .portOperation{font-weight:850;background:var(--foam);color:var(--lagoon);padding:12px;border-radius:19px;font-size:1.1rem}
+ .portOperation button:not([aria-pressed=true]){color:var(--ink)}
+ .portShapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .portShapes button{position:relative;flex-direction:column;gap:0;padding:5px}
+ .portShapes svg{width:min(100%,136px);height:auto}
+ .portShapes button[aria-pressed=true] span:after{content:" ✓";color:#ffe170}
+ [data-mode=dark] .portShapes button[aria-pressed=true] span:after{color:#073a58}
+ .port blockquote,.portWon,#portTip,.portReport{background:var(--foam);color:var(--lagoon);padding:14px;border-radius:16px;font-size:1.06rem;font-weight:800;margin:10px 0}
+ .port blockquote{margin:0;background:var(--lilac);color:var(--violet)}
+ .portSlots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
+ .portSlots span{min-width:0;font-size:.93rem;font-weight:850}
+ .portSlots b{display:block;background:#123b59;border-radius:12px;padding:12px 0;font-size:1.25rem;color:#ffdf86;letter-spacing:.06em}
+ .portReport p{color:inherit}
+ .portReport summary{cursor:pointer}
+ .portReport p{font-weight:650;font-size:.95rem;margin-top:8px}
+ #portNote:not(:empty){margin:12px 0;font-weight:800}
+ #portActions{justify-content:center;margin:16px 0 0}
+ .portGem{display:inline-block;vertical-align:middle;width:27px;height:27px;border:2px solid #ac8ee7;box-shadow:0 2px 0 #744988;border-radius:50%;background:radial-gradient(circle at 32% 25%,white 9%,#fae4ff 26%,#c2a9f4 60%,#ffdbf7);margin-right:8px}
+ .portChest{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+ .portChest .portGem{margin:0}
+ @media(prefers-reduced-motion:no-preference){
+  .portGem{animation:portGift .55s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes portGift{from{opacity:0;transform:translateY(-15px) scale(.2)}}
+ }
+ .port [hidden]{display:none}
+ @media(max-width:770px){
+  .portHero{min-height:173px}
+  .portHero>div{width:53%;padding-block:18px}
+  .portHero:before{background:linear-gradient(90deg,#a2f4eb 0%,#a2f4ebef 40%,transparent 72%)}
+  .portHero h1{font-size:1.65rem}
+ }
+ @media(max-width:580px){
+  .portHero{align-items:flex-start;min-height:216px;background:linear-gradient(#72ebed 52%,#54b3ee)}
+  .portHero>div{width:100%;padding:13px 15px}
+  .portHero:before{background:linear-gradient(#72ebed 42%,transparent 59%)}
+  .portHero h1{margin:4px 0}
+  .portHero p{font-size:.92rem}
+  .portHero b{font-size:.78rem}
+  .portSky{height:123px}
+  .portTrail,.portTabs,.portChips,.portStep,.portShapes,.portOperation{gap:5px}
+  .portTrail span{min-width:0}
+  .portOperation{padding:8px 3px;font-size:.96rem;display:grid;grid-template-columns:1fr auto 1fr;text-align:center}
+  .portOperation .portChips{display:grid;grid-template-columns:1fr 1fr}
+
+  .portStep button,.portChips button{min-width:44px;padding:7px}
+  .portReport{font-size:.95rem}
+ }
+}

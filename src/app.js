@@ -97,6 +97,7 @@ function detail(top=true){
  if(active)q=active.q
  const repeated=q.filter(x=>seen.has(tagOf(x))).length
  show('detail',`${back()}<div style="${theme(k)}"><div class="row title">${tile(k)}<div><h1>${name(k)}</h1><div class="muted">${dateLabel(k)} · 1. dönem 2. yazılı</div></div></div>
+ ${k==='mat'?btn('mathPort:'+(scenario+1),clubPortrait('star')+'Yazılı oyunları · Senaryo '+(scenario+1),'pathLink'):''}
  ${choiceEntry(k)}
  ${practiceBar(k)}
  ${localSlots[k]?'<p class="small localNote">Sakarya 2026–2027 örnek dağılımı · Okul yazılısı için açık uçlu prova. Okulunun duyurduğu konular ve tarih önceliklidir. '+(k==='de'?'ÇYDEM Almanca · Yanıtlarını Almanca yaz. Dinleme sorularında kaydı iki kez dinleyebilirsin.':btn('work:pey','Emanet etkinliği','link'))+'</p>':''}
@@ -353,6 +354,7 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'familyGame':familyGame();break
  case 'studio':studyDay();break
+ case 'mathPort':mathPort(j);break
  case 'studioMath':studioMath();break
  case 'studioLab':studioLab();break
  case 'studioPlay':studioPlay();break

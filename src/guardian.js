@@ -44,7 +44,7 @@ function familyReport(){
  const cutoff=coachPlus(today(),-6)
  const work=(ui.activity||[]).filter(x=>x.day>=cutoff&&x.day<=today())
  const plan=ui.plan.filter(x=>x.date>=cutoff&&x.date<=today())
- return {format:1,exams,week:{agenda:ui.agendaChecks,day:today(),tasks:work.length,solo:work.filter(x=>x.solo===true).length,tracked:work.filter(x=>x.solo!=null).length,planned:plan.length,done:plan.filter(x=>x.done).length}}
+ return {format:1,exams,week:{port:portWeek(work,today()),agenda:ui.agendaChecks,day:today(),tasks:work.length,solo:work.filter(x=>x.solo===true).length,tracked:work.filter(x=>x.solo!=null).length,planned:plan.length,done:plan.filter(x=>x.done).length}}
 }
 const familyTime=ts=>new Date(ts).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})
 function familyNotice(text){
@@ -236,6 +236,7 @@ function drawFamily(node){
  const n=x=>Number.isSafeInteger(x)?x:0
  node.innerHTML=`${taskInbox(exams)}<section class="familyWeek"><h2>Son 7 gün · tüm dersler</h2>
  <p>${lastWeek.length} tam sınav puanlandı. ${n(w.tasks)} etkinlik tamamlandı. ${w.tracked?n(w.tracked)+' değerlendirmeden '+n(w.solo)+' tanesi yardımsız yapıldı.':''} ${w.planned?'Planlanan '+n(w.planned)+' görevin '+n(w.done)+' tanesi bitti.':''}</p>
+ ${portReport(w.port)}
  <small>Tablet güncellemesiyle biten yedi gün</small></section>
  <label class="familyBar">Ders seç<select id="familyFilter"><option value="">Tüm dersler</option>${keys.map(k=>'<option value="'+k+'" '+(k===familySubject?'selected':'')+'>'+courseName(k)+'</option>').join('')}</select></label>
  <div class="familyCounts"><div><b>${tests.length}</b>Tam sınav</div><div><b>${tests.length?Math.round(sum(scores)/scores.length):'–'}</b>Ortalama</div><div><b>${pending}</b>Puan bekliyor</div></div>
