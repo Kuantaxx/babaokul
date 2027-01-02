@@ -113,11 +113,12 @@ function answerGrid(q,j,t=null,i=0){
   return '<td>'+(t?'<textarea aria-label="'+letter(j)+' '+row+' '+col+'" data-part="'+j+'" data-cell="'+index+'" maxlength="500" rows="1" id="'+id+'">'+escapeHtml(t.cells?.[i]?.[j]?.[index]||'')+'</textarea>':'')+'</td>'
  }).join('')+'</tr>').join('')+'</tbody></table>'
 }
+const writingGuides='<div aria-hidden="true" class="rulings">'+'<i></i>'.repeat(24)+'</div>'
 function partMarkup(t,i,q,j,points){
  const grid=answerGrid(q,j,t,i)
  const long=j===1&&['T.Y.5.5','T.Y.5.8','T.Y.5.13','MD.1.1.10'].includes(q.code)
  const label='<b>'+letter(j)+'</b> '+q.parts[j]+' <small>('+points+' p)</small>'
- if(!t)return '<div class="prompt">'+label+'</div>'+(grid||'<div class="writing '+(long?(q.code==='MD.1.1.10'?'essay tale':'essay'):'')+'"></div>')
+ if(!t)return '<div class="prompt">'+label+'</div>'+(grid||'<div class="writing '+(long?(q.code==='MD.1.1.10'?'essay tale':'essay'):'')+'">'+(long?writingGuides:'')+'</div>')
  if(grid)return '<section class="partTask"><span>'+label+'</span>'+grid+'</section>'
  return '<label class="partTask"><span>'+label+'</span><textarea id="'+(j?'part'+j:'answer')+'" data-part="'+j+'" maxlength="4000" placeholder="'+(q.code.startsWith('ENG.')?'Your answer…':q.code.startsWith('DE.')?'Deine Antwort…':'Yanıtını yaz…')+'">'+escapeHtml(t.fields?.[i]?.[j]||'')+'</textarea></label>'
 }

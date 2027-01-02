@@ -41,7 +41,7 @@ Yapay zekâ ajanları soruları konu bilgisi, dil, yaş düzeyi, verilen bilgile
 
 - [Eğitim testleri](education-test.cjs) notların soru kimlikleriyle eşleşmesini, dört seçeneğin tüm 24 sıralamasını, geçmiş sürümlerin açılmasını ve 332 yazılı ile bir ek çalışmanın her birinin 100 puan etmesini denetler. [İnceleme ekranı testi](inspection-test.cjs) ders aramayı, notları ve değişiklik filtresini sınar.
 - [Soru taraması](question-audit.cjs) 320, 375 ve 768 piksel genişliklerde yerleşim ve görsel yükleme kontrolleri yapar. Bu kontroller konu doğruluğunu tek başına kanıtlayamaz.
-- Dönem çalışmaları, laboratuvarlar ve oyunlardaki ek düzenlemeler tablodaki sayılara dâhil edilmedi. Rastgele üretilen oyunların her olası birleşimi tek tek oynanmadı. Değişiklikler dijital uygulama ve uygulamanın yazdırma görünümü için geçerlidir. Ayrı PDF kitapçıkları yeniden üretilmedi.
+- Dönem çalışmaları, laboratuvarlar ve oyunlardaki ek düzenlemeler tablodaki sayılara dâhil edilmedi. Rastgele üretilen oyunların her olası birleşimi tek tek oynanmadı. Değişiklikler dijital uygulama ve uygulamanın yazdırma görünümü için geçerlidir. Sonraki çalışmada [PDF kitapçıkları yeniden üretildi ve oyun soruları ayrıca incelendi](PDF-ve-Oyun-Incelemesi.md).
 
 ## Önceki örneklem incelemesi
 

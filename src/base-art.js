@@ -47,7 +47,7 @@ function baseGauges(q){
    ${ticks}<path d="M-24 42${spring}L-24 ${y}V246" stroke="url(#bgMetal)" fill="none" stroke-width="4" stroke-linejoin="round"/>
    <path d="M-45 ${y}H9" stroke="#ff9942" stroke-width="5"/><path d="M-3 ${y-8}L16 ${y}L-3 ${y+8}Z" fill="#ff9942"/>
    <rect x="-49" y="243" width="50" height="26" rx="6" fill="url(#bgTube)" stroke="#9ae7fe"/>
-   ${baseText(0,42,i?'B':'A',19)}${baseText(81,71,'0',18)}${baseText(87,215,div*step+' N',18)}
+   ${baseText(0,42,i?'B':'A',19)}${baseText(81,71,'0',18)}${baseText(84,215,div*step+' N',18)}
   </g>`
  }).join('')
  return baseCanvas(art,q.gauges.map((g,i)=>`${i?'B':'A'} sıfırdan ${g.div*g.step} N'a kadar ${g.div} eşit aralık. İbre sıfırdan ${g.pos} aralık aşağıda.`).join(' '),286)
@@ -65,7 +65,7 @@ function baseRace(q){
   }
   return `<g transform="translate(24 ${40+69*i})">${tag}
   <rect x="20" y="-27" width="382" height="54" rx="12" fill="${kind?['#0e73b5','#3868af','#41528c'][i]:'#ffffff14'}"/>
-  ${kind===0?`<path d="M30 16H390" stroke="#b0dce4" stroke-width="3" stroke-dasharray="${v} 3"/>`:'<path d="M31 15q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#95dbff" fill="none"/>'}
+  ${kind===0?`<path d="M30 13H390" stroke="#b0dce4" stroke-width="3" stroke-dasharray="${v} 3"/>`:'<path d="M31 15q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#95dbff" fill="none"/>'}
   <g data-run="${v}" fill="${color}">
   ${kind===0?'<rect x="40" y="-15" width="36" height="20" rx="6"/><path d="M37 10H77Q88 10 88 0M46 5V10M68 5V10" fill="none" stroke="#e7faff" stroke-width="4"/>':'<path d="M40 -11H67L80 0L67 11H40ZM80 -1H105V1H80Z"/>'}
   </g></g>`

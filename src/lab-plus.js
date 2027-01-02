@@ -3,15 +3,15 @@ const labPlus=(()=>{
  const units=['Gökyüzündeki Komşularımız ve Biz','Kuvveti Tanıyalım','Canlıların Yapısına Yolculuk','Işığın Dünyası','Maddenin Doğası','Yaşamımızdaki Elektrik']
  const refs=[367,368,388,399,404,407]
  const benches={
-  orbit:[1,'Güneş, Dünya ve Ay','28 günde hangisi bir tam turu tamamlar, Dünya mı yoksa Ay mı?','Kuzeyden bak. Dünya Güneş’in, Ay Dünya’nın çevresinde dolanır. Dairesel modelde boyutlar ve mesafeler ölçekli değildir. Yörünge eğimleri, tutulmalar ve eksen hareketleri gösterilmez.',4],
-  gravity:[2,'Gezegenlerde ağırlık','Aynı çantayı Mars’a götürürsen kütlesi ve ağırlığı nasıl değişir?','Ağırlık çekim kuvvetidir. Bu modelde her kilogram için yaklaşık değerler kullanılır. Yazılı sorularında verilen yuvarlamaları kullan.',1],
-  spring:[2,'Yaylı ölçer','Aynı yükü daha sert bir yaya asarsan uzama nasıl değişir?','Yayın başlangıç boyu 5 cm. Ölçüm sınırı içinde her bölme 1 cm uzamayı gösterir.',0],
+  orbit:[1,'Güneş, Dünya ve Ay','28 gün geçince Dünya, Güneş’in çevresinde mi yoksa Ay, Dünya’nın çevresinde mi bir turu tamamlamış olur?','Kuzeyden bak. Dünya, Güneş’in çevresinde dolanır. Ay da Dünya’nın çevresinde dolanır. Dairesel modelde boyutlar ve mesafeler ölçekli değildir. Yörünge eğimleri, tutulmalar ve eksen hareketleri gösterilmez.',4],
+  gravity:[2,'Gezegenlerde ağırlık','Aynı çantayı Dünya’dan Mars’a götürürsen kütlesi ve ağırlığı nasıl değişir?','Ağırlık çekim kuvvetidir. Bu modelde her kilogram için yaklaşık değerler kullanılır. Yazılı sorularında verilen yuvarlamaları kullan.',1],
+  spring:[2,'Yaylı ölçer','Yükün ağırlığı değişmeden daha sert bir yay kullanırsan uzama nasıl değişir?','Yayın başlangıç boyu 5 cm. Ölçüm sınırı içinde her bölme 1 cm uzamayı gösterir.',0],
   track:[2,'Kızak parkuru','Aynı hızla başlayan kızaklar hangi zeminde daha uzağa gider?','Yatay pistlerde kızağı yavaşlatan kuvvet sürtünmedir. Modelde hava direncini hesaba katmıyoruz. Yavaşlamalar bu deney için seçilen örnek değerlerdir.',2],
-  scope:[3,'Sanal mikroskop','Büyütmeyi artırınca aynı anda daha çok hücre görebilir misin?','Boyalı örneklerin temsili çizimleri. Bu renkler ve hücre sayıları örneğe göre değişir. Kuru soğanın iç zarında kloroplast görülmez.',3],
+  scope:[3,'Sanal mikroskop','Büyütmeyi artırınca aynı anda daha çok hücre görebilir misin?','Boyalı örneklerin temsili çizimleri. Bu renkler ve hücre sayıları örneğe göre değişir. Buradaki örnek, soğanın toprak altında kalan kısmından alındı. Bu hücrelerde kloroplast görülmez.',3],
   build:[3,'Hücre kur','Yaprak ve yanak hücresinde hangi yapılar ortaktır?','Görevi oku ve yapıyı seç. Renkler temsilidir. Burada hücrenin yalnızca bazı bölümleri gösterilir.',3],
-  arm:[3,'Dirseğin içinde','Dirseğini bükerken üst kolunun önündeki kas nasıl değişir?','Ön kas turuncu, arka kas mavi gösterilir. Bükülürken ön kas kısalır. Dirseği etkin biçimde açarken arka kas kısalır. Bu şema kemikleri ve iki kas grubunu sadeleştirir.'],
-  shadow:[4,'Gölge sahnesi','Cismi ışık kaynağına yaklaştırınca gölgesi nasıl değişir?','Noktasal ışık kaynağıyla perde arası 100 cm, cismin boyu 10 cm. Işık doğrusal yayılır. Noktalı çizgiler geometrik sınırları gösterir.'],
-  heat:[5,'Karışım masası','Eşit miktarda ılık ve soğuk suyu karıştırırsan son sıcaklık kaç derece olur?','Isı, sıcaklığı yüksek sudan düşük suya geçer. Modelde çevre ve kap ile ısı alışverişi yoktur. İki sıvı da sudur.'],
+  arm:[3,'Dirseğin içinde','Dirseğini bükerken üst kolunun önündeki kas nasıl değişir?','Ön kas turuncu, arka kas mavi gösterilir. Bükülürken ön kas kısalır. Dirseği etkin biçimde açarken arka kas kısalır. Bu şemada kemikler ve iki kas grubu basitleştirilerek gösterilmiştir.'],
+  shadow:[4,'Gölge sahnesi','Opak cismi ışık kaynağına yaklaştırınca perdedeki tam gölgenin boyu nasıl değişir?','Noktasal ışık kaynağıyla perde arası 100 cm, cismin boyu 10 cm. Işık doğrusal yayılır. Noktalı çizgiler geometrik sınırları gösterir.'],
+  heat:[5,'Karışım masası','60 °C’deki 100 g su ile 20 °C’deki 100 g suyu karıştırırsan son sıcaklık kaç derece olur?','Sıcaklıklar farklıysa sıcak sudan soğuk suya ısı aktarılır. Modelde çevre ve kap ile ısı alışverişi yoktur. İki sıvı da sudur.'],
   circuit:[6,'Işık devresi','Ampulün yanması için devrede neler bulunmalı?','Aynı tür pil ve ampuller seri bağlanıyor. Parlaklık gösterimi nitel bir karşılaştırmadır.']
  }
  const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2})
@@ -217,14 +217,14 @@ const labPlus=(()=>{
   case 'gravity':{
    const world=['Dünya','Ay','Mars','Venüs'][s.world],g=[9.8,1.6,3.7,8.9][s.world]
    const color=['#299cd4','#b6beca','#d5693d','#d49e55'][s.world]
-   const arrow=s.kg*g*.48
+   const arrow=s.kg*g*.48,tip=Math.min(5,arrow*.5)
    const planet=round(260,681,430,color)+many(16,i=>{
     const x=17+i*32
     return `<ellipse cx="${x}" cy="${704-Math.sqrt(430**2-(x-260)**2)}" rx="${8+i%4*4}" ry="6" fill="#12284436"/>`
    })
    const bag=tr(260,143,path('M-19-48Q0-75 19-48','#fdce65',10)+box(-54,-48,108,99,'#c35435',21)+box(-54,-51,102,95,'#ff8a4f',20)+box(-43,-4,82,37,'#ffd376',8)+path('M-30 6H28M16 6V14','#9a4929',3)+text(-1,-19,s.kg+' kg',20,'#572016'))
    return [field+planet+bag+text(260,44,world,26)+text(260,228,'≈ '+fmt(s.kg*g)+' N',24,'#ffdc73')+text(260,294,fmt(g)+' N/kg',20,'#0d223b')+
-    path(`M367 140v${arrow}m-6-5 6 5 6-5`,'#ffe576',4)+text(428,129,'Ağırlık',18,'#ffe576'),
+    path(`M367 140v${arrow}m-${tip} -${tip} ${tip} ${tip} ${tip} -${tip}`,'#ffe576',4)+text(428,129,'Ağırlık',18,'#ffe576'),
     world+' · Kütle '+s.kg+' kg. Ağırlık yaklaşık '+fmt(s.kg*g)+' N.']
   }
   case 'spring':{
@@ -234,7 +234,7 @@ const labPlus=(()=>{
    return [path('M132 26H299','#66dacc',8)+box(299,17,76,233,'#e4f6ff',6)+labels+text(338,276,'cm')+
     path(coil,'#bd7029',5)+path(coil,'#ffe195',2.5)+path('M225 '+y+'H299','#ff6750',3)+text(117,y+6,fmt(5+stretch)+' cm',22,'#ffde88')+
     (s.load?path('M225 '+y+'v12')+box(185,y+10,80,37,'#ff9b53',9)+text(225,y+35,s.load+' N',20,'#242743'):''),
-    k+' N/cm yay ve '+s.load+' N yük. Uzama '+fmt(stretch)+' cm, toplam boy '+fmt(5+stretch)+' cm.']
+    'Yay sertliği '+k+' N/cm, '+s.load+' N yük. Uzama '+fmt(stretch)+' cm, toplam boy '+fmt(5+stretch)+' cm.']
   }
   case 'track':{
    const t=s.t||0,done=t>=s.speed,measure=[]
@@ -274,7 +274,7 @@ const labPlus=(()=>{
     `<g opacity="${[1,.48,0][s.material]}">${path(`M${x} 139L455 ${159-r}v${2*r}L${x} 179Z`,'none',0,'#334765')}</g>`+
     box(448,14,13,292,'#fff',2)+box(448,159-r,13,2*r,['#081a39','#9ba6b9','#fff'][s.material],0)+obj+
     round(55,159,10,'#e68500')+round(55,159,5,'#fff')+text(121,48,'Işık kaynağı',16,'#5e3c1d')+text(416,48,'Perde',17,'#5e3c1d')+text(x,274,s.dist+' cm',18,'#5e3c1d'),
-    ['Opak','Yarı saydam','Saydam'][s.material]+' cisim, '+s.dist+' cm uzakta. '+['Tam gölge boyu '+fmt(1000/s.dist)+' cm.','Dağınık ışık alan bölge yarı koyu gösterildi.','İdeal saydam cisimde gölge görünmüyor.'][s.material]]
+    ['Opak','Yarı saydam','Saydam'][s.material]+' cisim, '+s.dist+' cm uzaklıkta (ışık kaynağından ölçüldü). '+['Tam gölge boyu '+fmt(1000/s.dist)+' cm.','Dağınık ışık alan bölge yarı koyu gösterildi.','İdeal saydam cisimde gölge görünmüyor.'][s.material]]
   }
   case 'heat':{
    const a=s.ratio===1?200:100,b=s.ratio===2?200:100,temp=(s.a*a+s.b*b)/(a+b)
@@ -287,13 +287,14 @@ const labPlus=(()=>{
   }
   case 'circuit':{
    const on=s.closed&&s.cells&&!s.wire,n=s.bulbs+1
+   const brightness=s.cells===n?1:s.cells<n?0:2
    const wires=path('M'+(260-27*(s.cells||2))+' 255H74'+(s.wire?'V190M74 120':'')+'V75H440V255H413M359 255H'+(260+27*(s.cells||2)),'#70dad1',7)+
     path('M359 255L413 '+(s.closed?255:220),'#ffe087',7)+round(359,255,7,'#ffa646')+round(413,255,7,'#ffa646')
    const cells=s.cells?many(s.cells,i=>tr(260+(i-(s.cells-1)/2)*54,255,box(-27,-16,54,32,'#fe9350',4)+box(-27,-16,23,32,'#086966',4)+text(-16,5,'–')+text(14,6,'+',18,'#442719'))):''
    const bulbs=many(n,i=>tr(260+(i-(n-1)/2)*160,75,
-    (on?round(0,0,54,'#ffde5f2e')+round(0,0,67,'#ffda571c'):'')+round(0,0,36,'#b4e4ff')+round(0,0,33,on?['#ffe396','#ffcf33','#fff079'][Math.floor(s.cells/n)]:'#163e62')+path('M-36 0H-16L-10-9L-3 9L5-9L13 0H36',on?'#734211':'#90c8f1',3)))
+    (on?round(0,0,[40,50,57][brightness],'#ffde5f48')+round(0,0,[44,58,72][brightness],'#ffda5729'):'')+round(0,0,36,'#b4e4ff')+round(0,0,33,on?['#b79050','#ffcf33','#fff9ad'][brightness]:'#163e62')+path('M-36 0H-16L-10-9L-3 9L5-9L13 0H36',on?'#734211':'#90c8f1',3)))
    return [wires+cells+bulbs+text(260,169,on?'Devre tamamlandı':'Devre açık',21),
-    s.cells+' pil, '+n+' ampul, kablo '+(s.wire?'kopuk':'bağlı')+', anahtar '+(s.closed?'kapalı':'açık')+'. '+(on?'Ampul başına parlaklık '+(s.cells===n?'orta.':s.cells<n?'düşük.':'yüksek.'):'Işık yok.')]
+    s.cells+' pil, '+n+' ampul, kablo '+(s.wire?'kopuk':'bağlı')+', anahtar '+(s.closed?'kapalı':'açık')+'. '+(on?'Ampul başına parlaklık '+(['düşük.','orta.','yüksek.'][brightness]):'Işık yok.')]
   }
   }
  }
@@ -312,7 +313,7 @@ const labPlus=(()=>{
    ['Sitoplazma','Organelleri çevreleyen, birçok yaşamsal olayın gerçekleştiği bölümü ekle.',tr(260,152,'<g transform="scale(.969 .96) translate(-260 -152)">'+shape(cheek?'#ffd9c2':'#dff9c4')+'</g>')],
    ['Çekirdek','Kalıtsal bilgiyi taşıyan ve hücrenin faaliyetlerini yöneten yapıyı seç.',nucleus],
    ['Mitokondri','Besinlerden hücrenin kullanabileceği enerjinin elde edilmesinde görevli organeli ekle.',mitochondria],
-   ...cheek?[]:[['Koful','Bu yaprak hücresindeki büyük merkezi su deposunu yerleştir.',box(210,90,140,125,'#3582b0',28)+box(213,93,134,119,'#90def3',26)+path('M224 119Q226 104 240 104H284','#dcffff',7)],
+   ...cheek?[]:[['Koful','Bu yaprak hücresinde su ve çeşitli maddeleri depolayan büyük merkezî yapıyı yerleştir.',box(210,90,140,125,'#3582b0',28)+box(213,93,134,119,'#90def3',26)+path('M224 119Q226 104 240 104H284','#dcffff',7)],
     ['Kloroplast','Fotosentez yapan yeşil organelleri ekle.',chloro]]
   ]
  }

@@ -29,12 +29,12 @@ function portRound(id,seed){
  const choose=items=>items[rnd(items.length)]
  const result=(answer,hint,why,data)=>({id,answer:answer.map(String),hint,why,...data})
  if(id===0){
-  const names=['Üçgen','Dörtgen','Beşgen','Altıgen','İçbükey çokgen','Açık çizgi','Eğri kenar','Kesişen kenarlar','Yarım daire']
+  const names=['Üçgen','Dörtgen','Beşgen','Altıgen','İçe girintili beşgen','Açık çizgi','Eğri çizgi içeren şekil','Kesişen kenarlar','Yarım daire']
   const count=2+seed%3
   const shapes=mix([...mix([0,1,2,3,4]).slice(0,count),...mix([5,6,7,8]).slice(0,6-count)])
   const answer=shapes.flatMap((n,i)=>n<5?[i]:[])
   const labels=shapes.map((n,i)=>String.fromCharCode(65+i)+' · '+names[n])
-  return result(answer,'Uçlar birleşmeli. Kenarlar düz olmalı ve yalnız komşu kenarlar ortak uçlarında buluşmalı.',labels.join(' / ')+'. İçeri doğru girinti olması tek başına engel değildir.',{shapes,spin:rnd(35)-17,labels})
+  return result(answer,'Uçlar birleşmeli. Kenarlar doğru parçaları olmalı. Yalnızca komşu kenarlar ortak uçlarında buluşmalı.',labels.join(' / ')+'. İçeri doğru girinti olması tek başına engel değildir.',{shapes,spin:rnd(35)-17,labels})
  }
  if(id===1){
   const kind=seed%3
@@ -53,7 +53,7 @@ function portRound(id,seed){
   const types=['Eşkenar','Yalnız iki kenarı eşit','Çeşitkenar']
   const type=new Set([r,s,d]).size-1
   const names=['K','L','M']
-  return result([names[ix],types[type]],'İki çemberin de üzerinden geçen bir nokta bul. Noktadan merkezlere olan uzaklıklar yarıçaplardır.',`${names[ix]} iki çemberin ortak noktası. Merkezleri birleştiren AB = ${d} cm. A ve B’ye uzaklıkları ${r} cm ve ${s} cm. ${type===0?'Üç kenar eşit, üçgen eşkenardır.':type===1?'İki kenar eşit, üçgen ikizkenardır.':'Üç kenar da farklıdır.'}`,{r,s,d,points,names,types})
+  return result([names[ix],types[type]],'Her iki çemberin de üzerinde olan bir nokta bul. Bu noktanın her merkeze uzaklığı o çemberin yarıçapına eşittir.',`${names[ix]} iki çemberin ortak noktası. Merkezler arası uzaklık ${d} cm. ${names[ix]} noktasının A’ya uzaklığı ${r} cm, B’ye uzaklığı ${s} cm. ${type===0?'Üç kenar eşit, üçgen eşkenardır.':type===1?'İki kenar eşit, üçgen ikizkenardır.':'Üç kenar da farklıdır.'}`,{r,s,d,points,names,types})
  }
  if(id===3){
   const parts=[1+rnd(98),100+rnd(850),10+rnd(80),1+rnd(9)]
@@ -61,7 +61,7 @@ function portRound(id,seed){
   const n=parts.reduce((a,b)=>1000*a+b,0)
   const blocks=parts.map((v,i)=>String(v).padStart(i?3:1,'0'))
   const extras=mix(['000','080','800','008','100','010','001','050','500']).filter(v=>!blocks.includes(v)).slice(0,2)
-  return result(blocks,'Soldan sağa milyar, milyon, bin ve birler bölüğünü doldur. Okunmayan bölük için 000 kullan.',blocks.join(' ')+' = '+mathReading(n)+'. İlk bölükten sonraki her bölük üç basamaklıdır.',{blocks:mix([...blocks,...extras]),words:mathReading(n),n})
+  return result(blocks,'Soldan sağa milyarlar, milyonlar, binler ve birler bölüklerini doldur. Okunmayan bölük için 000 kullan.',blocks.join(' ')+' = '+mathReading(n)+'. İlk bölükten sonraki her bölük üç basamaklıdır.',{blocks:mix([...blocks,...extras]),words:mathReading(n),n})
  }
  if(id===4){
   const a=12+rnd(15),b=6+rnd(14),c=1+rnd(45),d=3+rnd(6),k=seed%3
@@ -76,7 +76,7 @@ function portRound(id,seed){
  if(id===5){
   const h=2+seed%5,w=h+1+rnd(11-h)
   const perimeter=2*(w+h)
-  return result([w,h],'Çevrenin yarısı, uzun ve kısa kenarın toplamıdır. Bu toplamdan farkı çıkarıp ikiye böl.',`${perimeter} ÷ 2 = ${w+h} m. Kısa kenar (${w+h} − ${w-h}) ÷ 2 = ${h} m. Uzun kenar ${h} + ${w-h} = ${w} m.`,{perimeter,diff:w-h})
+  return result([w,h],'Çevrenin yarısı, iki komşu kenarın uzunlukları toplamıdır. Bu toplamdan verilen farkı çıkar. Kalanı ikiye bölerek kısa kenarı bul.',`${perimeter} ÷ 2 = ${w+h} m. Kısa kenar (${w+h} − ${w-h}) ÷ 2 = ${h} m. Uzun kenar ${h} + ${w-h} = ${w} m.`,{perimeter,diff:w-h})
  }
  const w=6+seed%6,h=4+rnd(4),lostW=2+rnd(w-2),lostH=1+rnd(h-1)
  return result([w*h,lostW*lostH],'Üst sıradaki kare sayısıyla sol sütundaki kare sayısını çarp. Sonra eksik parçayı ayrı bir dikdörtgen gibi düşün.',`Tüm pano ${w} × ${h} = ${w*h} dm². Boş kısım ${lostW} × ${lostH} = ${lostW*lostH} dm². ${lostW*lostH} taş gerekir.`,{w,h,lostW,lostH})
@@ -103,14 +103,14 @@ function pearlQuestion(q){
   return ['Şimdi '+String.fromCharCode(65+q.shapes.indexOf(k))+' şeklinin köşelerine birer bayrak dik. Kaç bayrak gerekir?',n,'Çokgende kenar sayısı ile köşe sayısı aynıdır.']
  }
  case 1:return ['Yelkenin tepe açısı '+u+'°. Diğer iki açısının toplamı kaç derece?',180-u,'Üçgenin iç açıları toplamından tepe açısını çıkar.']
- case 2:return ['AB ile seçtiğin noktayı birleştiren üçgenin çevresi kaç cm?',q.r+q.s+q.d,'İki yarıçapı ve merkezler arası uzaklığı topla.']
+ case 2:return ['A, B ve seçtiğin noktanın oluşturduğu üçgenin çevresi kaç santimetredir?',q.r+q.s+q.d,'İki yarıçapı ve merkezler arası uzaklığı topla.']
  case 3:{
   const digit=+q.answer[1][0]||+q.answer[0].slice(-1),place=+q.answer[1][0]?100000000:1000000000
-  return [place===100000000?'Yüz milyonlar basamağındaki rakamın basamak değeri kaç milyon?':'Milyarlar basamağındaki rakam kaçtır?',place===100000000?digit*100:digit,'Sağdan üçerli bölüklere ayır. Milyonlar bölüğü sağdan üçüncü, milyarlar dördüncüdür.']
+  return [place===100000000?'Yüz milyonlar basamağındaki rakamın basamak değeri kaç milyon?':'Milyarlar basamağındaki rakam kaçtır?',place===100000000?digit*100:digit,'Sağdan üçerli bölüklere ayır. Milyonlar bölüğü sağdan üçüncü, milyarlar bölüğü dördüncüdür.']
  }
  case 4:return ['İlk işlemin ara sonucu kaçtı?',u==='×'?q.l*q.h:u==='+'?q.l+q.h:q.l/q.h,'Sadece ilk iki sayıyı seçtiğin ilk işlemle birleştir.']
- case 5:return ['Aynı bahçenin tamamına çim serilirse kaç m² çim gerekir?',+u*v,'Alanı bulmak için iki farklı kenar uzunluğunu çarp.']
- case 6:return ['Onarımdan önce yerinde duran kaç taş vardı?',u-v,'Tüm taş sayısından eksik taşların sayısını çıkar.']
+ case 5:return ['Aynı bahçenin tamamına çim serilirse kaç m² çim gerekir?',+u*v,'Alanı bulmak için iki komşu kenarın uzunluklarını çarp.']
+ case 6:return ['Onarımdan önce yerinde duran kaç taş vardı?',u-v,'Her taş 1 dm² kaplar. Tam panodaki taş sayısından eksik taş sayısını çıkar.']
  }
 }
 function extraPearl(q){

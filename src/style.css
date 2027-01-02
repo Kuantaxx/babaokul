@@ -152,10 +152,10 @@ summary b{float:right;color:var(--green)}
  body,:root{background:white;color:#111;font-size:11pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .printExam+.printExam{break-before:page}
  .printExam p{color:#111;margin:8px 0}
- .printExam h2{font-size:17pt;margin-bottom:6px}
+ .printExam h2{font-size:17pt;margin-bottom:6px;padding-top:4px}
  .printQ{break-inside:avoid;padding:10px 0;border-top:1px solid #aaa}
  .printQ>.row{margin-bottom:4px}
- .lines{height:78px;background:repeating-linear-gradient(white 0 25px,#bbb 25px 26px)}
+ .lines{height:78px}
  .long{height:156px}
  .criterion{padding:4px 0;font-size:10pt}
  .criterion b{font-size:10pt}
@@ -173,7 +173,7 @@ h2,h3{font-weight:900}
  .printKey .criterion{padding:2px 0;line-height:1.3}
  .printKey.many .printQ{padding:4px 0}
  .many .printQ{padding:7px 0}
- .many .lines:not(.long){height:72px;background:repeating-linear-gradient(white 0 23px,#bbb 23px 24px)}
+ .many .lines:not(.long){height:72px}
  .printExam:not(.many,.printKey) .lines:not(.long){height:104px}
 }
 .case{font-size:17px;line-height:1.52}
@@ -203,7 +203,7 @@ h2,h3{font-weight:900}
  .contextPaper .case .bars div{display:flex}
  .contextPaper .case strong:after{content:"  ·"}
  .contextPaper .case .diagram{max-height:83px}
- .contextPaper:not(.printKey) .lines:not(.long){height:72px;background:repeating-linear-gradient(white 0 23px,#bbb 23px 24px)}
+ .contextPaper:not(.printKey) .lines:not(.long){height:72px}
  .contextPaper.many .lines:not(.long){height:48px}
  .contextPaper.many .long{height:120px}
  .contextPaper .printQ>.row{margin:0 0 2px}
@@ -316,10 +316,10 @@ h2,h3{font-weight:900}
  .partTask .answerGrid textarea{padding:6px 4px;min-height:62px}
 }
 @media print{
- .workbook .prompt small{display:inline;font-size:9pt}
+ .workbook .prompt small{display:inline;font-size:9pt;white-space:nowrap}
  .workbook .writing{background:none;position:relative;border-bottom:1px solid #9ebab0;height:52px}
  .workbook .writing:before{content:"";display:block;border-bottom:1px solid #9ebab0;height:25px}
- .workbook .writing.essay{height:156px;background:repeating-linear-gradient(white 0 25px,#a3b4b0 25px 26px)}
+ .workbook .writing.essay{height:156px}
  .workbook .answerGrid{font-size:10pt;margin:4px auto}
  .workbook .answerGrid th,.workbook .answerGrid td{padding:2px 6px;height:28px}
  .workbook .answerGrid thead th{height:21px}
@@ -351,4 +351,14 @@ dialog:has(.largePicture){width:min(950px,95vw);padding:14px}
 @media print{
  .workbook .writing.essay.tale{height:260px}
  .workbook .case .diagram.taleArt{max-height:106px;margin:2px auto}
+}
+
+@media print{
+ /* Use borders so that handwriting guides survive printing without backgrounds. */
+ .printQ .lines,.printQ .writing.essay{position:relative;overflow:hidden}
+ .printQ .writing.essay{border:none}
+ .printQ .writing.essay:before{display:none}
+ .printQ .rulings{position:absolute;inset:0}
+ .printQ .rulings i{display:block;height:23px;border-bottom:1px solid #a8bfbb}
+ .printQ .writing .rulings i{height:26px}
 }

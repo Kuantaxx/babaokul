@@ -2,6 +2,8 @@
 
 5. sınıf birinci dönem ikinci yazılılarına hazırlık için çevrimdışı Türkçe çalışma uygulaması.
 
+[PDF kitapçıkları ve cevap anahtarları](https://kuantaxx.github.io/babaokul/?sayfa=inceleme#kitapciklar) · [PDF ve oyun incelemesi](PDF-ve-Oyun-Incelemesi.md)
+
 ## Başlangıç
 
 1. [Yazılı Kulübü’nü açın](https://kuantaxx.github.io/babaokul/). Çevrimdışı çalışmak için [index.html](index.html) dosyasını indirip tarayıcınızda açabilirsiniz. Veli bağlantısı çevrimiçi sürümde çalışır.

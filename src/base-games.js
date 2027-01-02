@@ -31,46 +31,48 @@ function baseRound(id,seed){
  const make=(ask,answer,hint,why,data)=>({id,ask,answer:answer.map(String),hint,why,...data})
  if(id===0){
   const start=rand(4),turn=1+seed%3
-  return make(`Kuzeyden bakıyorsun. Ay, Dünya çevresinde saat yönünün tersine ${turn} çeyrek tur ilerledi. Turuncu işaret yine Dünya’ya baksın. Ay’ı kendi ekseninde aynı yönde çevir.`,
+  return make(`Yörüngeye kuzeyden bakıyorsun. Ay, Dünya çevresinde saat yönünün tersine ${turn} çeyrek tur ilerledi. Turuncu işaret yine Dünya’ya baksın. Ay kendi ekseninde aynı yönde ne kadar dönmeli?`,
    [turn,'Eşit'], 'Her çeyrek dolanma için aynı yönde çeyrek dönüş dene.',
    `${turn} çeyrek tur dönünce işaret yine Dünya’ya bakar. Ay’ın bir kez dönmesi ve Dünya çevresinde bir tur atması yaklaşık 27,3 gün sürer. Bu yüzden hemen hemen aynı yüzünü görürüz. Dünya da Güneş çevresinde ilerlediği için aynı evrenin tekrarı yaklaşık 29,5 gün sürer.`,{start,turn})
  }
  if(id===1){
   const from=(seed*3+2)%8,delay=1+Math.floor(seed/8)%3,to=(from+2*delay)%8
-  return make(`Teleskoptaki evreyi adlandır. Sonra yaklaşık ${delay} hafta sonraki görüntüyü bul. Kuzey yukarıda.`,[lunarNames[from],to],
-   'Yeni ay, ilk dördün, dolunay ve son dördün arasında yaklaşık birer hafta vardır. Büyürken sağ taraf aydınlıktır.',
+  return make(`Modeldeki evreyi adlandır. Sonra yaklaşık ${delay} hafta sonraki görüntüyü bul. Kuzey yukarıda.`,[lunarNames[from],to],
+   'Yeni ay, ilk dördün, dolunay ve son dördün arasında yaklaşık birer hafta vardır. Kuzey yukarıdayken büyüyen Ay’ın sağ tarafı aydınlıktır.',
    `Bugün ${lunarNames[from].toLocaleLowerCase('tr')}, yaklaşık ${delay} hafta sonra ${lunarNames[to].toLocaleLowerCase('tr')}. Ay dolanırken Güneş’in aydınlattığı yarısının farklı bölümlerini görürüz.`,
    {from,delay,to,names:mix([0,2,4,6].map(i=>lunarNames[(from+i)%8])),cards:mix([to,(to+2)%8,(to+4)%8,(to+6)%8])})
  }
  if(id===2){
   const large=seed%2===0,order=large?[2,0,1]:[1,0,2],body=seed%3
-  return make(`Gök cisimlerini çaplarına göre ${large?'büyükten küçüğe':'küçükten büyüğe'} sırala. Sonra modelde eksik hareketi seç.`,
+  return make(`Gök cisimlerini çaplarına göre ${large?'büyükten küçüğe':'küçükten büyüğe'} sırala. Sonra gök cismiyle ilgili hareket sorusunu yanıtla.`,
    [...order,['Güneş’in çevresinde','Dünya’nın çevresinde','Kendi ekseni etrafında'][body]],
    'Dünya, Güneş’ten küçük ve Ay’dan büyüktür. Uydunun hangi gezegenin çevresinde dolandığını düşün.',
-   order.map(i=>baseFaces[i]).join(' → ')+'. Dünya Güneş’in, Ay Dünya’nın çevresinde dolanır. Güneş de kendi ekseni etrafında döner.',
+   order.map(i=>baseFaces[i]).join(' → ')+'. Dünya, Güneş’in çevresinde dolanır. Ay ise Dünya’nın çevresinde dolanır. Güneş de kendi ekseni etrafında döner.',
    {body,large,items:mix([0,1,2]),motion:mix(['Güneş’in çevresinde','Dünya’nın çevresinde','Kendi ekseni etrafında'])})
  }
  if(id===3){
   const step=[1,2,3,4,5][seed%5],div=seed%2?5:10,pos=1+rand(div-1)
   const fine={div,step,pos},coarse={div,step:step*2,pos:1+rand(div-1)}
-  const gauges=mix([fine,coarse]),target=seed%3?step*(2+rand(div-1)):step*(div+1+rand(div))
+  // The selected instrument must have a graduation exactly at the requested load.
+  const gauges=mix([fine,coarse]),lastFine=Math.floor(div/2)
+  const target=seed%3?step*(2+rand(div-1)):coarse.step*(lastFine+1+rand(div-lastFine))
   const choice=gauges.indexOf(target>div*step?coarse:fine)
-  return make(`A ve B göstergelerini oku. Sonra ${target} N kuvveti sınırı aşmadan en küçük bölme değeriyle ölçebilen aracı seç.`,
+  return make(`A ve B dinamometrelerinin gösterdiği kuvvetleri yaz. Sonra ${target} N kuvveti sınırı aşmadan ölçebilen aracı seç. İkisi de uygunsa bölme değeri daha küçük olanı seç.`,
    [...gauges.map(g=>g.pos*g.step),['A','B'][choice]],'En büyük değeri eşit aralık sayısına böl. Bulduğun değeri okun sıfırdan uzaklığı kadar aralıkla çarp.',
-   gauges.map((g,i)=>`${i?'B':'A'} için ${g.div*g.step} ÷ ${g.div} = ${g.step} N. Ok ${g.pos}. aralıkta, ölçüm ${g.pos*g.step} N.`).join(' ')+` ${target} N için ${choice?'B':'A'} uygundur. ${target>fine.step*div?'Diğerinin sınırı aşılır.':'Bu aracın bölme değeri daha küçüktür.'}`,{gauges,target})
+   gauges.map((g,i)=>`${i?'B':'A'} için ${g.div*g.step} ÷ ${g.div} = ${g.step} N. Ok sıfırdan ${g.pos} aralık ileride. Ölçüm ${g.pos*g.step} N.`).join(' ')+` ${target} N için ${choice?'B':'A'} uygundur. ${target>fine.step*div?'Diğerinin sınırı aşılır.':'Bu aracın bölme değeri daha küçüktür.'}`,{gauges,target})
  }
  if(id===4){
   const mass=(1+seed%15)*6,dest=seed%2,weight=[10*mass,10*mass/6]
   return make(`Kapalı kasa ${dest?'Dünya’dan Ay’a':'Ay’dan Dünya’ya'} gidiyor. Varış kartına kütleyi ve ağırlığı gir. Yaklaşık hesap için 1 kg kütlenin ağırlığını Dünya’da 10 N, Ay’da bunun altıda biri olarak al.`,
-   [mass,weight[dest]],'Kasa değişmiyor. Kilogramla ölçülen değer sabit kalır. Newtonla ölçülen değer çekime bağlıdır.',
+   [mass,weight[dest]],'Kasanın kütlesi (kg) değişmez. Ağırlığı (N) ise bulunduğu yerdeki çekime bağlıdır.',
    `Kütle iki yerde de ${mass} kg. Dünya’da ${mass} × 10 = ${weight[0]} N, Ay’da ${weight[0]} ÷ 6 = ${weight[1]} N.`,{mass,dest,weight})
  }
  if(id===5){
   const kind=seed%3,labels=['A','B','C'],values=mix([2+rand(2),5+rand(2),8+rand(2)])
   const definitions=[
-   ['Aynı kızağı üç yatay piste eşit ilk hızla bırak. Hava direncini yok say. Durma yollarına göre sürtünmeyi en azdan en çoğa sırala.','Pist kaplaması','Sürtünme büyüdükçe aynı ilk hızla başlayan kızak daha kısa yolda durur.'],
-   ['Aynı kütleli yükleri 15 m yükseklikten açık paraşütlerle bırak. Yalnız paraşüt alanları farklı. Çizim temsilî ve hareket hızlandırılmıştır. Süreleri tablodan oku. İniş süresine göre hava direncinin etkisini en azdan en çoğa sırala.','Paraşüt alanı','Daha geniş paraşüt aynı hızda daha çok hava direnciyle karşılaşır. Bu deneyde iniş daha uzun sürer.'],
-   ['Aynı cismi üç sıvıda aynı sabit hızla yatay çek. Cisim tabana değmiyor. Ölçülen çekme kuvvetlerine göre sıvı direncini en azdan en çoğa sırala.','Sıvının türü','Sabit hızda yatay çekme kuvveti sıvı direncini dengeler. Büyük kuvvet daha büyük direnç gösterir.']
+   ['Özdeş üç kızağı farklı kaplamalı yatay pistlerde aynı ilk hızla kaydır. Hava direncini yok say. Durma yollarına göre sürtünmeyi en azdan en çoğa sırala.','Pist kaplaması','Sürtünme büyüdükçe aynı ilk hızla başlayan kızak daha kısa yolda durur.'],
+   ['Yükleri açık paraşütlerle 15 m yükseklikten bırak. Her birinin yükle birlikte toplam kütlesi aynı. Yalnız paraşüt alanları farklı. Çizim temsilî ve hareket hızlandırılmıştır. Süreleri tablodan oku. İniş süresine göre hava direncinin etkisini en azdan en çoğa sırala.','Paraşüt alanı','Daha geniş paraşüt aynı hızda daha çok hava direnciyle karşılaşır. Bu deneyde iniş daha uzun sürer.'],
+   ['Özdeş cisimleri üç farklı sıvıda aynı sabit hızla yatay çek. Cisimler sıvılara tamamen batmış ve tabana değmiyor. Ölçülen çekme kuvvetlerine göre sıvı direncini en azdan en çoğa sırala.','Sıvının türü','Sabit hızda yatay çekme kuvveti sıvı direncini dengeler. Büyük kuvvet daha büyük direnç gösterir.']
   ]
   const [ask,variable,hint]=definitions[kind]
   const order=[0,1,2].sort((x,y)=>(kind?1:-1)*(values[x]-values[y])).map(j=>labels[j])
@@ -84,7 +86,7 @@ function baseRound(id,seed){
   const task={nucleus:'Hücre faaliyetlerini yöneten',mito:'Besinlerden kullanılabilir enerji elde edilmesinde görev alan',chloro:'Fotosentez yapan',vacuole:'Su ve başka maddeler depolayabilen'}
   return make(task[key]+' yapının üzerindeki işarete dokun. Ardından bu örneğin hangi hücre olduğunu seç.',
    [key,leaf?'Yeşil yaprak':'Yanak içi'],'Mor küre çekirdek, turuncu kıvrımlı yapı mitokondridir. Duvar ve kloroplastları da ara.',
-   cellParts[key][0]+'. '+cellParts[key][2]+' '+(leaf?'Bu yeşil yaprak hücresinde duvar ve kloroplastlar var. Her bitki hücresinde kloroplast bulunmaz.':'Yanak içi bir hayvan hücresidir. Duvarı ve kloroplastı yoktur.'),{leaf,key,parts:mix(parts)})
+   cellParts[key][0]+'. '+cellParts[key][2]+' '+(leaf?'Bu yeşil yaprak hücresinde duvar ve kloroplastlar var. Her bitki hücresinde kloroplast bulunmaz.':'Yanak içinden alınan bu örnek bir hayvan hücresidir. Duvarı ve kloroplastı yoktur.'),{leaf,key,parts:mix(parts)})
  }
  const chain=seed%3,items=mix([0,1,2,3,4])
  if(items.every((n,i)=>n===i))items.reverse()

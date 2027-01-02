@@ -338,7 +338,7 @@ function paper(k,s,f,keyOnly){
   const q=getQ(x),fig=seen.has(q.fig)?'<small>Yukarıdaki öyküye göre yanıtla.</small>':stimulus(q.fig)
   if(q.fig)seen.add(q.fig)
   const middle=!keyOnly && i===Math.floor(list.length/2)
-  return `${middle?'<h3 class="second">'+name(k)+' · Senaryo '+(s+1)+' · '+booklet(f)+' &nbsp; / &nbsp; 2. sayfa</h3>':''}<section class="printQ"><div class="row spread"><b>${i+1}. ${keyOnly?q.name:'Soru'}</b>${keyOnly?'<small>'+x.code+'</small>':''}<b>${points(list.length,i)} puan</b></div>${keyOnly?(q.listening?'<p lang="de"><b>İki kez okuyun.</b> '+q.listening+'</p>':'')+solution(q,list.length,i):fig+'<div>'+q.text+'</div><div class="lines '+(x.code==='T.Y.5.5'?'long':'')+'"></div>'}</section>`
+  return `${middle?'<h3 class="second">'+name(k)+' · Senaryo '+(s+1)+' · '+booklet(f)+' &nbsp; / &nbsp; 2. sayfa</h3>':''}<section class="printQ"><div class="row spread"><b>${i+1}. ${keyOnly?q.name:'Soru'}</b>${keyOnly?'<small>'+x.code+'</small>':''}<b>${points(list.length,i)} puan</b></div>${keyOnly?(q.listening?'<p lang="de"><b>İki kez okuyun.</b> '+q.listening+'</p>':'')+solution(q,list.length,i):fig+'<div>'+q.text+'</div><div class="lines '+(x.code==='T.Y.5.5'?'long':'')+'">'+writingGuides+'</div>'}</section>`
  })
  const contextPages=isContext(k,f)&&!keyOnly
  const half=Math.floor(list.length/2)

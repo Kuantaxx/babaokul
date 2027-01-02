@@ -63,7 +63,7 @@ function labView(start=0,fromCoach=false){
    </g>`).join(''))
  }
  function race(){
-  return art('Buz, ahşap ve halı üzerinde sağa doğru aynı hızla kayan özdeş kızaklar.',
+  return art('Buz, ahşap ve halı üzerinde sağa doğru aynı ilk hızla kaymaya başlayan özdeş kızaklar.',
    '<defs>'+grad('Dawn',['#faf0ca','#ffc593'])+grad('Sled',['#ffbd5d','#fc6f47'])+'</defs>'+
    box(0,0,600,440,0,'url(#labDawn)')+
    '<circle cx="484" cy="65" r="40" fill="#fff9d4"/><path d="M0 108L96 46L180 100L263 48L330 81L411 35L490 100L557 51L609 85V440H0Z" fill="#aab8ad"/><path d="M377 54L411 35L437 56L406 50L392 59ZM231 68L263 48L302 68L267 60L250 70Z" fill="#fff8da"/><path d="M0 94Q120 57 280 99T600 71V440H0Z" fill="#498681"/>'+
@@ -101,7 +101,7 @@ function labView(start=0,fromCoach=false){
   <div class="labAdjust"><button id="labDec" aria-label="Azalt">−</button><input id="labRange" type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-unit="${unit}"><button id="labInc" aria-label="Artır">+</button></div>`
  function task(){
   const round=rounds[active],list=labLevels[active],[a,b]=list[round]
-  const prompts=[a+' N kapasiteli aracı seç. Göstergeyi '+b+'. bölmeye getir.','Ay’da ağırlığı yaklaşık '+a+' N olan bir kapsül ayarla.','Kızağın '+['en uzağa gittiği','ilk durduğu','mesafe sıralamasında ortada kaldığı'][a]+' yüzeyi seç.']
+  const prompts=[a+' N kapasiteli aracı seç. Göstergeyi sıfırdan başlayarak '+b+' aralık ilerlet.','Ay’da ağırlığı yaklaşık '+a+' N olan bir kapsül ayarla.','Kızağın '+['en uzağa gittiği','ilk durduğu','mesafe sıralamasında ortada kaldığı'][a]+' yüzeyi seç.']
   const hints=['Önce kapasiteyi 10’a böl. Bulduğun değeri hedef bölme sayısıyla çarp.','Ay’daki ağırlığın 6 katını bul. Dünya’daki bu değeri 10’a bölersen kütleyi bulursun.','Aynı hızla başlayan kızaklardan daha az sürtünmeyle karşılaşan daha uzun yol alır.']
   el('Task').innerHTML=`<div class="labLabel"><b>Deney görevi</b><small>${round+1} / ${list.length}</small></div>
    <p>${prompts[active]}</p>
@@ -128,7 +128,7 @@ function labView(start=0,fromCoach=false){
    ;[1,Math.sqrt(6)].forEach((duration,i)=>{
     const progress=Math.min(1,t/duration)
     el('Pod'+i).setAttribute('transform','translate(0 '+(4+105*progress**2)+')')
-    el('Seconds'+i).textContent=progress===1?'İndi · '+tr(+duration.toFixed(2))+' sn':t?tr(+t.toFixed(1))+' sn':'Hazır'
+    el('Seconds'+i).textContent=progress===1?'İndi · '+tr(+duration.toFixed(2))+' s':t?tr(+t.toFixed(1))+' s':'Hazır'
    })
   }
   if(active===2){
@@ -190,7 +190,7 @@ function labView(start=0,fromCoach=false){
   const heads=['Yay ne kadar uzar?','Nerede daha hafif?','Hangisi önce durur?']
   const intro=['Kuvveti değiştir, kırmızı göstergeyi izle. Aynı kuvvetle iki aracı karşılaştır.','Kapsüllerin kütlesini seç. İkisini de 5 metre yükseklikten aynı anda serbest bırak.','Hızı seç ve kızakların duracağı yerleri tahmin et. Ardından ölçümleri karşılaştır.']
   const controls=['<div class="labTabs" role="group" aria-label="Dinamometre kapasitesi"><button data-cap="20">20 N kapasite</button><button data-cap="40">40 N kapasite</button></div>'+range('Uygulanan kuvvet',force,0,cap,2,'N'),range('Kapsülün kütlesi',mass,6,36,6,'kg'),range('Başlangıç hızı',speed,2,4,1,'m/s')]
-  const notes=['Her ölçekte 10 eşit aralık var. Ölçüm dengedeki ideal yay içindir. Gerçek bir dinamometrenin kapasitesini aşmak yaya zarar verebilir.','Dünya’da 1 kg için yaklaşık 10 N, Ay’da bunun altıda biri alınır. Hava direnci yok sayılır.','Yatay pistlerde sürtünmenin sabit olduğu kabul edilir. Mesafeler bu deney için örnektir. Gerçekte yüzeylerin durumu sonucu etkiler.']
+  const notes=['Her ölçekte 10 eşit aralık var. Ölçüm dengedeki ideal yay içindir. Gerçek bir dinamometrenin kapasitesini aşmak yaya zarar verebilir.','Dünya’da 1 kg için yaklaşık 10 N, Ay’da bunun altıda biri alınır. Hava direnci yok sayılır.','Her yatay pistte sürtünme kuvveti o pist boyunca sabit kabul edilir. Mesafeler bu deney için örnektir. Gerçekte yüzeylerin durumu sonucu etkiler.']
   el('Controller').innerHTML=`<h2>${heads[index]}</h2><p>${intro[index]}</p>
    ${controls[index]}${active?'<button class="primary" id="labRun"></button>':''}
    <div id="labTask"></div><small>${notes[index]}</small><button id="labApply" class="btn">Yeni bir soruda dene ${icon("arrow")}</button><button id="labWhy" class="link">Yöntemimi anlat</button>`
@@ -221,7 +221,7 @@ function labPractice(index){
   const x=36+288*step/n
   const chart=svg('360 84','<path d="M36 43H324"/>'+Array.from({length:n+1},(_,i)=>'<path d="M'+(36+288*i/n)+' 43v14"/>').join('')+
    '<path fill="#ef865b" d="M'+x+' 40l-10-22h20Z"/>'+words(36,77,'0 N')+words(324,77,max+' N'),'transferScale','Dinamometrenin yatay ölçeği. 0 ile '+max+' N arasında '+n+' eşit aralık, ok sıfırdan sonra '+step+'. çizgide.')
-  return ['Bir öğrenci çantasını dinamometreye astı. Ölçeği yatay çizdi. Okun gösterdiği kuvvet kaç N?',chart,
+  return ['Bir öğrenci çantasını dinamometreye astı. Ölçeği yatay çizdi. Bir aralık kaç N? Okun gösterdiği kuvvet kaç N?',chart,
    [['Bir aralık (N)',max/n],['Kuvvet (N)',max*step/n]],'Sıfır çizgisinden başla. Çizgiler arasındaki boşlukları say.','Bir aralık '+max+' ÷ '+n+' = '+max/n+' N. Ok '+step+' aralık ilerlemiş. Kuvvet '+step+' × '+max/n+' = '+max*step/n+' N.']
  }
  function capsule(){

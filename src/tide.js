@@ -19,7 +19,7 @@ function tideRound(id,seed){
  const round=(ask,ans,hint,why,data)=>({id,ask,answer:ans.map(String),hint,why,...data})
  if(id===7){
   const count=4+seed%5,corner=String.fromCharCode(65+rnd(count))
-  return round(`${count} kenarlı bir bayrak kur. Ardından ${corner} köşesinden çizilebilen tüm köşegenleri ekle.`,
+  return round(`${count} kenarlı bir bayrak oluştur. Ardından ${corner} köşesinden çizilebilen tüm köşegenleri ekle.`,
    [count,count-3],'Köşegen, komşu olmayan iki köşeyi birleştirir. Seçilen köşe ile iki komşusunu sayma.',
    `${count} köşeden üçü elenir. ${corner} köşesinden ${count} − 3 = ${count-3} köşegen çizilir.`,{count,corner})
  }
@@ -28,16 +28,17 @@ function tideRound(id,seed){
   const clean=[w,b,c],broken=seed%3,labels=['A','B','C']
   const list=clean.slice()
   list[broken]+=5*(1+rnd(4))
+  const max=Math.max(...clean),kind=max>90?'Geniş açılı':max===90?'Dik açılı':'Dar açılı'
   const why=`180° − (${clean[(broken+1)%3]}° + ${clean[(broken+2)%3]}°) = ${clean[broken]}°. ${labels[broken]} açısını bu değere getir.`
   return round(`Üçgen flamanın ${labels[broken]} açısı ${list[broken]}° olarak yanlış kaydedilmiş. Değeri düzelt. Sonra gerçek üçgeni açılarına göre sınıflandır.`,
-   [clean[broken],Math.max(...clean)>90?'Geniş açılı':Math.max(...clean)===90?'Dik açılı':'Dar açılı'],
-   'İşaretli etiketi kapat. Diğer iki değerin toplamını 180° değerinden çıkar. En büyük açıya bak.',why+' En büyük açı '+Math.max(...clean)+'°.',{list,broken,clean,labels})
+   [clean[broken],kind],
+   'İşaretli etiketi kapat. Diğer iki değerin toplamını 180° değerinden çıkar. En büyük açıya bak.',why+' En büyük açı '+max+'°. '+kind+' üçgen.',{list,broken,clean,labels})
  }
  if(id===9){
   const r=5+seed%4,s=r-1,d=[r+s-3,r+s,r+s+2][seed%3],cross=[2,1,0][seed%3]
-  return round(`İki deniz fenerinin merkezleri ${d} km uzakta. Işık sınırları ${r} ve ${s} km yarıçaplı çemberler. İki sınırın da tam üzerinde kaç nokta var? Bu noktalardan biriyle merkezleri birleştirirsen üçgen oluşur mu?`,
+  return round(`Aralarında ${d} km bulunan iki deniz fenerinin aydınlattığı bölgelerin sınırlarını ${r} ve ${s} km yarıçaplı iki çemberle gösterdik. Çemberlerin kaç ortak noktası var? İki merkez ve bir ortak nokta kullanarak üçgen oluşturmak mümkün mü?`,
    [cross,cross===2?'Evet':'Hayır'],'Sadece çemberlerin üzerini izle. Tek temas varsa o nokta ile merkezlerin aynı doğru üzerinde olup olmadığına bak.',
-   `Yarıçapların toplamı ${r+s} km. ${cross===2?'Çemberler iki noktada kesişiyor. Her biri merkezlerle bir üçgen kurar.':cross?'Çemberler dıştan tek noktada buluşuyor. Üç nokta aynı doğru üzerinde, üçgen oluşmaz.':'Çemberler arasında boşluk var. Ortak nokta bulunmuyor.'}`,{r,s,d,cross})
+   `Merkezler arası uzaklık ${d} km. Yarıçapların toplamı ${r+s} km. ${cross===2?'Çemberler iki noktada kesişiyor. Her biri merkezlerle bir üçgen kurar.':cross?'Çemberler dıştan tek noktada buluşuyor. Üç nokta aynı doğru üzerinde, üçgen oluşmaz.':'Çemberler arasında boşluk var. Ortak nokta bulunmuyor.'}`,{r,s,d,cross})
  }
  if(id===10){
   const low=seed%2===0,parts=mix([1,2,3,4,5,6,7,8,9]).slice(0,6)
@@ -51,7 +52,7 @@ function tideRound(id,seed){
  }
  if(id===11){
   const cap=12+seed%19,full=3+rnd(9),left=1+rnd(cap-1),pass=full*cap+left
-  return round(`${pass} yolcu adaya gidecek. Vapur her seferde en fazla ${cap} yolcu taşıyor. Önce tam dolu kalkıyor. En az kaç sefer yapmalı? Son seferde kaç boş yer kalır?`,
+  return round(`${pass} yolcu adaya gidecek. Vapur her seferde en fazla ${cap} yolcu taşıyor. Son seferden önceki tüm seferlerde vapur tam dolu kalkıyor. En az kaç sefer yapmalı? Son seferde kaç boş yer kalır?`,
    [full+1,cap-left],'Bölüm tam dolu sefer sayısıdır. Kalan yolcular için bir sefer daha gerekiyor.',
    `${pass} = ${full} × ${cap} + ${left}. Toplam ${full+1} sefer. Son seferde ${cap} − ${left} = ${cap-left} boş yer.`,{cap,pass,full,left})
  }
@@ -60,12 +61,12 @@ function tideRound(id,seed){
   const yes=mix(Array.from({length:Math.floor((half-1)/2)},(_,j)=>[j+1,half-j-1])).slice(0,2)
   const options=mix([...yes,[2,half-1],[1,half-3]])
   const pairs=options.map(([a,b],i)=>a+b===half?i:-1).filter(n=>n>=0)
-  return round(`${half*2} m korkulukla dört kenarı çevrilecek iki farklı dikdörtgen iskele seç. Korkuluğun tamamı kullanılmalı.`,
+  return round(`Her birinin dört kenarını çevirmek için tam ${half*2} m korkuluk gereken iki dikdörtgen iskeleyi seç.`,
    pairs,'Uzun ve kısa kenarı topla. Bu toplamın iki katı çevreye eşit olmalı.',
    `Çevrenin yarısı ${half} m. ${yes.map(([a,b])=>a+' + '+b).join(' ve ')} toplamları bu değeri verir.`,{options})
  }
  const w=7+seed%5,h=4+rnd(4),a=2+rnd(w-3),b=1+rnd(h-2),cost=3+rnd(8),area=w*h-a*b
- return round(`Mavi terasın her karesine bir seramik döşe. Beyaz bölüm boş kalacak. Bir seramik 1 m² ve ${cost} TL. Kaç seramik gerekir? Toplam kaç TL ödersin?`,
+ return round(`Terasın planında her kare 1 m² alanı temsil ediyor. Mavi karelerin her birine bir seramik döşe. Beyaz bölüm boş kalacak. Bir seramiğin fiyatı ${cost} TL. Kaç seramik gerekir? Toplam kaç TL ödersin?`,
   [area,area*cost],'Büyük dikdörtgenden beyaz bölümün alanını çıkar. Sonra seramik sayısını fiyatla çarp.',
   `${w} × ${h} − ${a} × ${b} = ${area} m². ${area} seramik için ${area} × ${cost} = ${area*cost} TL.`,{w,h,a,b,cost})
 }
@@ -89,13 +90,13 @@ function tideDrawing(q,v){
   const corners=Array.from({length:n},(_,j)=>pt(j))
   return scene(`<polygon points="${corners.join(' ')}" fill="#287c98" stroke="#6debe9" stroke-width="4"/>
    ${start<n?Array.from({length:Math.min(n-3,count)},(_,j)=>`<path d="M${pt(start)}L${pt(start+j+2)}" stroke="#ffd65a" stroke-width="3"/>`).join(''):''}
-   ${corners.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${i===start?'#ffb349':'white'}"/>`+baseText(...pt(i,106).map((val,j)=>val+j*6),String.fromCharCode(65+i),18,i===start?'#ffdc83':'white')).join('')}`,'Düzgün çokgen çizimi. '+n+' köşe.')
+   ${corners.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${i===start?'#ffb349':'white'}"/>`+baseText(...pt(i,106).map((val,j)=>val+j*6),String.fromCharCode(65+i),18,i===start?'#ffdc83':'white')).join('')}`,'Düzgün çokgen çizimi. '+n+' köşe, '+count+' köşegen.')
  }
  if(q.id===8){
   const [a,b]=q.clean.map(x=>Math.tan(x*Math.PI/180))
   const length=Math.min(292,141*(1/a+1/b)),left=220-length/2,h=length/(1/a+1/b)
   const x=left+h/a
-  return scene(`<path d="M${left} 187L${x} ${187-h}L${left+length} 187Z" fill="#dc6556" stroke="#ffe4a6" stroke-width="4"/>${[[left-21,208],[left+length+21,208],[x,173-h]].map(([px,py],j)=>baseText(px,py,q.labels[j]+' '+(j===q.broken&&v[0]?v[0]:q.list[j])+'°',20,j===q.broken?'#ffdf78':'white')).join('')}`,q.list.join(', ')+' derece etiketli flama')
+  return scene(`<path d="M${left} 187L${x} ${187-h}L${left+length} 187Z" fill="#dc6556" stroke="#ffe4a6" stroke-width="4"/>${[[left-21,208],[left+length+21,208],[x,173-h]].map(([px,py],j)=>baseText(px,py,q.labels[j]+' '+(j===q.broken&&v[0]?v[0]:q.list[j])+'°',20,j===q.broken?'#ffdf78':'white')).join('')}`,q.labels.map((name,j)=>name+' açısı '+(j===q.broken&&v[0]?v[0]:q.list[j])+' derece').join('. '))
  }
  if(q.id===9){
   const radius=Math.min(400/(q.r+q.s+q.d),110/q.r),a=220-q.d*radius/2,b=a+q.d*radius

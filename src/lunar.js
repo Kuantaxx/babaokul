@@ -143,7 +143,7 @@ function mountMoon(host){
  const buttons=[...host.querySelectorAll('[data-phase]')]
  const explanations=[
  'Yeni ayda Ay, Dünya ile Güneş arasındaki yöndedir. Aydınlık yüzü bizden uzağa bakar. Ay’ı genellikle göremeyiz.',
- 'Ay’ın aydınlık yüzünden giderek daha fazlasını görürüz. Bu görünümde sağ tarafta ince bir hilal belirir.',
+ 'Ay’ın aydınlık yüzünden giderek daha fazlasını görürüz. Sağ taraftaki hilal kalınlaşır.',
  'Yeni aydan yaklaşık bir hafta sonra, Ay diskinin sağ yarısını aydınlık görürüz. Ay, evre döngüsünün dörtte birini tamamladı.',
  'İlk dördün ile dolunay arasında, gördüğümüz diskin yarısından fazlası aydınlıktır. Aydınlık bölüm büyür.',
  'Güneş’e göre Dünya’nın öbür tarafındaki Ay’ın bize dönük yüzü aydınlanır. Ay’ın yörüngesi eğik olduğu için her dolunayda tutulma olmaz.',
@@ -193,7 +193,7 @@ function mountMoon(host){
   get('#moonDay').textContent=time
   slider.value=Math.round(phase*800)
   slider.setAttribute('aria-valuetext',time+' · '+lunarNames[i])
-  disc.setAttribute('aria-label',lunarNames[i]+' · Görünen diskin yüzde '+percent+' kadarı aydınlık.')
+  disc.setAttribute('aria-label',lunarNames[i]+' · Görünen disk '+get('.moonRead span').textContent+'.')
   if(i!==previous){
    get('.moonRead b').textContent=lunarNames[i]
    get('#moonExplain').textContent=explanations[i]

@@ -4,19 +4,19 @@ function atolyeView(kind){
  const places=['Park','Okul','Müze','Fırın','Meydan','Kitaplık','Ev','Market','İskele']
  const directions=[['Kuzey',-3,'↑'],['Batı',-1,'←'],['Doğu',1,'→'],['Güney',3,'↓']]
  const geometry=[
-  ['Üç kenarı eşit bir üçgen oluştur.','Merkezler arasındaki uzaklık 6 birim. Diğer iki kenar çemberlerin yarıçaplarıdır.',(a,b)=>a===6&&b===6],
+  ['Üç kenarı da eşit uzunlukta bir üçgen oluştur.','Merkezler arasındaki uzaklık 6 birim. Diğer iki kenar çemberlerin yarıçaplarıdır.',(a,b)=>a===6&&b===6],
   ['Yalnızca iki kenarı eşit bir üçgen oluştur.','İki yarıçapı da 5 birim yapmayı dene. Üçüncü kenar 6 birim olarak kalır.',(a,b,valid)=>valid&&new Set([a,b,6]).size===2],
   ['Üç kenarı da farklı uzunlukta bir üçgen oluştur.','Farklı iki yarıçap seç. İkisi de 6’dan farklı olsun ve toplamları 6’yı geçsin.',(a,b,valid)=>valid&&new Set([a,b,6]).size===3],
   ['Çemberlerin dıştan tek noktada buluşmasını sağla.','İki yarıçapın toplamını merkezler arasındaki uzaklığa eşitle.',(a,b)=>a+b===6],
   ['Çemberler ayrı dursun. Biri diğerini çevrelemesin.','İki yarıçapın toplamı 6 birimden küçük olmalı.',(a,b)=>a+b<6],
-  ['Küçük çemberi diğerinin içine al. Birbirlerine değmesinler.','Büyük yarıçap, küçük yarıçap ile 6’nın toplamından büyük olmalı.',(a,b)=>Math.abs(a-b)>6]
+  ['Çemberlerden biri diğerinin içinde kalsın. İki çember birbirine değmesin.','Büyük yarıçap, küçük yarıçap ile 6’nın toplamından büyük olmalı.',(a,b)=>Math.abs(a-b)>6]
  ]
  // [start, end, checkpoint, task, hint, optional exact path]
  const routes=[
   [6,0,null,'Evden iki sokak kuzeye git. Hangi yere ulaştın?','Kuzey yukarıda. Fırına vardıktan sonra aynı yönde bir adım daha git.',[6,3,0]],
   [0,5,null,'Parktan önce iki sokak doğuya, sonra bir sokak güneye git.','Önce okulun önünden geç ve müzeye git. Sonra aşağı doğru bir adım at.',[0,1,2,5]],
   [5,1,null,'Kitaplıktan bir sokak batıya, sonra bir sokak kuzeye git.','Batı solda. Önce meydana git. Sonra yukarı çık.',[5,4,1]],
-  [1,8,4,'Okuldan iskeleye en kısa yoldan git. Meydana uğra.','Meydana in. Sonra bir doğu ve bir güney adımı gerekiyor. Sırasını sen seç.'],
+  [1,8,4,'Okuldan iskeleye en kısa yoldan git. Meydana uğra.','Meydana git. Oradan bir adım doğuya ve bir adım güneye gitmelisin. Sırasını sen seç.'],
   [8,3,6,'İskeleden fırına en kısa yoldan git. Evin önünden geç.','İskeleden batıya doğru iki adım atınca eve ulaşırsın. Fırın evin kuzeyinde.'],
   [3,2,4,'Fırından müzeye en kısa yoldan git. Meydana uğra.','Müze, meydanın kuzeydoğusunda. Meydana varınca kalan iki yönü belirle.']
  ]
@@ -104,7 +104,7 @@ function atolyeView(kind){
   }else{
    const arr=state.route,pos=arr.at(-1)
    board.innerHTML=atSceneMap(arr,places,xy)
-   read.innerHTML='<b>Şu an '+at(pos)+' · '+(arr.length-1)+' adım</b><br>'+(arr.length>1?routeText(arr):'Her ok seni bir sokak ilerletir.')+
+   read.innerHTML='<b>Bulunduğun yer · '+at(pos)+' · '+(arr.length-1)+' adım</b><br>'+(arr.length>1?routeText(arr):'Her ok seni bir sokak ilerletir.')+
     (arr.length===10?'<br>Dokuz adım attın. Geri alabilir veya başa dönebilirsin.':'')
    get('.atClear').disabled=get('.atUndo').disabled=arr.length===1
    task.querySelectorAll('[data-step]').forEach(b=>{
@@ -151,7 +151,7 @@ function atolyeView(kind){
   feedback()
  }
  function feedback(){
-  const message=geo?['Üç kenarın her biri 6 birim. Bu bir eşkenar üçgen.','İki kenarı eşit olan bu üçgen ikizkenardır.','Kenar uzunluklarının üçü de farklı. Bu bir çeşitkenar üçgen.','Tek kesişim noktası iki merkez arasındadır. A, B ve C aynı doğru üzerinde olduğu için üçgen oluşmaz.','Yarıçapların toplamı 6’dan küçük olduğu için çemberler birbirine ulaşamaz.','Yarıçapların farkı 6’dan büyük. Küçük çember tamamen içeride kalır.'][state.n]:
+  const message=geo?['Üç kenarın her biri 6 birim. Bu bir eşkenar üçgen.','İki kenarı eşit olan bu üçgen ikizkenardır.','Üç kenarın da uzunluğu farklı. Bu bir çeşitkenar üçgen.','Tek kesişim noktası iki merkez arasındadır. A, B ve C aynı doğru üzerinde olduğu için üçgen oluşmaz.','Yarıçapların toplamı 6’dan küçük olduğu için çemberler birbirine ulaşamaz.','Büyük yarıçaptan küçük yarıçapı çıkarınca 6’dan büyük bir sayı elde edersin. Küçük çember tamamen içeride kalır.'][state.n]:
    'Ulaştığın yer '+at(state.route.at(-1))+'. '+state.route.slice().reverse().map(at).join(' → ')+' yoluyla geri dönebilirsin.'
   get('.atControls').hidden=true
   get('.atResponse').innerHTML='<strong>Başardın!</strong> '+message

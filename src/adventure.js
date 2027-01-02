@@ -128,6 +128,11 @@ const adventure=(()=>{
  const rand=n=>Math.floor(Math.random()*n)
  const pick=a=>a[rand(a.length)]
  const shuffle=items=>choiceMix(items.slice())
+ function scramble(items){
+  const mixed=shuffle(items)
+  if(mixed.every((v,j)=>v===items[j]))mixed.push(mixed.shift())
+  return mixed
+ }
  const out=words=>`<div class="advTrail">${words.map(w=>'<span>'+w+'</span>').join('')}</div>`
  const isCorrect=(a,b)=>String(a)===String(b)
  // Each round can ask for a chain of taps, a changing set of prompts, or a single choice.
@@ -145,9 +150,9 @@ const adventure=(()=>{
  }
  function moon(i){
   const phases=['Yeni ay','İlk dördün','Dolunay','Son dördün'],a=i%4,b=(a+1)%4
-  return task('Kuzey yukarıda. Bu gözlemden yaklaşık bir hafta sonra hangi ana evreyi görebilirsin?',shuffle(phases),[phases[b]],
-   'Ana evreleri sırala. Yeni ay, ilk dördün, dolunay ve son dördün birbirini izler.',
-   'Bu kartta '+phases[a].toLocaleLowerCase('tr')+' var. Sıradaki ana evre '+phases[b].toLocaleLowerCase('tr')+'.','',phaseStrip('A',[[2,1,0,-1][a]]).replace(' style="--sheet-ratio:undefined"',''))
+  return task('Şemadaki evreden yaklaşık bir hafta sonra Ay hangi ana evreye geçer?',shuffle(phases),[phases[b]],
+   'Kuzey üstteyken ilk dördünde sağ yarı, son dördünde sol yarı aydınlık görünür. Evrelerin döngüsünü düşün.',
+   'Şemada '+phases[a].toLocaleLowerCase('tr')+' gösteriliyor. Sıradaki ana evre '+phases[b].toLocaleLowerCase('tr')+'.'+(a===0||b===0?' Yeni ayda Ay’ın aydınlık yüzü Dünya’dan görünmez. Koyu daire bu durumu temsil eder.':''),'',phaseStrip('A',[[2,1,0,-1][a]]).replace(' style="--sheet-ratio:undefined"',''))
  }
  const cellData=[
   ['Besin üretmek için ışık enerjisini kullanan yapıyı bul.','Kloroplast','Yeşil renk maddesi taşıyan organelleri incele.','Yeşil, taralı ovaller kloroplasttır.'],
@@ -157,12 +162,19 @@ const adventure=(()=>{
  ]
  function cells(i){
   const [prompt,answer,hint,why]=cellData[i%4]
-  const coords=[[45,34],[43,76],[109,76],[135,123]]
+  // Keep the numbers off the organelles. Lines end inside each target.
+  const coords=[[16,34,81,34],[16,76,79,76],[252,90,176,90],[252,123,171,123]]
   const order=shuffle([0,1,2,3])
-  const labels=order.map((v,j)=>figGroup(...coords[v],'<circle r="10" stroke="#102c45" fill="white" stroke-width="1.5"/>'+words(0,5,j+1,14))).join('')
-  const drawing=cellPair().split('<g data-cell="cheek">')[0]+'</g>'+labels+'</svg>'
-  const fig=drawing.replace('386 171','196 152').replace(/aria-label="[^"]*"/,'aria-label="'+order.map((v,j)=>(j+1)+'. '+['Yeşil taralı oval','Mor daire','Geniş mavi bölme','Turuncu kıvrımlı şekil'][v]).join('. ')+'"')
-  return task(prompt,[1,2,3,4],[order.indexOf(i%4)+1],hint,why,'cell',fig)
+  const labels=order.map((v,j)=>{
+   const [x,y,tx,ty]=coords[v]
+   const line='<path d="M'+x+' '+y+'L'+tx+' '+ty+'"/>'
+   return '<g stroke="white" stroke-width="4">'+line+'</g><g stroke="#102c45" stroke-width="1.6">'+line+'<circle cx="'+tx+'" cy="'+ty+'" r="2" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="white"/></g>'+words(x,y+5,j+1,16)
+  }).join('')
+  const drawing=cellPair().split('<g data-cell="leaf">')[1].split('<g data-cell="cheek">')[0]
+  const alt=order.map((v,j)=>(j+1)+'. '+['Yeşil taralı oval','Mor daire','Geniş mavi bölme','Turuncu kıvrımlı şekil'][v]).join('. ')
+  const fig=svg('268 152',figPanel(268,152)+'<g transform="translate(36 0)" stroke-width="1.8">'+drawing+labels,'diagram wide',alt)
+  const n=order.indexOf(i%4)+1
+  return task(prompt,[1,2,3,4],[n],hint,n+'. '+answer+'. '+why,'cell',fig)
  }
  const wordClues=[
   ['IRMAK','Karışık harflerle oluşturacağın sözcük büyük bir akarsudur.','İlk harf noktasız I.'],
@@ -174,11 +186,11 @@ const adventure=(()=>{
  ]
  function wordsGame(i){
   const [word,clue,hint]=wordClues[i%wordClues.length]
-  return task(clue+' Harfleri sırayla seç.',shuffle([...word]),[...word],hint,'Aradığımız kelime '+word+'.','letters')
+  return task(clue+' Harfleri sırayla seç.',scramble([...word]),[...word],hint,'Aradığımız kelime '+word+'.','letters')
  }
  const errors=[
   ['Sen de geliyormusun?','geliyormusun?','geliyor musun?','Soru eki, kendinden önceki kelimeden ayrı yazılır.'],
-  ['Babam herşey için teşekkür etti.','herşey','her şey','“Şey” ayrı yazılır.'],
+  ['Babam herşey için teşekkür etti.','herşey','her şey','“Her şey” ifadesinde “şey” ayrı yazılır.'],
   ['Şimdi bir kaç fidan dikelim.','bir kaç','birkaç','“Birkaç” belirsizlik bildirirken bitişik yazılır.'],
   ['Elifde bizimle parka geldi.','Elifde','Elif de','Buradaki “de” bağlaçtır ve ayrı yazılır.'],
   ['Pazartesi günü ankaraya gidiyoruz.','ankaraya','Ankara’ya','Şehir adı büyük harfle başlar. Gelen bu ek kesme işaretiyle ayrılır.'],
@@ -196,7 +208,7 @@ const adventure=(()=>{
   const names=shuffle(['Kule','Okul','Müze','Tiyatro','Köprü','Çeşme']).slice(0,4)
   const year=1880+rand(60)
   const dates=names.map((x,i)=>(year+i*20+rand(16))+' · '+x)
-  return task('Hayalî kasabanın yapılarını en eski tarihten en yeniye doğru sırala.',shuffle(dates),dates,
+  return task('Hayalî kasabanın yapılarını yapım tarihlerine göre en eskiden en yeniye doğru sırala.',scramble(dates),dates,
    'İlk önce en küçük yılı bul. Sonra kalan yıllardan en küçük olanı seç.','Kasabanın zaman çizelgesi '+dates.map(x=>x.split(' · ')[0]).join(' → ')+'.')
  }
  function mapGame(){
@@ -234,7 +246,7 @@ const adventure=(()=>{
    ['Minik '+hero+' kaybolmuş bir kelebek gördü.','Kelebeğe çiçekli bahçenin yolunu gösterdi.','Kelebek bahçede ailesine kavuştu.']
   ]
   const n=i%3
-  return task('Masalın başlangıcını, gelişmesini ve sonunu sırayla seç.',shuffle(plots[n]),plots[n],'Kahraman önce bir sorunla karşılaşır. Sonra bir şey yapar. En son ne değişiyor?',plots[n].join(' '),'story',taleStage([['tilki','baykuş','tavşan'].indexOf(hero),rand(3),n],'adventure'))
+  return task('Masalın başlangıcını, gelişmesini ve sonunu sırayla seç.',scramble(plots[n]),plots[n],'Kahraman önce ne buluyor ya da görüyor? Sonra ne yapıyor? En son ne değişiyor?',plots[n].join(' '),'story',taleStage([['tilki','baykuş','tavşan'].indexOf(hero),rand(3),[0,1,3][n]],'adventure'))
  }
  const visits=[
   ['Fil Vakası’nda hedef alınan Kâbe’nin bulunduğu şehre git.','Mekke','Hac için gidilen şehri düşün.','Kâbe, Mekke’dedir.'],
@@ -259,8 +271,8 @@ const adventure=(()=>{
   const cards=chosen.map((ref,j)=>{
    const q=choiceQuestion(ref)
    const subject=ref.code.slice(5)
-   const tip=({mat:'Sayıları ve birimleri işaretle. Hangi bilgi eksik?',fen:'Gözlemi ve gözlemden çıkarabileceğin sonucu ayır.',eng:'Who, where veya when gibi soru sözcüklerini ara.',de:'Özneye ve onunla uyumlu fiile bak.',tur:'Her seçeneği metindeki ipuçlarıyla karşılaştır.'})[subject]||'Sorunun son cümlesini tekrar oku. Hangi seçeneği eleyebilirsin?'
-   const c=task(q.prompt,q.choices,[q.choices[q.correct]],tip,q.why,'lock',stimulus(q.fig))
+   const tip=({mat:'Sayıları ve birimleri işaretle. Senden hangi sonucu bulman isteniyor?',fen:'Gözlemi ve gözlemden çıkarabileceğin sonucu ayır.',eng:'Who, where veya when gibi soru sözcüklerini ara.',de:'Özneye ve onunla uyumlu fiile bak.',tur:'Her seçeneği metindeki ipuçlarıyla karşılaştır.'})[subject]||'Sorunun son cümlesini tekrar oku. Hangi seçeneği eleyebilirsin?'
+   const c=task(q.prompt,q.choices,[q.choices[q.correct]],tip,choiceBank[subject][ref.idx].why,'lock',stimulus(q.fig))
    c.digit=digits[j]
    return c
   })

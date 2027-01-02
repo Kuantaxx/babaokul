@@ -135,7 +135,7 @@
    }else{
     reviseMath(id,{
      source:['B merkezlinin','B merkezli çemberin yarıçapı'],
-     p1:q.parts[0].replace('gerekçeleriyle yaz.', 'bul. Çemberlerin hangi özelliğinden yararlandığını açıkla.'),
+     p1:q.parts[0].replace(/^Yarıçapları (\d+) cm ve \1 cm olan çemberlerde/, 'Her iki çemberin yarıçapı $1 cm’dir.').replace('gerekçeleriyle yaz.', 'bul. Çemberlerin hangi özelliğinden yararlandığını açıkla.'),
      a:q.a.replace('üzerindedir.','üzerindedir. Bu nedenle AC ve BC ilgili çemberlerin yarıçaplarıdır.')
     })
    }

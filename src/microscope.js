@@ -5,7 +5,7 @@ const cellParts={
  cytoplasm:['Sitoplazma','#83cbd0','Hücre zarı içindeki, çekirdeğin dışında kalan bölümdür. Pek çok yaşamsal olay burada gerçekleşir.','Organellerin çevresindeki açık renkli alanı incele.'],
  wall:['Hücre duvarı','#52983e','Hücre zarının dışında bulunur. Hücreye destek verir ve şeklinin korunmasına yardım eder.','Kalın dış tabaka ile ince zarı karşılaştır.'],
  chloro:['Kloroplast','#48ac48','Işık enerjisini kullanarak fotosentezle besin üretir.','Bu yeşil yapılar yaprak hücresinde var. Her bitki hücresinde bulunmaz.'],
- vacuole:['Koful','#28a9df','Su ve başka maddeleri depolayabilir.','Yaprak hücresindeki büyük merkezi koful ile hayvan hücresindeki küçük kofulları karşılaştır.'],
+ vacuole:['Koful','#28a9df','Su ve başka maddeleri depolayabilir.','Yaprak hücresindeki büyük merkezî koful ile hayvan hücresindeki küçük kofulları karşılaştır.'],
  mito:['Mitokondri','#f27441','Besinlerden hücrenin kullanabileceği enerjinin elde edilmesinde görev alır.','Bitki hücresinde hem mitokondri hem kloroplast bulunabilir.'],
  er:['Endoplazmik retikulum','#6466d9','Hücre içinde madde üretimi ve taşınmasında görev alan zar ağıdır.','Çekirdek çevresindeki kıvrımları incele. Bazı bölümlerinde ribozomlar bulunur.'],
  golgi:['Golgi aygıtı','#f4a72c','Bazı maddeleri düzenler, paketler ve gönderilmelerine yardım eder.','Üst üste dizilmiş yassı keseleri ve yakınlarındaki küçük paketleri bul.'],
@@ -190,6 +190,12 @@ function cellModel(plant){
  }
  return {group,markers}
 }
+// Percentage coordinates on the two static illustrations, shared with the cell game.
+// They do not depend on the camera position in the live 3D model.
+const cellMap={
+ leaf:{nucleus:[31,37],membrane:[16,48],cytoplasm:[40,30],wall:[13,54],chloro:[31,20],vacuole:[60,40],mito:[49,63],er:[23,37],golgi:[37,57],ribo:[42,50]},
+ animal:{nucleus:[40,38],membrane:[89,46],cytoplasm:[59,45],vacuole:[48,65],mito:[29,55],er:[28,37],golgi:[65,36],ribo:[53,53],lyso:[57,23],centro:[56,60]}
+}
 function mountCell(host){
  const T=Cell3
  const tool=(d)=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
@@ -206,7 +212,7 @@ function mountCell(host){
  <div class="partMenu" role="group" aria-label="Yapı seç"></div>
  <details><summary>İki hücreyi karşılaştır</summary>
  <p><b>İkisinde de</b> zar, sitoplazma ve çekirdek bulunur. Mitokondri, ribozom, endoplazmik retikulum ve Golgi aygıtı ortaktır.</p>
- <p><b>Yaprak modelinde</b> hücre duvarı, kloroplastlar ve büyük bir merkezi koful görürsün. <b>Hayvan modelinde</b> hücre duvarı ve kloroplast yoktur. Küçük kofullar, lizozom ve sentrozom gösterilmiştir.</p></details>
+ <p><b>Yaprak modelinde</b> hücre duvarı, kloroplastlar ve büyük bir merkezî koful görürsün. <b>Hayvan modelinde</b> hücre duvarı ve kloroplast yoktur. Küçük kofullar, lizozom ve sentrozom gösterilmiştir.</p></details>
  <small>Temsilî kesitlerdir. Renkler, sayılar ve boyutlar yapıları ayırt etmek için düzenlendi.</small>
  </section></div>`
  const find=sel=>host.querySelector(sel)
@@ -262,7 +268,7 @@ function mountCell(host){
    if(canvas.width!==pw||canvas.height!==ph)renderer.setSize(pw,ph,false)
    renderer.render(scene,camera)
   }
-  const [x,y]=coords(model.markers[selected])
+  const [x,y]=renderer?coords(model.markers[selected]):cellMap[plant?'leaf':'animal'][selected].map(n=>n/100)
   pointer.style.left=(x*100)+'%';pointer.style.top=(y*100)+'%'
   pointer.classList.toggle('below',y<.22)
   const pad=Math.min(pointer.querySelector('b').offsetWidth/2+5,w/2)
@@ -315,6 +321,15 @@ function mountCell(host){
  }
  function pick(e){
   const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+  if(!renderer){
+   let closest=null,limit=Math.max(17,Math.min(r.width,r.height)*.075)
+   for(const [id,[a,b]] of Object.entries(cellMap[plant?'leaf':'animal'])){
+    const delta=Math.hypot((x-a/100)*r.width,(y-b/100)*r.height)
+    if(delta<limit){closest=id;limit=delta}
+   }
+   if(closest)select(closest)
+   return
+  }
   ray.setFromCamera(new T.Vector2(2*x-1,1-2*y),camera)
   const mesh=ray.intersectObjects(model.group.children,true)[0]?.object
   if(mesh) select(mesh.userData.part)

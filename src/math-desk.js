@@ -48,7 +48,7 @@ function mathDesk(topic='kesir'){
  const banner=(text,hint='')=>`<div class="mdValue">${text}</div>${hint?'<small>'+hint+'</small>':''}`
  function fractions(){
   const [goal,total]=[[3,8],[2,5],[5,6],[1,4],[7,10],[2,3]][round%6]
-  let n=4,p=1
+  let n=4,p=0
   const paint=setup('Dilim ustası',`Bir bütünün ${total} eş parçasından ${goal} tanesini boya.`,range('total','Dilim sayısı',2,12,n)+range('part','Boyalı dilimler',0,n,p),
    'Payda eş parçaların sayısını, pay seçtiğin parçaların sayısını gösterir.',()=>{
    n=read('total')
@@ -56,7 +56,7 @@ function mathDesk(topic='kesir'){
    p=read('part')
    const point=i=>[200+117*Math.sin(i*2*Math.PI/n),140-117*Math.cos(i*2*Math.PI/n)].join(' ')
    const slices=drawSeries(n,i=>`<path data-slice="${i}" d="M200 140L${point(i)}A117 117 0 0 1 ${point(i+1)}Z" fill="${i<p?'#16b79e':'#fff'}" stroke="#193f61"/>`)
-   return art('<circle cx="200" cy="140" r="125" stroke="#ffc649" stroke-width="8"/>'+slices,p+' boyalı, '+n+' eş dilim')+banner(p+' / '+n,'Bir dilime dokunarak da seçebilirsin.')
+   return art('<circle cx="200" cy="140" r="125" stroke="#ffc649" stroke-width="8"/>'+slices,p+' boyalı, '+n+' eş dilim')+banner(p+' / '+n,'Bir dilime dokunursan ilk dilimden o dilime kadar boyanır.')
   },()=>message(n===total&&p===goal,n!==total?'Önce bütünü kaç parçaya bölmen gerektiğine bak.':p===goal?'Evet! '+p+' parça boyalı, '+(n-p)+' parça boş.':'Dilim sayın doğru. Boyalı parçaları yeniden say.'))
   get('.mdStage').onclick=e=>{if(e.target.dataset.slice!=null){get('#mdpart').value=+e.target.dataset.slice+1;paint()}}
  }
@@ -65,7 +65,7 @@ function mathDesk(topic='kesir'){
   const at=(a,r)=>[200+r*Math.cos(a*Math.PI/180),233-r*Math.sin(a*Math.PI/180)]
   let a=42
   const paint=setup('Kolu döndür',`Sağdan başlayarak ${target}° büyüklüğünde bir açı oluştur.`,range('angle','Açı kolu',0,180,a),
-   'Hareketli kolu sağdaki sıfırdan yukarıya doğru çevir. Her kısa çizgi bir derecedir.',()=>{
+   'Hareketli kolu sağdaki sıfırdan yukarıya doğru çevir. Ardışık iki çizgi arasındaki açı bir derecedir.',()=>{
    a=read('angle')
    const scale=drawSeries(181,i=>`<path d="M${at(i,184)}L${at(i,i%10===0?165:i%5===0?170:177)}" stroke-width="${i%5?1:2}"/>`)
    const tags=drawSeries(7,i=>{const [x,y]=at(30*i,144);return words(x,y+5,i*30+'°',16)})
@@ -98,10 +98,10 @@ function mathDesk(topic='kesir'){
   const max=9999999,n=1234567+round*37243%8000000
   let pos=round%7
   const names=['birler','onlar','yüzler','binler','on binler','yüz binler','milyonlar']
-  const paint=setup('Basamak makinesi','Sayıdaki bir rakama dokun. Seçtiğin rakamın basamak değerini yaz.',number('value','Basamak değeri',max),
+  const paint=setup('Basamak makinesi','Sayıdaki bir rakama dokun. Seçtiğin rakamın basamak değerini yalnızca rakamlarla yaz.',number('value','Basamak değeri',max),
    'Rakamı, bulunduğu basamağın birimiyle çarp. Örneğin onlar basamağındaki 8’in değeri 80’dir.',()=>{
     const tags=[...String(n)].map((c,i)=>`<button type="button" data-place="${6-i}" aria-label="${names[6-i]} basamağı ${c}" aria-pressed="${pos===6-i}">${c}</button>`).join('')
-    return '<div class="mdDigits">'+tags+'</div>'+banner(names[pos]+' basamağı','Birim '+format(10**pos))
+    return '<div class="mdDigits">'+tags+'</div>'+banner(names[pos]+' basamağı','Basamak birimi '+format(10**pos))
    },()=>{
     const digit=Math.floor(n/10**pos)%10,valid=read('value')===digit*10**pos
     message(valid,valid?'Doğru! '+digit+' × '+format(10**pos)+' = '+format(digit*10**pos):'Seçtiğin rakam ile basamağın birimini çarpmayı dene.')
@@ -138,8 +138,8 @@ function mathDesk(topic='kesir'){
   pageBox.innerHTML=`<div class="mdStage"></div><form novalidate><h2>Nerede hata yaptım?</h2><p>İşlemini yaz veya defterinden aktar. Her satırda bir eşitlik olsun. İlk hatalı adımı birlikte bulalım.</p>
   <label>İşlem adımların<textarea rows="5" maxlength="500" autocomplete="off" spellcheck="false" placeholder="24 × 5 = 120&#10;120 − 8 = 112"></textarea></label>
   <div class="row"><button class="primary" type="submit">Adımlarımı kontrol et</button><button type="button" class="btn mdNext">Örnek yükle</button></div>
-  <p class="mdFeedback" role="status"></p><small>Her satırın hesabı ayrı kontrol edilir. 0 ile 9.999 arasındaki doğal sayılarla çalış. Bölmede sonuç tam sayı olmalı.</small></form>`
-  const demo=[['24 × 5','Önce 10 ile çarp, sonra ikiye böl.','24 × 10 = 240','240 ÷ 2 = 120'],['38 × 9','10 katından bir tane çıkar.','38 × 10 = 380','380 − 38 = 342'],['89 + 46','İlk sayıyı 90’a tamamla.','89 + 1 = 90','46 − 1 = 45','90 + 45 = 135']]
+  <p class="mdFeedback" role="status"></p><small>Her satırın hesabı ayrı kontrol edilir. İşleme giren sayılar 0 ile 9999 arasında olsun. Sonuç en çok sekiz basamaklı olabilir. Bölmede sonuç tam sayı olmalı.</small></form>`
+  const demo=[['24 × 5','Önce 10 ile çarp, sonra ikiye böl.','24 × 10 = 240','240 ÷ 2 = 120'],['38 × 9','38’in 10 katından 38 çıkar.','38 × 10 = 380','380 − 38 = 342'],['89 + 46','İlk sayıyı 90’a tamamla.','89 + 1 = 90','46 − 1 = 45','90 + 45 = 135']]
   function load(){
    const [name,tip,...parts]=demo[round%demo.length]
    get('.mdStage').innerHTML='<strong>Kolay yol</strong>'+banner(name,tip)+'<div class="mdSteps">'+parts.join(nl)+'</div>'

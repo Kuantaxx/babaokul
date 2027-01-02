@@ -21,19 +21,19 @@ function baseFields(q){
  switch(q.id){
  case 0:return scene(baseOrbit(q),'Kesikli çizgi başlangıç konumudur. Modelde evreler gösterilmez.')+
   choices(0,'Kaç çeyrek tur döndürürsün?',['0','1','2','3'])+choices(1,'Dönme ve dolanma süreleri nasıl?',['Dönme daha kısa','Eşit','Dönme daha uzun'])
- case 1:return scene(`<div class="baseLens">${photo(q.from)}</div>`,'Dünya’dan görünüm · Kuzey yukarıda')+
+ case 1:return scene(`<div class="baseLens">${photo(q.from)}</div>`,'Dünya’dan görünüm · Kuzey yukarıda. Karanlık bölüm, kolay fark edilmesi için hafifçe aydınlatıldı.')+
   choices(0,'Bugün hangi evre?',q.names)+`<div class="baseGroup"><strong>Yaklaşık ${q.delay} hafta sonra</strong><div class="basePhotos">${q.cards.map(n=>`<button type="button" data-slot="1" data-item="${n}" aria-pressed="false">${photo(n)}</button>`).join('')}</div></div>`
  case 2:return order(baseFaces,j=>j===2?'<i class="baseSun"></i>':photo(j?'moon':'earth'))+
   choices(3,baseFaces[q.body]+(q.body===2?' nasıl döner?':q.body===1?' hangi gezegenin çevresinde dolanır?':' hangi yıldızın çevresinde dolanır?'),q.motion)+'<small>Resimler aynı boyutta gösterilir. Sıralamayı gerçek çaplara göre yap.</small>'
  case 3:return scene(baseGauges(q),'Her aracın kendi ölçeğinde aralıklar eşittir.')+
   `<div class="portPair">${numeric(0,'A (N)')}${numeric(1,'B (N)')}</div>`+choices(2,q.target+' N için hangi araç?',['A','B'])
  case 4:return scene(baseFlight(q))+'<div class="portPair">'+numeric(0,'Kütle (kg)')+numeric(1,'Ağırlık (N)')+'</div>'
- case 5:return scene(baseRace(q),'Temsili hareket · Ölçüm sonuçları deney sonunda görünür.')+
+ case 5:return scene(baseRace(q),'Temsilî hareket · Ölçüm sonuçları deney sonunda görünür.')+
   '<button type="button" class="primary" id="baseRun">Deneyi başlat</button><div class="baseData" role="status"></div><strong>En az dirençten en çoğa doğru seç.</strong>'+
   order({A:'A',B:'B',C:'C'},()=>'')+choices(3,'Deneyde neyi değiştirdin?',q.controls)
  case 6:{
-  const loc=q.leaf?{nucleus:[9,47],chloro:[9,16],mito:[91,77]}:{nucleus:[91,29],mito:[9,69],vacuole:[9,20]}
-  const coords=q.leaf?{nucleus:[35,38],chloro:[31,20],mito:[49,61]}:{nucleus:[43,39],mito:[32,55],vacuole:[28,33]}
+  const loc=q.leaf?{nucleus:[9,47],chloro:[9,16],mito:[91,77]}:{nucleus:[91,29],mito:[9,69],vacuole:[51,88]}
+  const coords=cellMap[q.leaf?'leaf':'animal']
   const colors={nucleus:'Mor küre',chloro:'Yeşil oval',mito:'Turuncu kıvrımlı yapı',vacuole:'Açık mavi kese'}
   return scene(`<div class="baseCell"><img src="${labTextures[q.leaf?'leaf':'animal']}" alt="Hücre kesiti"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${q.parts.map((x,i)=>{
    const [a,b]=coords[x],[bx,by]=loc[x]

@@ -1,10 +1,10 @@
 // Both explorations use the same local progress and subject codes as the earlier experiments.
 const cellChallenges=[
  ['İki hücrede de bulunan ve maddelerin giriş çıkışını düzenleyen yapı hangisi?',['Hücre duvarı','Hücre zarı','Çekirdek'],1,'İki modelin dış sınırını incele. Bitkide duvarın hemen iç tarafına bak.','Hücre zarı madde geçişini düzenler. Bitki hücresinde de zar vardır.'],
- ['Bir yaprak hücresinde ışık kullanarak besin üretmeye hangi organel yardım eder?',['Kloroplast','Koful','Mitokondri'],0,'Yeşil organelleri incele.','Kloroplastta fotosentez yapılır. Kök hücrelerinin çoğunda kloroplast bulunmaz.'],
- ['İki hücrede de besinlerden kullanılabilir enerji elde edilmesinde hangi organel görevlidir?',['Kloroplast','Golgi aygıtı','Mitokondri'],2,'Turuncu, kıvrımlı yapıları iki modelde de ara.','Hem bitki hem hayvan hücresinde mitokondri bulunur.'],
+ ['Yeşil bir yaprak hücresinde fotosentez hangi organelde gerçekleşir?',['Kloroplast','Koful','Mitokondri'],0,'Yeşil organelleri incele.','Kloroplastta fotosentez yapılır. Bitkilerin toprak altında kalan köklerindeki hücrelerin çoğunda kloroplast bulunmaz.'],
+ ['İki hücrede de besinlerden kullanılabilir enerji elde edilmesinde hangi organel görevlidir?',['Kloroplast','Golgi aygıtı','Mitokondri'],2,'Turuncu, kıvrımlı yapıları iki modelde de ara.','İncelediğin iki hücrede de mitokondri bulunur.'],
  ['Bu iki modelden hangisinde büyük bir merkezî koful görülüyor?',['Hayvan hücresinde','Yaprak hücresinde','İkisinde de'],1,'Açık mavi bölümlerin kapladığı alanı karşılaştır.','Olgun bir yaprak hücresinde büyük bir merkezî koful, hayvan modelinde küçük kofullar görülür.'],
- ['Bir öğrenci bitki hücresinde duvar bulunduğu için zarı kaldırdı. Modeli nasıl düzeltmeli?',['Duvarın içine zarı eklemeli','Duvarı kaldırmalı','Zarı duvarın dışına koymalı'],0,'En dıştaki destek tabakası ile madde geçişini düzenleyen yapıyı ayır.','Hücre duvarı zarın dışındadır. Bu iki yapının görevleri farklıdır.']
+ ['Bir öğrenci bitki hücresinde duvar bulunduğu için zarı kaldırdı. Modeli nasıl düzeltmeli?',['Duvarın hemen iç tarafına zarı yerleştirmeli','Duvarı kaldırmalı','Zarı duvarın dışına koymalı'],0,'En dıştaki destek tabakası ile madde geçişini düzenleyen yapıyı ayır.','Hücre duvarı zarın dışındadır. Bu iki yapının görevleri farklıdır.']
 ]
 const moonChallenges=[
  ['Yeni aydan yaklaşık bir hafta sonra hangi ana evre görülür?',['Dolunay','Son dördün','İlk dördün'],2,'Zaman çizgisinde 7. günün yakınına git.','İlk dördünde Dünya’dan görülen Ay diskinin yaklaşık yarısı aydınlıktır.'],

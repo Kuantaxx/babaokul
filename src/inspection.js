@@ -58,6 +58,23 @@ function reviewDetails(k){
  <label><input type="checkbox"> Yalnızca düzenlenenleri göster</label>
  <div tabindex="0" role="region" aria-label="İnceleme notları">${notes}</div><p hidden>Bu derste değişiklik yapılmadı.</p></details>`
 }
+function bookletDownloads(){
+ const bundles=[
+  ['A ve B',''],['C · Bağlam temelli','Baglam-'],['D · Alternatif','Alternatif-'],
+  ['E · Yazılıya hazırlık','E-Kitapcigi-'],['F · Yeni deneme','F-Kitapcigi-'],
+  ['Matematik · G, H, I ve J','Matematik-G-H-I-J-'],
+  ['Masal ve Destanlarımız · A–F','Masal-ve-Destanlarimiz-'],
+  ['Din Kültürü, Almanca ve Siyer','Din-Almanca-Siyer-'],
+  ['Matematik, Almanca ve Siyer · E','Matematik-Almanca-Siyer-E-']
+ ]
+ const base=location.protocol==='file:'?familyUrl:'./'
+ return `<details class="panel pdfBooks" id="kitapciklar"><summary>PDF kitapçıkları ve cevap anahtarları</summary>
+ <p>İlk beş sette sekiz ders yer alıyor. Masal ve Destanlarımız ayrı bir sette. Son iki set, seçili derslerin aynı denemelerini bir araya getiriyor.</p>
+ ${bundles.map(([label,prefix])=>`<article><strong>${label}</strong><div class="row">
+ ${link(base+prefix+'Denemeler.pdf','Sorular')}
+ ${link(base+prefix+'Cevap-Anahtarlari.pdf','Cevap anahtarı')}</div></article>`).join('')}
+ </details>`
+}
 function inspectionView(selected=''){
  const rows=testInventory(),valid=rows.every(row=>row.n>0&&row.ok===row.n)
  const changes=[
@@ -71,6 +88,7 @@ function inspectionView(selected=''){
  <div class="row spread">${btn('testList',icon('back')+'Testler','link')}${btn('parent','Veli paneli','link')}</div>
  ${pageHeading('ideas','Soru inceleme raporu','Bir ders seçerek soruları ve çözümleri sınav kaydı oluşturmadan inceleyebilirsiniz.')}
  <p id="formatStatus" role="status" class="${valid?'':'checkNeeded'}">${valid?'Biçim kontrolünde eksik bulunmadı.':'Kontrol gereken dersler aşağıda işaretlendi.'}</p>
+ ${bookletDownloads()}
  <details class="panel"><summary>Hangi kontroller yapıldı?</summary>
  <p>Otomatik kontrol, soru metninin tekrarlanıp tekrarlanmadığına, seçeneklerin farklı olmasına, cevap anahtarına ve açıklamaya bakar. Bu kontrol tek başına bilimsel doğruluğu göstermez.</p>
  <p>Yapay zekâ ajanları yazılı, test ve kısa tekrar sorularını tek tek konu doğruluğu, dil ve yaş düzeyi açısından inceledi. Her dersin altında inceleme notlarını bulabilirsiniz. Notlarda yanıtlar da yer alabilir. Bu çalışma insan uzman veya MEB onayı içermez.</p></details>
@@ -82,6 +100,11 @@ function inspectionView(selected=''){
  <div id="inspectionRows">${rows.map(({k,n,ok})=>`<details class="panel reviewCourse" data-course="${k}"><summary>${courseName(k)}<small>${!n||ok!==n?'Kontrol gerekli':'Soruları ve çözümleri aç'}</small></summary><div class="sample"></div></details>`).join('')}</div>
  <p id="reviewEmpty" hidden>Bu adla eşleşen ders bulunamadı.</p>
  ${btn('testList','Testlere git'+icon('arrow'),'primary')}</section>`)
+ if(location.hash==='#kitapciklar'){
+  const panel=$('#kitapciklar')
+  panel.open=true
+  panel.scrollIntoView({block:'start'})
+ }
  const entries=[...main.querySelectorAll('.reviewCourse')]
  for(const el of entries){
   const k=el.dataset.course

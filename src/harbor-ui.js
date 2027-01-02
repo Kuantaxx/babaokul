@@ -18,12 +18,12 @@ function portDrawing(q,values){
   ${label(left-16,131,q.a+'°')}${label(left+scale+16,131,q.b+'°')}${label(x,y-7,(values[0]||'?')+'°')}`,`Üçgen yelkenin alt açıları ${q.a} ve ${q.b} derece. Tepe açısı aranıyor.`)
  }
  if(q.id===2){
-  const scale=104/q.d,X=x=>128+x*scale,Y=y=>161-y*scale
+  const scale=88/q.d,X=x=>136+x*scale,Y=y=>120-y*scale
   const j=q.names.indexOf(values[0]),point=q.points[j]
-  return wrap(`<circle cx="128" cy="161" r="${scale*q.r}" fill="#36c9c41c" stroke="#047d83" stroke-width="2"/>
-  <circle cx="232" cy="161" r="${scale*q.s}" fill="#9261e91c" stroke="#7547cd" stroke-width="2"/>
-  <path d="M128 161H232${point?'L'+X(point[0])+' '+Y(point[1])+'Z':''}" stroke="#193f69" stroke-width="3" fill="#ffbe4466"/>
-  ${[[0,0],[q.d,0],...q.points].map(([x,y],i)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="${i===j+2&&j!==-1?'#e14d20':'#103859'}"/>${label(X(x),Y(y)+(i<2?24:-12),['A','B',...q.names][i])}`).join('')}`,`Çemberlerin üst kısmı. A ve B merkez. ${q.points.map(([x],i)=>q.names[i]+(x===0?' yalnız A merkezli çemberde':x===q.d?' yalnız B merkezli çemberde':' iki çemberin üzerinde')).join('. ')}.`,201)
+  return wrap(`<circle cx="136" cy="120" r="${scale*q.r}" fill="#36c9c41c" stroke="#047d83" stroke-width="2"/>
+  <circle cx="224" cy="120" r="${scale*q.s}" fill="#9261e91c" stroke="#7547cd" stroke-width="2"/>
+  <path d="M136 120H224${point?'L'+X(point[0])+' '+Y(point[1])+'Z':''}" stroke="#193f69" stroke-width="3" fill="#ffbe4466"/>
+  ${[[0,0],[q.d,0],...q.points].map(([x,y],i)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="${i===j+2&&j!==-1?'#e14d20':'#103859'}"/>${label(X(x),Y(y)+(i<2?24:-12),['A','B',...q.names][i])}`).join('')}`,`A ve B merkezli iki çember. Üstte işaretlenen adaylar. ${q.points.map(([x],i)=>q.names[i]+(x===0?' yalnız A merkezli çemberde':x===q.d?' yalnız B merkezli çemberde':' iki çemberin üzerinde')).join('. ')}.`,224)
  }
  if(q.id===5||q.id===6){
   const fence=q.id===5,w=fence?+values[0]:q.w,h=fence?+values[1]:q.h
@@ -52,12 +52,12 @@ function portFields(q,v){
  switch(q.id){
  case 0:return ['Kayalıkları aydınlatmak için çokgen olan bütün şekilleri seç.',`<div class="portShapes">${q.shapes.map((n,i)=>`<button type="button" data-shape="${i}" aria-pressed="${v.includes(String(i))}"><span>${String.fromCharCode(65+i)}</span>${portShape(n,q.spin)}</button>`).join('')}</div>`]
  case 1:return ['Yelkenin eksik açısını bul. Üçgeni açılarına göre sınıflandır.',num(0,'Tepe açısı (°)',3)+chips(1,q.types,'Üçgen türü')]
- case 2:return [`AB = ${q.d} cm. A merkezli çemberin yarıçapı ${q.r} cm, B merkezlinin ${q.s} cm. İki çemberin ortak noktasını seç. Oluşan üçgenin kenarlarını karşılaştır.`,chips(0,q.names,'Üçüncü köşe')+chips(1,q.types,'Kenarlarına göre üçgen')]
- case 3:return ['Sandığı açmak için söylenen sayıyı kur. Kartlara soldan sağa sırayla dokun.',`<blockquote>${q.words}</blockquote><div class="portSlots">${['Milyar','Milyon','Bin','Birler'].map((name,i)=>`<span>${name}<b>${v[i]||'—'}</b></span>`).join('')}</div>
+ case 2:return [`A ve B merkezleri arasındaki uzaklık ${q.d} cm. A merkezli çemberin yarıçapı ${q.r} cm, B merkezli çemberin yarıçapı ${q.s} cm. K, L ve M arasından iki çemberin de üzerinde olan noktayı seç. Bu noktayla A ve B’nin oluşturduğu üçgenin kenarlarını karşılaştır.`,chips(0,q.names,'Üçüncü köşe')+chips(1,q.types,'Kenarlarına göre üçgen')]
+ case 3:return ['Sandığı açmak için okunuşu verilen sayıyı oluştur. Kartlara soldan sağa sırayla dokun.',`<blockquote>${q.words}</blockquote><div class="portSlots">${['Milyar','Milyon','Bin','Birler'].map((name,i)=>`<span>${name}<b>${v[i]||'—'}</b></span>`).join('')}</div>
  <div class="portChips">${q.blocks.map(s=>`<button type="button" data-block="${s}" ${v.includes(s)||v.length===q.answer.length?'disabled':''}>${s}</button>`).join('')}<button type="button" data-undo ${v.length?'':'disabled'}>Geri al</button></div>`]
  case 4:return [q.ask,`<p>İki adım için işlem işaretlerini seç.</p><div class="portOperation">${q.l} ${chips(0,ops,'İlk işlem')} ${q.h}</div><div class="portOperation">İlk sonuç ${chips(1,ops,'İkinci işlem')} ${q.j}</div>${num(2,'Sonucum')}`]
- case 5:return [`Kıyıdaki dikdörtgen bahçenin çevresine ${q.perimeter} m çit döşe. Uzun kenar, kısa kenardan ${q.diff} m daha uzun olmalı. İki kenarı ayarla.`,step(0,'Uzun kenar')+step(1,'Kısa kenar')]
- case 6:return ['Her taş 1 dm² yer kaplıyor. Panonun tamamının alanını bul. Sağ alttaki boşluğu doldurmak için kaç taş gerek?',`<div class="portPair">${num(0,'Tüm alan (dm²)')}${num(1,'Eksik taş sayısı')}</div>`]
+ case 5:return [`Kıyıdaki dikdörtgen bahçenin çevresi ${q.perimeter} m olmalı. Uzun kenar, kısa kenardan ${q.diff} m daha uzun olmalı. İki kenarı ayarla.`,step(0,'Uzun kenar')+step(1,'Kısa kenar')]
+ case 6:return ['Pano dikdörtgen biçiminde. Her kare taş 1 dm² yer kaplıyor. Boşluk dâhil tüm panonun alanını bul. Sağ alttaki boşluğu doldurmak için kaç taş gerek?',`<div class="portPair">${num(0,'Tüm alan (dm²)')}${num(1,'Eksik taş sayısı')}</div>`]
  }
 }
 function portValid(s,routes=portRoutes){
@@ -201,8 +201,9 @@ function gameHub(route,fen,deep=false){
   }
   tools.oninput=e=>{
    if(e.target.dataset.number==null)return
-   v[e.target.dataset.number]=e.target.value=e.target.value.replace(/\D/g,'')
-   note.textContent=''
+   const input=e.target.value.trim(),valid=/^\d*$/.test(input)
+   v[e.target.dataset.number]=valid?input:''
+   note.textContent=valid?'':'Yalnızca rakam kullan. İşaret veya birim ekleme.'
    remember();if(id===1||id===8)update()
   }
   tools.onclick=e=>{
@@ -227,13 +228,14 @@ function gameHub(route,fen,deep=false){
   $('#portSolve').onsubmit=e=>{
    e.preventDefault()
    if(t.solved)return
+   if([...tools.querySelectorAll('[data-number]')].some(input=>!/^[0-9]*$/.test(input.value.trim()))){note.textContent='Yalnızca rakam kullan. İşaret veya birim ekleme.';return}
    const missing=id===0||id===12?!v.length:q.answer.some((_,j)=>!v[j])
    if(missing){note.textContent='Önce bütün seçimlerini tamamla.';return}
    const clean=v.map(x=>id!==3&&/^\d+$/.test(x)?String(+x):x)
    const bad=q.answer.findIndex((x,j)=>x!==clean[j])
    if(bad>=0||clean.length!==q.answer.length){
     support()
-    note.textContent=id===12?'İki iskelede de çevreyi kontrol et.':id===10?'İlk rakama ve sıralamaya tekrar bak.':id===0?'Seçtiğin şekillerden biri uygun değil ya da bir şekil eksik.':id===5?'Çevreyi, kenar farkını ve uzun kenarın yerini kontrol et.':id===3?['Milyar','Milyon','Bin','Birler'][bad]+' bölüğünü kontrol et.':id===4?['İlk işlem işaretine tekrar bak.','İkinci işlem işaretine tekrar bak.','İşaretler doğru. Sonucu yeniden hesapla.'][bad]:bad===0?'İlk yanıtına yeniden bak.':'İlk yanıtın doğru. İkinciyi yeniden dene.'
+    note.textContent=id===12?'İki iskelede de çevreyi kontrol et.':id===10?'İlk rakama ve sıralamaya tekrar bak.':id===0?'Seçtiğin şekillerden biri uygun değil ya da bir şekil eksik.':id===5?'Çevreyi, kenar farkını ve uzun kenarın yerini kontrol et.':id===3?['Milyarlar','Milyonlar','Binler','Birler'][bad]+' bölüğünü kontrol et.':id===4?['İlk işlem işaretine tekrar bak.','İkinci işlem işaretine tekrar bak.','İşaretler doğru. Sonucu yeniden hesapla.'][bad]:bad===0?'İlk yanıtına yeniden bak.':'İlk yanıtın doğru. İkinciyi yeniden dene.'
     note.scrollIntoView({block:'nearest'})
     return
    }

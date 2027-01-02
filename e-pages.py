@@ -8,6 +8,7 @@ focus='--focus' in sys.argv
 if focus:subjects=[subjects[1], subjects[6], subjects[7]]
 prefix='Din-Almanca-Siyer-' if focus else 'E-Kitapcigi-'
 def books(lesson):
+    if "--math-extra" in sys.argv:return "GHIJ"
     if '--masal' in sys.argv:return 'EFABCD'
     if not focus:return 'F' if is_f else 'E'
     return 'ECD' if lesson.startswith('Din') else 'CDAB'
@@ -21,6 +22,9 @@ if is_f:
 if '--masal' in sys.argv:
     subjects=[('Masal ve Destanlarımız',3)]
     prefix='Masal-ve-Destanlarimiz-'
+if '--math-extra' in sys.argv:
+    subjects=subjects[:1]
+    prefix='Matematik-G-H-I-J-'
 expected=[]
 for k,n in subjects:
     for i in range(n):
@@ -29,7 +33,7 @@ numbers=[]
 for src,dest in [('questions','Denemeler'),('keys','Cevap-Anahtarlari')]:
     reader=PdfReader(base/('.'+src+'.pdf'))
     pages=[p.extract_text().replace('çalı ş ma', 'çalışma') for p in reader.pages]
-    starts=[i for i,s in enumerate(pages) if '5. sınıf · 1. dönem' in s and re.search(r'(Senaryo \d+|Ek çalışma) · [ABCDEF]',s.split('\n')[0])]
+    starts=[i for i,s in enumerate(pages) if '5. sınıf · 1. dönem' in s and re.search(r'(Senaryo \d+|Ek çalışma) · [ABCDEFGHIJ]',s.split('\n')[0])]
     print(src,len(pages),len(starts),flush=True)
     assert len(starts)==len(expected) and starts[0]==0,starts
     starts.append(len(pages))

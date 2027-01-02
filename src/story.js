@@ -14,7 +14,8 @@ function taleStage([hero,place,problem],id="current"){
  const token=[
   '<path d="M0-37L11-12L39-10L18 9L24 36L0 21L-24 36L-18 9L-39-10L-11-12Z" fill="#ffdc66"/><path stroke="#fffceb" stroke-width="6" d="M-15-6L-6-8L0-21"/>',
   '<path fill="#ffe38c" fill-rule="evenodd" d="M-6-3a21 21 0 1 1 12 0V18H18V32H-6ZM0-13a10 10 0 1 0 0-20a10 10 0 1 0 0 20"/>',
-  '<path fill="#f39ca4" d="M0 31Q-74-7-25-19Q-9-50 10-23Q47-26 37 3Z"/><path stroke-width="4" fill="none" d="M-6 24L-24-18M0 24L10-24M6 24L26-11"/>'
+  '<path fill="#f39ca4" d="M0 31Q-74-7-25-19Q-9-50 10-23Q47-26 37 3Z"/><path stroke-width="4" fill="none" d="M-6 24L-24-18M0 24L10-24M6 24L26-11"/>',
+  '<g data-token="butterfly">'+[1,-1].map(d=>'<g transform="scale('+d+' 1)"><path fill="#ffab59" d="M0 0C25-47 54-31 25 3Q43 32 16 29Q5 27 0 0Z"/><circle fill="#fff1b7" cx="22" cy="-12" r="6"/><circle fill="#bd6ed5" cx="18" cy="15" r="5"/><path fill="none" d="M0-9Q3-18 10-22"/></g>').join('')+'<ellipse rx="4" ry="16" fill="#552c61"/></g>'
  ][problem]
  return `<svg class="taleStage" aria-hidden="true" viewBox="0 0 480 270"><defs><linearGradient id="taleLight${id}" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs>
  <rect fill="url(#taleLight${id})" width="480" height="270"/>
@@ -138,10 +139,10 @@ function valueCards(book,header){
    ['İstikrar','Yardımlaşma','Adalet'],0,['Okuduğu kitap kısa.','Arkadaşıyla iş bölümü yapıyor.','Bir davranışı günler boyunca sürdürüyor.'],2,'Her akşam ifadesine dikkat et.','Süreklilik iki alışkanlığın ortak yönü. Sen hangi küçük adımı her gün atabilirsin?'],
   ['Bir selam','Hz. Muhammed karşılaştığı çocuklara selam verir, nasıl olduklarını sorardı.',
    ['Eşyayı koruma','Zamanı planlama','Çocuğa değer verme'],2,['Çocuklarla konuşmak için ilk adımı atıyor.','Verdiği eşyayı geri istiyor.','Günün işlerini sıraya koyuyor.'],0,'Selam alınca kendini nasıl hissedersin?','İlgi göstermek iletişimi başlatır. Sınıfa yeni gelen birine nasıl seslenirsin?'],
-  ['Enes’in hatırası','Enes bin Malik, Hz. Muhammed’in yanında geçirdiği uzun yıllarda yaptığı veya yapmadığı işler için kendisini azarlamadığını anlatmıştır.',
+  ['Enes’in hatırası','Enes bin Mâlik, Hz. Muhammed’in yanında uzun yıllar geçirmiştir. Bu süre içinde Hz. Muhammed’in kendisini hiç azarlamadığını anlatmıştır.',
    ['Sabır ve anlayış','Tutumlu olma','Dakiklik'],0,['Eşyaları dikkatli kullanması','Enes’e kırıcı tepki vermemesi','İşlerin tam saatinde bitmesi'],1,'Enes hangi tür tepkiyle karşılaşmadı?','Kırmadan yaklaşmak çocuğu rahatlatır. Yanlış okuyan arkadaşına nasıl yardım edersin?'],
-  ['Bir çocuğun sesi','Hz. Muhammed bazen uzun tutmayı düşündüğü namazı, bir çocuğun ağladığını duyunca kısa tutardı.',
-   ['Düzenli çalışma','Merhamet','İsraftan kaçınma'],1,['Aynı planı her durumda uygulaması','Malzemeyi ölçülü kullanması','Çocuğun sıkıntısını fark edip planını değiştirmesi'],2,'Bir ses duyduktan sonra ne değişti?','Çocuğun ihtiyacını gözetmek şefkatli bir davranıştır. Ağlayan bir arkadaşına nasıl destek olursun?']
+  ['Bir çocuğun sesi','Hz. Muhammed namaz kıldırırken bir çocuğun ağladığını duyunca çocuğun annesi zor durumda kalmasın diye namazı planladığından kısa tutardı.',
+   ['Düzenli çalışma','Merhamet','İsraftan kaçınma'],1,['Aynı planı her durumda uygulaması','Malzemeyi ölçülü kullanması','Annenin durumunu düşünüp namazı kısa tutması'],2,'Bir ses duyduktan sonra ne değişti?','Başkasının sıkıntısını fark edip işini kolaylaştırmak şefkatli bir davranıştır. Ağlayan bir arkadaşına nasıl destek olursun?']
  ]
  const state=book.cases??={i:0,done:{},started:{}}
  const labels=['Din Kültürü','Siyer']
@@ -165,7 +166,7 @@ function valueCards(book,header){
   <svg viewBox="0 0 300 105" aria-hidden="true"><path fill="#fff" opacity=".13" d="M0 0L50 50L0 100L-50 50ZM300 0L350 50L300 100L250 50Z"/>
   <g transform="translate(150 52)"><circle r="48" fill="#fff" opacity=".24"/><g stroke="#273951" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">${art}</g></g></svg>
   <small>${k?'Siyer · Kaynaktan özet':'Din Kültürü · Kurgu'}</small><h2>${title}</h2><p>${event}</p>
-  <div>${sources[k]}</div></div>
+  <div>${sources[k]}${i===5?' '+link('https://webdosyasp.diyanet.gov.tr/muftuluk/UserFiles/izmir/Ilceler/kiraz/UserFiles/Files/%C3%96rnek%20Vaazlar%20II%20-%20L%C3%BCtfi%20%C5%9Eent%C3%BCrk_8f2e94a6-2f7d-4ecc-ab8a-4900a7451be7.pdf#page=325','Diyanet · Örnek Vaazlar, s. 325'):''}</div></div>
   <div class="taleWrite"><small>${nDone()} / 6 kart tamamlandı</small>
   ${second?'<p><b>Değer · '+values[v]+'</b></p>':''}
   ${done?`<h2>Kanıtı buldun!</h2><p>${evidence[e]}</p><div class="taleClue"><b>Yorum ve günlük hayat</b><p>${explain}</p></div><p>${Object.values(state.done).filter(Boolean).length} kartı yardımsız tamamladın.</p>

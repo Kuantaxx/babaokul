@@ -4,7 +4,7 @@ function clubShelf(){
  ['atolye:map','sos','Harita görevleri','Krokide kendi yolunu çiz.','#e1f4ec'],
  ['story:tale','masal','Masal kur','Üç kartla bir dünya yarat.','#fff0da'],
  ['listen:eng','eng','İngilizce dinle','Okul duyurusunu çöz.','#e2f1ff'],
- ['listen:de','de','Almanca dinle','Dersini ve sınıfını bul.','#ffebed'],
+ ['listen:de','de','Almanca dinle','Duyurudaki günü, dersliği ve saati bul.','#ffebed'],
  ['story:cases','pey','Olay kartları','Din Kültürü ve Siyer','#f0edfe']
  ]
  return `<div class="jbActions shelfTop">${btn('journal',icon('book')+'Deney defterim') }<small>İki gözlemi kaydet, karşılaştır ve yazdır.</small></div><h2>Atölyeler</h2><div class="clubShelf">${list.map(([act,k,t,desc,col])=>btn(act,tile(k)+'<span><b>'+t+'</b><small>'+desc+'</small></span>'+icon('arrow'),'clubPick','style="background:'+col+'"')).join('')}</div>`
@@ -19,7 +19,7 @@ function listenView(k,n){
  const choices=answers.map((v,i)=>ids.map(x=>clubTracks[x][3+i]).sort((a,b)=>a.localeCompare(b,lang==='eng'?'en':'de',{numeric:true})))
  const done=ids.filter(x=>logs[x]?.done),solo=done.filter(x=>!logs[x].help)
  show('listen',`<div class="narrow listenDesk">${btn('learn',icon('back')+'Keşfet','link')}${pageHeading('ideas',name(k)+' dinleme','',btn('listen:'+(k==='eng'?'de':'eng'),k==='eng'?'Almanca':'İngilizce'))}
- <p>Okul duyurusunu dinle. Gün, derslik ve saat bilgilerini seç. Kaydı istediğin kadar oynatabilirsin.</p>
+ <p>Okul duyurusunu dinle. Gün, derslik ve saat bilgilerini seç. Kaydı dilediğin kadar dinleyebilir ve yavaşlatabilirsin. Metni açarsan veya yeniden denersen görev destekli sayılır.</p>
  <div class="jbActions">${ids.map((x,i)=>'<button class="btn" data-track="'+x+'" aria-pressed="'+(x===n)+'">'+(logs[x]?.done?'✓ ':'')+(i+1)+'. kayıt</button>').join('')}</div>
  <section class="listenPlayer"><div><small>OKUL RADYOSU · ${ids.indexOf(n)+1} / 4</small><h2 lang="${k==='eng'?'en':'de'}">${title}</h2></div>
  <svg viewBox="0 0 320 72" aria-hidden="true">${Array.from({length:48},(_,j)=>{const h=4+Math.abs(Math.sin(j*3.74)*Math.cos(j*.21))*60;return '<rect x="'+(j*6.7)+'" y="'+(36-h/2)+'" width="4" height="'+h+'" rx="2" fill="'+(j%7?'#8ee6d7':'#ffe48d')+'"/>'}).join('')}</svg>
@@ -35,7 +35,6 @@ function listenView(k,n){
   audio.playbackRate=audio.playbackRate===1?.75:1
   e.target.textContent=audio.playbackRate===1?'Yavaş dinle':'Normal hıza dön'
   e.target.setAttribute('aria-pressed',audio.playbackRate!==1)
-  if(audio.playbackRate!==1)assist()
  }
  details.ontoggle=()=>{if(details.open)assist()}
  if(d.done){$('#advance').onclick=()=>done.length===4?listenView(k==='eng'?'de':'eng'):listenView(k);return}
@@ -44,7 +43,7 @@ function listenView(k,n){
   e.preventDefault()
   const missing=labels.filter((_,j)=>d.picks[j]!==answers[j])
   if(details.open||missing.length)assist()
-  if(missing.length){form.querySelector('[role=status]').textContent=missing.join(' ve ')+' için yeniden dinle.';return}
+  if(missing.length){form.querySelector('[role=status]').textContent=missing.map((s,i)=>i?s.toLocaleLowerCase('tr'):s).join(', ')+' bilgisi için yeniden dinle.';return}
   d.done=true
   recordActivity(name(k)+' dinleme · '+title,!d.help)
   listenView(k,n)
